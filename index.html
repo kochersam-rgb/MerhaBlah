@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>MerhaBlah v6 — 6-Sprachen Live- & Tandem-Übersetzer (inkl. Darija)</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0c1017;
+      --bg-grad-1: rgba(244, 114, 182, 0.14);
+      --bg-grad-2: rgba(56, 189, 248, 0.14);
+      --bg-grad-3: rgba(251, 191, 36, 0.10);
+      --surface: #151c27;
+      --surface-2: #1e2838;
+      --surface-glass: rgba(21, 28, 39, 0.86);
+      --text: #f4f7fb;
+      --muted: #98a8be;
+      --accent: #ff6b4a;
+      --accent-glow: rgba(255, 107, 74, 0.35);
+      --teal: #2dd4bf;
+      --sky: #38bdf8;
+      --gold: #fbbf24;
+      --pink: #f472b6;
+      --ok: #34d399;
+      --danger: #fb7185;
+      --border: #2b384d;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+      --radius: 18px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f3ee;
+      --bg-grad-1: rgba(255, 107, 74, 0.14);
+      --bg-grad-2: rgba(45, 212, 191, 0.16);
+      --bg-grad-3: rgba(251, 191, 36, 0.16);
+      --surface: #ffffff;
+      --surface-2: #f1ece4;
+      --surface-glass: rgba(255, 255, 255, 0.88);
+      --text: #1c2430;
+      --muted: #5e6d82;
+      --accent: #ea5838;
+      --accent-glow: rgba(234, 88, 56, 0.25);
+      --teal: #0d9488;
+      --sky: #0284c7;
+      --gold: #d97706;
+      --pink: #db2777;
+      --ok: #059669;
+      --danger: #e11d48;
+      --border: #e2d9cc;
+      --shadow: 0 12px 28px rgba(45, 35, 20, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, var(--bg-grad-1), transparent 36%),
+        radial-gradient(circle at 88% 18%, var(--bg-grad-2), transparent 38%),
+        radial-gradient(circle at 50% 92%, var(--bg-grad-3), transparent 42%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Sticky Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.2px;
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), var(--pink));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 14px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .badge.ok { color: var(--ok); border-color: rgba(52, 211, 153, 0.4); }
+    .badge.ai { color: var(--sky); border-color: rgba(56, 189, 248, 0.45); }
+
+    nav { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+    button {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 13px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    button:hover {
+      border-color: var(--teal);
+      transform: translateY(-1px);
+    }
+    button:active { transform: translateY(1px); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    button.active, button.primary {
+      background: linear-gradient(135deg, var(--accent), #ff8359);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+    button.teal {
+      background: linear-gradient(135deg, var(--teal), #38bdf8);
+      border-color: transparent;
+      color: #062229;
+      font-weight: 800;
+    }
+    button.icon-pill {
+      padding: 8px 11px;
+      border-radius: 12px;
+    }
+
+    main {
+      flex: 1;
+      max-width: 960px;
+      width: 100%;
+      margin: 20px auto;
+      padding: 0 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    section.view { display: none; flex-direction: column; gap: 16px; }
+    section.view.active { display: flex; animation: fadeIn 0.22s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* MUTTERSPRACHEN-WÄHLER (direkt am Anfang) */
+    .native-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255, 107, 74, 0.12), rgba(45, 212, 191, 0.10)), var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .native-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .native-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .native-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .native-pill.selected {
+      background: linear-gradient(135deg, var(--teal), #38bdf8);
+      color: #062229;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(45, 212, 191, 0.3);
+    }
+
+    /* VERSPIELTES DASHBOARD HERO */
+    .dashboard-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      padding: 36px 22px 32px;
+      background:
+        linear-gradient(145deg, rgba(255, 107, 74, 0.16), rgba(56, 189, 248, 0.12) 55%, rgba(244, 114, 182, 0.16)),
+        var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .floating-words {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      user-select: none;
+      direction: ltr;
+    }
+    .float-word {
+      position: absolute;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      opacity: 0.76;
+      animation: floatBob 6s ease-in-out infinite;
+    }
+    .fw1 { top: 12%; left: 5%; color: var(--accent); font-size: 0.9rem; animation-delay: 0s; }
+    .fw2 { top: 14%; right: 6%; color: var(--teal); font-size: 0.95rem; animation-delay: 1.1s; }
+    .fw3 { bottom: 14%; left: 6%; color: var(--sky); font-size: 0.88rem; animation-delay: 2.2s; }
+    .fw4 { bottom: 13%; right: 7%; color: var(--gold); font-size: 0.9rem; animation-delay: 3.1s; }
+    .fw5 { top: 50%; left: 3%; color: var(--pink); font-size: 0.92rem; animation-delay: 1.7s; }
+    .fw6 { top: 48%; right: 3%; color: var(--ok); font-size: 0.94rem; animation-delay: 2.6s; }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-9px) rotate(2deg); }
+    }
+
+    @media (max-width: 680px) {
+      .fw5, .fw6 { display: none; }
+      .fw1 { top: 8%; left: 4%; font-size: 0.76rem; }
+      .fw2 { top: 8%; right: 4%; font-size: 0.76rem; }
+      .fw3 { bottom: 8%; left: 4%; font-size: 0.76rem; }
+      .fw4 { bottom: 8%; right: 4%; font-size: 0.76rem; }
+      .dashboard-hero { padding: 44px 16px 42px; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-emblem {
+      width: 74px;
+      height: 74px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--accent), var(--pink) 55%, var(--sky));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 28px var(--accent-glow);
+      margin-bottom: 2px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.55rem, 3.6vw, 2.15rem);
+      font-weight: 900;
+      letter-spacing: -0.4px;
+      line-height: 1.22;
+    }
+    .hero-title span {
+      background: linear-gradient(135deg, var(--accent), var(--gold), var(--teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 500px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    /* Karten & Layouts */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-accent-top { border-top: 3px solid var(--accent); }
+    .card-teal-top { border-top: 3px solid var(--teal); }
+    .card-sky-top { border-top: 3px solid var(--sky); }
+
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .between { justify-content: space-between; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+    /* Sprachleiste */
+    .lang-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+      background: var(--surface);
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    select, input, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.16);
+    }
+    textarea { resize: vertical; min-height: 98px; line-height: 1.45; }
+
+    /* Schnell-Chips */
+    .chips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; }
+    .chip {
+      white-space: nowrap;
+      font-size: 0.81rem;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .chip:hover {
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+
+    .output-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      min-height: 94px;
+      font-size: 1.15rem;
+      font-weight: 500;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .phonetic { font-size: 0.88rem; color: var(--teal); font-style: italic; font-weight: 500; }
+    .small { font-size: 0.85rem; color: var(--muted); }
+
+    .hint-box {
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.12), rgba(56, 189, 248, 0.10));
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    /* 180° Tandem Splitscreen */
+    .tandem-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: calc(100dvh - 185px);
+    }
+    .tandem-half {
+      flex: 1;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .tandem-half.partner {
+      transform: rotate(180deg);
+      border-color: rgba(45, 212, 191, 0.45);
+      background: linear-gradient(180deg, rgba(45, 212, 191, 0.06), transparent 45%), var(--surface);
+    }
+    .tandem-half.me {
+      border-color: rgba(255, 107, 74, 0.45);
+      background: linear-gradient(180deg, rgba(255, 107, 74, 0.06), transparent 45%), var(--surface);
+    }
+    .tandem-text { font-size: 1.24rem; font-weight: 700; line-height: 1.38; }
+    .tandem-sub { font-size: 0.86rem; color: var(--muted); }
+
+    .reply-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .reply-chip {
+      font-size: 0.8rem;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--sky);
+    }
+    .reply-chip:hover {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: var(--sky);
+    }
+
+    /* Modal */
+    .hidden { display: none !important; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 10, 16, 0.82);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 90dvh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    label { font-size: 0.82rem; font-weight: 600; color: var(--muted); display: block; margin-bottom: 5px; }
+    ul { padding-inline-start: 20px; display: flex; flex-direction: column; gap: 8px; }
+    code { background: var(--surface-2); padding: 2px 6px; border-radius: 6px; font-size: 0.85em; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand" id="brandHomeBtn">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          <path d="M8 9h8"/><path d="M8 13h5"/>
+        </svg>
+      </div>
+      <span>MerhaBlah</span>
+      <span class="badge ok" data-i18n="badgeLangs">6 Sprachen</span>
+    </div>
+
+    <nav aria-label="Navigation">
+      <button type="button" data-tab="home" class="active" data-i18n="navHome">Start</button>
+      <button type="button" data-tab="translate" data-i18n="navTranslate">Übersetzer</button>
+      <button type="button" data-tab="tandem" data-i18n="navTandem">180° Tandem</button>
+      <button type="button" data-tab="guidelines" data-i18n="navGuidelines">Guidelines</button>
+      <button type="button" class="icon-pill" id="themeToggleBtn">🌙</button>
+      <button type="button" class="icon-pill" id="openSettingsBtn">⚙️</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- MUTTERSPRACHEN-WÄHLER GLEICH AM ANFANG -->
+    <div class="native-bar" id="nativeLangBar">
+      <div class="native-label">
+        <span>🗣️</span>
+        <span data-i18n="nativePrompt">Deine Muttersprache (App-Sprache):</span>
+      </div>
+      <div class="native-pills" id="nativePills">
+        <button type="button" class="native-pill" data-ui-lang="de">🇩🇪 Deutsch</button>
+        <button type="button" class="native-pill" data-ui-lang="tr">🇹🇷 Türkçe</button>
+        <button type="button" class="native-pill" data-ui-lang="fr">🇫🇷 Français</button>
+        <button type="button" class="native-pill" data-ui-lang="en">🇬🇧 English</button>
+        <button type="button" class="native-pill" data-ui-lang="ku">☀️ Kurdî</button>
+        <button type="button" class="native-pill" data-ui-lang="ary">🇲🇦 الدارجة (Marokko)</button>
+      </div>
+    </div>
+
+    <!-- VIEW 1: VERSPIELTES DASHBOARD -->
+    <section id="view-home" class="view active">
+      <div class="dashboard-hero">
+        <div class="floating-words" aria-hidden="true">
+          <span class="float-word fw1">Hallo 🇩🇪</span>
+          <span class="float-word fw2">Merhaba 🇹🇷</span>
+          <span class="float-word fw3">Bonjour 🇫🇷</span>
+          <span class="float-word fw4">Hello 🇬🇧</span>
+          <span class="float-word fw5">Silav ☀️</span>
+          <span class="float-word fw6">Salam · لاباس 🇲🇦</span>
+        </div>
+
+        <div class="hero-content">
+          <div class="hero-emblem" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+
+          <span class="badge" id="dashEngineBadge">⚡ Plug &amp; Play · Sofort bereit</span>
+
+          <h1 class="hero-title" id="heroTitleHtml">Sprachen verbinden mit <span>MerhaBlah</span></h1>
+          <p class="hero-sub" data-i18n="heroSub">
+            Dein Begleiter für Deutsch, Türkisch, Französisch, Englisch, Kurdisch (Kurmancî) &amp; Marokkanisches Arabisch (Darija) – einfach öffnen, losschreiben oder im 180°-Tandem gegenübersitzen.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="primary" data-jump="translate" data-i18n="btnStartTranslate">✨ Jetzt übersetzen</button>
+            <button type="button" class="teal" data-jump="tandem" data-i18n="btnStartTandem">🔄 180° Tandem öffnen</button>
+            <button type="button" id="dashSettingsBtn" data-i18n="btnOptions">⚙️ API &amp; Optionen</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card card-accent-top">
+          <h3 data-i18n="card1Title">🚀 Ohne Hürden starten</h3>
+          <p class="small" data-i18n="card1Text">
+            Funktioniert direkt nach dem Öffnen ohne Anmeldung oder API-Key für alle 6 Sprachen inkl. Kurmancî &amp; Marokkanisch-Darija.
+          </p>
+        </div>
+        <div class="card card-teal-top">
+          <h3 data-i18n="card2Title">🔄 180° Gesprächs-Modus</h3>
+          <p class="small" data-i18n="card2Text">
+            Handy auf den Tisch legen: Die obere Hälfte dreht sich um 180° zu deinem Gegenüber – mit Gemini-Key sogar mit 3 smarten Antwortvorschlägen.
+          </p>
+        </div>
+        <div class="card card-sky-top">
+          <h3 data-i18n="card3Title">⭐ Deine Offline-Merkliste</h3>
+          <p class="small" data-i18n="card3Text">
+            Wichtige Sätze und Aussprache-Hilfen lassen sich mit einem Klick speichern und bleiben auch ohne Netz griffbereit.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GEMEINSAME SPRACHLEISTE (für Übersetzer & Tandem) -->
+    <div class="lang-bar hidden" id="globalLangBar">
+      <select id="srcLang" aria-label="Source Language">
+        <option value="de">🇩🇪 Deutsch (DE)</option>
+        <option value="tr">🇹🇷 Türkçe (TR)</option>
+        <option value="fr">🇫🇷 Français (FR)</option>
+        <option value="en">🇬🇧 English (EN)</option>
+        <option value="ku">☀️ Kurdî / Kurmancî (KU)</option>
+        <option value="ary">🇲🇦 العربية المغربية / Darija (MA)</option>
+      </select>
+      <button type="button" id="swapLangBtn" title="⇄">⇄</button>
+      <select id="tgtLang" aria-label="Target Language">
+        <option value="ary">🇲🇦 العربية المغربية / Darija (MA)</option>
+        <option value="ku">☀️ Kurdî / Kurmancî (KU)</option>
+        <option value="tr">🇹🇷 Türkçe (TR)</option>
+        <option value="fr">🇫🇷 Français (FR)</option>
+        <option value="en">🇬🇧 English (EN)</option>
+        <option value="de">🇩🇪 Deutsch (DE)</option>
+      </select>
+    </div>
+
+    <!-- VIEW 2: LIVE-ÜBERSETZER -->
+    <section id="view-translate" class="view">
+      <div class="chips" id="quickChips"></div>
+
+      <div class="card card-accent-top">
+        <div class="row between">
+          <span class="small" data-i18n="inputHint">Eingabe (Enter = Übersetzen, Shift+Enter = Neue Zeile)</span>
+          <button type="button" id="clearLiveBtn" data-i18n="btnClear">✕ Leeren</button>
+        </div>
+        <textarea id="inputText" placeholder="..."></textarea>
+        <div class="row between">
+          <span class="small" id="liveStatus">Bereit.</span>
+          <button type="button" class="primary" id="btnTranslate" data-i18n="btnTranslateNow">Übersetzen ✨</button>
+        </div>
+      </div>
+
+      <div class="card card-teal-top">
+        <div class="row between">
+          <span class="badge" id="sourceBadge">–</span>
+          <div class="row">
+            <button type="button" id="copyBtn" data-i18n="btnCopy">📋 Kopieren</button>
+            <button type="button" id="savePhraseBtn" data-i18n="btnSaveOffline">⭐ Offline merken</button>
+          </div>
+        </div>
+        <div class="output-box" id="outputText">...</div>
+        <div class="phonetic" id="phoneticText"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: 180° TANDEM SPLITSCREEN -->
+    <section id="view-tandem" class="view">
+      <div class="hint-box row between" id="tandemApiHint">
+        <span data-i18n="tandemHintText">💡 Smart-Tipp: Tandem läuft sofort ohne Key. Mit einem Gemini API-Key in ⚙️ erhältst du zusätzlich 3 passende Antwortvorschläge pro Zug!</span>
+        <button type="button" id="tandemKeyBtn" data-i18n="btnEnterKey">Key eintragen</button>
+      </div>
+
+      <div class="tandem-wrap">
+        <!-- Partner oben (180° gedreht) -->
+        <div class="tandem-half partner" id="cardPartner">
+          <div class="row between">
+            <strong id="partnerLangLabel">Partner</strong>
+            <span class="badge" id="partnerBadge" data-i18n="badgePartner">Gegenüber (180°)</span>
+          </div>
+          <div>
+            <div class="tandem-text" id="partnerDisplay">...</div>
+            <div class="tandem-sub" id="partnerSub"></div>
+            <div class="reply-chips" id="partnerReplies"></div>
+          </div>
+          <div class="row">
+            <input type="text" id="partnerInput" />
+            <button type="button" class="teal" id="sendPartnerBtn" data-i18n="btnSend">Senden</button>
+          </div>
+        </div>
+
+        <!-- Du unten (normal) -->
+        <div class="tandem-half me" id="cardMe">
+          <div class="row between">
+            <strong id="meLangLabel">Ich</strong>
+            <span class="badge" data-i18n="badgeMe">Deine Seite</span>
+          </div>
+          <div>
+            <div class="tandem-text" id="meDisplay">...</div>
+            <div class="tandem-sub" id="meSub"></div>
+            <div class="reply-chips" id="meReplies"></div>
+          </div>
+          <div class="row">
+            <input type="text" id="meInput" />
+            <button type="button" class="primary" id="sendMeBtn" data-i18n="btnSend">Senden</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: GUIDELINES & DATENSCHUTZ -->
+    <section id="view-guidelines" class="view">
+      <div class="card card-sky-top">
+        <h2 data-i18n="guideTitle">API- &amp; Nutzungs-Guidelines</h2>
+        <ul id="guideList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="row between">
+        <h2 id="settingsTitle" data-i18n="settingsTitle">⚙️ Einstellungen</h2>
+        <button type="button" id="closeSettingsBtn">✕</button>
+      </div>
+
+      <div>
+        <label for="modalNativeLang" data-i18n="labelUiLang">Muttersprache / App-Sprache</label>
+        <select id="modalNativeLang">
+          <option value="de">🇩🇪 Deutsch</option>
+          <option value="tr">🇹🇷 Türkçe</option>
+          <option value="fr">🇫🇷 Français</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="ku">☀️ Kurdî (Kurmancî)</option>
+          <option value="ary">🇲🇦 العربية المغربية (Darija)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="providerSelect" data-i18n="labelEngine">Übersetzungs-Engine</label>
+        <select id="providerSelect">
+          <option value="mymemory" data-i18n="optMyMemory">MyMemory (Plug &amp; Play · Kein Key nötig · inkl. Kurdisch &amp; Darija)</option>
+          <option value="gemini" data-i18n="optGemini">Google Gemini API (Smart-Modus + Tandem-Antwortvorschläge)</option>
+          <option value="libretranslate" data-i18n="optLibre">LibreTranslate / Eigene Server-URL (DE/TR/FR/EN/AR)</option>
+        </select>
+      </div>
+
+      <div id="fields-mymemory">
+        <label for="mmEmail" data-i18n="labelMmEmail">Optional: E-Mail für 10× höheres Tageslimit bei MyMemory</label>
+        <input type="email" id="mmEmail" placeholder="name@beispiel.de" />
+        <p class="small" style="margin-top:4px;" data-i18n="hintMmEmail">Ohne E-Mail ca. 5.000 Zeichen/Tag frei, mit E-Mail ca. 50.000 Zeichen/Tag.</p>
+      </div>
+
+      <div id="fields-gemini" class="hidden">
+        <label for="gmKey" data-i18n="labelGmKey">Google Gemini API-Key</label>
+        <input type="password" id="gmKey" placeholder="AIza..." />
+        <p class="small" style="margin-top:4px;" data-i18n="hintGmKey">Schaltet besonders echtes Marokkanisches Darija &amp; 3 Antwortvorschläge im 180°-Tandem frei.</p>
+      </div>
+
+      <div id="fields-libre" class="hidden">
+        <label for="ltUrl" data-i18n="labelLtUrl">LibreTranslate Endpunkt-URL</label>
+        <input type="url" id="ltUrl" placeholder="https://..." />
+        <label for="ltKey" style="margin-top:8px;" data-i18n="labelLtKey">API-Key (optional)</label>
+        <input type="password" id="ltKey" placeholder="Optional" />
+      </div>
+
+      <div class="row between" style="margin-top:6px;">
+        <button type="button" id="resetPhrasesBtn" style="border-color:var(--danger); color:var(--danger);" data-i18n="btnResetList">Merkliste leeren</button>
+        <button type="button" class="primary" id="saveSettingsBtn" data-i18n="btnSave">Speichern</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EINGEBETTETES 6-SPRACHEN-PHRASEBOOK (inkl. Marokkanisch-Darija + Lautschrift) -->
+  <script type="application/json" id="phrasebook-data">
+  [
+    {
+      "id": "greet_1",
+      "de": "Hallo, wie geht es dir?",
+      "tr": "Merhaba, nasılsın?",
+      "fr": "Bonjour, comment ça va ?",
+      "en": "Hello, how are you?",
+      "ku": "Silav, tu çawa yî?",
+      "ary": "السلام، كيداير؟ لاباس عليك؟",
+      "phon_ku": "Si-law, tu tscha-wa ji?",
+      "phon_ary": "Salam, ki-dayer? La-bas a-lik?"
+    },
+    {
+      "id": "greet_2",
+      "de": "Guten Morgen!",
+      "tr": "Günaydın!",
+      "fr": "Bonjour !",
+      "en": "Good morning!",
+      "ku": "Roj baş!",
+      "ary": "صباح الخير!",
+      "phon_ku": "Rosch basch!",
+      "phon_ary": "Sbah el-khir!"
+    },
+    {
+      "id": "greet_3",
+      "de": "Danke schön!",
+      "tr": "Çok teşekkür ederim!",
+      "fr": "Merci beaucoup !",
+      "en": "Thank you very much!",
+      "ku": "Gelek spas!",
+      "ary": "شكرا بزاف!",
+      "phon_ku": "Ge-lek spas!",
+      "phon_ary": "Schouk-ran bezzaf!"
+    },
+    {
+      "id": "greet_4",
+      "de": "Alles gut, danke. Und dir?",
+      "tr": "İyiyim, teşekkürler. Ya sen?",
+      "fr": "Ça va bien, merci. Et toi ?",
+      "en": "I'm good, thanks. And you?",
+      "ku": "Ez baş im, spas. Tu çawa yî?",
+      "ary": "كلشي بخير، الحمد لله. وأنت؟",
+      "phon_ku": "Es basch im, spas. Tu tscha-wa ji?",
+      "phon_ary": "Koul-schi bi-khir, el-ham-dou-lah. Ou nta?"
+    },
+    {
+      "id": "help_1",
+      "de": "Können Sie mir bitte helfen?",
+      "tr": "Bana yardım edebilir misiniz lütfen?",
+      "fr": "Pouvez-vous m'aider s'il vous plaît ?",
+      "en": "Can you please help me?",
+      "ku": "Tu dikarî alîkariya min bikî ji kerema xwe?",
+      "ary": "واش تقدر تعاونّي عافاك؟",
+      "phon_ku": "Tu di-ka-ri a-li-ka-ri-ja min bi-ki?",
+      "phon_ary": "Wasch teq-dar t-aa-wen-ni aa-fak?"
+    },
+    {
+      "id": "med_1",
+      "de": "Ich brauche einen Arzt.",
+      "tr": "Bir doktora ihtiyacım var.",
+      "fr": "J'ai besoin d'un médecin.",
+      "en": "I need a doctor.",
+      "ku": "Pêdiviya min bi bijîşkekî heye.",
+      "ary": "خاصني طبيب عافاك.",
+      "phon_ku": "Pe-di-wi-ja min bi bi-schisch-ke-ki he-je.",
+      "phon_ary": "Khass-ni tbib aa-fak."
+    },
+    {
+      "id": "dir_1",
+      "de": "Wo ist der Bahnhof?",
+      "tr": "Tren istasyonu nerede?",
+      "fr": "Où est la gare ?",
+      "en": "Where is the train station?",
+      "ku": "Îstasyona trênê li ku ye?",
+      "ary": "فين كاينة محطة القطار؟",
+      "phon_ku": "Is-tas-jo-na tre-ne li ku je?",
+      "phon_ary": "Fin kay-na ma-hat-tat el-qi-tar?"
+    },
+    {
+      "id": "pay_1",
+      "de": "Wie viel kostet das?",
+      "tr": "Bu ne kadar?",
+      "fr": "Combien ça coûte ?",
+      "en": "How much does this cost?",
+      "ku": "Ev bi çiqasî ye?",
+      "ary": "بشحال هادا؟",
+      "phon_ku": "Ew bi tschi-ka-si je?",
+      "phon_ary": "B-schhal ha-da?"
+    },
+    {
+      "id": "bye_1",
+      "de": "Auf Wiedersehen!",
+      "tr": "Görüşürüz!",
+      "fr": "Au revoir !",
+      "en": "Goodbye!",
+      "ku": "Bi xatirê te!",
+      "ary": "بسلامة!",
+      "phon_ku": "Bi cha-ti-re te!",
+      "phon_ary": "B-sla-ma!"
+    }
+  ]
+  </script>
+
+  <script>
+    const LANG_META = {
+      de: { name: "Deutsch", dir: "ltr", mm: "de", lt: "de", geminiName: "Deutsch" },
+      tr: { name: "Türkçe", dir: "ltr", mm: "tr", lt: "tr", geminiName: "Türkisch" },
+      fr: { name: "Français", dir: "ltr", mm: "fr", lt: "fr", geminiName: "Französisch" },
+      en: { name: "English", dir: "ltr", mm: "en", lt: "en", geminiName: "Englisch" },
+      ku: { name: "Kurdî (Kurmancî)", dir: "ltr", mm: "ku", lt: "ku", geminiName: "Kurdisch (Kurmancî)" },
+      ary: { name: "العربية المغربية (Darija)", dir: "rtl", mm: "ar", lt: "ar", geminiName: "Marokkanisches Arabisch (Darija, authentisch wie in Marokko gesprochen)" }
+    };
+
+    const UI_I18N = {
+      de: {
+        badgeLangs: "6 Sprachen",
+        navHome: "Start",
+        navTranslate: "Übersetzer",
+        navTandem: "180° Tandem",
+        navGuidelines: "Guidelines",
+        nativePrompt: "Deine Muttersprache (App-Sprache):",
+        badgeReady: "⚡ Plug & Play · Sofort bereit",
+        badgeGemini: "✨ Smart-Modus: Gemini API aktiv",
+        heroTitle: "Sprachen verbinden mit <span>MerhaBlah</span>",
+        heroSub: "Dein Begleiter für Deutsch, Türkisch, Französisch, Englisch, Kurdisch (Kurmancî) & Marokkanisches Arabisch (Darija) – einfach öffnen, losschreiben oder im 180°-Tandem gegenübersitzen.",
+        btnStartTranslate: "✨ Jetzt übersetzen",
+        btnStartTandem: "🔄 180° Tandem öffnen",
+        btnOptions: "⚙️ API & Optionen",
+        card1Title: "🚀 Ohne Hürden starten",
+        card1Text: "Funktioniert direkt nach dem Öffnen ohne Anmeldung oder API-Key für alle 6 Sprachen inkl. Kurmancî & Marokkanisch-Darija.",
+        card2Title: "🔄 180° Gesprächs-Modus",
+        card2Text: "Handy auf den Tisch legen: Die obere Hälfte dreht sich um 180° zu deinem Gegenüber – mit Gemini-Key sogar mit 3 smarten Antwortvorschlägen.",
+        card3Title: "⭐ Deine Offline-Merkliste",
+        card3Text: "Wichtige Sätze und Aussprache-Hilfen lassen sich mit einem Klick speichern und bleiben auch ohne Netz griffbereit.",
+        inputHint: "Eingabe (Enter = Übersetzen, Shift+Enter = Neue Zeile)",
+        inputPlaceholder: "Schreib etwas auf Deutsch, Türkisch, Kurdisch oder Darija…",
+        btnClear: "✕ Leeren",
+        statusReady: "Bereit.",
+        statusTranslating: "Übersetze…",
+        statusDone: "Fertig.",
+        statusCopied: "📋 In Zwischenablage kopiert.",
+        statusSaved: "⭐ Für Offline-Nutzung gespeichert.",
+        btnTranslateNow: "Übersetzen ✨",
+        btnCopy: "📋 Kopieren",
+        btnSaveOffline: "⭐ Offline merken",
+        outputPlaceholder: "Hier erscheint deine Übersetzung…",
+        tandemHintText: "💡 Smart-Tipp: Tandem läuft sofort ohne Key. Mit einem Gemini API-Key in ⚙️ erhältst du zusätzlich 3 passende Antwortvorschläge pro Zug!",
+        btnEnterKey: "Key eintragen",
+        badgePartner: "Gegenüber (180°)",
+        badgeMe: "Deine Seite",
+        partnerWaiting: "Bereit für euer Gespräch…",
+        meWaiting: "Tippe unten deinen Satz ein…",
+        tandemInputPlaceholder: "Text eingeben + Enter…",
+        btnSend: "Senden",
+        meLabel: "Ich",
+        partnerLabel: "Partner",
+        pronunciation: "Aussprache",
+        guideTitle: "API- & Nutzungs-Guidelines",
+        guides: [
+          "<strong>1. Plug & Play ohne API-Key:</strong> Funktioniert sofort für alle 6 Sprachen inklusive Kurdisch (Kurmancî) & Marokkanisch-Darija. Einfach die HTML-Datei an Freunde weitergeben.",
+          "<strong>2. Offline-Phrasebook & Merkliste:</strong> Häufige Begrüßungen (mit Aussprache-Hilfe) und selbst gespeicherte Sätze (<strong>⭐ Offline merken</strong>) bleiben lokal im Browser gespeichert.",
+          "<strong>3. Smart-Modus mit Gemini API-Key:</strong> Mit eigenem Key in ⚙️ übersetzt Gemini noch natürlicher in echtes marokkanisches Darija und liefert <strong>3 passende Antwortvorschläge</strong> im 180°-Tandem.",
+          "<strong>4. Datenschutz:</strong> Online-Texte werden an den gewählten Dienst gesendet. Bitte keine Passwörter eingeben und eigene API-Keys niemals fest in den Code schreiben, bevor du die Datei teilst."
+        ],
+        settingsTitle: "⚙️ Einstellungen",
+        labelUiLang: "Muttersprache / App-Sprache",
+        labelEngine: "Übersetzungs-Engine",
+        optMyMemory: "MyMemory (Plug & Play · Kein Key nötig · inkl. Kurdisch & Darija)",
+        optGemini: "Google Gemini API (Smart-Modus + Tandem-Antwortvorschläge)",
+        optLibre: "LibreTranslate / Eigene Server-URL",
+        labelMmEmail: "Optional: E-Mail für 10× höheres Tageslimit bei MyMemory",
+        hintMmEmail: "Ohne E-Mail ca. 5.000 Zeichen/Tag frei, mit E-Mail ca. 50.000 Zeichen/Tag.",
+        labelGmKey: "Google Gemini API-Key",
+        hintGmKey: "Schaltet besonders echtes Marokkanisches Darija & 3 Antwortvorschläge im 180°-Tandem frei.",
+        labelLtUrl: "LibreTranslate Endpunkt-URL",
+        labelLtKey: "API-Key (optional)",
+        btnResetList: "Merkliste leeren",
+        btnSave: "Speichern",
+        alertCleared: "Eigene Offline-Merkliste geleert."
+      },
+      tr: {
+        badgeLangs: "6 Dil",
+        navHome: "Başlangıç",
+        navTranslate: "Çevirmen",
+        navTandem: "180° Tandem",
+        navGuidelines: "Kurallar",
+        nativePrompt: "Ana dilin (Uygulama dili):",
+        badgeReady: "⚡ Tak & Çalıştır · Hazır",
+        badgeGemini: "✨ Akıllı Mod: Gemini API aktif",
+        heroTitle: "<span>MerhaBlah</span> ile dilleri birleştir",
+        heroSub: "Türkçe, Almanca, Fransızca, İngilizce, Kürtçe (Kurmancî) ve Fas Arapçası (Darija) için pratik yardımcın – aç, yaz veya 180° karşılıklı konuş.",
+        btnStartTranslate: "✨ Şimdi çevir",
+        btnStartTandem: "🔄 180° Tandem aç",
+        btnOptions: "⚙️ API & Seçenekler",
+        card1Title: "🚀 Engelsiz başla",
+        card1Text: "Kayıt veya API anahtarı olmadan açılır açılmaz 6 dilde (Kurmancî ve Fas Darija dahil) çalışır.",
+        card2Title: "🔄 180° Konuşma Modu",
+        card2Text: "Telefonu masaya koy: Üst ekran karşındaki kişi için 180° döner – Gemini anahtarıyla 3 akıllı cevap önerisi sunar.",
+        card3Title: "⭐ Çevrimdışı Listem",
+        card3Text: "Önemli cümleleri ve okunuş ipuçlarını tek tıkla kaydet, internet olmadan da kullan.",
+        inputHint: "Giriş (Enter = Çevir, Shift+Enter = Yeni satır)",
+        inputPlaceholder: "Türkçe, Almanca, Kürtçe veya Darija bir şeyler yaz…",
+        btnClear: "✕ Temizle",
+        statusReady: "Hazır.",
+        statusTranslating: "Çevriliyor…",
+        statusDone: "Tamamlandı.",
+        statusCopied: "📋 Panoya kopyalandı.",
+        statusSaved: "⭐ Çevrimdışı kullanım için kaydedildi.",
+        btnTranslateNow: "Çevir ✨",
+        btnCopy: "📋 Kopyala",
+        btnSaveOffline: "⭐ Çevrimdışı kaydet",
+        outputPlaceholder: "Çevirin burada görünecek…",
+        tandemHintText: "💡 İpucu: Tandem anahtarsız hemen çalışır. ⚙️ kısmına Gemini API anahtarı eklersen her turda 3 akıllı cevap önerisi alırsın!",
+        btnEnterKey: "Anahtar gir",
+        badgePartner: "Karşı taraf (180°)",
+        badgeMe: "Senin tarafın",
+        partnerWaiting: "Sohbete hazır…",
+        meWaiting: "Aşağıya cümleni yaz…",
+        tandemInputPlaceholder: "Metin yaz + Enter…",
+        btnSend: "Gönder",
+        meLabel: "Ben",
+        partnerLabel: "Partner",
+        pronunciation: "Okunuş",
+        guideTitle: "API ve Kullanım Kuralları",
+        guides: [
+          "<strong>1. Anahtarsız Tak & Çalıştır:</strong> 6 dilde (Kurmancî ve Fas Darija dahil) anında çalışır. HTML dosyasını arkadaşlarınla doğrudan paylaşabilirsin.",
+          "<strong>2. Çevrimdışı Sözlük & Liste:</strong> Sık kullanılan kalıplar (okunuşlarıyla) ve kaydettiğin cümleler (<strong>⭐ Çevrimdışı kaydet</strong>) tarayıcıda saklanır.",
+          "<strong>3. Gemini API ile Akıllı Mod:</strong> ⚙️ menüsüne kendi Gemini anahtarını girersen doğal Fas Darija çevirileri ve 180° Tandem'de <strong>3 cevap önerisi</strong> açılır.",
+          "<strong>4. Gizlilik:</strong> Çevrimiçi çevirilerde metin seçilen servise gönderilir. Şifre girme ve dosyayı paylaşmadan önce API anahtarını koda gömme."
+        ],
+        settingsTitle: "⚙️ Ayarlar",
+        labelUiLang: "Ana dil / Uygulama dili",
+        labelEngine: "Çeviri Motoru",
+        optMyMemory: "MyMemory (Tak & Çalıştır · Anahtarsız · Kürtçe & Darija dahil)",
+        optGemini: "Google Gemini API (Akıllı Mod + Tandem Cevap Önerileri)",
+        optLibre: "LibreTranslate / Özel Sunucu URL",
+        labelMmEmail: "İsteğe bağlı: MyMemory günlük limitini 10× artırmak için e-posta",
+        hintMmEmail: "E-postasız günde ~5.000 karakter, e-posta ile ~50.000 karakter ücretsiz.",
+        labelGmKey: "Google Gemini API Anahtarı",
+        hintGmKey: "Doğal Fas Darija çevirisi ve 180° Tandem'de 3 cevap önerisini etkinleştirir.",
+        labelLtUrl: "LibreTranslate URL",
+        labelLtKey: "API Anahtarı (isteğe bağlı)",
+        btnResetList: "Listeyi temizle",
+        btnSave: "Kaydet",
+        alertCleared: "Çevrimdışı liste temizlendi."
+      },
+      fr: {
+        badgeLangs: "6 Langues",
+        navHome: "Accueil",
+        navTranslate: "Traducteur",
+        navTandem: "Tandem 180°",
+        navGuidelines: "Infos & API",
+        nativePrompt: "Ta langue maternelle (langue de l'app) :",
+        badgeReady: "⚡ Plug & Play · Prêt",
+        badgeGemini: "✨ Mode Smart : API Gemini active",
+        heroTitle: "Relier les langues avec <span>MerhaBlah</span>",
+        heroSub: "Ton compagnon pour le français, l'allemand, le turc, l'anglais, le kurde (kurmandji) et l'arabe marocain (darija) – ouvre, écris ou discute face à face en mode Tandem 180°.",
+        btnStartTranslate: "✨ Traduire maintenant",
+        btnStartTandem: "🔄 Ouvrir Tandem 180°",
+        btnOptions: "⚙️ API & Options",
+        card1Title: "🚀 Démarrage immédiat",
+        card1Text: "Fonctionne dès l'ouverture sans inscription ni clé API pour les 6 langues, dont le kurmandji et la darija marocaine.",
+        card2Title: "🔄 Mode Conversation 180°",
+        card2Text: "Pose le téléphone sur la table : la moitié supérieure pivote à 180° pour ton interlocuteur – avec 3 suggestions de réponses via Gemini.",
+        card3Title: "⭐ Favoris hors-ligne",
+        card3Text: "Enregistre tes phrases clés et leur prononciation en un clic pour les garder accessibles même sans réseau.",
+        inputHint: "Saisie (Entrée = Traduire, Maj+Entrée = Nouvelle ligne)",
+        inputPlaceholder: "Écris en français, darija, turc, kurde…",
+        btnClear: "✕ Effacer",
+        statusReady: "Prêt.",
+        statusTranslating: "Traduction…",
+        statusDone: "Terminé.",
+        statusCopied: "📋 Copié dans le presse-papiers.",
+        statusSaved: "⭐ Enregistré hors-ligne.",
+        btnTranslateNow: "Traduire ✨",
+        btnCopy: "📋 Copier",
+        btnSaveOffline: "⭐ Mémoriser",
+        outputPlaceholder: "Ta traduction apparaîtra ici…",
+        tandemHintText: "💡 Astuce : Le Tandem fonctionne sans clé. Ajoute une clé API Gemini dans ⚙️ pour obtenir 3 suggestions de réponses à chaque tour !",
+        btnEnterKey: "Entrer une clé",
+        badgePartner: "Interlocuteur (180°)",
+        badgeMe: "Ton côté",
+        partnerWaiting: "Prêt pour la discussion…",
+        meWaiting: "Écris ta phrase ci-dessous…",
+        tandemInputPlaceholder: "Écrire + Entrée…",
+        btnSend: "Envoyer",
+        meLabel: "Moi",
+        partnerLabel: "Partenaire",
+        pronunciation: "Prononciation",
+        guideTitle: "Guide API & Confidentialité",
+        guides: [
+          "<strong>1. Plug & Play sans clé API :</strong> Fonctionne immédiatement pour les 6 langues, y compris la darija marocaine et le kurmandji. Partage simplement le fichier HTML avec tes amis.",
+          "<strong>2. Guide hors-ligne :</strong> Les phrases courantes (avec prononciation) et tes favoris (<strong>⭐ Mémoriser</strong>) restent stockés localement dans ton navigateur.",
+          "<strong>3. Mode Smart avec clé Gemini :</strong> En ajoutant ta clé Gemini dans ⚙️, tu obtiens une darija marocaine encore plus naturelle et <strong>3 suggestions de réponses</strong> en Tandem 180°.",
+          "<strong>4. Confidentialité :</strong> Les textes traduits en ligne sont envoyés au service choisi. N'inscris jamais ta clé API dans le code avant de partager le fichier."
+        ],
+        settingsTitle: "⚙️ Paramètres",
+        labelUiLang: "Langue maternelle / Interface",
+        labelEngine: "Moteur de traduction",
+        optMyMemory: "MyMemory (Plug & Play · Sans clé · Kurde & Darija inclus)",
+        optGemini: "Google Gemini API (Mode Smart + Suggestions Tandem)",
+        optLibre: "LibreTranslate / Serveur personnalisé",
+        labelMmEmail: "Optionnel : E-mail pour 10× plus de quota quotidien sur MyMemory",
+        hintMmEmail: "Sans e-mail ~5 000 caractères/jour gratuits, avec e-mail ~50 000 caractères/jour.",
+        labelGmKey: "Clé API Google Gemini",
+        hintGmKey: "Active une darija marocaine authentique et 3 suggestions de réponses dans le Tandem 180°.",
+        labelLtUrl: "URL LibreTranslate",
+        labelLtKey: "Clé API (optionnel)",
+        btnResetList: "Vider les favoris",
+        btnSave: "Enregistrer",
+        alertCleared: "Liste hors-ligne vidée."
+      },
+      en: {
+        badgeLangs: "6 Languages",
+        navHome: "Home",
+        navTranslate: "Translator",
+        navTandem: "180° Tandem",
+        navGuidelines: "Guidelines",
+        nativePrompt: "Your native language (App language):",
+        badgeReady: "⚡ Plug & Play · Ready",
+        badgeGemini: "✨ Smart Mode: Gemini API active",
+        heroTitle: "Connect languages with <span>MerhaBlah</span>",
+        heroSub: "Your companion for English, German, Turkish, French, Kurdish (Kurmanji) & Moroccan Arabic (Darija) – open, type, or chat face-to-face in 180° Tandem.",
+        btnStartTranslate: "✨ Translate now",
+        btnStartTandem: "🔄 Open 180° Tandem",
+        btnOptions: "⚙️ API & Options",
+        card1Title: "🚀 Zero-friction start",
+        card1Text: "Works right out of the box with no sign-up or API key across all 6 languages including Kurmanji & Moroccan Darija.",
+        card2Title: "🔄 180° Face-to-Face Mode",
+        card2Text: "Place your phone on the table: the top half flips 180° for your partner – with 3 smart reply suggestions when using a Gemini key.",
+        card3Title: "⭐ Offline Phrasebook",
+        card3Text: "Save useful phrases and pronunciation guides in one tap so they stay available even offline.",
+        inputHint: "Input (Enter = Translate, Shift+Enter = New line)",
+        inputPlaceholder: "Type something in English, Darija, Turkish, Kurdish…",
+        btnClear: "✕ Clear",
+        statusReady: "Ready.",
+        statusTranslating: "Translating…",
+        statusDone: "Done.",
+        statusCopied: "📋 Copied to clipboard.",
+        statusSaved: "⭐ Saved for offline use.",
+        btnTranslateNow: "Translate ✨",
+        btnCopy: "📋 Copy",
+        btnSaveOffline: "⭐ Save offline",
+        outputPlaceholder: "Your translation will appear here…",
+        tandemHintText: "💡 Smart Tip: Tandem works without a key. Add a Gemini API key in ⚙️ to unlock 3 contextual reply suggestions per turn!",
+        btnEnterKey: "Add key",
+        badgePartner: "Partner (180°)",
+        badgeMe: "Your side",
+        partnerWaiting: "Ready for conversation…",
+        meWaiting: "Type your message below…",
+        tandemInputPlaceholder: "Type message + Enter…",
+        btnSend: "Send",
+        meLabel: "Me",
+        partnerLabel: "Partner",
+        pronunciation: "Pronunciation",
+        guideTitle: "API & Usage Guidelines",
+        guides: [
+          "<strong>1. Plug & Play without API Key:</strong> Works immediately for all 6 languages including Kurdish (Kurmanji) & Moroccan Darija. Just share the HTML file with friends.",
+          "<strong>2. Offline Phrasebook & Saved List:</strong> Common greetings (with pronunciation hints) and saved phrases (<strong>⭐ Save offline</strong>) stay stored locally in your browser.",
+          "<strong>3. Smart Mode with Gemini Key:</strong> Adding your own Gemini key in ⚙️ unlocks natural Moroccan Darija nuances and <strong>3 smart reply suggestions</strong> in 180° Tandem.",
+          "<strong>4. Privacy:</strong> Online translations are sent to the selected service. Never hardcode your API key into the file before sharing it."
+        ],
+        settingsTitle: "⚙️ Settings",
+        labelUiLang: "Native language / App language",
+        labelEngine: "Translation Engine",
+        optMyMemory: "MyMemory (Plug & Play · No key needed · incl. Kurdish & Darija)",
+        optGemini: "Google Gemini API (Smart Mode + Tandem Reply Suggestions)",
+        optLibre: "LibreTranslate / Custom Server URL",
+        labelMmEmail: "Optional: Email for 10× higher daily limit on MyMemory",
+        hintMmEmail: "Without email ~5,000 chars/day free; with email ~50,000 chars/day.",
+        labelGmKey: "Google Gemini API Key",
+        hintGmKey: "Unlocks authentic Moroccan Darija & 3 reply suggestions per turn in 180° Tandem.",
+        labelLtUrl: "LibreTranslate Endpoint URL",
+        labelLtKey: "API Key (optional)",
+        btnResetList: "Clear saved list",
+        btnSave: "Save",
+        alertCleared: "Custom offline list cleared."
+      },
+      ku: {
+        badgeLangs: "6 Ziman",
+        navHome: "Destpêk",
+        navTranslate: "Wergêr",
+        navTandem: "180° Tandem",
+        navGuidelines: "Rêbername",
+        nativePrompt: "Zimanê te yê dayikê (Zimanê sepanê):",
+        badgeReady: "⚡ Amade ye · Bê mifte",
+        badgeGemini: "✨ Moda Zîrek: Gemini API çalak e",
+        heroTitle: "Bi <span>MerhaBlah</span> zimanan bigihîne hev",
+        heroSub: "Hevalê te ji bo Kurdî (Kurmancî), Almanî, Tirkî, Fransî, Îngilîzî û Erebîya Fasê (Darija) – veke, binivîse an rû bi rû bi 180° Tandem biaxive.",
+        btnStartTranslate: "✨ Niha wergerîne",
+        btnStartTandem: "🔄 180° Tandem veke",
+        btnOptions: "⚙️ API & Vebijêrk",
+        card1Title: "🚀 Bê asteng dest pê bike",
+        card1Text: "Bê tomar û bê mifteya API ji bo her 6 zimanan (Kurmancî û Darija jî tê de) yekser dixebite.",
+        card2Title: "🔄 Moda Axaftinê ya 180°",
+        card2Text: "Telefonê deyne ser masê: Nîvê jorîn 180° dizivire – bi mifteya Gemini 3 pêşniyarên bersivê jî dide.",
+        card3Title: "⭐ Lîsteya Offlîne",
+        card3Text: "Hevokên girîng û bilêvkirinê bi klîkekê tomar bike û bê înternet jî bi kar bîne.",
+        inputHint: "Nivîsandin (Enter = Wergerîne, Shift+Enter = Rêza nû)",
+        inputPlaceholder: "Bi Kurdî, Almanî, Tirkî an Darija binivîse…",
+        btnClear: "✕ Paqij bike",
+        statusReady: "Amade ye.",
+        statusTranslating: "Tê wergerandin…",
+        statusDone: "Qediya.",
+        statusCopied: "📋 Hat kopîkirin.",
+        statusSaved: "⭐ Ji bo offlîne hat tomarkirin.",
+        btnTranslateNow: "Wergerîne ✨",
+        btnCopy: "📋 Kopî bike",
+        btnSaveOffline: "⭐ Offlîne tomar bike",
+        outputPlaceholder: "Wergera te dê li vir xuya bibe…",
+        tandemHintText: "💡 Pêşniyar: Tandem bê mifte dixebite. Ger tu di ⚙️ de mifteya Gemini binivîsî, dê 3 pêşniyarên bersivê jî derkevin!",
+        btnEnterKey: "Mifte binivîse",
+        badgePartner: "Hevalê te (180°)",
+        badgeMe: "Aliyê te",
+        partnerWaiting: "Ji bo axaftinê amade ye…",
+        meWaiting: "Hevoka xwe li jêr binivîse…",
+        tandemInputPlaceholder: "Binivîse + Enter…",
+        btnSend: "Bişîne",
+        meLabel: "Ez",
+        partnerLabel: "Heval",
+        pronunciation: "Bilêvkirin",
+        guideTitle: "Rêbernameya API û Bikaranînê",
+        guides: [
+          "<strong>1. Bê mifteya API dixebite:</strong> Ji bo her 6 zimanan (Kurmancî û Darija jî tê de) yekser amade ye. Pelê HTML bi hevalên xwe re parve bike.",
+          "<strong>2. Ferhenga Offlîne:</strong> Hevokên rojane û yên ku te tomar kirine (<strong>⭐ Offlîne tomar bike</strong>) di geroka te de dimînin.",
+          "<strong>3. Moda Zîrek bi Gemini:</strong> Bi mifteya xwe ya Gemini di ⚙️ de wergerên xwezayîtir û <strong>3 pêşniyarên bersivê</strong> di 180° Tandem de bi dest bixe.",
+          "<strong>4. Nepenî:</strong> Nivîsên serhêl ji servîsa hilbijartî re tên şandin. Berî parvekirinê mifteya xwe nexîne nav kodê."
+        ],
+        settingsTitle: "⚙️ Mîheng",
+        labelUiLang: "Zimanê dayikê / Zimanê sepanê",
+        labelEngine: "Motora Wergerê",
+        optMyMemory: "MyMemory (Yekser amade · Bê mifte · Kurdî & Darija)",
+        optGemini: "Google Gemini API (Moda Zîrek + Pêşniyarên Bersivê)",
+        optLibre: "LibreTranslate / URL-ya taybet",
+        labelMmEmail: "Vebijêrkî: E-name ji bo 10× zêdetir sînorê rojane li MyMemory",
+        hintMmEmail: "Bê e-name ~5.000 tîp/roj belaş, bi e-name ~50.000 tîp/roj.",
+        labelGmKey: "Mifteya Google Gemini API",
+        hintGmKey: "Wergera xwezayî ya Darija û 3 pêşniyarên bersivê di 180° Tandem de çalak dike.",
+        labelLtUrl: "URL-ya LibreTranslate",
+        labelLtKey: "Mifteya API (vebijêrkî)",
+        btnResetList: "Lîsteyê vala bike",
+        btnSave: "Tomar bike",
+        alertCleared: "Lîsteya offlîne hat valakirin."
+      },
+      ary: {
+        badgeLangs: "6 لغات",
+        navHome: "الرئيسية",
+        navTranslate: "المترجم",
+        navTandem: "حوار 180°",
+        navGuidelines: "معلومات",
+        nativePrompt: "لغتك الأم (لغة التطبيق):",
+        badgeReady: "⚡ خدام مباشرة · بلا كود",
+        badgeGemini: "✨ الوضع الذكي: Gemini مفعل",
+        heroTitle: "تواصل باللغات مع <span>MerhaBlah</span>",
+        heroSub: "رفيقك للدارجة المغربية، الألمانية، التركية، الفرنسية، الإنجليزية والكردية – حلّ التطبيق، كتب، ولا هضر وجه لوجه فوضع 180°.",
+        btnStartTranslate: "✨ ترجم دابا",
+        btnStartTandem: "🔄 حلّ حوار 180°",
+        btnOptions: "⚙️ الإعدادات و API",
+        card1Title: "🚀 بدا بلا تعقيد",
+        card1Text: "خدام مباشرة بلا تسجيل وبلا مفتاح API لجميع اللغات الستة بما فيها الدارجة المغربية والكردية.",
+        card2Title: "🔄 وضع الحوار 180°",
+        card2Text: "حط التليفون فوق الطبلة: النص الفوقاني كيتقلب 180° لصاحبك – ومع مفتاح Gemini كيعطيك 3 اقتراحات ذكية للرد.",
+        card3Title: "⭐ المفضلة بلا أنترنت",
+        card3Text: "سجّل الجمل المهمة وطريقة النطق بضغطة وحدة باش يبقاو عندك ديما واخا بلا كونيكسيون.",
+        inputHint: "الكتابة (Enter = ترجم، Shift+Enter = سطر جديد)",
+        inputPlaceholder: "كتب بالدارجة، الألمانية، الفرنسية، التركية…",
+        btnClear: "✕ مسح",
+        statusReady: "واجد.",
+        statusTranslating: "كيترجم…",
+        statusDone: "صافي.",
+        statusCopied: "📋 تّنسخ.",
+        statusSaved: "⭐ تسجّل باش يخدم بلا أنترنت.",
+        btnTranslateNow: "ترجم ✨",
+        btnCopy: "📋 نسخ",
+        btnSaveOffline: "⭐ سجّل",
+        outputPlaceholder: "الترجمة غادي تبان هنا…",
+        tandemHintText: "💡 نصيحة: وضع الحوار خدام بلا كود. إلا زدت مفتاح Gemini فـ ⚙️ غادي يبانو 3 اقتراحات للرد فكل مرة!",
+        btnEnterKey: "دخل المفتاح",
+        badgePartner: "الطرف الآخر (180°)",
+        badgeMe: "الجهة ديالك",
+        partnerWaiting: "واجدين للهضرة…",
+        meWaiting: "كتب الجملة ديالك لتحت…",
+        tandemInputPlaceholder: "كتب هنا + Enter…",
+        btnSend: "صيفط",
+        meLabel: "أنا",
+        partnerLabel: "صاحبي",
+        pronunciation: "النطق",
+        guideTitle: "دليل الاستعمال والخصوصية",
+        guides: [
+          "<strong>1. خدام مباشرة بلا مفتاح API:</strong> كيترجم 6 لغات منها الدارجة المغربية والكردية. تقدر تصيفط ملف HTML لصحابك ويخدم عندهم دغيا.",
+          "<strong>2. قاموس بلا أنترنت:</strong> الجمل اليومية (مع النطق بالحروف) والجمل اللي سجلتي (<strong>⭐ سجّل</strong>) كيبقاو محفوظين فالمتصفح ديالك.",
+          "<strong>3. الوضع الذكي مع Gemini:</strong> إلا دخلتي مفتاح Gemini فـ ⚙️ كيعطيك دارجة مغربية طبيعية بزاف و<strong>3 اقتراحات للرد</strong> فوضع 180°.",
+          "<strong>4. الخصوصية:</strong> النصوص المترجمة أونلاين كتصيفط للخدمة المختارة. ما تكتبش كلمات السر وما تحطش المفتاح ديالك فالكود قبل ما تشارك الملف."
+        ],
+        settingsTitle: "⚙️ الإعدادات",
+        labelUiLang: "لغتك الأم / لغة التطبيق",
+        labelEngine: "محرك الترجمة",
+        optMyMemory: "MyMemory (مباشر · بلا كود · كيدعم الدارجة والكردية)",
+        optGemini: "Google Gemini API (الوضع الذكي + اقتراحات الرد)",
+        optLibre: "LibreTranslate / سيرفر خاص",
+        labelMmEmail: "اختياري: إيميل باش تضاعف الحد اليومي 10 مرات فـ MyMemory",
+        hintMmEmail: "بلا إيميل ~5.000 حرف فاليوم فابور، بالإيميل ~50.000 حرف فاليوم.",
+        labelGmKey: "مفتاح Google Gemini API",
+        hintGmKey: "كيفعّل الدارجة المغربية الحقيقية و 3 اقتراحات ذكية للرد فوضع الحوار 180°.",
+        labelLtUrl: "رابط LibreTranslate",
+        labelLtKey: "مفتاح API (اختياري)",
+        btnResetList: "مسح المفضلة",
+        btnSave: "حفظ",
+        alertCleared: "تم مسح القائمة المحفوظة."
+      }
+    };
+
+    const STORAGE_KEY = "merhablah_v6_settings";
+    const CUSTOM_PHRASES_KEY = "merhablah_v6_custom_phrases";
+
+    let settings = {
+      uiLang: "de",
+      theme: "dark",
+      provider: "mymemory",
+      mmEmail: "",
+      gmKey: "",
+      ltUrl: "",
+      ltKey: ""
+    };
+
+    let lastTranslation = "";
+
+    function t(key) {
+      const pack = UI_I18N[settings.uiLang] || UI_I18N.de;
+      return pack[key] || UI_I18N.de[key] || key;
+    }
+
+    function init() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved) settings = { ...settings, ...saved };
+      } catch (_) {}
+
+      applyTheme(settings.theme || "dark");
+      applyUILanguage(settings.uiLang || "de", false);
+      renderQuickChips();
+      updateTandemLabels();
+
+      // Muttersprache direkt oben wählen
+      document.querySelectorAll(".native-pill[data-ui-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setNativeLanguage(btn.dataset.uiLang);
+        });
+      });
+
+      // Navigation
+      document.getElementById("brandHomeBtn").addEventListener("click", () => switchTab("home"));
+      document.querySelectorAll("nav button[data-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+      document.querySelectorAll("button[data-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.jump));
+      });
+
+      // Theme Toggle
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        settings.theme = settings.theme === "light" ? "dark" : "light";
+        applyTheme(settings.theme);
+        persistSettings();
+      });
+
+      // Sprachwahl Übersetzer
+      document.getElementById("srcLang").addEventListener("change", onLangChange);
+      document.getElementById("tgtLang").addEventListener("change", onLangChange);
+      document.getElementById("swapLangBtn").addEventListener("click", swapLangs);
+
+      // Live-Übersetzer
+      const inputEl = document.getElementById("inputText");
+      inputEl.addEventListener("keydown", (e) => {
+        if (e.isComposing) return;
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          handleTranslate();
+        }
+      });
+      document.getElementById("btnTranslate").addEventListener("click", handleTranslate);
+      document.getElementById("clearLiveBtn").addEventListener("click", clearLive);
+      document.getElementById("copyBtn").addEventListener("click", copyTranslation);
+      document.getElementById("savePhraseBtn").addEventListener("click", saveCurrentToLocal);
+
+      // Tandem
+      document.getElementById("sendMeBtn").addEventListener("click", () => sendTandemText("me"));
+      document.getElementById("sendPartnerBtn").addEventListener("click", () => sendTandemText("partner"));
+      document.getElementById("meInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") sendTandemText("me");
+      });
+      document.getElementById("partnerInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") sendTandemText("partner");
+      });
+
+      // Settings Modal
+      document.getElementById("openSettingsBtn").addEventListener("click", openSettings);
+      document.getElementById("dashSettingsBtn").addEventListener("click", openSettings);
+      document.getElementById("tandemKeyBtn").addEventListener("click", openSettings);
+      document.getElementById("closeSettingsBtn").addEventListener("click", closeSettings);
+      document.getElementById("settingsModal").addEventListener("click", (e) => {
+        if (e.target.id === "settingsModal") closeSettings();
+      });
+      document.getElementById("providerSelect").addEventListener("change", toggleProviderFields);
+      document.getElementById("saveSettingsBtn").addEventListener("click", saveSettings);
+      document.getElementById("resetPhrasesBtn").addEventListener("click", resetCustomPhrases);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeSettings();
+      });
+    }
+
+    function persistSettings() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+      } catch (_) {}
+    }
+
+    function setNativeLanguage(langCode) {
+      if (!UI_I18N[langCode]) return;
+      settings.uiLang = langCode;
+      persistSettings();
+      applyUILanguage(langCode, true);
+    }
+
+    function applyUILanguage(langCode, syncTranslatorSource) {
+      const code = UI_I18N[langCode] ? langCode : "de";
+      const meta = LANG_META[code] || LANG_META.de;
+
+      document.documentElement.lang = code;
+      document.documentElement.dir = meta.dir;
+
+      // Pills markieren
+      document.querySelectorAll(".native-pill[data-ui-lang]").forEach((btn) => {
+        btn.classList.toggle("selected", btn.dataset.uiLang === code);
+      });
+
+      // Alle data-i18n Texte aktualisieren
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        el.textContent = t(key);
+      });
+
+      // Hero Titel mit Highlight-Span
+      document.getElementById("heroTitleHtml").innerHTML = t("heroTitle");
+
+      // Placeholders & dynamische Texte
+      document.getElementById("inputText").placeholder = t("inputPlaceholder");
+      document.getElementById("inputText").dir = LANG_META[document.getElementById("srcLang").value]?.dir || "ltr";
+      if (!lastTranslation) {
+        document.getElementById("outputText").textContent = t("outputPlaceholder");
+      }
+      document.getElementById("liveStatus").textContent = t("statusReady");
+      document.getElementById("partnerDisplay").textContent = t("partnerWaiting");
+      document.getElementById("meDisplay").textContent = t("meWaiting");
+      document.getElementById("partnerInput").placeholder = t("tandemInputPlaceholder");
+      document.getElementById("meInput").placeholder = t("tandemInputPlaceholder");
+
+      // Guidelines Liste
+      const guideUl = document.getElementById("guideList");
+      guideUl.innerHTML = "";
+      (UI_I18N[code].guides || UI_I18N.de.guides).forEach((htmlLine) => {
+        const li = document.createElement("li");
+        li.innerHTML = htmlLine;
+        guideUl.appendChild(li);
+      });
+
+      // Ausgangssprache im Übersetzer automatisch auf Muttersprache setzen
+      if (syncTranslatorSource) {
+        const srcSel = document.getElementById("srcLang");
+        const tgtSel = document.getElementById("tgtLang");
+        if (srcSel.value !== code) {
+          if (tgtSel.value === code) {
+            tgtSel.value = srcSel.value;
+          }
+          srcSel.value = code;
+        }
+        onLangChange();
+      }
+
+      updateEngineUI();
+      updateTandemLabels();
+    }
+
+    function applyTheme(theme) {
+      const activeTheme = theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", activeTheme);
+      const btn = document.getElementById("themeToggleBtn");
+      btn.textContent = activeTheme === "dark" ? "🌙" : "☀️";
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll("section.view").forEach((sec) => {
+        sec.classList.toggle("active", sec.id === `view-${tabName}`);
+      });
+      document.querySelectorAll("nav button[data-tab]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      const showLangBar = tabName === "translate" || tabName === "tandem";
+      document.getElementById("globalLangBar").classList.toggle("hidden", !showLangBar);
+      if (tabName === "tandem") updateTandemLabels();
+    }
+
+    function updateEngineUI() {
+      const dashBadge = document.getElementById("dashEngineBadge");
+      const tandemHint = document.getElementById("tandemApiHint");
+      const hasGemini = settings.provider === "gemini" && !!settings.gmKey;
+
+      if (hasGemini) {
+        dashBadge.textContent = t("badgeGemini");
+        dashBadge.className = "badge ai";
+        tandemHint.classList.add("hidden");
+      } else if (settings.provider === "libretranslate") {
+        dashBadge.textContent = "Engine: LibreTranslate";
+        dashBadge.className = "badge";
+        tandemHint.classList.remove("hidden");
+      } else {
+        dashBadge.textContent = t("badgeReady");
+        dashBadge.className = "badge ok";
+        tandemHint.classList.remove("hidden");
+      }
+    }
+
+    function getAllPhrases() {
+      const base = JSON.parse(document.getElementById("phrasebook-data").textContent || "[]");
+      let custom = [];
+      try {
+        custom = JSON.parse(localStorage.getItem(CUSTOM_PHRASES_KEY) || "[]");
+      } catch (_) {}
+      return [...custom, ...base];
+    }
+
+    function renderQuickChips() {
+      const src = document.getElementById("srcLang").value;
+      const container = document.getElementById("quickChips");
+      container.innerHTML = "";
+      getAllPhrases().slice(0, 9).forEach((item) => {
+        if (!item[src]) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip";
+        btn.dir = LANG_META[src]?.dir || "ltr";
+        btn.textContent = item[src];
+        btn.addEventListener("click", () => {
+          document.getElementById("inputText").value = item[src];
+          handleTranslate();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function onLangChange() {
+      const src = document.getElementById("srcLang").value;
+      const tgt = document.getElementById("tgtLang").value;
+      document.getElementById("inputText").dir = LANG_META[src]?.dir || "ltr";
+      document.getElementById("outputText").dir = LANG_META[tgt]?.dir || "ltr";
+      renderQuickChips();
+      updateTandemLabels();
+    }
+
+    function swapLangs() {
+      const s = document.getElementById("srcLang");
+      const t = document.getElementById("tgtLang");
+      [s.value, t.value] = [t.value, s.value];
+      onLangChange();
+    }
+
+    function updateTandemLabels() {
+      const s = document.getElementById("srcLang").value;
+      const tCode = document.getElementById("tgtLang").value;
+      document.getElementById("meLangLabel").textContent = `${t("meLabel")} (${LANG_META[s].name})`;
+      document.getElementById("partnerLangLabel").textContent = `${t("partnerLabel")} (${LANG_META[tCode].name})`;
+      document.getElementById("meInput").dir = LANG_META[s]?.dir || "ltr";
+      document.getElementById("meDisplay").dir = LANG_META[s]?.dir || "ltr";
+      document.getElementById("partnerInput").dir = LANG_META[tCode]?.dir || "ltr";
+      document.getElementById("partnerDisplay").dir = LANG_META[tCode]?.dir || "ltr";
+    }
+
+    // --- Zentrale Übersetzungslogik (inkl. Marokkanisch-Darija) ---
+    async function translateCore(text, src, tgt, withReplies = false) {
+      const clean = text.trim();
+      if (!clean) return { text: "", source: "–", phon: "", replies: [] };
+      if (src === tgt) return { text: clean, source: "Identisch", phon: "", replies: [] };
+
+      // 1. Sofort-Treffer im lokalen 6-Sprachen-Phrasebook (inkl. Darija & Lautschrift)
+      const norm = clean.toLowerCase().replace(/[.!?؟]+$/g, "");
+      const hit = getAllPhrases().find(
+        (p) => p[src] && p[tgt] && p[src].toLowerCase().replace(/[.!?؟]+$/g, "") === norm
+      );
+      if (hit && !withReplies) {
+        let phon = "";
+        if (tgt === "ku" && hit.phon_ku) phon = `${t("pronunciation")}: ${hit.phon_ku}`;
+        if (tgt === "ary" && hit.phon_ary) phon = `${t("pronunciation")}: ${hit.phon_ary}`;
+        return {
+          text: hit[tgt],
+          source: "Offline-Phrasebook",
+          phon,
+          replies: []
+        };
+      }
+
+      // 2. Gemini API (besonders stark für echtes marokkanisches Darija & Antwortvorschläge)
+      if (settings.provider === "gemini") {
+        if (!settings.gmKey) throw new Error("Kein Gemini API-Key hinterlegt (⚙️).");
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(settings.gmKey)}`;
+        const srcName = LANG_META[src].geminiName;
+        const tgtName = LANG_META[tgt].geminiName;
+        const darijaNote = (src === "ary" || tgt === "ary")
+          ? " Verwende bei Marokkanischem Arabisch (Darija) natürliches gesprochenes marokkanisches Darija in arabischer Schrift (kein steifes Hocharabisch)."
+          : "";
+
+        if (withReplies) {
+          const prompt = `Du bist ein präziser Gesprächs-Dolmetscher.${darijaNote}
+1. Übersetze den Text natürlich von ${srcName} nach ${tgtName}.
+2. Gib 3 kurze, natürliche Antwortvorschläge für den Gesprächspartner auf ${tgtName}, die zum Kontext passen.
+Antworte ausschließlich als valides JSON:
+{"translation":"...","replies":["...","...","..."]}
+
+Text: ${clean}`;
+
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { responseMimeType: "application/json" }
+            })
+          });
+          if (!res.ok) throw new Error(`Gemini (${res.status})`);
+          const data = await res.json();
+          const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+          const parsed = JSON.parse(raw);
+          return {
+            text: parsed.translation || "",
+            source: "Gemini Smart-Tandem",
+            phon: "",
+            replies: Array.isArray(parsed.replies) ? parsed.replies.slice(0, 3) : []
+          };
+        }
+
+        const prompt = `Übersetze den folgenden Text präzise und natürlich von ${srcName} nach ${tgtName}.${darijaNote} Gib NUR die reine Übersetzung ohne Erklärung zurück:
+
+${clean}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        if (!res.ok) throw new Error(`Gemini (${res.status})`);
+        const data = await res.json();
+        const out = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
+        return { text: out, source: "Gemini API", phon: "", replies: [] };
+      }
+
+      // 3. LibreTranslate
+      if (settings.provider === "libretranslate") {
+        if (src === "ku" || tgt === "ku") {
+          throw new Error("LibreTranslate: Kurdisch nicht unterstützt (bitte MyMemory wählen).");
+        }
+        if (!settings.ltUrl) throw new Error("LibreTranslate URL fehlt (⚙️).");
+        const payload = { q: clean, source: LANG_META[src].lt, target: LANG_META[tgt].lt, format: "text" };
+        if (settings.ltKey) payload.api_key = settings.ltKey;
+        const res = await fetch(settings.ltUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`LibreTranslate (${res.status})`);
+        const data = await res.json();
+        return { text: data.translatedText || "", source: "LibreTranslate", phon: "", replies: [] };
+      }
+
+      // 4. Standard: MyMemory (Plug & Play, kein Key; ary nutzt Arabisch-Fallback + Phrasebook-Darija)
+      const mmSrc = LANG_META[src].mm;
+      const mmTgt = LANG_META[tgt].mm;
+      let url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=${mmSrc}|${mmTgt}`;
+      if (settings.mmEmail) url += `&de=${encodeURIComponent(settings.mmEmail)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`Netzwerk (${res.status})`);
+      const data = await res.json();
+      if (data.responseStatus !== 200) {
+        throw new Error(data.responseDetails || "MyMemory Limit");
+      }
+      const srcLabel = (src === "ary" || tgt === "ary") ? "MyMemory (AR/Darija)" : "MyMemory Online";
+      return { text: data.responseData.translatedText, source: srcLabel, phon: "", replies: [] };
+    }
+
+    async function handleTranslate() {
+      const input = document.getElementById("inputText").value;
+      const src = document.getElementById("srcLang").value;
+      const tgt = document.getElementById("tgtLang").value;
+      const statusEl = document.getElementById("liveStatus");
+      const btn = document.getElementById("btnTranslate");
+
+      if (!input.trim()) return;
+      btn.disabled = true;
+      statusEl.textContent = t("statusTranslating");
+
+      try {
+        const result = await translateCore(input, src, tgt, false);
+        lastTranslation = result.text;
+        const outBox = document.getElementById("outputText");
+        outBox.dir = LANG_META[tgt]?.dir || "ltr";
+        outBox.textContent = result.text;
+        document.getElementById("phoneticText").textContent = result.phon;
+        const badge = document.getElementById("sourceBadge");
+        badge.textContent = result.source;
+        badge.className = "badge" + (result.source.includes("Offline") ? " ok" : "");
+        statusEl.textContent = t("statusDone");
+      } catch (err) {
+        statusEl.textContent = `⚠️ ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderReplyChips(containerId, replies, targetInputId, sendWho, langCode) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = "";
+      if (!replies || !replies.length) return;
+      replies.forEach((reply) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "reply-chip";
+        btn.dir = LANG_META[langCode]?.dir || "ltr";
+        btn.textContent = `💬 ${reply}`;
+        btn.addEventListener("click", () => {
+          document.getElementById(targetInputId).value = reply;
+          sendTandemText(sendWho);
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    async function sendTandemText(who) {
+      const src = document.getElementById("srcLang").value;
+      const tgt = document.getElementById("tgtLang").value;
+      const useReplies = settings.provider === "gemini" && !!settings.gmKey;
+
+      if (who === "me") {
+        const inp = document.getElementById("meInput");
+        const txt = inp.value.trim();
+        if (!txt) return;
+        inp.value = "";
+        document.getElementById("meDisplay").textContent = txt;
+        document.getElementById("meReplies").innerHTML = "";
+        document.getElementById("partnerSub").textContent = t("statusTranslating");
+        try {
+          const res = await translateCore(txt, src, tgt, useReplies);
+          document.getElementById("partnerDisplay").textContent = res.text;
+          document.getElementById("partnerSub").textContent = res.phon || res.source;
+          renderReplyChips("partnerReplies", res.replies, "partnerInput", "partner", tgt);
+        } catch (e) {
+          document.getElementById("partnerSub").textContent = `⚠️ ${e.message}`;
+        }
+      } else {
+        const inp = document.getElementById("partnerInput");
+        const txt = inp.value.trim();
+        if (!txt) return;
+        inp.value = "";
+        document.getElementById("partnerDisplay").textContent = txt;
+        document.getElementById("partnerReplies").innerHTML = "";
+        document.getElementById("meSub").textContent = t("statusTranslating");
+        try {
+          const res = await translateCore(txt, tgt, src, useReplies);
+          document.getElementById("meDisplay").textContent = res.text;
+          document.getElementById("meSub").textContent = res.source;
+          renderReplyChips("meReplies", res.replies, "meInput", "me", src);
+        } catch (e) {
+          document.getElementById("meSub").textContent = `⚠️ ${e.message}`;
+        }
+      }
+    }
+
+    function saveCurrentToLocal() {
+      const srcTxt = document.getElementById("inputText").value.trim();
+      const src = document.getElementById("srcLang").value;
+      const tgt = document.getElementById("tgtLang").value;
+      if (!srcTxt || !lastTranslation) return;
+
+      try {
+        const list = JSON.parse(localStorage.getItem(CUSTOM_PHRASES_KEY) || "[]");
+        list.unshift({ id: "u_" + Date.now(), [src]: srcTxt, [tgt]: lastTranslation });
+        localStorage.setItem(CUSTOM_PHRASES_KEY, JSON.stringify(list.slice(0, 100)));
+        renderQuickChips();
+        document.getElementById("liveStatus").textContent = t("statusSaved");
+      } catch (_) {}
+    }
+
+    function resetCustomPhrases() {
+      localStorage.removeItem(CUSTOM_PHRASES_KEY);
+      renderQuickChips();
+      alert(t("alertCleared"));
+    }
+
+    function copyTranslation() {
+      if (!lastTranslation) return;
+      navigator.clipboard?.writeText(lastTranslation);
+      document.getElementById("liveStatus").textContent = t("statusCopied");
+    }
+
+    function clearLive() {
+      document.getElementById("inputText").value = "";
+      document.getElementById("outputText").textContent = t("outputPlaceholder");
+      document.getElementById("phoneticText").textContent = "";
+      document.getElementById("sourceBadge").textContent = "–";
+      lastTranslation = "";
+    }
+
+    function openSettings() {
+      document.getElementById("modalNativeLang").value = settings.uiLang || "de";
+      document.getElementById("providerSelect").value = settings.provider;
+      document.getElementById("mmEmail").value = settings.mmEmail || "";
+      document.getElementById("gmKey").value = settings.gmKey || "";
+      document.getElementById("ltUrl").value = settings.ltUrl || "";
+      document.getElementById("ltKey").value = settings.ltKey || "";
+      toggleProviderFields();
+      document.getElementById("settingsModal").classList.remove("hidden");
+    }
+
+    function closeSettings() {
+      document.getElementById("settingsModal").classList.add("hidden");
+    }
+
+    function toggleProviderFields() {
+      const p = document.getElementById("providerSelect").value;
+      document.getElementById("fields-mymemory").classList.toggle("hidden", p !== "mymemory");
+      document.getElementById("fields-gemini").classList.toggle("hidden", p !== "gemini");
+      document.getElementById("fields-libre").classList.toggle("hidden", p !== "libretranslate");
+    }
+
+    function saveSettings() {
+      const chosenUiLang = document.getElementById("modalNativeLang").value;
+      const uiChanged = chosenUiLang !== settings.uiLang;
+
+      settings = {
+        ...settings,
+        uiLang: chosenUiLang,
+        provider: document.getElementById("providerSelect").value,
+        mmEmail: document.getElementById("mmEmail").value.trim(),
+        gmKey: document.getElementById("gmKey").value.trim(),
+        ltUrl: document.getElementById("ltUrl").value.trim(),
+        ltKey: document.getElementById("ltKey").value.trim()
+      };
+      persistSettings();
+      applyUILanguage(chosenUiLang, uiChanged);
+      closeSettings();
+    }
+
+    init();
+  </script>
+</body>
+</html>
