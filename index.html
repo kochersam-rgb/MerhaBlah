@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>MerhaBlah v10 — 6-Sprachen Übersetzer, Tandem Talk, Gruppengespräch & Doom-Learning</title>
+  <title>MerhaBlah v13 — 6-Sprachen Übersetzer, Schnellwahl-Dialoggraph, Tandem Talk & Gruppengespräch</title>
   <style>
     :root, [data-theme="dark"] {
       --bg: #0c1017;
@@ -806,6 +806,299 @@
       font-size: 0.98rem;
     }
 
+    /* V13: OVERSCROLL, HOME QUICK-CHIPS, DIALOG-GRAPH OVERLAY, ONBOARDING, 180°-GAME & BOTTOM-TAB-BAR */
+    html, body {
+      overscroll-behavior-y: contain;
+    }
+    main {
+      padding-bottom: 92px;
+    }
+    .home-phrase-panel {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: start;
+    }
+    [data-theme="light"] .home-phrase-panel {
+      background: rgba(255, 255, 255, 0.65);
+    }
+    .home-phrase-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .home-phrase-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .home-phrase-chip:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .freq-dot {
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(45, 212, 191, 0.18);
+      color: var(--teal);
+    }
+
+    /* Pull-Down Indicator */
+    .pulldown-indicator {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translate(-50%, -70px);
+      z-index: 95;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--pink));
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .pulldown-indicator.visible {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    /* Toast Banner */
+    .toast-banner {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--teal);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      max-width: 92vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Fullpage Dialog-Graph Overlay */
+    .dialog-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      background: rgba(8, 12, 20, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 16px;
+    }
+    [data-theme="light"] .dialog-overlay {
+      background: rgba(246, 243, 238, 0.95);
+    }
+    .dialog-overlay-inner {
+      max-width: 860px;
+      margin: 0 auto 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .dialog-active-card {
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .dialog-source-hero {
+      font-size: 1.24rem;
+      font-weight: 900;
+      line-height: 1.35;
+      color: var(--text);
+    }
+    .dialog-ml-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+    .ml-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .dialog-followup-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .followup-chip {
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid var(--teal);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .cat-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cat-chips, .qty-subbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .qty-subbar {
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .graph-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .graph-chip.quick {
+      border-color: rgba(255, 107, 74, 0.55);
+    }
+    .graph-chip:hover {
+      border-color: var(--accent);
+    }
+
+    /* Onboarding Dots */
+    .onb-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .onb-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+    .onb-dot.active {
+      width: 22px;
+      background: var(--accent);
+    }
+
+    /* 180° Tandem-Spiel Erweiterung */
+    .game-stage.split-180 {
+      gap: 14px;
+      border-color: var(--gold);
+    }
+    .game-partner-half {
+      transform: rotate(180deg);
+      background: var(--surface);
+      border: 1px solid var(--teal);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .game-half-me {
+      border-color: var(--gold);
+    }
+
+    /* Mobile 5er Bottom-Tab-Bar */
+    .mobile-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      gap: 4px;
+      padding: 7px 10px calc(7px + env(safe-area-inset-bottom, 0px));
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+    }
+    .mb-tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 5px 4px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mb-tab-btn .mb-ico {
+      font-size: 1.15rem;
+      line-height: 1.1;
+    }
+    .mb-tab-btn.active {
+      color: var(--text);
+      background: var(--surface-2);
+      border-color: var(--border);
+    }
+    .mb-blitz-btn {
+      width: 46px;
+      height: 46px;
+      margin: -14px auto 0;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      background: linear-gradient(135deg, var(--accent), var(--pink));
+      color: #fff;
+      font-size: 1.25rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px var(--accent-glow);
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -936,6 +1229,17 @@
               <span class="ico">👥</span>
               <span data-i18n="navRoom">Gruppengespräch</span>
             </button>
+          </div>
+
+          <div class="home-phrase-panel">
+            <div class="row between">
+              <strong style="font-size:0.88rem;">⚡ Schnellwahl-Phrasen (8 Kategorien &amp; Folgefragen)</strong>
+              <div class="row">
+                <button type="button" id="shuffleHomeQuickBtn" style="padding:5px 10px;font-size:0.78rem;" title="Neu mischen">🎲 Mix</button>
+                <button type="button" class="primary" id="openDialogOverlayBtn" style="padding:5px 12px;font-size:0.78rem;">Alle 49 Sätze ▾</button>
+              </div>
+            </div>
+            <div class="home-phrase-chips" id="homeQuickChips"></div>
           </div>
         </div>
       </div>
@@ -1245,25 +1549,36 @@
           </div>
         </div>
 
-        <div class="game-stage">
-          <div class="row between">
-            <span class="game-role-pill" id="gameRoleBadge">Sprecher A · Fremdsprache</span>
-            <span class="small" id="gameTopicTag">–</span>
-          </div>
-
-          <div class="game-prompt-box">
-            <div class="game-line-main" id="gamePromptMain">–</div>
-            <div class="game-line-sub" id="gamePromptSub">–</div>
-          </div>
-
-          <div class="game-answer-box">
+        <div class="game-stage" id="gameStage">
+          <div class="game-partner-half hidden" id="gamePartnerHalf">
             <div class="row between">
-              <div class="small" data-i18n="gameAnswerHint">Passende Antwort / Gegenzug:</div>
-              <button type="button" id="gameToggleAnswerBtn" style="padding:4px 10px;font-size:0.78rem;" data-i18n="btnHideAnswer">🙈 Antwort verdecken</button>
+              <span class="game-role-pill" id="gamePartnerRoleBadge">🔄 Gegenüber (180°)</span>
+              <span class="small" id="gamePartnerTopicTag">–</span>
             </div>
-            <div id="gameAnswerBody">
-              <div class="game-line-main" style="font-size:1.08rem;margin-top:4px;" id="gameAnswerMain">–</div>
-              <div class="small" id="gameAnswerSub">–</div>
+            <div class="game-line-main" id="gamePartnerMain">–</div>
+            <div class="game-line-sub" id="gamePartnerSub">–</div>
+          </div>
+
+          <div id="gameMainCard" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="row between">
+              <span class="game-role-pill" id="gameRoleBadge">Sprecher A · Fremdsprache</span>
+              <span class="small" id="gameTopicTag">–</span>
+            </div>
+
+            <div class="game-prompt-box">
+              <div class="game-line-main" id="gamePromptMain">–</div>
+              <div class="game-line-sub" id="gamePromptSub">–</div>
+            </div>
+
+            <div class="game-answer-box" id="gameAnswerWrap">
+              <div class="row between">
+                <div class="small" data-i18n="gameAnswerHint">Passende Antwort / Gegenzug:</div>
+                <button type="button" id="gameToggleAnswerBtn" style="padding:4px 10px;font-size:0.78rem;" data-i18n="btnHideAnswer">🙈 Antwort verdecken</button>
+              </div>
+              <div id="gameAnswerBody">
+                <div class="game-line-main" style="font-size:1.08rem;margin-top:4px;" id="gameAnswerMain">–</div>
+                <div class="small" id="gameAnswerSub">–</div>
+              </div>
             </div>
           </div>
         </div>
@@ -1379,6 +1694,23 @@
         <span class="small" id="backupStatusText"></span>
       </div>
 
+      <div class="usecase-box" style="display:flex;flex-direction:column;gap:8px;">
+        <div class="row between">
+          <strong style="font-size:0.9rem;">☁️ Supabase Live-Sync (Optional · Gruppengespräch)</strong>
+          <span class="badge" id="supabaseStatusPill">Lokal aktiv</span>
+        </div>
+        <p class="small">Optional für geräteübergreifende Echtzeit-Räume über mehrere Handys hinweg (nur <code>anon</code> Public Key eintragen, niemals den Service-Role-Key).</p>
+        <label for="sbUrlInput">Supabase Project URL</label>
+        <input type="url" id="sbUrlInput" placeholder="https://xyzcompany.supabase.co" />
+        <label for="sbAnonInput">Supabase Anon (Public) Key</label>
+        <input type="password" id="sbAnonInput" placeholder="eyJhbGciOi..." />
+      </div>
+
+      <div class="row between">
+        <span class="small">Kurze Einführung erneut ansehen:</span>
+        <button type="button" id="replayOnboardingBtn" style="padding:6px 12px;font-size:0.82rem;">👋 Einführung starten</button>
+      </div>
+
       </div>
       <div id="spanel-api" class="hidden" style="display:flex;flex-direction:column;gap:8px;"><ul><li><strong>MyMemory:</strong> Standarddienst ohne Schlüssel (inkl. Kurdisch &amp; Arabisch/Darija).</li><li><strong>LibreTranslate:</strong> Freie Alternative über eigene Server-Adresse.</li><li><strong>Google Gemini:</strong> Optionale Ergänzung für Antwortvorschläge.</li><li><strong>Datenschutz:</strong> Texte gehen nur an den gewählten Dienst. Keine Passwörter eingeben.</li></ul></div>
       <div class="row between" style="margin-top:6px;">
@@ -1387,6 +1719,77 @@
       </div>
     </div>
   </div>
+
+  <!-- PULL-DOWN INDICATOR -->
+  <div class="pulldown-indicator" id="pulldownIndicator">⚡ Loslassen für Schnellwahl-Dialogbaum</div>
+
+  <!-- FULLPAGE DIALOG-GRAPH OVERLAY -->
+  <div class="dialog-overlay hidden" id="dialogGraphOverlay" role="dialog" aria-modal="true" aria-label="Schnellwahl-Dialogbaum">
+    <div class="dialog-overlay-inner" id="dialogOverlayInner">
+      <div class="row between">
+        <div class="row">
+          <span style="font-size:1.25rem;">⚡</span>
+          <strong style="font-size:1.05rem;">Schnellwahl &amp; Gesprächs-Pfad (8 Kategorien)</strong>
+        </div>
+        <div class="row">
+          <button type="button" id="dialogManageFavBtn" style="padding:6px 11px;font-size:0.8rem;">⭐ Favoriten</button>
+          <button type="button" class="icon-pill" id="closeDialogOverlayBtn" aria-label="Schließen">✕</button>
+        </div>
+      </div>
+
+      <div class="dialog-active-card hidden" id="dialogActiveCard">
+        <div class="row between">
+          <button type="button" class="hidden" id="dialogBackBtn" style="padding:5px 11px;font-size:0.8rem;">← Schritt zurück</button>
+          <div class="row">
+            <button type="button" id="dialogCopyAgainBtn" style="padding:5px 11px;font-size:0.8rem;">📋 Kopieren</button>
+            <button type="button" id="dialogPinBtn" style="padding:5px 11px;font-size:0.8rem;">⭐ Anpinnen</button>
+          </div>
+        </div>
+        <div class="dialog-source-hero" id="dialogActiveSourceText">–</div>
+        <div class="dialog-ml-grid" id="dialogMultiLangGrid"></div>
+        <div class="dialog-followup-bar" id="dialogFollowupBar"></div>
+      </div>
+
+      <div id="dialogCategoriesContainer" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </div>
+  </div>
+
+  <!-- INITIALES SWIPE-ONBOARDING MODAL -->
+  <div class="modal-backdrop hidden" id="onboardingModal">
+    <div class="modal" id="onboardingCard" role="dialog" aria-modal="true" aria-label="Willkommen bei MerhaBlah" style="max-width:460px;">
+      <div class="row between">
+        <span class="badge" style="border-color:var(--accent);color:var(--accent);">✨ MerhaBlah Schnellstart</span>
+        <button type="button" id="skipOnboardingBtn" style="padding:5px 11px;font-size:0.8rem;">Überspringen</button>
+      </div>
+      <div id="onboardingSlideBody" style="min-height:130px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:8px 2px;"></div>
+      <div class="onb-dots" id="onboardingDots"></div>
+      <div class="row between" style="margin-top:4px;">
+        <button type="button" id="onbPrevBtn">← Zurück</button>
+        <button type="button" class="primary" id="onbNextBtn">Weiter →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE 5ER BOTTOM-TAB-BAR -->
+  <nav class="mobile-bottom-nav" aria-label="Schnellnavigation">
+    <button type="button" class="mb-tab-btn active" data-tab="home">
+      <span class="mb-ico">🏠</span>
+      <span data-i18n="navHome">Start</span>
+    </button>
+    <button type="button" class="mb-tab-btn" data-tab="translate">
+      <span class="mb-ico">✨</span>
+      <span data-i18n="navTranslate">Übersetzer</span>
+    </button>
+    <button type="button" class="mb-blitz-btn" id="bottomBlitzBtn" title="Schnellwahl-Dialogbaum öffnen" aria-label="Schnellwahl öffnen">⚡</button>
+    <button type="button" class="mb-tab-btn" data-tab="tandem">
+      <span class="mb-ico">🔄</span>
+      <span data-i18n="navTandem">Tandem</span>
+    </button>
+    <button type="button" class="mb-tab-btn" data-tab="room">
+      <span class="mb-ico">👥</span>
+      <span data-i18n="navRoom">Runde</span>
+    </button>
+  </nav>
 
   <!-- EINGEBETTETES 6-SPRACHEN-PHRASEBOOK (inkl. Marokkanisch-Darija + Lautschrift) -->
   <script type="application/json" id="phrasebook-data">
@@ -2241,7 +2644,9 @@
       mmEmail: "",
       gmKey: "",
       ltUrl: "",
-      ltKey: ""
+      ltKey: "",
+      sbUrl: "",
+      sbAnonKey: ""
     };
 
     let lastTranslation = "";
@@ -2392,22 +2797,26 @@
       document.getElementById("roomFilterLangSelect")?.addEventListener("change", renderRoomFeed);
       document.getElementById("roomExportPdfBtn")?.addEventListener("click", exportRoomPdf);
 
-      const sendRoomMessage = () => {
+      const sendRoomMessage = async () => {
         if (!activeRoomCode) return;
         const inp = document.getElementById("roomMsgInput");
         const txt = inp.value.trim();
         if (!txt) return;
         inp.value = "";
-        const key = roomStorageKey(activeRoomCode);
-        const msgs = JSON.parse(localStorage.getItem(key) || "[]");
-        msgs.push({
+        const msgObj = {
           lang: document.getElementById("roomLangSelect").value,
           sender: document.getElementById("roomSenderInput")?.value.trim() || "",
           role: roomMeetingMode ? (document.getElementById("roomMeetingRoleSelect")?.value || "participant") : "participant",
           text: txt,
           ts: Date.now()
-        });
+        };
+        const key = roomStorageKey(activeRoomCode);
+        const msgs = JSON.parse(localStorage.getItem(key) || "[]");
+        msgs.push(msgObj);
         localStorage.setItem(key, JSON.stringify(msgs.slice(-120)));
+        if (isSupabaseConfigured()) {
+          try { await supabaseInsertRoomMessage(activeRoomCode, msgObj); } catch (_) {}
+        }
         roomChannel?.postMessage("sync");
         renderRoomFeed();
       };
@@ -2464,6 +2873,7 @@
       // Tastatursteuerung im Doom-Learning
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
+          closeDialogGraphOverlay();
           closeSettings();
           closeCardEditModal();
           toggleBookmarkMenu(false);
@@ -2765,20 +3175,72 @@
       renderFlashcard();
     }
 
-    // --- GRUPPENGESPRÄCH & MEETING-MODUS ---
+    // --- GRUPPENGESPRÄCH & MEETING-MODUS (LOKAL + SUPABASE OPTION-B ADAPTER) ---
     let roomMeetingMode = false;
+    let roomPollTimer = null;
     function roomStorageKey(code) { return "merhablah_room_" + code; }
+    function isSupabaseConfigured() {
+      return !!(settings.sbUrl && settings.sbAnonKey && /^https?:\/\//i.test(settings.sbUrl));
+    }
+    async function supabaseFetchRoomMessages(code) {
+      const url = `${settings.sbUrl}/rest/v1/merhablah_room_messages?room_code=eq.${encodeURIComponent(code)}&order=created_at.asc&limit=120`;
+      const res = await fetch(url, {
+        headers: {
+          apikey: settings.sbAnonKey,
+          Authorization: `Bearer ${settings.sbAnonKey}`
+        }
+      });
+      if (!res.ok) throw new Error(`Supabase HTTP ${res.status}`);
+      const rows = await res.json();
+      return rows.map((r) => ({
+        lang: r.lang || "de",
+        sender: r.sender || "",
+        role: r.role || "participant",
+        text: r.text || "",
+        ts: r.created_at ? Date.parse(r.created_at) : Date.now()
+      }));
+    }
+    async function supabaseInsertRoomMessage(code, msgObj) {
+      const url = `${settings.sbUrl}/rest/v1/merhablah_room_messages`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Prefer: "return=minimal",
+          apikey: settings.sbAnonKey,
+          Authorization: `Bearer ${settings.sbAnonKey}`
+        },
+        body: JSON.stringify({
+          room_code: code,
+          lang: msgObj.lang,
+          sender: msgObj.sender,
+          role: msgObj.role,
+          text: msgObj.text
+        })
+      });
+      if (!res.ok) throw new Error(`Supabase Insert HTTP ${res.status}`);
+    }
 
     function escapeHtml(str) {
       return String(str || "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
     }
 
-    function renderRoomFeed() {
+    async function renderRoomFeed() {
       const feed = document.getElementById("roomFeed");
-      feed.innerHTML = "";
-      if (!activeRoomCode) return;
+      if (!feed) return;
+      if (!activeRoomCode) { feed.innerHTML = ""; return; }
       let msgs = [];
       try { msgs = JSON.parse(localStorage.getItem(roomStorageKey(activeRoomCode)) || "[]"); } catch (_) {}
+      if (isSupabaseConfigured()) {
+        try {
+          msgs = await supabaseFetchRoomMessages(activeRoomCode);
+          localStorage.setItem(roomStorageKey(activeRoomCode), JSON.stringify(msgs.slice(-120)));
+          document.getElementById("roomStatusBadge").textContent = `☁️ Raum: ${activeRoomCode} (Supabase)`;
+        } catch (_) {
+          document.getElementById("roomStatusBadge").textContent = `⚠️ Raum: ${activeRoomCode} (Offline-Fallback)`;
+        }
+      }
+      feed.innerHTML = "";
       const myLang = document.getElementById("roomLangSelect").value;
       const filterType = document.getElementById("roomFilterLangSelect")?.value || "all";
 
@@ -2810,9 +3272,16 @@
       document.getElementById("roomCodeInput").value = activeRoomCode;
       document.getElementById("roomStatusBadge").textContent = `Raum: ${activeRoomCode}`;
       if (roomChannel) roomChannel.close();
+      if (roomPollTimer) { clearInterval(roomPollTimer); roomPollTimer = null; }
       if ("BroadcastChannel" in window) {
         roomChannel = new BroadcastChannel(roomStorageKey(activeRoomCode));
         roomChannel.onmessage = () => renderRoomFeed();
+      }
+      if (isSupabaseConfigured()) {
+        document.getElementById("roomStatusBadge").textContent = `☁️ Raum: ${activeRoomCode} (Supabase)`;
+        roomPollTimer = setInterval(() => {
+          if (document.getElementById("view-room")?.classList.contains("active")) renderRoomFeed();
+        }, 4000);
       }
       renderRoomFeed();
     }
@@ -3248,6 +3717,16 @@ ${clean}`;
       document.getElementById("gmKey").value = settings.gmKey || "";
       document.getElementById("ltUrl").value = settings.ltUrl || "";
       document.getElementById("ltKey").value = settings.ltKey || "";
+      const sbU = document.getElementById("sbUrlInput");
+      const sbK = document.getElementById("sbAnonInput");
+      const sbPill = document.getElementById("supabaseStatusPill");
+      if (sbU) sbU.value = settings.sbUrl || "";
+      if (sbK) sbK.value = settings.sbAnonKey || "";
+      if (sbPill) {
+        const active = !!(settings.sbUrl && settings.sbAnonKey);
+        sbPill.textContent = active ? "☁️ Supabase verbunden" : "Lokal aktiv";
+        sbPill.className = active ? "badge ok" : "badge";
+      }
       toggleProviderFields();
       document.getElementById("settingsModal").classList.remove("hidden");
     }
@@ -3274,7 +3753,9 @@ ${clean}`;
         mmEmail: document.getElementById("mmEmail").value.trim(),
         gmKey: document.getElementById("gmKey").value.trim(),
         ltUrl: document.getElementById("ltUrl").value.trim(),
-        ltKey: document.getElementById("ltKey").value.trim()
+        ltKey: document.getElementById("ltKey").value.trim(),
+        sbUrl: (document.getElementById("sbUrlInput")?.value || "").trim().replace(/\/+$/, ""),
+        sbAnonKey: (document.getElementById("sbAnonInput")?.value || "").trim()
       };
       persistSettings();
       applyUILanguage(chosenUiLang, uiChanged);
@@ -3590,7 +4071,7 @@ ${clean}`;
       }
       return {
         app: "MerhaBlah",
-        schemaVersion: 1,
+        schemaVersion: 2,
         exportedAt: new Date().toISOString(),
         data: {
           settings,
@@ -3975,7 +4456,8 @@ ${clean}`;
         title: "Kategorie 6: Gastronomie, Essen & Trinken",
         nodes: [
           {
-            id: "c6_1", category: "cat6", text: "Einen Tisch für 2 Personen, bitte.", isQuickChip: false,
+            id: "c6_1", category: "cat6", text: "Einen Tisch für [1–6+] Personen, bitte.", isQuickChip: false, isPersonHub: true,
+            persons: ["1 Person", "2 Personen", "3 Personen", "4 Personen", "5 Personen", "6+ Personen"],
             followUps: [
               { id: "c6_1_f1", text: "Haben Sie draußen noch etwas frei?", followUps: [] },
               { id: "c6_1_f2", text: "Wir haben reserviert.", followUps: [] },
@@ -4181,7 +4663,7 @@ ${clean}`;
       },
       {
         title: "⬇️ Schnellwahl-Dialogbaum per Pull-Down",
-        body: "Ziehe den Bildschirm auf jeder Seite nach unten: Es öffnet sich dein mehrstufiger Dialogbaum mit 48 Alltagssätzen, Auto-Copy und mehrsprachiger Vorzeige-Karte."
+        body: "Ziehe den Bildschirm auf jeder Seite nach unten: Es öffnet sich dein mehrstufiger Dialogbaum mit 49 Alltagssätzen, Auto-Copy und mehrsprachiger Vorzeige-Karte."
       },
       {
         title: "🔄 180° Tandem & Gruppengespräch",
@@ -4326,6 +4808,31 @@ ${clean}`;
         });
 
         sec.appendChild(chipsWrap);
+
+        // Falls Kategorie 6: Direkte Personen-Chips (1-6+ Personen) einblenden
+        const personNode = cat.nodes.find((n) => n.isPersonHub);
+        if (personNode && Array.isArray(personNode.persons)) {
+          const pBar = document.createElement("div");
+          pBar.className = "qty-subbar";
+          personNode.persons.forEach((pVal) => {
+            const pBtn = document.createElement("button");
+            pBtn.type = "button";
+            pBtn.className = "graph-chip";
+            pBtn.style.padding = "5px 10px";
+            pBtn.style.fontWeight = "700";
+            pBtn.textContent = `🪑 ${pVal}`;
+            pBtn.addEventListener("click", () => {
+              dialogHistoryStack = [];
+              selectDialogNode({
+                id: "pers_" + pVal,
+                text: `Einen Tisch für ${pVal}, bitte.`,
+                followUps: personNode.followUps || []
+              }, false);
+            });
+            pBar.appendChild(pBtn);
+          });
+          sec.appendChild(pBar);
+        }
 
         // Falls Kategorie 1: Direkte Zahlen- & Mengen-Chips (1-10, Viel, Wenig, Alles, Nichts) einblenden
         const qtyNode = cat.nodes.find((n) => n.isQuantityHub);
@@ -4487,6 +4994,7 @@ ${clean}`;
       document.querySelectorAll(".mb-tab-btn[data-tab]").forEach((btn) => {
         btn.addEventListener("click", () => switchTab(btn.dataset.tab));
       });
+      document.getElementById("bottomBlitzBtn")?.addEventListener("click", openDialogGraphOverlay);
 
       // Pull-Down-Geste am oberen Seitenrand (Touch + Maus-Wheel-Overscroll)
       let pullStartY = null;
