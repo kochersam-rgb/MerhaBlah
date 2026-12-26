@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./icons/android-chrome-512x512.jpg" />
+  <link rel="manifest" href="./site.webmanifest" />
   <title>MerhaBlah v13 — 6-Sprachen Übersetzer, Schnellwahl-Dialoggraph, Tandem Talk & Gruppengespräch</title>
   <style>
     :root, [data-theme="dark"] {
@@ -1099,6 +1103,112 @@
       box-shadow: 0 6px 18px var(--accent-glow);
       cursor: pointer;
     }
+
+    /* V14: HEADERLESS BOTTOM-TAB-BAR (SVG ONLY, NO LABELS), FLOATING WORD CLOUD & MENU CONTROLS */
+    header#mainHeader {
+      display: none !important;
+    }
+    .bottom-nav-v14 {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      align-items: center;
+      gap: 4px;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+    }
+    .bn-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 0;
+      cursor: pointer;
+    }
+    .bn-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .bn-btn.active {
+      color: var(--text);
+      background: var(--surface-2);
+      border-color: var(--border);
+    }
+    .bn-blitz {
+      width: 46px;
+      height: 46px;
+      margin: -14px auto 0;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      background: linear-gradient(135deg, var(--accent), var(--pink));
+      color: #fff;
+      box-shadow: 0 8px 20px var(--accent-glow);
+    }
+    .word-cloud-stage {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 6px;
+    }
+    .cloud-float-chip {
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      animation: cloudDrift 5.5s ease-in-out infinite;
+    }
+    .cloud-float-chip:nth-child(2n) { animation-delay: -1.4s; }
+    .cloud-float-chip:nth-child(3n) { animation-delay: -2.8s; }
+    .cloud-float-chip.pinned {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.25);
+    }
+    @keyframes cloudDrift {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .menu-category-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .menu-cat-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .menu-utility-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
   </style>
 </head>
 <body>
@@ -1140,10 +1250,22 @@
     <div class="launcher-sheet">
       <div class="row between">
         <div class="row">
-          <span style="font-size:1.25rem;">🧭</span>
+          <img src="./icons/favicon-32x32.png" alt="MerhaBlah" style="width:26px;height:26px;border-radius:8px;object-fit:cover;" />
           <strong style="font-size:1.08rem;">MerhaBlah</strong>
         </div>
         <button type="button" class="icon-pill" id="closeLauncherBtn" aria-label="Schließen">✕</button>
+      </div>
+
+      <div class="menu-utility-row">
+        <select id="headerNativeSelect" class="native-compact-select" style="width:100%;" aria-label="Muttersprache">
+          <option value="de">🇩🇪 Deutsch</option>
+          <option value="tr">🇹🇷 Türkçe</option>
+          <option value="fr">🇫🇷 Français</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="ku">☀️ Kurdî</option>
+          <option value="ary">🇲🇦 الدارجة</option>
+        </select>
+        <button type="button" class="icon-pill" id="themeToggleBtn" aria-label="Theme">🌙</button>
       </div>
 
       <nav class="launcher-grid" aria-label="Bereiche">
@@ -1172,6 +1294,9 @@
           <span data-i18n="navGame">Tandem-Spiel</span>
         </button>
       </nav>
+
+      <button type="button" class="drawer-nav-btn" id="menuToggleAllPhrasesBtn" style="text-align:center;">📚 Alle 8 Kategorien &amp; Phrasen</button>
+      <div class="menu-category-grid hidden" id="menuAllCategoriesBox"></div>
 
       <div class="launcher-footer-row">
         <button type="button" class="drawer-nav-btn" data-tab="guidelines" style="text-align:center;" data-i18n="navInfo">ℹ️ Info</button>
@@ -1233,13 +1358,13 @@
 
           <div class="home-phrase-panel">
             <div class="row between">
-              <strong style="font-size:0.88rem;">⚡ Schnellwahl-Phrasen (8 Kategorien &amp; Folgefragen)</strong>
+              <strong style="font-size:0.88rem;">☁️ Wortwolke</strong>
               <div class="row">
-                <button type="button" id="shuffleHomeQuickBtn" style="padding:5px 10px;font-size:0.78rem;" title="Neu mischen">🎲 Mix</button>
-                <button type="button" class="primary" id="openDialogOverlayBtn" style="padding:5px 12px;font-size:0.78rem;">Alle 49 Sätze ▾</button>
+                <button type="button" id="shuffleHomeQuickBtn" style="padding:5px 10px;font-size:0.78rem;" title="Neu mischen">↻</button>
+                <button type="button" class="primary" id="openDialogOverlayBtn" style="padding:5px 12px;font-size:0.78rem;">⚡</button>
               </div>
             </div>
-            <div class="home-phrase-chips" id="homeQuickChips"></div>
+            <div class="word-cloud-stage" id="homeQuickChips"></div>
           </div>
         </div>
       </div>
@@ -1770,24 +1895,25 @@
     </div>
   </div>
 
-  <!-- MOBILE 5ER BOTTOM-TAB-BAR -->
-  <nav class="mobile-bottom-nav" aria-label="Schnellnavigation">
-    <button type="button" class="mb-tab-btn active" data-tab="home">
-      <span class="mb-ico">🏠</span>
-      <span data-i18n="navHome">Start</span>
+  <!-- MINIMALISTISCHE BOTTOM-TAB-BAR (OHNE LABELS, SVG-LINIEN) -->
+  <nav class="bottom-nav-v14" aria-label="Schnellnavigation">
+    <button type="button" class="bn-btn active" data-tab="home" aria-label="Start" title="Start">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
     </button>
-    <button type="button" class="mb-tab-btn" data-tab="translate">
-      <span class="mb-ico">✨</span>
-      <span data-i18n="navTranslate">Übersetzer</span>
+    <button type="button" class="bn-btn" data-tab="translate" aria-label="Übersetzer" title="Übersetzer">
+      <svg viewBox="0 0 24 24"><path d="M4 5h7M7 3v2m3 2c-1 3-3 5-6 7m1-4c2 2 4 3 6 4"/><path d="M14 19l4-9 4 9m-6.5-2.5h5"/></svg>
     </button>
-    <button type="button" class="mb-blitz-btn" id="bottomBlitzBtn" title="Schnellwahl-Dialogbaum öffnen" aria-label="Schnellwahl öffnen">⚡</button>
-    <button type="button" class="mb-tab-btn" data-tab="tandem">
-      <span class="mb-ico">🔄</span>
-      <span data-i18n="navTandem">Tandem</span>
+    <button type="button" class="bn-btn bn-blitz" id="bottomBlitzBtn" aria-label="Schnellwahl" title="Schnellwahl">
+      <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
     </button>
-    <button type="button" class="mb-tab-btn" data-tab="room">
-      <span class="mb-ico">👥</span>
-      <span data-i18n="navRoom">Runde</span>
+    <button type="button" class="bn-btn" data-tab="tandem" aria-label="Tandem" title="Tandem">
+      <svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>
+    </button>
+    <button type="button" class="bn-btn" data-tab="room" aria-label="Runde" title="Runde">
+      <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    </button>
+    <button type="button" class="bn-btn" id="bottomMenuBtn" aria-label="Menü" title="Menü">
+      <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
     </button>
   </nav>
 
@@ -3307,7 +3433,7 @@
       document.querySelectorAll("section.view").forEach((sec) => {
         sec.classList.toggle("active", sec.id === `view-${tabName}`);
       });
-      document.querySelectorAll(".drawer-nav-btn[data-tab], .mb-tab-btn[data-tab]").forEach((btn) => {
+      document.querySelectorAll(".drawer-nav-btn[data-tab], .bn-btn[data-tab]").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.tab === tabName);
       });
       const showLangBar = tabName === "translate" || tabName === "tandem";
@@ -4630,26 +4756,54 @@ ${clean}`;
       box.innerHTML = "";
       const freq = getPhraseFrequency();
       const roots = getAllDialogRootNodes();
+      const vw = window.innerWidth || 390;
+      const maxChips = vw < 520 ? 5 : (vw < 900 ? 7 : 9);
 
-      // Sortiere nach persönlicher Nutzungshäufigkeit + gewichteter Zufallskomponente für Quick-Chips
       const scored = roots.map((node) => {
         const count = freq[node.id] || 0;
-        const baseWeight = node.isQuickChip ? 1.5 : 0.7;
-        const score = count * 10 + Math.random() * baseWeight;
-        return { node, count, score };
+        const baseWeight = node.isQuickChip ? 1.4 : 0.8;
+        return { node, count, score: count * 12 + Math.random() * baseWeight };
       });
       scored.sort((a, b) => b.score - a.score);
 
-      scored.slice(0, 8).forEach(({ node, count }) => {
+      scored.slice(0, maxChips).forEach(({ node, count }, i) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "home-phrase-chip";
-        btn.innerHTML = `<span>${escapeHtml(node.text)}</span>${count > 0 ? `<span class="freq-dot">${count}×</span>` : ""}`;
+        btn.className = "cloud-float-chip" + (count > 0 ? " pinned" : "");
+        btn.style.fontSize = (i === 0 && count > 0) ? "0.94rem" : (i % 3 === 0 ? "0.88rem" : "0.8rem");
+        btn.textContent = node.text;
         btn.addEventListener("click", () => {
           openDialogGraphOverlay();
           selectDialogNode(node, false);
         });
         box.appendChild(btn);
+      });
+    }
+
+    function renderMenuAllCategories() {
+      const box = document.getElementById("menuAllCategoriesBox");
+      if (!box) return;
+      box.innerHTML = "";
+      DIALOG_GRAPH_CATEGORIES.forEach((cat) => {
+        const card = document.createElement("div");
+        card.className = "menu-cat-card";
+        card.innerHTML = `<strong style="font-size:0.84rem;">${escapeHtml(cat.title)}</strong>`;
+        const wrap = document.createElement("div");
+        wrap.className = "cat-chips";
+        cat.nodes.forEach((node) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "graph-chip";
+          btn.textContent = node.text;
+          btn.addEventListener("click", () => {
+            toggleBookmarkMenu(false);
+            openDialogGraphOverlay();
+            selectDialogNode(node, false);
+          });
+          wrap.appendChild(btn);
+        });
+        card.appendChild(wrap);
+        box.appendChild(card);
       });
     }
 
@@ -4990,11 +5144,21 @@ ${clean}`;
         renderDialogCategories();
       });
 
-      // Mobile Bottom-Nav Klicks verbinden
-      document.querySelectorAll(".mb-tab-btn[data-tab]").forEach((btn) => {
+      // Minimalistische Bottom-Nav Klicks verbinden
+      document.querySelectorAll(".bn-btn[data-tab]").forEach((btn) => {
         btn.addEventListener("click", () => switchTab(btn.dataset.tab));
       });
       document.getElementById("bottomBlitzBtn")?.addEventListener("click", openDialogGraphOverlay);
+      document.getElementById("bottomMenuBtn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        renderMenuAllCategories();
+        toggleBookmarkMenu();
+      });
+      document.getElementById("menuToggleAllPhrasesBtn")?.addEventListener("click", () => {
+        renderMenuAllCategories();
+        document.getElementById("menuAllCategoriesBox")?.classList.toggle("hidden");
+      });
+      window.addEventListener("resize", renderDynamicHomeChips, { passive: true });
 
       // Pull-Down-Geste am oberen Seitenrand (Touch + Maus-Wheel-Overscroll)
       let pullStartY = null;
