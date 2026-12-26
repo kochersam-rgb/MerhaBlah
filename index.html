@@ -2838,7 +2838,7 @@
       document.querySelectorAll("section.view").forEach((sec) => {
         sec.classList.toggle("active", sec.id === `view-${tabName}`);
       });
-      document.querySelectorAll(".drawer-nav-btn[data-tab]").forEach((btn) => {
+      document.querySelectorAll(".drawer-nav-btn[data-tab], .mb-tab-btn[data-tab]").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.tab === tabName);
       });
       const showLangBar = tabName === "translate" || tabName === "tandem";
@@ -3318,6 +3318,7 @@ ${clean}`;
     let gameIndex = 0;
     let gameSwapRoles = false;
     let gameHideAnswer = false;
+    let game180Mode = false;
 
     function getFilteredGames() {
       const cat = document.getElementById("gameCatSelect")?.value || "all";
@@ -3336,21 +3337,51 @@ ${clean}`;
       const second = gameSwapRoles ? item.a : item.b;
       const phon = (!gameSwapRoles && item["phon_" + tgt]) ? ` · 🗣️ ${item["phon_" + tgt]}` : "";
 
-      document.getElementById("gameCounterBadge").textContent = `${gameIndex + 1} / ${list.length}`;
-      document.getElementById("gameRoleBadge").textContent = gameSwapRoles
-        ? `Sprecher B · ${LANG_META[tgt]?.name || tgt}`
-        : `Sprecher A · ${LANG_META[tgt]?.name || tgt}`;
-      document.getElementById("gameTopicTag").textContent = `${item.lvl} · ${item.topic}`;
-      document.getElementById("gamePromptMain").dir = LANG_META[tgt]?.dir || "ltr";
-      document.getElementById("gamePromptMain").textContent = first[tgt] || first.de;
-      document.getElementById("gamePromptSub").textContent = (first[ui] || first.de) + phon;
-      document.getElementById("gameAnswerMain").textContent = second[ui] || second.de;
-      document.getElementById("gameAnswerSub").textContent = second[tgt] || second.de;
+      const stage = document.getElementById("gameStage");
+      const partnerHalf = document.getElementById("gamePartnerHalf");
+      const mainCard = document.getElementById("gameMainCard");
+      const answerWrap = document.getElementById("gameAnswerWrap");
 
-      const ansBody = document.getElementById("gameAnswerBody");
-      const toggleBtn = document.getElementById("gameToggleAnswerBtn");
-      if (ansBody) ansBody.classList.toggle("hidden", gameHideAnswer);
-      if (toggleBtn) toggleBtn.textContent = gameHideAnswer ? t("btnRevealAnswer") : t("btnHideAnswer");
+      document.getElementById("gameCounterBadge").textContent = `${gameIndex + 1} / ${list.length}`;
+
+      if (game180Mode) {
+        stage?.classList.add("split-180");
+        partnerHalf?.classList.remove("hidden");
+        mainCard?.classList.add("game-half-me");
+        answerWrap?.classList.add("hidden");
+
+        document.getElementById("gamePartnerRoleBadge").textContent = `🔄 Gegenüber (180°) · ${LANG_META[tgt]?.name || tgt}`;
+        document.getElementById("gamePartnerTopicTag").textContent = `${item.lvl} · ${item.topic}`;
+        document.getElementById("gamePartnerMain").dir = LANG_META[tgt]?.dir || "ltr";
+        document.getElementById("gamePartnerMain").textContent = second[tgt] || second.de;
+        document.getElementById("gamePartnerSub").textContent = second[ui] || second.de;
+
+        document.getElementById("gameRoleBadge").textContent = `Deine Seite · ${LANG_META[ui]?.name || ui}`;
+        document.getElementById("gameTopicTag").textContent = `${item.lvl} · ${item.topic}`;
+        document.getElementById("gamePromptMain").dir = LANG_META[ui]?.dir || "ltr";
+        document.getElementById("gamePromptMain").textContent = first[ui] || first.de;
+        document.getElementById("gamePromptSub").textContent = (first[tgt] || first.de) + phon;
+      } else {
+        stage?.classList.remove("split-180");
+        partnerHalf?.classList.add("hidden");
+        mainCard?.classList.remove("game-half-me");
+        answerWrap?.classList.remove("hidden");
+
+        document.getElementById("gameRoleBadge").textContent = gameSwapRoles
+          ? `Sprecher B · ${LANG_META[tgt]?.name || tgt}`
+          : `Sprecher A · ${LANG_META[tgt]?.name || tgt}`;
+        document.getElementById("gameTopicTag").textContent = `${item.lvl} · ${item.topic}`;
+        document.getElementById("gamePromptMain").dir = LANG_META[tgt]?.dir || "ltr";
+        document.getElementById("gamePromptMain").textContent = first[tgt] || first.de;
+        document.getElementById("gamePromptSub").textContent = (first[ui] || first.de) + phon;
+        document.getElementById("gameAnswerMain").textContent = second[ui] || second.de;
+        document.getElementById("gameAnswerSub").textContent = second[tgt] || second.de;
+
+        const ansBody = document.getElementById("gameAnswerBody");
+        const toggleBtn = document.getElementById("gameToggleAnswerBtn");
+        if (ansBody) ansBody.classList.toggle("hidden", gameHideAnswer);
+        if (toggleBtn) toggleBtn.textContent = gameHideAnswer ? t("btnRevealAnswer") : t("btnHideAnswer");
+      }
     }
 
     function bindGameEvents() {
@@ -3383,17 +3414,10 @@ ${clean}`;
         document.getElementById("gameTopicTag").textContent = t("statusAddedLearn");
       });
       document.getElementById("gameToTandemBtn")?.addEventListener("click", () => {
-        const list = getFilteredGames();
-        const item = list[gameIndex % list.length];
-        const tgt = document.getElementById("gameLangSelect")?.value || "ary";
-        const ui = settings.uiLang || "de";
-        document.getElementById("srcLang").value = ui;
-        document.getElementById("tgtLang").value = tgt;
-        onLangChange();
-        switchTab("tandem");
-        setTandemMode("180");
-        document.getElementById("meInput").value = item.a[ui] || item.a.de;
-        document.getElementById("partnerInput").value = item.b[tgt] || item.b.de;
+        game180Mode = !game180Mode;
+        const btn = document.getElementById("gameToTandemBtn");
+        if (btn) btn.classList.toggle("active", game180Mode);
+        renderGameTurn();
       });
     }
 
@@ -3646,9 +3670,870 @@ ${clean}`;
       });
     }
 
+
+    // =========================================================================
+    // V13 MODUL A: REKURSIVER DIALOG-GRAPH (48 ALLTAGSSÄTZE IN 8 KATEGORIEN)
+    // =========================================================================
+    const DIALOG_GRAPH_CATEGORIES = [
+      {
+        id: "cat1",
+        title: "Kategorie 1: Direktantworten, Reaktionen & Mengen (Quick-Chips)",
+        nodes: [
+          {
+            id: "c1_1", category: "cat1", text: "Ja, sehr gerne!", isQuickChip: true,
+            followUps: [
+              { id: "c1_1_f1", text: "Wann genau?", followUps: [{ id: "c1_1_f1a", text: "Alles klar, bis dann!", followUps: [] }] },
+              { id: "c1_1_f2", text: "Wo treffen wir uns?", followUps: [{ id: "c1_1_f2a", text: "Perfekt, ich bin pünktlich da!", followUps: [] }] },
+              { id: "c1_1_f3", text: "Super, ich freue mich!", followUps: [] }
+            ]
+          },
+          {
+            id: "c1_2", category: "cat1", text: "Nein, danke.", isQuickChip: true,
+            followUps: [
+              { id: "c1_2_f1", text: "Vielleicht ein anderes Mal.", followUps: [] },
+              { id: "c1_2_f2", text: "Ich brauche gerade nichts.", followUps: [] },
+              { id: "c1_2_f3", text: "Trotzdem vielen Dank!", followUps: [{ id: "c1_2_f3a", text: "Auf Wiedersehen!", followUps: [] }] }
+            ]
+          },
+          {
+            id: "c1_3", category: "cat1", text: "Ich weiß es leider nicht.", isQuickChip: true,
+            followUps: [
+              { id: "c1_3_f1", text: "Wen kann ich fragen?", followUps: [] },
+              { id: "c1_3_f2", text: "Ich schaue kurz nach.", followUps: [] },
+              { id: "c1_3_f3", text: "Einen Moment bitte.", followUps: [] }
+            ]
+          },
+          {
+            id: "c1_4", category: "cat1", text: "Alles klar / Verstanden.", isQuickChip: true,
+            followUps: [
+              { id: "c1_4_f1", text: "Machen wir so!", followUps: [] },
+              { id: "c1_4_f2", text: "Gibt es noch etwas?", followUps: [] },
+              { id: "c1_4_f3", text: "Vielen Dank!", followUps: [] }
+            ]
+          },
+          {
+            id: "c1_5", category: "cat1", text: "Einen kleinen Moment bitte.", isQuickChip: true,
+            followUps: [
+              { id: "c1_5_f1", text: "Ich bin gleich soweit.", followUps: [] },
+              { id: "c1_5_f2", text: "Danke fürs Warten!", followUps: [] },
+              { id: "c1_5_f3", text: "Jetzt kann es weitergehen.", followUps: [] }
+            ]
+          },
+          {
+            id: "c1_6", category: "cat1", text: "Kein Problem, alles gut!", isQuickChip: true,
+            followUps: [
+              { id: "c1_6_f1", text: "Mach dir keinen Stress.", followUps: [] },
+              { id: "c1_6_f2", text: "Kann passieren.", followUps: [] },
+              { id: "c1_6_f3", text: "Alles wieder in Ordnung.", followUps: [] }
+            ]
+          },
+          {
+            id: "c1_7", category: "cat1", text: "Du bist super, vielen Dank!", isQuickChip: true,
+            followUps: [
+              { id: "c1_7_f1", text: "Das hat mir sehr geholfen.", followUps: [] },
+              { id: "c1_7_f2", text: "Ich schulde dir was!", followUps: [] },
+              { id: "c1_7_f3", text: "Bis ganz bald!", followUps: [] }
+            ]
+          },
+          {
+            id: "c1_8", category: "cat1", text: "Zahlen & Mengen (1–10 | Viel | Wenig | Alles | Nichts)", isQuickChip: true, isQuantityHub: true,
+            quantities: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "Viel", "Wenig", "Alles", "Nichts"],
+            followUps: [
+              { id: "c1_8_f1", text: "Genau so viele, bitte.", followUps: [{ id: "c1_8_f1a", text: "Vielen Dank!", followUps: [] }] },
+              { id: "c1_8_f2", text: "Etwas mehr, bitte.", followUps: [{ id: "c1_8_f2a", text: "So ist es perfekt, danke!", followUps: [] }] },
+              { id: "c1_8_f3", text: "Etwas weniger, bitte.", followUps: [{ id: "c1_8_f3a", text: "Ja, genau richtig!", followUps: [] }] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "cat2",
+        title: "Kategorie 2: Kommunikation steuern & Verständnis sichern",
+        nodes: [
+          {
+            id: "c2_1", category: "cat2", text: "Entschuldigung, ich spreche die Sprache noch nicht so gut.", isQuickChip: true,
+            followUps: [
+              { id: "c2_1_f1", text: "Können Sie bitte etwas langsamer sprechen?", followUps: [] },
+              { id: "c2_1_f2", text: "Ich nutze kurz diese Übersetzungs-App.", followUps: [] },
+              { id: "c2_1_f3", text: "Danke für Ihre Geduld!", followUps: [] }
+            ]
+          },
+          {
+            id: "c2_2", category: "cat2", text: "Das habe ich leider nicht verstanden.", isQuickChip: true,
+            followUps: [
+              { id: "c2_2_f1", text: "Bitte wiederholen Sie das noch einmal.", followUps: [] },
+              { id: "c2_2_f2", text: "Können Sie das mit einfachen Worten erklären?", followUps: [] },
+              { id: "c2_2_f3", text: "Können Sie es kurz aufschreiben?", followUps: [] }
+            ]
+          },
+          {
+            id: "c2_3", category: "cat2", text: "Bitte wiederhole das noch einmal.", isQuickChip: false,
+            followUps: [
+              { id: "c2_3_f1", text: "Etwas langsamer, bitte.", followUps: [] },
+              { id: "c2_3_f2", text: "Ah, jetzt habe ich es verstanden!", followUps: [] },
+              { id: "c2_3_f3", text: "Was bedeutet dieses letzte Wort?", followUps: [] }
+            ]
+          },
+          {
+            id: "c2_4", category: "cat2", text: "Was bedeutet dieses Wort?", isQuickChip: false,
+            followUps: [
+              { id: "c2_4_f1", text: "Wie schreibt man das?", followUps: [] },
+              { id: "c2_4_f2", text: "Kannst du ein Beispiel nennen?", followUps: [] },
+              { id: "c2_4_f3", text: "Danke, wieder was gelernt!", followUps: [] }
+            ]
+          },
+          {
+            id: "c2_5", category: "cat2", text: "Wie sagt man das in Ihrer Sprache?", isQuickChip: false,
+            followUps: [
+              { id: "c2_5_f1", text: "Habe ich das richtig ausgesprochen?", followUps: [] },
+              { id: "c2_5_f2", text: "Kannst du es noch einmal vorsprechen?", followUps: [] },
+              { id: "c2_5_f3", text: "Vielen Dank!", followUps: [] }
+            ]
+          },
+          {
+            id: "c2_6", category: "cat2", text: "Können Sie das bitte kurz aufschreiben?", isQuickChip: false,
+            followUps: [
+              { id: "c2_6_f1", text: "Hier ist mein Handy / ein Stift.", followUps: [] },
+              { id: "c2_6_f2", text: "Stimmt das so?", followUps: [] },
+              { id: "c2_6_f3", text: "Vielen Dank, das hilft sehr!", followUps: [] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "cat3",
+        title: "Kategorie 3: Begrüßung, Smalltalk & Freundeskreis",
+        nodes: [
+          {
+            id: "c3_1", category: "cat3", text: "Hallo! Wie geht es dir?", isQuickChip: true,
+            followUps: [
+              { id: "c3_1_f1", text: "Danke, mir geht es gut – und dir?", followUps: [] },
+              { id: "c3_1_f2", text: "Etwas müde, aber sonst alles super.", followUps: [] },
+              { id: "c3_1_f3", text: "Hast du heute schon etwas vor?", followUps: [] }
+            ]
+          },
+          {
+            id: "c3_2", category: "cat3", text: "Ich mache mit!", isQuickChip: true,
+            followUps: [
+              { id: "c3_2_f1", text: "Wann geht es los?", followUps: [] },
+              { id: "c3_2_f2", text: "Was soll ich mitbringen?", followUps: [] },
+              { id: "c3_2_f3", text: "Super, ich bin dabei!", followUps: [] }
+            ]
+          },
+          {
+            id: "c3_3", category: "cat3", text: "Kommst du mit raus / nach draußen?", isQuickChip: false,
+            followUps: [
+              { id: "c3_3_f1", text: "In 5 Minuten bin ich fertig.", followUps: [] },
+              { id: "c3_3_f2", text: "Wohin gehen wir?", followUps: [] },
+              { id: "c3_3_f3", text: "Ja, ich brauche kurz frische Luft.", followUps: [] }
+            ]
+          },
+          {
+            id: "c3_4", category: "cat3", text: "Hast du heute Zeit?", isQuickChip: true,
+            followUps: [
+              { id: "c3_4_f1", text: "Wann passt es dir am besten?", followUps: [] },
+              { id: "c3_4_f2", text: "Wollen wir zusammen etwas trinken gehen?", followUps: [] },
+              { id: "c3_4_f3", text: "Schade, dann ein anderes Mal!", followUps: [] }
+            ]
+          },
+          {
+            id: "c3_5", category: "cat3", text: "Schön, dich kennenzulernen!", isQuickChip: false,
+            followUps: [
+              { id: "c3_5_f1", text: "Woher kommst du?", followUps: [] },
+              { id: "c3_5_f2", text: "Bist du schon lange hier?", followUps: [] },
+              { id: "c3_5_f3", text: "Wollen wir Nummern / Instagram tauschen?", followUps: [] }
+            ]
+          },
+          {
+            id: "c3_6", category: "cat3", text: "Es tut mir leid, ich bin etwas zu spät.", isQuickChip: false,
+            followUps: [
+              { id: "c3_6_f1", text: "Der Bus / Zug hatte Verspätung.", followUps: [] },
+              { id: "c3_6_f2", text: "Ich bin in wenigen Minuten da.", followUps: [] },
+              { id: "c3_6_f3", text: "Danke fürs Warten!", followUps: [] }
+            ]
+          },
+          {
+            id: "c3_7", category: "cat3", text: "Ich muss jetzt leider los.", isQuickChip: false,
+            followUps: [
+              { id: "c3_7_f1", text: "Es war sehr schön mit euch!", followUps: [] },
+              { id: "c3_7_f2", text: "Kommt alle gut nach Hause!", followUps: [] },
+              { id: "c3_7_f3", text: "Bis zum nächsten Mal!", followUps: [] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "cat4",
+        title: "Kategorie 4: Orientierung, Wege & Öffentlicher Verkehr",
+        nodes: [
+          {
+            id: "c4_1", category: "cat4", text: "Entschuldigung, wo finde ich die Toilette?", isQuickChip: true,
+            followUps: [
+              { id: "c4_1_f1", text: "Rechts oder links?", followUps: [{ id: "c4_1_f1a", text: "Vielen Dank!", followUps: [{ id: "c4_1_f1b", text: "Auf Wiedersehen!", followUps: [] }] }] },
+              { id: "c4_1_f2", text: "Ist es sehr weit?", followUps: [{ id: "c4_1_f2a", text: "Vielen Dank!", followUps: [{ id: "c4_1_f2b", text: "Auf Wiedersehen!", followUps: [] }] }] },
+              { id: "c4_1_f3", text: "Braucht man einen Schlüssel oder Code?", followUps: [{ id: "c4_1_f3a", text: "Vielen Dank!", followUps: [] }] }
+            ]
+          },
+          {
+            id: "c4_2", category: "cat4", text: "Wie komme ich am besten zu dieser Adresse?", isQuickChip: true,
+            followUps: [
+              { id: "c4_2_f1", text: "Kann man das zu Fuß gehen?", followUps: [] },
+              { id: "c4_2_f2", text: "Welchen Bus oder Zug muss ich nehmen?", followUps: [] },
+              { id: "c4_2_f3", text: "Können Sie es mir auf der Karte zeigen?", followUps: [] }
+            ]
+          },
+          {
+            id: "c4_3", category: "cat4", text: "Bin ich hier richtig für …?", isQuickChip: false,
+            followUps: [
+              { id: "c4_3_f1", text: "In welche Richtung muss ich gehen?", followUps: [] },
+              { id: "c4_3_f2", text: "Wie lange dauert es bis dorthin?", followUps: [] },
+              { id: "c4_3_f3", text: "Vielen Dank für die Hilfe!", followUps: [] }
+            ]
+          },
+          {
+            id: "c4_4", category: "cat4", text: "Wann fährt der nächste Bus / Zug?", isQuickChip: false,
+            followUps: [
+              { id: "c4_4_f1", text: "Von welchem Gleis / welcher Haltestelle?", followUps: [] },
+              { id: "c4_4_f2", text: "Muss ich unterwegs umsteigen?", followUps: [] },
+              { id: "c4_4_f3", text: "Wo kann ich ein Ticket kaufen?", followUps: [] }
+            ]
+          },
+          {
+            id: "c4_5", category: "cat4", text: "Können Sie mir sagen, wo ich aussteigen muss?", isQuickChip: false,
+            followUps: [
+              { id: "c4_5_f1", text: "Wie viele Stationen sind es noch?", followUps: [] },
+              { id: "c4_5_f2", text: "Bitte geben Sie mir kurz Bescheid.", followUps: [] },
+              { id: "c4_5_f3", text: "Vielen Dank, hier muss ich raus!", followUps: [] }
+            ]
+          },
+          {
+            id: "c4_6", category: "cat4", text: "Ich habe mich verlaufen.", isQuickChip: false,
+            followUps: [
+              { id: "c4_6_f1", text: "Wo genau bin ich hier gerade?", followUps: [] },
+              { id: "c4_6_f2", text: "Wie komme ich zurück ins Zentrum / zum Bahnhof?", followUps: [] },
+              { id: "c4_6_f3", text: "Danke, jetzt finde ich den Weg!", followUps: [] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "cat5",
+        title: "Kategorie 5: Einkaufen, Bezahlen & Supermarkt",
+        nodes: [
+          {
+            id: "c5_1", category: "cat5", text: "Entschuldigung, wo finde ich hier …?", isQuickChip: true,
+            followUps: [
+              { id: "c5_1_f1", text: "In welchem Gang ist das?", followUps: [] },
+              { id: "c5_1_f2", text: "Haben Sie das gerade vorrätig?", followUps: [] },
+              { id: "c5_1_f3", text: "Vielen Dank!", followUps: [] }
+            ]
+          },
+          {
+            id: "c5_2", category: "cat5", text: "Wie viel kostet das?", isQuickChip: true,
+            followUps: [
+              { id: "c5_2_f1", text: "Ist das der Endpreis?", followUps: [] },
+              { id: "c5_2_f2", text: "Das nehme ich, bitte.", followUps: [] },
+              { id: "c5_2_f3", text: "Das ist mir leider zu teuer.", followUps: [] }
+            ]
+          },
+          {
+            id: "c5_3", category: "cat5", text: "Kann ich hier mit Karte bezahlen?", isQuickChip: true,
+            followUps: [
+              { id: "c5_3_f1", text: "Geht auch kontaktlos / mit dem Handy?", followUps: [] },
+              { id: "c5_3_f2", text: "Wo ist der nächste Geldautomat?", followUps: [] },
+              { id: "c5_3_f3", text: "Hier bitte, stimmt so.", followUps: [] }
+            ]
+          },
+          {
+            id: "c5_4", category: "cat5", text: "Ich schaue mich nur kurz um, danke.", isQuickChip: false,
+            followUps: [
+              { id: "c5_4_f1", text: "Falls ich Hilfe brauche, melde ich mich.", followUps: [] },
+              { id: "c5_4_f2", text: "Haben Sie das auch in einer anderen Größe?", followUps: [] },
+              { id: "c5_4_f3", text: "Vielen Dank!", followUps: [] }
+            ]
+          },
+          {
+            id: "c5_5", category: "cat5", text: "Eine Tüte / einen Beutel, bitte.", isQuickChip: false,
+            followUps: [
+              { id: "c5_5_f1", text: "Lieber eine große, bitte.", followUps: [] },
+              { id: "c5_5_f2", text: "Nein danke, ich habe eine eigene Tasche.", followUps: [] },
+              { id: "c5_5_f3", text: "Brauche ich einen Kassenbon?", followUps: [] }
+            ]
+          },
+          {
+            id: "c5_6", category: "cat5", text: "Ich möchte das gerne umtauschen / zurückgeben.", isQuickChip: false,
+            followUps: [
+              { id: "c5_6_f1", text: "Hier ist der Kassenbon.", followUps: [] },
+              { id: "c5_6_f2", text: "Es passt leider nicht / ist defekt.", followUps: [] },
+              { id: "c5_6_f3", text: "Bekomme ich das Geld zurück oder einen Gutschein?", followUps: [] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "cat6",
+        title: "Kategorie 6: Gastronomie, Essen & Trinken",
+        nodes: [
+          {
+            id: "c6_1", category: "cat6", text: "Einen Tisch für 2 Personen, bitte.", isQuickChip: false,
+            followUps: [
+              { id: "c6_1_f1", text: "Haben Sie draußen noch etwas frei?", followUps: [] },
+              { id: "c6_1_f2", text: "Wir haben reserviert.", followUps: [] },
+              { id: "c6_1_f3", text: "Wie lange müssten wir warten?", followUps: [] }
+            ]
+          },
+          {
+            id: "c6_2", category: "cat6", text: "Die Speisekarte, bitte.", isQuickChip: true,
+            followUps: [
+              { id: "c6_2_f1", text: "Was können Sie empfehlen?", followUps: [] },
+              { id: "c6_2_f2", text: "Haben Sie auch vegetarische / vegane Gerichte?", followUps: [] },
+              { id: "c6_2_f3", text: "Wir brauchen noch einen Moment zum Überlegen.", followUps: [] }
+            ]
+          },
+          {
+            id: "c6_3", category: "cat6", text: "Ich hätte gerne das hier.", isQuickChip: true,
+            followUps: [
+              { id: "c6_3_f1", text: "Einmal zum Hieressen, bitte.", followUps: [] },
+              { id: "c6_3_f2", text: "Einmal zum Mitnehmen, bitte.", followUps: [] },
+              { id: "c6_3_f3", text: "Dazu noch ein Wasser, bitte.", followUps: [] }
+            ]
+          },
+          {
+            id: "c6_4", category: "cat6", text: "Ich habe eine Allergie / Vertrage das nicht.", isQuickChip: false,
+            followUps: [
+              { id: "c6_4_f1", text: "Ist hier Milch, Ei, Nuss oder Gluten drin?", followUps: [] },
+              { id: "c6_4_f2", text: "Können Sie das bitte weglassen?", followUps: [] },
+              { id: "c6_4_f3", text: "Danke, dass Sie nachfragen!", followUps: [] }
+            ]
+          },
+          {
+            id: "c6_5", category: "cat6", text: "Die Rechnung, bitte.", isQuickChip: true,
+            followUps: [
+              { id: "c6_5_f1", text: "Wir zahlen zusammen.", followUps: [] },
+              { id: "c6_5_f2", text: "Wir zahlen getrennt.", followUps: [] },
+              { id: "c6_5_f3", text: "Stimmt so, der Rest ist Trinkgeld!", followUps: [] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "cat7",
+        title: "Kategorie 7: Behörden, Termine, Wohnen & Arbeit",
+        nodes: [
+          {
+            id: "c7_1", category: "cat7", text: "Ich habe heute einen Termin.", isQuickChip: true,
+            followUps: [
+              { id: "c7_1_f1", text: "Hier ist mein Ausweis / meine Einladung.", followUps: [] },
+              { id: "c7_1_f2", text: "Wo soll ich warten?", followUps: [] },
+              { id: "c7_1_f3", text: "Wie lange dauert es ungefähr?", followUps: [] }
+            ]
+          },
+          {
+            id: "c7_2", category: "cat7", text: "Ich möchte gerne einen Termin vereinbaren.", isQuickChip: false,
+            followUps: [
+              { id: "c7_2_f1", text: "Wann ist der nächste freie Termin?", followUps: [] },
+              { id: "c7_2_f2", text: "Geht es auch vormittags / nachmittags?", followUps: [] },
+              { id: "c7_2_f3", text: "Perfekt, diesen Termin nehme ich!", followUps: [] }
+            ]
+          },
+          {
+            id: "c7_3", category: "cat7", text: "Welche Dokumente brauche ich dafür?", isQuickChip: false,
+            followUps: [
+              { id: "c7_3_f1", text: "Reicht eine Kopie oder brauche ich das Original?", followUps: [] },
+              { id: "c7_3_f2", text: "Bis wann muss ich das abgeben?", followUps: [] },
+              { id: "c7_3_f3", text: "Wo muss ich hier unterschreiben?", followUps: [] }
+            ]
+          },
+          {
+            id: "c7_4", category: "cat7", text: "Das Internet / WLAN funktioniert nicht.", isQuickChip: false,
+            followUps: [
+              { id: "c7_4_f1", text: "Wie lautet das WLAN-Passwort?", followUps: [] },
+              { id: "c7_4_f2", text: "Können wir den Router kurz neu starten?", followUps: [] },
+              { id: "c7_4_f3", text: "Danke, jetzt geht es wieder!", followUps: [] }
+            ]
+          },
+          {
+            id: "c7_5", category: "cat7", text: "Etwas in meiner Wohnung ist kaputt.", isQuickChip: false,
+            followUps: [
+              { id: "c7_5_f1", text: "Es geht um Wasser / Heizung / Strom.", followUps: [] },
+              { id: "c7_5_f2", text: "Wann kann jemand vorbeikommen?", followUps: [] },
+              { id: "c7_5_f3", text: "Hier ist ein Foto davon.", followUps: [] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "cat8",
+        title: "Kategorie 8: Gesundheit, Notfall & schnelle Hilfe",
+        nodes: [
+          {
+            id: "c8_1", category: "cat8", text: "Können Sie mir bitte helfen? Es ist dringend!", isQuickChip: true,
+            followUps: [
+              { id: "c8_1_f1", text: "Bitte rufen Sie Hilfe / die Polizei / einen Krankenwagen.", followUps: [] },
+              { id: "c8_1_f2", text: "Bleiben Sie bitte kurz bei mir.", followUps: [] },
+              { id: "c8_1_f3", text: "Vielen Dank für Ihre schnelle Hilfe!", followUps: [] }
+            ]
+          },
+          {
+            id: "c8_2", category: "cat8", text: "Mir geht es nicht gut / Ich habe Schmerzen.", isQuickChip: true,
+            followUps: [
+              { id: "c8_2_f1", text: "Wo ist die nächste Apotheke?", followUps: [] },
+              { id: "c8_2_f2", text: "Ich brauche einen Arzt / eine Ärztin.", followUps: [] },
+              { id: "c8_2_f3", text: "Mir ist schwindelig / übel.", followUps: [] }
+            ]
+          },
+          {
+            id: "c8_3", category: "cat8", text: "Ich habe etwas Wichtiges verloren!", isQuickChip: false,
+            followUps: [
+              { id: "c8_3_f1", text: "Es ist mein Handy / Geldbeutel / Schlüssel / Ausweis.", followUps: [] },
+              { id: "c8_3_f2", text: "Wo ist hier das Fundbüro?", followUps: [] },
+              { id: "c8_3_f3", text: "Haben Sie das hier irgendwo gesehen?", followUps: [] }
+            ]
+          },
+          {
+            id: "c8_4", category: "cat8", text: "Ich brauche eine SIM-Karte / mobiles Internet.", isQuickChip: false,
+            followUps: [
+              { id: "c8_4_f1", text: "Welcher Tarif ist am besten für einen Monat?", followUps: [] },
+              { id: "c8_4_f2", text: "Können Sie mir helfen, die Karte einzurichten?", followUps: [] },
+              { id: "c8_4_f3", text: "Wie lade ich Guthaben auf?", followUps: [] }
+            ]
+          },
+          {
+            id: "c8_5", category: "cat8", text: "Darf ich kurz mein Handy bei Ihnen aufladen?", isQuickChip: false,
+            followUps: [
+              { id: "c8_5_f1", text: "Ich habe mein eigenes Ladekabel dabei.", followUps: [] },
+              { id: "c8_5_f2", text: "Nur für 10 Minuten, es ist sehr wichtig.", followUps: [] },
+              { id: "c8_5_f3", text: "Vielen, vielen Dank!", followUps: [] }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const FREQ_TRACKING_KEY = "merhablah_v13_phrase_freq";
+    const ONBOARDING_KEY = "hasSeenOnboarding";
+
+    function showAppToast(msg) {
+      document.querySelectorAll(".toast-banner").forEach((el) => el.remove());
+      const toast = document.createElement("div");
+      toast.className = "toast-banner";
+      toast.textContent = msg;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2200);
+    }
+
+    function getPhraseFrequency() {
+      try { return JSON.parse(localStorage.getItem(FREQ_TRACKING_KEY) || "{}"); } catch (_) { return {}; }
+    }
+
+    function trackPhraseUsage(phraseId, textDe) {
+      if (!phraseId && !textDe) return;
+      const key = phraseId || ("txt_" + textDe.slice(0, 40));
+      const freq = getPhraseFrequency();
+      freq[key] = (freq[key] || 0) + 1;
+      try { localStorage.setItem(FREQ_TRACKING_KEY, JSON.stringify(freq)); } catch (_) {}
+      renderDynamicHomeChips();
+    }
+
+    // =========================================================================
+    // V13 MODUL B: DYNAMISCHER STARTSCREEN (GEWICHTETER ZUFALLS-MIX & FREQUENZ)
+    // =========================================================================
+    function getAllDialogRootNodes() {
+      return DIALOG_GRAPH_CATEGORIES.flatMap((c) => c.nodes);
+    }
+
+    function renderDynamicHomeChips() {
+      const box = document.getElementById("homeQuickChips");
+      if (!box) return;
+      box.innerHTML = "";
+      const freq = getPhraseFrequency();
+      const roots = getAllDialogRootNodes();
+
+      // Sortiere nach persönlicher Nutzungshäufigkeit + gewichteter Zufallskomponente für Quick-Chips
+      const scored = roots.map((node) => {
+        const count = freq[node.id] || 0;
+        const baseWeight = node.isQuickChip ? 1.5 : 0.7;
+        const score = count * 10 + Math.random() * baseWeight;
+        return { node, count, score };
+      });
+      scored.sort((a, b) => b.score - a.score);
+
+      scored.slice(0, 8).forEach(({ node, count }) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "home-phrase-chip";
+        btn.innerHTML = `<span>${escapeHtml(node.text)}</span>${count > 0 ? `<span class="freq-dot">${count}×</span>` : ""}`;
+        btn.addEventListener("click", () => {
+          openDialogGraphOverlay();
+          selectDialogNode(node, false);
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // V13 MODUL C: INITIALES SWIPE-ONBOARDING (NUR BEIM ALLERERSTEN APP-START)
+    // =========================================================================
+    const ONBOARDING_SLIDES = [
+      {
+        title: "🌍 Sprachen verbinden mit MerhaBlah",
+        body: "Dein Begleiter für Deutsch, Türkisch, Französisch, Englisch, Kurdisch (Kurmancî) & Marokkanisches Arabisch (Darija) – direkt starten ohne Anmeldung oder API-Key."
+      },
+      {
+        title: "⬇️ Schnellwahl-Dialogbaum per Pull-Down",
+        body: "Ziehe den Bildschirm auf jeder Seite nach unten: Es öffnet sich dein mehrstufiger Dialogbaum mit 48 Alltagssätzen, Auto-Copy und mehrsprachiger Vorzeige-Karte."
+      },
+      {
+        title: "🔄 180° Tandem & Gruppengespräch",
+        body: "Lege das Handy auf den Tisch für den 180°-Gesprächsmodus oder nutze das Gruppengespräch & Meeting-Protokoll für mehrsprachige Runden."
+      },
+      {
+        title: "🃏 Doom-Learning & Tandem-Spiel",
+        body: "Speichere wichtige Sätze per ⭐ auf deiner Offline-Merkliste und trainiere sie spielerisch per Karteikarten oder im geführten 180°-Dialog-Spiel."
+      }
+    ];
+
+    let onbSlideIdx = 0;
+
+    function renderOnboardingSlide() {
+      const slide = ONBOARDING_SLIDES[onbSlideIdx] || ONBOARDING_SLIDES[0];
+      const bodyEl = document.getElementById("onboardingSlideBody");
+      const dotsEl = document.getElementById("onboardingDots");
+      const prevBtn = document.getElementById("onbPrevBtn");
+      const nextBtn = document.getElementById("onbNextBtn");
+      if (!bodyEl) return;
+
+      bodyEl.innerHTML = `<h2 style="font-size:1.3rem;">${slide.title}</h2><p style="color:var(--muted);font-size:0.95rem;line-height:1.55;">${slide.body}</p>`;
+      dotsEl.innerHTML = ONBOARDING_SLIDES.map((_, i) => `<span class="onb-dot ${i === onbSlideIdx ? "active" : ""}"></span>`).join("");
+      prevBtn.disabled = onbSlideIdx === 0;
+      nextBtn.textContent = onbSlideIdx === ONBOARDING_SLIDES.length - 1 ? "Los geht's ✨" : "Weiter →";
+    }
+
+    function openOnboardingModal() {
+      onbSlideIdx = 0;
+      renderOnboardingSlide();
+      document.getElementById("onboardingModal")?.classList.remove("hidden");
+    }
+
+    function finishOnboarding() {
+      try { localStorage.setItem(ONBOARDING_KEY, "true"); } catch (_) {}
+      document.getElementById("onboardingModal")?.classList.add("hidden");
+    }
+
+    function initOnboarding() {
+      let seen = false;
+      try { seen = localStorage.getItem(ONBOARDING_KEY) === "true"; } catch (_) {}
+      if (!seen) {
+        openOnboardingModal();
+      }
+
+      document.getElementById("skipOnboardingBtn")?.addEventListener("click", finishOnboarding);
+      document.getElementById("replayOnboardingBtn")?.addEventListener("click", () => {
+        closeSettings();
+        openOnboardingModal();
+      });
+      document.getElementById("onbPrevBtn")?.addEventListener("click", () => {
+        if (onbSlideIdx > 0) { onbSlideIdx--; renderOnboardingSlide(); }
+      });
+      document.getElementById("onbNextBtn")?.addEventListener("click", () => {
+        if (onbSlideIdx < ONBOARDING_SLIDES.length - 1) {
+          onbSlideIdx++;
+          renderOnboardingSlide();
+        } else {
+          finishOnboarding();
+        }
+      });
+
+      // Touch-Swipe auf der Onboarding-Karte (3-4 Swipes)
+      const card = document.getElementById("onboardingCard");
+      let startX = null;
+      card?.addEventListener("touchstart", (e) => { startX = e.changedTouches[0]?.clientX ?? null; }, { passive: true });
+      card?.addEventListener("touchend", (e) => {
+        if (startX === null) return;
+        const dx = (e.changedTouches[0]?.clientX ?? startX) - startX;
+        startX = null;
+        if (dx < -45 && onbSlideIdx < ONBOARDING_SLIDES.length - 1) { onbSlideIdx++; renderOnboardingSlide(); }
+        else if (dx > 45 && onbSlideIdx > 0) { onbSlideIdx--; renderOnboardingSlide(); }
+      }, { passive: true });
+    }
+
+    // =========================================================================
+    // V13 MODUL D: PULL-DOWN FULLPAGE DIALOG-GRAPH OVERLAY & STATE MACHINE
+    // =========================================================================
+    let dialogHistoryStack = [];
+    let currentDialogNode = null;
+    let showOnlyPinnedInOverlay = false;
+
+    function openDialogGraphOverlay() {
+      const ov = document.getElementById("dialogGraphOverlay");
+      if (!ov) return;
+      ov.classList.remove("hidden");
+      renderDialogCategories();
+    }
+
+    function closeDialogGraphOverlay() {
+      document.getElementById("dialogGraphOverlay")?.classList.add("hidden");
+    }
+
+    function renderDialogCategories() {
+      const container = document.getElementById("dialogCategoriesContainer");
+      if (!container) return;
+      container.innerHTML = "";
+
+      const pinned = getQuickOwnPhrases();
+      if (showOnlyPinnedInOverlay && pinned.length) {
+        const sec = document.createElement("div");
+        sec.className = "cat-section";
+        sec.innerHTML = `<strong>⭐ Deine angepinnten Favoriten (${pinned.length})</strong>`;
+        const chips = document.createElement("div");
+        chips.className = "cat-chips";
+        pinned.forEach((p) => {
+          const txt = p.de || p[settings.uiLang] || Object.values(p).find((v) => typeof v === "string" && !v.startsWith("q_")) || "";
+          if (!txt) return;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "graph-chip quick";
+          btn.textContent = txt;
+          btn.addEventListener("click", () => selectDialogNode({ id: p.id, text: txt, followUps: [] }, false));
+          chips.appendChild(btn);
+        });
+        sec.appendChild(chips);
+        container.appendChild(sec);
+        return;
+      }
+
+      DIALOG_GRAPH_CATEGORIES.forEach((cat) => {
+        const sec = document.createElement("div");
+        sec.className = "cat-section";
+        const titleEl = document.createElement("strong");
+        titleEl.style.fontSize = "0.92rem";
+        titleEl.textContent = cat.title;
+        sec.appendChild(titleEl);
+
+        const chipsWrap = document.createElement("div");
+        chipsWrap.className = "cat-chips";
+
+        cat.nodes.forEach((node) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "graph-chip" + (node.isQuickChip ? " quick" : "");
+          btn.textContent = node.text;
+          btn.addEventListener("click", () => {
+            dialogHistoryStack = [];
+            selectDialogNode(node, false);
+          });
+          chipsWrap.appendChild(btn);
+        });
+
+        sec.appendChild(chipsWrap);
+
+        // Falls Kategorie 1: Direkte Zahlen- & Mengen-Chips (1-10, Viel, Wenig, Alles, Nichts) einblenden
+        const qtyNode = cat.nodes.find((n) => n.isQuantityHub);
+        if (qtyNode && Array.isArray(qtyNode.quantities)) {
+          const qtyBar = document.createElement("div");
+          qtyBar.className = "qty-subbar";
+          qtyNode.quantities.forEach((qVal) => {
+            const qBtn = document.createElement("button");
+            qBtn.type = "button";
+            qBtn.className = "graph-chip";
+            qBtn.style.padding = "5px 10px";
+            qBtn.style.fontWeight = "800";
+            qBtn.textContent = qVal;
+            qBtn.addEventListener("click", () => {
+              dialogHistoryStack = [];
+              selectDialogNode({
+                id: "qty_" + qVal,
+                text: qVal,
+                followUps: qtyNode.followUps || []
+              }, false);
+            });
+            qtyBar.appendChild(qBtn);
+          });
+          sec.appendChild(qtyBar);
+        }
+
+        container.appendChild(sec);
+      });
+    }
+
+    async function selectDialogNode(node, isBackStep) {
+      if (!node) return;
+      if (!isBackStep && currentDialogNode && currentDialogNode.id !== node.id) {
+        dialogHistoryStack.push(currentDialogNode);
+      }
+      currentDialogNode = node;
+      trackPhraseUsage(node.id, node.text);
+
+      // 1. Auto-Copy in Zwischenablage + Dezentes Toast-Feedback
+      try { await navigator.clipboard?.writeText(node.text); } catch (_) {}
+      showAppToast(`📋 Kopiert: „${node.text}“`);
+
+      // 2. Aktive Mehr-Sprachen-Karte anzeigen
+      const card = document.getElementById("dialogActiveCard");
+      const srcTextEl = document.getElementById("dialogActiveSourceText");
+      const gridEl = document.getElementById("dialogMultiLangGrid");
+      const followBar = document.getElementById("dialogFollowupBar");
+      const backBtn = document.getElementById("dialogBackBtn");
+
+      card.classList.remove("hidden");
+      srcTextEl.textContent = node.text;
+      backBtn.classList.toggle("hidden", dialogHistoryStack.length === 0);
+
+      // Zielsprachen: aktive Zielsprache + Muttersprache + alle weiteren verfügbaren App-Sprachen
+      const activeTgt = document.getElementById("tgtLang")?.value || "ary";
+      const uiLang = settings.uiLang || "de";
+      const orderedLangs = Array.from(new Set([activeTgt, uiLang, "de", "tr", "fr", "en", "ku", "ary"]));
+
+      gridEl.innerHTML = "";
+      orderedLangs.forEach((lCode) => {
+        const box = document.createElement("div");
+        box.className = "ml-item";
+        box.dir = LANG_META[lCode]?.dir || "ltr";
+        box.innerHTML = `<span class="small">${LANG_META[lCode]?.name || lCode}</span><strong data-ml-lang="${lCode}">${lCode === "de" ? escapeHtml(node.text) : "…"}</strong>`;
+        gridEl.appendChild(box);
+
+        if (lCode !== "de") {
+          translateCore(node.text, "de", lCode, false)
+            .then((res) => {
+              const targetStrong = gridEl.querySelector(`[data-ml-lang="${lCode}"]`);
+              if (targetStrong && res.text) {
+                targetStrong.textContent = res.text;
+                if (res.phon) {
+                  const ph = document.createElement("span");
+                  ph.className = "phonetic";
+                  ph.style.fontSize = "0.78rem";
+                  ph.textContent = res.phon;
+                  box.appendChild(ph);
+                }
+              }
+            })
+            .catch(() => {
+              const targetStrong = gridEl.querySelector(`[data-ml-lang="${lCode}"]`);
+              if (targetStrong) targetStrong.textContent = node.text;
+            });
+        }
+      });
+
+      // 3. Dynamische Folge-Interaktionen (Follow-Up-Branching) rendern
+      followBar.innerHTML = "";
+      const branches = Array.isArray(node.followUps) ? node.followUps : [];
+      if (!branches.length) {
+        const endHint = document.createElement("span");
+        endHint.className = "small";
+        endHint.textContent = "Gesprächszweig abgeschlossen – wähle oben eine neue Phrase oder geh einen Schritt zurück.";
+        followBar.appendChild(endHint);
+      } else {
+        branches.forEach((fNode) => {
+          const fBtn = document.createElement("button");
+          fBtn.type = "button";
+          fBtn.className = "followup-chip";
+          fBtn.textContent = `↪ ${fNode.text}`;
+          fBtn.addEventListener("click", () => selectDialogNode(fNode, false));
+          followBar.appendChild(fBtn);
+        });
+      }
+
+      document.getElementById("dialogGraphOverlay")?.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function initDialogOverlayAndPullDown() {
+      document.getElementById("openDialogOverlayBtn")?.addEventListener("click", openDialogGraphOverlay);
+      document.getElementById("closeDialogOverlayBtn")?.addEventListener("click", closeDialogGraphOverlay);
+      document.getElementById("shuffleHomeQuickBtn")?.addEventListener("click", renderDynamicHomeChips);
+
+      // Tap außerhalb der aktiven Karte / Kategorien schließt Overlay nahtlos
+      document.getElementById("dialogGraphOverlay")?.addEventListener("click", (e) => {
+        if (e.target.id === "dialogGraphOverlay" || e.target.id === "dialogOverlayInner") {
+          closeDialogGraphOverlay();
+        }
+      });
+
+      document.getElementById("dialogBackBtn")?.addEventListener("click", () => {
+        if (!dialogHistoryStack.length) return;
+        const prevNode = dialogHistoryStack.pop();
+        selectDialogNode(prevNode, true);
+      });
+
+      document.getElementById("dialogCopyAgainBtn")?.addEventListener("click", async () => {
+        if (!currentDialogNode) return;
+        try { await navigator.clipboard?.writeText(currentDialogNode.text); } catch (_) {}
+        showAppToast(`📋 Erneut kopiert: „${currentDialogNode.text}“`);
+      });
+
+      document.getElementById("dialogPinBtn")?.addEventListener("click", () => {
+        if (!currentDialogNode) return;
+        try {
+          const list = getQuickOwnPhrases();
+          if (!list.some((x) => x.de === currentDialogNode.text)) {
+            list.unshift({ id: "q_" + Date.now(), de: currentDialogNode.text });
+            localStorage.setItem(QUICK_OWN_KEY, JSON.stringify(list.slice(0, 60)));
+          }
+          showAppToast("⭐ Als Favorit angepinnt!");
+        } catch (_) {}
+      });
+
+      document.getElementById("dialogManageFavBtn")?.addEventListener("click", () => {
+        const pinned = getQuickOwnPhrases();
+        if (!pinned.length) {
+          showAppToast("Noch keine eigenen Favoriten – pinne zuerst eine Phrase per ⭐ an.");
+          return;
+        }
+        showOnlyPinnedInOverlay = !showOnlyPinnedInOverlay;
+        document.getElementById("dialogManageFavBtn").classList.toggle("active", showOnlyPinnedInOverlay);
+        renderDialogCategories();
+      });
+
+      // Mobile Bottom-Nav Klicks verbinden
+      document.querySelectorAll(".mb-tab-btn[data-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // Pull-Down-Geste am oberen Seitenrand (Touch + Maus-Wheel-Overscroll)
+      let pullStartY = null;
+      let pullTriggered = false;
+      const indicator = document.getElementById("pulldownIndicator");
+
+      window.addEventListener("touchstart", (e) => {
+        const overlayOpen = !document.getElementById("dialogGraphOverlay")?.classList.contains("hidden");
+        const modalOpen = !document.getElementById("onboardingModal")?.classList.contains("hidden") ||
+                          !document.getElementById("settingsModal")?.classList.contains("hidden");
+        if (overlayOpen || modalOpen) return;
+        if (window.scrollY <= 2) {
+          pullStartY = e.touches[0]?.clientY ?? null;
+          pullTriggered = false;
+        } else {
+          pullStartY = null;
+        }
+      }, { passive: true });
+
+      window.addEventListener("touchmove", (e) => {
+        if (pullStartY === null) return;
+        const dy = (e.touches[0]?.clientY ?? pullStartY) - pullStartY;
+        if (dy > 42 && window.scrollY <= 2) {
+          indicator?.classList.add("visible");
+          if (dy > 92) pullTriggered = true;
+        } else {
+          indicator?.classList.remove("visible");
+          pullTriggered = false;
+        }
+      }, { passive: true });
+
+      window.addEventListener("touchend", () => {
+        indicator?.classList.remove("visible");
+        if (pullTriggered) {
+          pullTriggered = false;
+          openDialogGraphOverlay();
+        }
+        pullStartY = null;
+      }, { passive: true });
+    }
+
     init();
     bindGameEvents();
     bindBackupEvents();
+    renderDynamicHomeChips();
+    initOnboarding();
+    initDialogOverlayAndPullDown();
   </script>
 </body>
 </html>
