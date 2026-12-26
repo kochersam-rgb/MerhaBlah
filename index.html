@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>MerhaBlah v6 — 6-Sprachen Live- & Tandem-Übersetzer (inkl. Darija)</title>
+  <title>MerhaBlah v9 — 6-Sprachen Übersetzer, Gespräch, Lernen & Runde</title>
   <style>
     :root, [data-theme="dark"] {
       --bg: #0c1017;
@@ -494,43 +494,52 @@
     header.scrolled .brand-icon { width: 32px; height: 32px; border-radius: 10px; }
     header.scrolled .brand-title { font-size: 1.05rem; }
     header:not(.scrolled) .brand-icon { width: 46px; height: 46px; border-radius: 14px; }
-    header:not(.scrolled) .brand-title { font-size: 1.42rem; }
+    header:not(.scrolled) .brand-title { font-size: 1.38rem; }
     .brand-icon, .brand-title { transition: all 0.25s ease; }
     .brand-wrap {
       display: flex; align-items: center; gap: 11px; cursor: pointer;
       padding-inline-end: 14px; border-inline-end: 1px solid var(--border);
     }
     .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .native-compact-select {
-      width: auto; min-width: 118px; padding: 7px 10px; font-size: 0.84rem; border-radius: 11px;
-    }
+    .native-compact-select { width: auto; min-width: 118px; padding: 7px 10px; font-size: 0.84rem; border-radius: 11px; }
     .native-first-banner {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
       padding: 13px 16px; border-radius: 16px;
       background: linear-gradient(135deg, rgba(255,107,74,0.14), rgba(45,212,191,0.12)), var(--surface);
       border: 1px solid var(--teal); box-shadow: var(--shadow);
     }
-    /* Drawer von links */
-    .drawer-backdrop {
-      position: fixed; inset: 0; background: rgba(6,10,16,0.68); backdrop-filter: blur(4px);
-      z-index: 70; display: flex;
-    }
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(6,10,16,0.68); backdrop-filter: blur(4px); z-index: 70; display: flex; }
     .drawer {
       width: min(310px, 84vw); height: 100%; background: var(--surface); border-inline-end: 1px solid var(--border);
       padding: 18px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; box-shadow: var(--shadow);
     }
-    .drawer-nav-btn {
-      width: 100%; text-align: start; padding: 11px 14px; border-radius: 13px;
-      background: var(--surface-2); border: 1px solid var(--border);
-    }
+    .drawer-nav-btn { width: 100%; text-align: start; padding: 11px 14px; border-radius: 13px; background: var(--surface-2); border: 1px solid var(--border); }
     .drawer-sep { height: 1px; background: var(--border); margin: 8px 0; }
     .drawer-section-label { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-    /* Einstellungen Tabs */
     .settings-tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
     .settings-tab-btn { padding: 6px 12px; font-size: 0.84rem; border-radius: 10px; }
-    .usecase-box {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
+    .usecase-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+    .deck-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .deck-stats { display: flex; gap: 8px; flex-wrap: wrap; }
+    .card-stage { position: relative; min-height: 290px; display: grid; place-items: center; perspective: 1100px; touch-action: pan-y; user-select: none; }
+    .flashcard {
+      width: 100%; max-width: 560px; min-height: 265px; border-radius: 22px; position: relative;
+      transform-style: preserve-3d; transition: transform 0.36s cubic-bezier(.22,.8,.36,1), opacity 0.25s ease; cursor: pointer;
     }
+    .flashcard.flipped { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      background: var(--surface); border: 2px solid var(--border); border-radius: 22px; padding: 24px 20px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .card-face.back { transform: rotateY(180deg); border-color: var(--teal); background: linear-gradient(145deg, rgba(45,212,191,0.12), transparent 60%), var(--surface); }
+    .card-word { font-size: 1.55rem; font-weight: 800; line-height: 1.35; text-align: center; }
+    .deck-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .swipe-badge { position: absolute; top: 14px; padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: 0.82rem; opacity: 0; pointer-events: none; z-index: 5; }
+    .swipe-badge.left { left: 16px; background: rgba(251,113,133,0.2); color: var(--danger); border: 1px solid var(--danger); }
+    .swipe-badge.right { right: 16px; background: rgba(52,211,153,0.2); color: var(--ok); border: 1px solid var(--ok); }
+    .room-feed { display: flex; flex-direction: column; gap: 10px; max-height: 360px; overflow-y: auto; }
+    .room-msg { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
 
   </style>
 </head>
@@ -563,7 +572,6 @@
     </div>
   </header>
 
-  <!-- Ausziehbares Menü von links -->
   <div class="drawer-backdrop hidden" id="drawerBackdrop">
     <aside class="drawer" aria-label="Hauptmenü">
       <div class="row between">
@@ -573,17 +581,17 @@
       <button type="button" class="drawer-nav-btn active" data-tab="home" data-i18n="navHome">Start</button>
       <button type="button" class="drawer-nav-btn" data-tab="translate" data-i18n="navTranslate">Übersetzer</button>
       <button type="button" class="drawer-nav-btn" data-tab="tandem" data-i18n="navTandem">Gespräch (180° / Karten)</button>
-      <button type="button" class="drawer-nav-btn" data-tab="info" data-i18n="navInfo">ℹInfo</button>
-
+      <button type="button" class="drawer-nav-btn" data-tab="room" data-i18n="navRoom">Runde (Kennnummer)</button>
+      <button type="button" class="drawer-nav-btn" data-tab="learn" data-i18n="navLearn">Lernen</button>
+      <button type="button" class="drawer-nav-btn" data-tab="guidelines" data-i18n="navInfo">Info</button>
       <div class="drawer-sep"></div>
       <span class="drawer-section-label" data-i18n="drawerExtras">Sprache &amp; Optionen</span>
       <button type="button" class="drawer-nav-btn" id="drawerThemeBtn">🌓 <span data-i18n="btnTheme">Farbmodus wechseln</span></button>
-      <button type="button" class="drawer-nav-btn" id="openSettingsBtn" data-i18n="navSettings">⚙️ Einstellungen &amp; API</button>
+      <button type="button" class="drawer-nav-btn" id="openSettingsBtn" data-i18n="navSettings">⚙️ Einstellungen &amp; Schnittstellen</button>
     </aside>
   </div>
 
   <main>
-    <!-- Nur beim allerersten Öffnen prominent -->
     <div class="native-first-banner hidden" id="firstVisitNativeBanner">
       <div class="native-label">
         <span>🗣️</span>
@@ -599,7 +607,7 @@
       </div>
     </div>
 
-    <!-- VIEW 1: START -->
+    <!-- VIEW 1: VERSPIELTES DASHBOARD -->
     <section id="view-home" class="view active">
       <div class="dashboard-hero">
         <div class="floating-words" aria-hidden="true">
@@ -620,16 +628,16 @@
             </svg>
           </div>
 
-          <span class="badge" id="dashEngineBadge">⚡ Sofort bereit</span>
+          <span class="badge" id="dashEngineBadge">⚡ Plug &amp; Play · Sofort bereit</span>
 
           <h1 class="hero-title" id="heroTitleHtml">Sprachen verbinden mit <span>MerhaBlah</span></h1>
           <p class="hero-sub" data-i18n="heroSub">
-            Dein Begleiter für Deutsch, Türkisch, Französisch, Englisch, Kurdisch (Kurmancî) &amp; Marokkanisches Arabisch (Darija) – einfach öffnen, losschreiben oder im Gesprächsmodus gegenübersitzen.
+            Dein Begleiter für Deutsch, Türkisch, Französisch, Englisch, Kurdisch (Kurmancî) &amp; Marokkanisches Arabisch (Darija) – einfach öffnen, losschreiben oder im 180°-Tandem gegenübersitzen.
           </p>
 
           <div class="hero-actions">
             <button type="button" class="primary" data-jump="translate" data-i18n="btnStartTranslate">✨ Jetzt übersetzen</button>
-            <button type="button" class="teal" data-jump="tandem" data-i18n="btnStartTandem">🔄 Gesprächsmodus öffnen</button>
+            <button type="button" class="teal" data-jump="tandem" data-i18n="btnStartTandem">🔄 180° Tandem öffnen</button>
           </div>
         </div>
       </div>
@@ -638,27 +646,27 @@
         <div class="card card-accent-top">
           <h3 data-i18n="card1Title">🚀 Ohne Hürden starten</h3>
           <p class="small" data-i18n="card1Text">
-            Funktioniert direkt nach dem Öffnen ohne Anmeldung oder Schlüssel für alle 6 Sprachen inkl. Kurmancî &amp; Marokkanisch-Darija.
+            Funktioniert direkt nach dem Öffnen ohne Anmeldung oder API-Key für alle 6 Sprachen inkl. Kurmancî &amp; Marokkanisch-Darija.
           </p>
         </div>
         <div class="card card-teal-top">
-          <h3 data-i18n="card2Title">🔄 Gesprächs-Modus</h3>
+          <h3 data-i18n="card2Title">🔄 180° Gesprächs-Modus</h3>
           <p class="small" data-i18n="card2Text">
-            180°-Ansicht für externe Tastaturen oder Karten-Wechsel (hin und her) sobald jemand seinen Text abschickt.
+            Handy auf den Tisch legen: Die obere Hälfte dreht sich um 180° zu deinem Gegenüber – mit Gemini-Key sogar mit 3 smarten Antwortvorschlägen.
           </p>
         </div>
         <div class="card card-sky-top">
-          <h3 data-i18n="card3Title">⭐ Merkliste</h3>
+          <h3 data-i18n="card3Title">⭐ Deine Offline-Merkliste</h3>
           <p class="small" data-i18n="card3Text">
-            Wichtige Sätze und Aussprache-Hilfen lassen sich mit einem Klick behalten und bleiben lokal gespeichert.
+            Wichtige Sätze und Aussprache-Hilfen lassen sich mit einem Klick speichern und bleiben auch ohne Netz griffbereit.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- GEMEINSAME SPRACHLEISTE -->
+    <!-- GEMEINSAME SPRACHLEISTE (für Übersetzer & Tandem) -->
     <div class="lang-bar hidden" id="globalLangBar">
-      <select id="srcLang" aria-label="Ausgangssprache">
+      <select id="srcLang" aria-label="Source Language">
         <option value="de">🇩🇪 Deutsch (DE)</option>
         <option value="tr">🇹🇷 Türkçe (TR)</option>
         <option value="fr">🇫🇷 Français (FR)</option>
@@ -667,7 +675,7 @@
         <option value="ary">🇲🇦 العربية المغربية / Darija (MA)</option>
       </select>
       <button type="button" id="swapLangBtn" title="⇄">⇄</button>
-      <select id="tgtLang" aria-label="Zielsprache">
+      <select id="tgtLang" aria-label="Target Language">
         <option value="ary">🇲🇦 العربية المغربية / Darija (MA)</option>
         <option value="ku">☀️ Kurdî / Kurmancî (KU)</option>
         <option value="tr">🇹🇷 Türkçe (TR)</option>
@@ -677,13 +685,13 @@
       </select>
     </div>
 
-    <!-- VIEW 2: ÜBERSETZER -->
+    <!-- VIEW 2: LIVE-ÜBERSETZER -->
     <section id="view-translate" class="view">
       <div class="chips" id="quickChips"></div>
 
       <div class="card card-accent-top">
         <div class="row between">
-          <span class="small" data-i18n="inputHint">Eingabe (Enter = Übersetzen, Umschalt+Enter = Neue Zeile)</span>
+          <span class="small" data-i18n="inputHint">Eingabe (Enter = Übersetzen, Shift+Enter = Neue Zeile)</span>
           <button type="button" id="clearLiveBtn" data-i18n="btnClear">✕ Leeren</button>
         </div>
         <textarea id="inputText" placeholder="..."></textarea>
@@ -706,7 +714,7 @@
       </div>
     </section>
 
-    <!-- VIEW 3: GESPRÄCH (180° & KARTEN-WECHSEL) -->
+    <!-- VIEW 3: 180° TANDEM SPLITSCREEN -->
     <section id="view-tandem" class="view">
       <div class="card" style="padding:12px 14px;">
         <div class="row between">
@@ -717,8 +725,13 @@
           <span class="small" id="flipTurnHint"></span>
         </div>
       </div>
+      <div class="hint-box row between" id="tandemApiHint">
+        <span data-i18n="tandemHintText">💡 Smart-Tipp: Tandem läuft sofort ohne Key. Mit einem Gemini API-Key in ⚙️ erhältst du zusätzlich 3 passende Antwortvorschläge pro Zug!</span>
+        <button type="button" id="tandemKeyBtn" data-i18n="btnEnterKey">Key eintragen</button>
+      </div>
 
-      <div class="tandem-wrap" id="tandemWrap">
+      <div class="tandem-wrap">
+        <!-- Partner oben (180° gedreht) -->
         <div class="tandem-half partner" id="cardPartner">
           <div class="row between">
             <strong id="partnerLangLabel">Partner</strong>
@@ -735,6 +748,7 @@
           </div>
         </div>
 
+        <!-- Du unten (normal) -->
         <div class="tandem-half me" id="cardMe">
           <div class="row between">
             <strong id="meLangLabel">Ich</strong>
@@ -753,22 +767,113 @@
       </div>
     </section>
 
-    <!-- VIEW 4: INFO -->
-    <section id="view-info" class="view">
+    <!-- VIEW: RUNDE (KENNNUMMER FÜR 3–4 LEUTE) -->
+    <section id="view-room" class="view">
       <div class="card card-sky-top">
-        <h2 data-i18n="infoTitle">Funktionen &amp; Alltagshilfen</h2>
-        <ul id="infoList"></ul>
-        <div class="usecase-box">
-          <strong data-i18n="usecaseTitle">Praxisbeispiele</strong>
-          <p class="small" style="margin-top:6px;" data-i18n="usecase1">• <strong>Amt oder Arzt:</strong> Im Übersetzer Kurzsätze vorbereiten, behalten und bei Bedarf vorzeigen.</p>
-          <p class="small" style="margin-top:4px;" data-i18n="usecase2">• <strong>Mit Funktastatur am Tisch:</strong> 180°-Ansicht nutzen, damit beide Seiten lesbar bleiben.</p>
-          <p class="small" style="margin-top:4px;" data-i18n="usecase3">• <strong>Unterwegs mit dem Handy:</strong> Karten-Wechsel einschalten, damit nach jedem Senden automatisch die nächste Seite vorn liegt.</p>
+        <div class="row between">
+          <div>
+            <h2>Runde mit Kennnummer</h2>
+            <p class="small">Für 3–4 Personen: Kennnummer erstellen oder beitreten. Hinweis: Ohne eigenen Server funktioniert die Live-Synchronisierung nur zwischen Tabs/Fenstern desselben Geräts; für getrennte Smartphones ist ein kleines Backend nötig.</p>
+          </div>
+          <button type="button" id="roomRefreshBtn">↻ Aktualisieren</button>
+        </div>
+        <div class="row">
+          <button type="button" class="teal" id="roomCreateBtn">Kennnummer erstellen</button>
+          <input type="text" id="roomCodeInput" placeholder="Kennnummer (z. B. MRK-482)" style="max-width:220px;" />
+          <select id="roomLangSelect" style="max-width:210px;">
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="tr">🇹🇷 Türkçe</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="ku">☀️ Kurdî</option>
+            <option value="ary">🇲🇦 Darija</option>
+          </select>
+          <button type="button" class="primary" id="roomJoinBtn">Beitreten</button>
+        </div>
+        <span class="badge" id="roomStatusBadge">Kein Raum aktiv</span>
+      </div>
+
+      <div class="card">
+        <div class="room-feed" id="roomFeed"></div>
+        <div class="row">
+          <input type="text" id="roomMsgInput" placeholder="Nachricht in die Runde schreiben…" />
+          <button type="button" class="primary" id="roomSendBtn">Senden</button>
         </div>
       </div>
     </section>
+
+    <!-- VIEW: LERNEN (KARTEIKARTEN-STAPEL) -->
+    <section id="view-learn" class="view">
+      <div class="card card-teal-top">
+        <div class="deck-controls">
+          <div class="row" style="flex:1;min-width:220px;">
+            <label for="learnTargetLang" style="margin:0;white-space:nowrap;">Fremdsprache:</label>
+            <select id="learnTargetLang" style="max-width:260px;">
+              <option value="ary">🇲🇦 العربية المغربية / Darija (MA)</option>
+              <option value="ku">☀️ Kurdî / Kurmancî (KU)</option>
+              <option value="tr">🇹🇷 Türkçe (TR)</option>
+              <option value="fr">🇫🇷 Français (FR)</option>
+              <option value="en">🇬🇧 English (EN)</option>
+              <option value="de">🇩🇪 Deutsch (DE)</option>
+            </select>
+          </div>
+          <div class="row">
+            <button type="button" class="active" id="deckAgainBtn">Wieder lernen</button>
+            <button type="button" id="deckKnownBtn">Sitzt / kann ich</button>
+          </div>
+        </div>
+        <div class="deck-stats">
+          <span class="badge" id="deckCountBadge">0 Karten</span>
+          <span class="badge ok" id="deckKnownBadge">0 sitzt</span>
+        </div>
+      </div>
+
+      <div class="card-stage" id="cardStage">
+        <span class="swipe-badge left" id="badgeSwipeLeft">↩ Wieder lernen</span>
+        <span class="swipe-badge right" id="badgeSwipeRight">✓ Sitzt</span>
+        <div class="flashcard" id="flashcard" role="button" tabindex="0">
+          <div class="card-face front">
+            <div class="row between">
+              <span class="badge" id="cardFrontLang">Fremdsprache</span>
+              <span class="small">Tippen zum Umdrehen</span>
+            </div>
+            <div class="card-word" id="cardFrontText">–</div>
+            <div class="phonetic" id="cardPhonetic" style="text-align:center;"></div>
+          </div>
+          <div class="card-face back">
+            <div class="row between">
+              <span class="badge ok" id="cardBackLang">Muttersprache</span>
+              <span class="small">Tippen zum Umdrehen</span>
+            </div>
+            <div class="card-word" id="cardBackText">–</div>
+            <div class="small" style="text-align:center;">Links = wieder lernen · Rechts = sitzt</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="deck-actions">
+        <button type="button" id="btnSwipeLeft">↩ Wieder lernen</button>
+        <button type="button" id="btnFlipCard">↻ Umdrehen</button>
+        <button type="button" class="teal" id="btnSwipeRight">✓ Sitzt / kann ich</button>
+      </div>
+    </section>
+
+    <!-- VIEW 4: GUIDELINES & DATENSCHUTZ -->
+    <section id="view-guidelines" class="view">
+      <div class="card card-sky-top">
+        <h2 data-i18n="guideTitle">API- &amp; Nutzungs-Guidelines</h2>
+        <ul id="guideList"></ul>
+      </div>
+        <div class="usecase-box" style="margin-top:10px;">
+          <strong>Praxisbeispiele &amp; Tastatur</strong>
+          <p class="small" style="margin-top:6px;">• <strong>Amt oder Arzt:</strong> Kurzsätze im Übersetzer behalten und im Lernstapel üben.</p>
+          <p class="small" style="margin-top:4px;">• <strong>Externe Tastatur (Bluetooth):</strong> Eingabefelder und Enter funktionieren wie gewohnt; im Gesprächsmodus hilft 180° am Tisch.</p>
+          <p class="small" style="margin-top:4px;">• <strong>Handy unterwegs:</strong> Karten-Wechsel schaltet nach jedem Senden die nächste Seite nach vorn.</p>
+        </div>
+    </section>
   </main>
 
-  <!-- EINSTELLUNGEN MODAL (mit eigenem Reiter für Schnittstellen & Datenschutz) -->
+  <!-- SETTINGS MODAL -->
   <div class="modal-backdrop hidden" id="settingsModal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="row between">
@@ -776,123 +881,50 @@
         <button type="button" id="closeSettingsBtn">✕</button>
       </div>
 
-      <div class="settings-tabs">
-        <button type="button" class="settings-tab-btn active" id="stabGeneral" data-i18n="stabGeneral">Allgemein</button>
-        <button type="button" class="settings-tab-btn" id="stabApi" data-i18n="stabApi">Schnittstellen &amp; Datenschutz</button>
-      </div>
-
+      <div class="settings-tabs"><button type="button" class="settings-tab-btn active" id="stabGeneral" data-i18n="stabGeneral">Allgemein</button><button type="button" class="settings-tab-btn" id="stabApi" data-i18n="stabApi">Schnittstellen &amp; Datenschutz</button></div>
       <div id="spanel-general" style="display:flex;flex-direction:column;gap:12px;">
-        <div>
-          <label for="modalNativeLang" data-i18n="labelUiLang">Muttersprache / App-Sprache</label>
-          <select id="modalNativeLang">
-            <option value="de">🇩🇪 Deutsch</option>
-            <option value="tr">🇹🇷 Türkçe</option>
-            <option value="fr">🇫🇷 Français</option>
-            <option value="en">🇬🇧 English</option>
-            <option value="ku">☀️ Kurdî (Kurmancî)</option>
-            <option value="ary">🇲🇦 العربية المغربية (Darija)</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="providerSelect" data-i18n="labelEngine">Übersetzungsdienst</label>
-          <select id="providerSelect">
-            <option value="mymemory" data-i18n="optMyMemory">MyMemory (ohne Schlüssel · inkl. Kurdisch &amp; Darija)</option>
-            <option value="libretranslate" data-i18n="optLibre">LibreTranslate / Eigene Server-Adresse</option>
-            <option value="gemini" data-i18n="optGemini">Google Gemini (erweiterte Sprachhilfe &amp; Antwortvorschläge)</option>
-          </select>
-        </div>
-
-        <div id="fields-mymemory">
-          <label for="mmEmail" data-i18n="labelMmEmail">Optional: E-Mail für höheres Tageslimit bei MyMemory</label>
-          <input type="email" id="mmEmail" placeholder="name@beispiel.de" />
-          <p class="small" style="margin-top:4px;" data-i18n="hintMmEmail">Ohne E-Mail ca. 5.000 Zeichen/Tag frei, mit E-Mail ca. 50.000 Zeichen/Tag.</p>
-        </div>
-
-        <div id="fields-libre" class="hidden">
-          <label for="ltUrl" data-i18n="labelLtUrl">LibreTranslate Server-Adresse</label>
-          <input type="url" id="ltUrl" placeholder="https://..." />
-          <label for="ltKey" style="margin-top:8px;" data-i18n="labelLtKey">Schlüssel (optional)</label>
-          <input type="password" id="ltKey" placeholder="Optional" />
-        </div>
-
-        <div id="fields-gemini" class="hidden">
-          <label for="gmKey" data-i18n="labelGmKey">Google Gemini Schlüssel</label>
-          <input type="password" id="gmKey" placeholder="AIza..." />
-          <p class="small" style="margin-top:4px;" data-i18n="hintGmKey">Unterstützt ergänzend 3 Antwortvorschläge im Gesprächsmodus.</p>
-        </div>
+      <div>
+        <label for="modalNativeLang" data-i18n="labelUiLang">Muttersprache / App-Sprache</label>
+        <select id="modalNativeLang">
+          <option value="de">🇩🇪 Deutsch</option>
+          <option value="tr">🇹🇷 Türkçe</option>
+          <option value="fr">🇫🇷 Français</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="ku">☀️ Kurdî (Kurmancî)</option>
+          <option value="ary">🇲🇦 العربية المغربية (Darija)</option>
+        </select>
       </div>
 
-      <div id="spanel-api" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
-        <ul id="apiPrivacyList"></ul>
+      <div>
+        <label for="providerSelect" data-i18n="labelEngine">Übersetzungs-Engine</label>
+        <select id="providerSelect">
+          <option value="mymemory" data-i18n="optMyMemory">MyMemory (Plug &amp; Play · Kein Key nötig · inkl. Kurdisch &amp; Darija)</option>
+          <option value="gemini" data-i18n="optGemini">Google Gemini API (Smart-Modus + Tandem-Antwortvorschläge)</option>
+          <option value="libretranslate" data-i18n="optLibre">LibreTranslate / Eigene Server-URL (DE/TR/FR/EN/AR)</option>
+        </select>
       </div>
 
-      <div class="row between" style="margin-top:6px;">
-        <button type="button" id="resetPhrasesBtn" style="border-color:var(--danger); color:var(--danger);" data-i18n="btnResetList">Merkliste leeren</button>
-        <button type="button" class="primary" id="saveSettingsBtn" data-i18n="btnSave">Speichern</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- EINSTELLUNGEN MODAL -->
-  <div class="modal-backdrop hidden" id="settingsModal">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-      <div class="row between">
-        <h2 id="settingsTitle" data-i18n="settingsTitle">⚙️ Einstellungen</h2>
-        <button type="button" id="closeSettingsBtn">✕</button>
+      <div id="fields-mymemory">
+        <label for="mmEmail" data-i18n="labelMmEmail">Optional: E-Mail für 10× höheres Tageslimit bei MyMemory</label>
+        <input type="email" id="mmEmail" placeholder="name@beispiel.de" />
+        <p class="small" style="margin-top:4px;" data-i18n="hintMmEmail">Ohne E-Mail ca. 5.000 Zeichen/Tag frei, mit E-Mail ca. 50.000 Zeichen/Tag.</p>
       </div>
 
-      <div class="settings-tabs">
-        <button type="button" class="settings-tab-btn active" id="stabGeneral" data-i18n="stabGeneral">Allgemein</button>
-        <button type="button" class="settings-tab-btn" id="stabApi" data-i18n="stabApi">Schnittstellen &amp; Datenschutz</button>
+      <div id="fields-gemini" class="hidden">
+        <label for="gmKey" data-i18n="labelGmKey">Google Gemini API-Key</label>
+        <input type="password" id="gmKey" placeholder="AIza..." />
+        <p class="small" style="margin-top:4px;" data-i18n="hintGmKey">Schaltet besonders echtes Marokkanisches Darija &amp; 3 Antwortvorschläge im 180°-Tandem frei.</p>
       </div>
 
-      <div id="spanel-general" style="display:flex;flex-direction:column;gap:12px;">
-        <div>
-          <label for="modalNativeLang" data-i18n="labelUiLang">Muttersprache / App-Sprache</label>
-          <select id="modalNativeLang">
-            <option value="de">🇩🇪 Deutsch</option>
-            <option value="tr">🇹🇷 Türkçe</option>
-            <option value="fr">🇫🇷 Français</option>
-            <option value="en">🇬🇧 English</option>
-            <option value="ku">☀️ Kurdî (Kurmancî)</option>
-            <option value="ary">🇲🇦 العربية المغربية (Darija)</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="providerSelect" data-i18n="labelEngine">Übersetzungsdienst</label>
-          <select id="providerSelect">
-            <option value="mymemory" data-i18n="optMyMemory">MyMemory (ohne Schlüssel · inkl. Kurdisch &amp; Darija)</option>
-            <option value="libretranslate" data-i18n="optLibre">LibreTranslate / Eigene Server-Adresse</option>
-            <option value="gemini" data-i18n="optGemini">Google Gemini (erweiterte Sprachhilfe &amp; Antwortvorschläge)</option>
-          </select>
-        </div>
-
-        <div id="fields-mymemory">
-          <label for="mmEmail" data-i18n="labelMmEmail">Optional: E-Mail für höheres Tageslimit bei MyMemory</label>
-          <input type="email" id="mmEmail" placeholder="name@beispiel.de" />
-          <p class="small" style="margin-top:4px;" data-i18n="hintMmEmail">Ohne E-Mail ca. 5.000 Zeichen/Tag frei, mit E-Mail ca. 50.000 Zeichen/Tag.</p>
-        </div>
-
-        <div id="fields-libre" class="hidden">
-          <label for="ltUrl" data-i18n="labelLtUrl">LibreTranslate Server-Adresse</label>
-          <input type="url" id="ltUrl" placeholder="https://..." />
-          <label for="ltKey" style="margin-top:8px;" data-i18n="labelLtKey">Schlüssel (optional)</label>
-          <input type="password" id="ltKey" placeholder="Optional" />
-        </div>
-
-        <div id="fields-gemini" class="hidden">
-          <label for="gmKey" data-i18n="labelGmKey">Google Gemini Schlüssel</label>
-          <input type="password" id="gmKey" placeholder="AIza..." />
-          <p class="small" style="margin-top:4px;" data-i18n="hintGmKey">Unterstützt ergänzend 3 Antwortvorschläge im Gesprächsmodus.</p>
-        </div>
+      <div id="fields-libre" class="hidden">
+        <label for="ltUrl" data-i18n="labelLtUrl">LibreTranslate Endpunkt-URL</label>
+        <input type="url" id="ltUrl" placeholder="https://..." />
+        <label for="ltKey" style="margin-top:8px;" data-i18n="labelLtKey">API-Key (optional)</label>
+        <input type="password" id="ltKey" placeholder="Optional" />
       </div>
 
-      <div id="spanel-api" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
-        <ul id="apiPrivacyList"></ul>
       </div>
-
+      <div id="spanel-api" class="hidden" style="display:flex;flex-direction:column;gap:8px;"><ul><li><strong>MyMemory:</strong> Standarddienst ohne Schlüssel (inkl. Kurdisch &amp; Arabisch/Darija).</li><li><strong>LibreTranslate:</strong> Freie Alternative über eigene Server-Adresse.</li><li><strong>Google Gemini:</strong> Optionale Ergänzung für Antwortvorschläge.</li><li><strong>Datenschutz:</strong> Texte gehen nur an den gewählten Dienst. Keine Passwörter eingeben.</li></ul></div>
       <div class="row between" style="margin-top:6px;">
         <button type="button" id="resetPhrasesBtn" style="border-color:var(--danger); color:var(--danger);" data-i18n="btnResetList">Merkliste leeren</button>
         <button type="button" class="primary" id="saveSettingsBtn" data-i18n="btnSave">Speichern</button>
@@ -1414,7 +1446,18 @@
       }
     };
 
-    const STORAGE_KEY = "merhablah_v6_settings";
+    
+    const EXTRA_I18N = {
+      de: { navLearn: "Lernen", navRoom: "Runde (Kennnummer)", navInfo: "Info", navSettings: "⚙️ Einstellungen & Schnittstellen", drawerExtras: "Sprache & Optionen", btnTheme: "Farbmodus wechseln", mode180: "180° Gegenüber", modeFlip: "Karten-Wechsel", stabGeneral: "Allgemein", stabApi: "Schnittstellen & Datenschutz" },
+      tr: { navLearn: "Öğren", navRoom: "Oda (Kod)", navInfo: "Bilgi", navSettings: "⚙️ Ayarlar & Bağlantılar", drawerExtras: "Dil & Seçenekler", btnTheme: "Tema değiştir", mode180: "180° Karşılıklı", modeFlip: "Kart Değişimi", stabGeneral: "Genel", stabApi: "Bağlantılar & Gizlilik" },
+      fr: { navLearn: "Apprendre", navRoom: "Salon (Code)", navInfo: "Infos", navSettings: "⚙️ Paramètres & API", drawerExtras: "Langue & Options", btnTheme: "Changer le thème", mode180: "Face à face 180°", modeFlip: "Cartes alternées", stabGeneral: "Général", stabApi: "Interfaces & Confidentialité" },
+      en: { navLearn: "Learn", navRoom: "Room (Code)", navInfo: "Info", navSettings: "⚙️ Settings & API", drawerExtras: "Language & Options", btnTheme: "Switch theme", mode180: "180° Face-to-Face", modeFlip: "Card Flip", stabGeneral: "General", stabApi: "Interfaces & Privacy" },
+      ku: { navLearn: "Fêrbûn", navRoom: "Ode (Kod)", navInfo: "Agahî", navSettings: "⚙️ Mîheng & API", drawerExtras: "Ziman & Vebijêrk", btnTheme: "Moda rengan biguherîne", mode180: "180° Rû bi rû", modeFlip: "Guhertina Kartan", stabGeneral: "Giştî", stabApi: "Navrû & Nepenî" },
+      ary: { navLearn: "تعلّم", navRoom: "مجموعة (كود)", navInfo: "معلومات", navSettings: "⚙️ الإعدادات و API", drawerExtras: "اللغة والخيارات", btnTheme: "تبديل اللون", mode180: "180° وجه لوجه", modeFlip: "تبديل البطاقات", stabGeneral: "عام", stabApi: "الخدمات والخصوصية" }
+    };
+    Object.keys(EXTRA_I18N).forEach((k) => { if (UI_I18N[k]) Object.assign(UI_I18N[k], EXTRA_I18N[k]); });
+
+    const STORAGE_KEY = "merhablah_v9_settings";
     const CUSTOM_PHRASES_KEY = "merhablah_v6_custom_phrases";
 
     let settings = {
@@ -1452,9 +1495,72 @@
         });
       });
 
+
+      if (!localStorage.getItem(SEEN_NATIVE_KEY)) document.getElementById("firstVisitNativeBanner").classList.remove("hidden");
+      const hdrSel = document.getElementById("headerNativeSelect");
+      hdrSel.value = settings.uiLang || "de";
+      hdrSel.addEventListener("change", () => setNativeLanguage(hdrSel.value));
+      window.addEventListener("scroll", () => { document.getElementById("mainHeader").classList.toggle("scrolled", window.scrollY > 24); }, { passive: true });
+      document.getElementById("openDrawerBtn").addEventListener("click", () => document.getElementById("drawerBackdrop").classList.remove("hidden"));
+      document.getElementById("closeDrawerBtn").addEventListener("click", () => document.getElementById("drawerBackdrop").classList.add("hidden"));
+      document.getElementById("drawerBackdrop").addEventListener("click", (e) => { if (e.target.id === "drawerBackdrop") e.currentTarget.classList.add("hidden"); });
+      document.querySelectorAll(".drawer-nav-btn[data-tab]").forEach((btn) => { btn.addEventListener("click", () => { switchTab(btn.dataset.tab); document.getElementById("drawerBackdrop").classList.add("hidden"); }); });
+      document.getElementById("drawerThemeBtn").addEventListener("click", () => document.getElementById("themeToggleBtn").click());
+      document.getElementById("mode180Btn").addEventListener("click", () => setTandemMode("180"));
+      document.getElementById("modeFlipBtn").addEventListener("click", () => setTandemMode("flip"));
+      document.getElementById("stabGeneral").addEventListener("click", () => {
+        document.getElementById("stabGeneral").classList.add("active"); document.getElementById("stabApi").classList.remove("active");
+        document.getElementById("spanel-general").classList.remove("hidden"); document.getElementById("spanel-api").classList.add("hidden");
+      });
+      document.getElementById("stabApi").addEventListener("click", () => {
+        document.getElementById("stabApi").classList.add("active"); document.getElementById("stabGeneral").classList.remove("active");
+        document.getElementById("spanel-api").classList.remove("hidden"); document.getElementById("spanel-general").classList.add("hidden");
+      });
+      const learnSel = document.getElementById("learnTargetLang");
+      if (learnSel && learnSel.value === (settings.uiLang || "de")) learnSel.value = (settings.uiLang === "ary" ? "de" : "ary");
+      learnSel.addEventListener("change", () => { deckIndex = 0; renderFlashcard(); });
+      document.getElementById("deckAgainBtn").addEventListener("click", () => { deckFilter = "again"; deckIndex = 0; document.getElementById("deckAgainBtn").classList.add("active"); document.getElementById("deckKnownBtn").classList.remove("active"); renderFlashcard(); });
+      document.getElementById("deckKnownBtn").addEventListener("click", () => { deckFilter = "known"; deckIndex = 0; document.getElementById("deckKnownBtn").classList.add("active"); document.getElementById("deckAgainBtn").classList.remove("active"); renderFlashcard(); });
+      const cardEl = document.getElementById("flashcard");
+      cardEl.addEventListener("click", () => { if (Math.abs(pointerDeltaX) < 10) cardEl.classList.toggle("flipped"); });
+      document.getElementById("btnFlipCard").addEventListener("click", () => cardEl.classList.toggle("flipped"));
+      document.getElementById("btnSwipeLeft").addEventListener("click", () => rateCurrentCard("again"));
+      document.getElementById("btnSwipeRight").addEventListener("click", () => rateCurrentCard("known"));
+      cardEl.addEventListener("pointerdown", (e) => { pointerStartX = e.clientX; pointerDeltaX = 0; });
+      cardEl.addEventListener("pointermove", (e) => {
+        if (pointerStartX === null) return; pointerDeltaX = e.clientX - pointerStartX;
+        const flip = cardEl.classList.contains("flipped") ? " rotateY(180deg)" : "";
+        cardEl.style.transform = `translateX(${pointerDeltaX}px) rotate(${pointerDeltaX * 0.06}deg)${flip}`;
+        document.getElementById("badgeSwipeRight").style.opacity = pointerDeltaX > 45 ? "1" : "0";
+        document.getElementById("badgeSwipeLeft").style.opacity = pointerDeltaX < -45 ? "1" : "0";
+      });
+      const endSwipe = () => {
+        if (pointerStartX === null) return;
+        if (pointerDeltaX > 90) rateCurrentCard("known");
+        else if (pointerDeltaX < -90) rateCurrentCard("again");
+        else { cardEl.style.transform = cardEl.classList.contains("flipped") ? "rotateY(180deg)" : ""; document.getElementById("badgeSwipeLeft").style.opacity = "0"; document.getElementById("badgeSwipeRight").style.opacity = "0"; }
+        pointerStartX = null; pointerDeltaX = 0;
+      };
+      cardEl.addEventListener("pointerup", endSwipe); cardEl.addEventListener("pointercancel", endSwipe);
+      document.getElementById("roomCreateBtn").addEventListener("click", () => joinRoom("MRK-" + Math.floor(100 + Math.random() * 900)));
+      document.getElementById("roomJoinBtn").addEventListener("click", () => joinRoom(document.getElementById("roomCodeInput").value));
+      document.getElementById("roomRefreshBtn").addEventListener("click", renderRoomFeed);
+      document.getElementById("roomLangSelect").addEventListener("change", renderRoomFeed);
+      document.getElementById("roomSendBtn").addEventListener("click", () => {
+        if (!activeRoomCode) return;
+        const inp = document.getElementById("roomMsgInput"); const txt = inp.value.trim(); if (!txt) return;
+        inp.value = "";
+        const key = roomStorageKey(activeRoomCode);
+        const msgs = JSON.parse(localStorage.getItem(key) || "[]");
+        msgs.push({ lang: document.getElementById("roomLangSelect").value, text: txt, ts: Date.now() });
+        localStorage.setItem(key, JSON.stringify(msgs.slice(-60)));
+        roomChannel?.postMessage("sync");
+        renderRoomFeed();
+      });
+
       // Navigation
       document.getElementById("brandHomeBtn").addEventListener("click", () => switchTab("home"));
-      document.querySelectorAll("nav button[data-tab]").forEach((btn) => {
+      document.querySelectorAll("nav button[data-tab], .drawer-nav-btn[data-tab]").forEach((btn) => {
         btn.addEventListener("click", () => switchTab(btn.dataset.tab));
       });
       document.querySelectorAll("button[data-jump]").forEach((btn) => {
@@ -1498,8 +1604,8 @@
       });
 
       // Settings Modal
-      document.getElementById("openSettingsBtn").addEventListener("click", openSettings);
-      document.getElementById("dashSettingsBtn").addEventListener("click", openSettings);
+      document.getElementById("openSettingsBtn").addEventListener("click", () => { document.getElementById("drawerBackdrop")?.classList.add("hidden"); openSettings(); });
+      document.getElementById("dashSettingsBtn")?.addEventListener("click", openSettings);
       document.getElementById("tandemKeyBtn").addEventListener("click", openSettings);
       document.getElementById("closeSettingsBtn").addEventListener("click", closeSettings);
       document.getElementById("settingsModal").addEventListener("click", (e) => {
@@ -1524,6 +1630,10 @@
       if (!UI_I18N[langCode]) return;
       settings.uiLang = langCode;
       persistSettings();
+      try { localStorage.setItem(SEEN_NATIVE_KEY, "1"); } catch (_) {}
+      document.getElementById("firstVisitNativeBanner")?.classList.add("hidden");
+      const hdrSel = document.getElementById("headerNativeSelect");
+      if (hdrSel) hdrSel.value = langCode;
       applyUILanguage(langCode, true);
     }
 
@@ -1593,16 +1703,126 @@
       btn.textContent = activeTheme === "dark" ? "🌙" : "☀️";
     }
 
+
+    const SEEN_NATIVE_KEY = "merhablah_v9_seen_native";
+    const LEARN_STATUS_KEY = "merhablah_v9_learn_status";
+    let tandemMode = "180";
+    let deckFilter = "again";
+    let deckIndex = 0;
+    let pointerStartX = null;
+    let pointerDeltaX = 0;
+    let activeRoomCode = "";
+    let roomChannel = null;
+
+    function setTandemMode(mode) {
+      const partnerBadge = document.getElementById("partnerBadge");
+      if (partnerBadge) partnerBadge.textContent = mode === "180" ? t("badgePartner") : t("partnerLabel");
+      tandemMode = mode;
+      document.getElementById("mode180Btn").classList.toggle("active", mode === "180");
+      document.getElementById("modeFlipBtn").classList.toggle("active", mode === "flip");
+      const wrap = document.getElementById("tandemWrap");
+      const partner = document.getElementById("cardPartner");
+      if (mode === "180") {
+        partner.classList.add("partner");
+        wrap.style.flexDirection = "column";
+        document.getElementById("flipTurnHint").textContent = "";
+      } else {
+        partner.classList.remove("partner");
+        wrap.style.flexDirection = "row";
+        wrap.style.flexWrap = "wrap";
+        document.getElementById("flipTurnHint").textContent = "Karten wechseln nach jedem Senden";
+      }
+    }
+
+    function getLearnStatus() { try { return JSON.parse(localStorage.getItem(LEARN_STATUS_KEY) || "{}"); } catch (_) { return {}; } }
+    function setLearnStatus(id, status) { const st = getLearnStatus(); st[id] = status; try { localStorage.setItem(LEARN_STATUS_KEY, JSON.stringify(st)); } catch (_) {} }
+    function getDeckCards() {
+      const tgt = document.getElementById("learnTargetLang").value;
+      const ui = settings.uiLang || "de";
+      const st = getLearnStatus();
+      const all = getAllPhrases().filter((p) => p[tgt] && p[ui]);
+      document.getElementById("deckKnownBadge").textContent = `${all.filter((p) => st[p.id] === "known").length} sitzt`;
+      const filtered = all.filter((p) => (deckFilter === "known" ? st[p.id] === "known" : st[p.id] !== "known"));
+      document.getElementById("deckCountBadge").textContent = `${filtered.length} Karten`;
+      return filtered;
+    }
+    function renderFlashcard() {
+      const tgt = document.getElementById("learnTargetLang").value;
+      const ui = settings.uiLang || "de";
+      const cards = getDeckCards();
+      const cardEl = document.getElementById("flashcard");
+      cardEl.classList.remove("flipped");
+      cardEl.style.transform = "";
+      document.getElementById("badgeSwipeLeft").style.opacity = "0";
+      document.getElementById("badgeSwipeRight").style.opacity = "0";
+      document.getElementById("cardFrontLang").textContent = LANG_META[tgt]?.name || tgt;
+      document.getElementById("cardBackLang").textContent = LANG_META[ui]?.name || ui;
+      if (!cards.length) {
+        document.getElementById("cardFrontText").textContent = deckFilter === "known" ? "Noch keine Karten in „Sitzt“." : "Alles erledigt!";
+        document.getElementById("cardBackText").textContent = "Wechsle den Stapel oder merke dir Sätze im Übersetzer.";
+        document.getElementById("cardPhonetic").textContent = "";
+        return;
+      }
+      if (deckIndex >= cards.length) deckIndex = 0;
+      const item = cards[deckIndex];
+      document.getElementById("cardFrontText").textContent = item[tgt];
+      document.getElementById("cardBackText").textContent = item[ui];
+      document.getElementById("cardPhonetic").textContent = item["phon_" + tgt] || "";
+    }
+    function rateCurrentCard(status) {
+      const cards = getDeckCards();
+      if (!cards.length) return;
+      setLearnStatus(cards[deckIndex % cards.length].id, status);
+      deckIndex = 0;
+      renderFlashcard();
+    }
+
+    function roomStorageKey(code) { return "merhablah_room_" + code; }
+    function renderRoomFeed() {
+      const feed = document.getElementById("roomFeed");
+      feed.innerHTML = "";
+      if (!activeRoomCode) return;
+      let msgs = [];
+      try { msgs = JSON.parse(localStorage.getItem(roomStorageKey(activeRoomCode)) || "[]"); } catch (_) {}
+      const myLang = document.getElementById("roomLangSelect").value;
+      msgs.forEach((m) => {
+        const div = document.createElement("div");
+        div.className = "room-msg";
+        div.innerHTML = `<span class="small">${LANG_META[m.lang]?.name || m.lang}</span><strong>${m.text}</strong><span class="small" data-room-src="${m.lang}">${m.text}</span>`;
+        if (m.lang !== myLang) {
+          translateCore(m.text, m.lang, myLang, false).then((res) => {
+            const sub = div.querySelector("[data-room-src]");
+            if (sub && res.text) sub.textContent = `→ ${res.text}`;
+          }).catch(() => {});
+        }
+        feed.appendChild(div);
+      });
+    }
+    function joinRoom(code) {
+      activeRoomCode = code.trim().toUpperCase();
+      if (!activeRoomCode) return;
+      document.getElementById("roomCodeInput").value = activeRoomCode;
+      document.getElementById("roomStatusBadge").textContent = `Raum: ${activeRoomCode}`;
+      if (roomChannel) roomChannel.close();
+      if ("BroadcastChannel" in window) {
+        roomChannel = new BroadcastChannel(roomStorageKey(activeRoomCode));
+        roomChannel.onmessage = () => renderRoomFeed();
+      }
+      renderRoomFeed();
+    }
+
     function switchTab(tabName) {
       document.querySelectorAll("section.view").forEach((sec) => {
         sec.classList.toggle("active", sec.id === `view-${tabName}`);
       });
-      document.querySelectorAll("nav button[data-tab]").forEach((btn) => {
+      document.querySelectorAll("nav button[data-tab], .drawer-nav-btn[data-tab]").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.tab === tabName);
       });
       const showLangBar = tabName === "translate" || tabName === "tandem";
       document.getElementById("globalLangBar").classList.toggle("hidden", !showLangBar);
       if (tabName === "tandem") updateTandemLabels();
+      if (tabName === "learn") renderFlashcard();
+      if (tabName === "room") renderRoomFeed();
     }
 
     function updateEngineUI() {
@@ -1953,207 +2173,5 @@ ${clean}`;
 
     init();
   </script>
-
-<script>
-(function(){
-  const SEEN_KEY = "merhablah_v8_seen_native";
-  const LEARN_KEY = "merhablah_v8_learn_status";
-  let deckFilter = "again";
-  let deckIndex = 0;
-  let tandemMode = "180";
-  let px = null, dx = 0;
-
-  function ready(fn){ if(document.readyState !== "loading") fn(); else document.addEventListener("DOMContentLoaded", fn); }
-
-  ready(() => {
-    const mainHeader = document.getElementById("mainHeader");
-    window.addEventListener("scroll", () => {
-      if(mainHeader) mainHeader.classList.toggle("scrolled", window.scrollY > 24);
-    }, { passive: true });
-
-    // First-visit native banner
-    const banner = document.getElementById("firstVisitNativeBanner");
-    if(banner && !localStorage.getItem(SEEN_KEY)) banner.classList.remove("hidden");
-    document.querySelectorAll("#nativePills [data-ui-lang]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        localStorage.setItem(SEEN_KEY, "1");
-        if(banner) banner.classList.add("hidden");
-        const sel = document.getElementById("headerNativeSelect");
-        if(sel){ sel.value = btn.dataset.uiLang; sel.dispatchEvent(new Event("change")); }
-      });
-    });
-
-    // Header native select sync
-    const hdrSel = document.getElementById("headerNativeSelect");
-    const modSel = document.getElementById("modalNativeLang");
-    if(hdrSel && modSel){
-      hdrSel.value = modSel.value || "de";
-      hdrSel.addEventListener("change", () => {
-        localStorage.setItem(SEEN_KEY, "1");
-        if(banner) banner.classList.add("hidden");
-        modSel.value = hdrSel.value;
-        const saveBtn = document.getElementById("saveSettingsBtn");
-        if(saveBtn) saveBtn.click();
-      });
-    }
-
-    // Drawer
-    const backdrop = document.getElementById("drawerBackdrop");
-    document.getElementById("openDrawerBtn")?.addEventListener("click", () => backdrop?.classList.remove("hidden"));
-    document.getElementById("closeDrawerBtn")?.addEventListener("click", () => backdrop?.classList.add("hidden"));
-    backdrop?.addEventListener("click", e => { if(e.target === backdrop) backdrop.classList.add("hidden"); });
-
-    document.querySelectorAll(".drawer-nav-btn[data-tab]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const tab = btn.dataset.tab;
-        document.querySelectorAll("section.view").forEach(s => s.classList.toggle("active", s.id === "view-" + tab));
-        document.querySelectorAll(".drawer-nav-btn[data-tab]").forEach(b => b.classList.toggle("active", b === btn));
-        const langBar = document.getElementById("globalLangBar");
-        if(langBar) langBar.classList.toggle("hidden", !(tab === "translate" || tab === "tandem"));
-        if(tab === "learn") renderDeck();
-        backdrop?.classList.add("hidden");
-      });
-    });
-
-    document.getElementById("drawerThemeBtn")?.addEventListener("click", () => {
-      document.getElementById("themeToggleBtn")?.click();
-    });
-
-    // Settings tabs
-    const sGen = document.getElementById("stabGeneral");
-    const sApi = document.getElementById("stabApi");
-    const pGen = document.getElementById("spanel-general");
-    const pApi = document.getElementById("spanel-api");
-    sGen?.addEventListener("click", () => { sGen.classList.add("active"); sApi?.classList.remove("active"); pGen?.classList.remove("hidden"); pApi?.classList.add("hidden"); });
-    sApi?.addEventListener("click", () => { sApi.classList.add("active"); sGen?.classList.remove("active"); pApi?.classList.remove("hidden"); pGen?.classList.add("hidden"); });
-
-    const apiList = document.getElementById("apiPrivacyList");
-    if(apiList && !apiList.children.length){
-      [
-        "MyMemory: Standarddienst ohne Schlüssel (inkl. Kurdisch & Arabisch/Darija-Vorlagen).",
-        "LibreTranslate: Freie Alternative über eigene oder öffentliche Server-Adresse.",
-        "Google Gemini: Optionale Ergänzung für 3 Antwortvorschläge im Gesprächsmodus.",
-        "Datenschutz: Texte werden nur an den gewählten Dienst gesendet. Keine Passwörter eingeben."
-      ].forEach(txt => { const li = document.createElement("li"); li.textContent = txt; apiList.appendChild(li); });
-    }
-
-    const infoList = document.getElementById("infoList");
-    if(infoList && !infoList.children.length){
-      [
-        "Übersetzer: Direkt übersetzen, kopieren oder mit Stern behalten.",
-        "Gespräch: 180°-Ansicht (ideal mit Funktastatur) oder Karten-Wechsel beim Senden.",
-        "Lernen: Karteikarten umdrehen und nach links/rechts wischen.",
-        "Externe Tastatur: Eingabefelder und Enter funktionieren auch mit Bluetooth-Tastaturen."
-      ].forEach(txt => { const li = document.createElement("li"); li.textContent = txt; infoList.appendChild(li); });
-    }
-
-    // Tandem 180 vs Flip
-    const m180 = document.getElementById("mode180Btn");
-    const mFlip = document.getElementById("modeFlipBtn");
-    const wrap = document.getElementById("tandemWrap");
-    const partner = document.getElementById("cardPartner");
-    const me = document.getElementById("cardMe");
-    m180?.addEventListener("click", () => {
-      tandemMode = "180";
-      m180.classList.add("active"); mFlip?.classList.remove("active");
-      partner?.classList.add("partner");
-      if(wrap){ wrap.style.flexDirection = "column"; }
-    });
-    mFlip?.addEventListener("click", () => {
-      tandemMode = "flip";
-      mFlip.classList.add("active"); m180?.classList.remove("active");
-      partner?.classList.remove("partner");
-      if(wrap){ wrap.style.flexDirection = "row"; wrap.style.flexWrap = "wrap"; }
-    });
-    document.getElementById("sendMeBtn")?.addEventListener("click", () => {
-      if(tandemMode === "flip" && wrap && partner) wrap.appendChild(partner);
-    });
-    document.getElementById("sendPartnerBtn")?.addEventListener("click", () => {
-      if(tandemMode === "flip" && wrap && me) wrap.appendChild(me);
-    });
-
-    // Learn Deck
-    function getPhrases(){
-      try{ return JSON.parse(document.getElementById("phrasebook-data")?.textContent || "[]"); }catch(_){ return []; }
-    }
-    function getStatus(){
-      try{ return JSON.parse(localStorage.getItem(LEARN_KEY) || "{}"); }catch(_){ return {}; }
-    }
-    function setStatus(id, val){
-      const s = getStatus(); s[id] = val;
-      try{ localStorage.setItem(LEARN_KEY, JSON.stringify(s)); }catch(_){}
-    }
-    function getFiltered(){
-      const tgt = document.getElementById("learnTargetLang")?.value || "ary";
-      const ui = hdrSel?.value || "de";
-      const st = getStatus();
-      const all = getPhrases().filter(p => p[tgt] && p[ui]);
-      const known = all.filter(p => st[p.id] === "known").length;
-      const kb = document.getElementById("deckKnownBadge");
-      if(kb) kb.textContent = known + " sitzt";
-      const list = all.filter(p => deckFilter === "known" ? st[p.id] === "known" : st[p.id] !== "known");
-      const cb = document.getElementById("deckCountBadge");
-      if(cb) cb.textContent = list.length + " Karten";
-      return list;
-    }
-    function renderDeck(){
-      const tgt = document.getElementById("learnTargetLang")?.value || "ary";
-      const ui = hdrSel?.value || "de";
-      const cards = getFiltered();
-      const card = document.getElementById("flashcard");
-      if(!card) return;
-      card.classList.remove("flipped");
-      card.style.transform = "";
-      document.getElementById("cardFrontLang").textContent = tgt.toUpperCase();
-      document.getElementById("cardBackLang").textContent = ui.toUpperCase();
-      if(!cards.length){
-        document.getElementById("cardFrontText").textContent = deckFilter === "known" ? "Noch keine Karten in „Sitzt“." : "Alles erledigt!";
-        document.getElementById("cardBackText").textContent = "Wechsle oben den Stapel.";
-        document.getElementById("cardPhonetic").textContent = "";
-        return;
-      }
-      if(deckIndex >= cards.length) deckIndex = 0;
-      const item = cards[deckIndex];
-      document.getElementById("cardFrontText").textContent = item[tgt];
-      document.getElementById("cardBackText").textContent = item[ui];
-      document.getElementById("cardPhonetic").textContent = item["phon_" + tgt] || "";
-    }
-    function rate(val){
-      const cards = getFiltered();
-      if(!cards.length) return;
-      setStatus(cards[deckIndex % cards.length].id, val);
-      deckIndex = 0;
-      renderDeck();
-    }
-    document.getElementById("learnTargetLang")?.addEventListener("change", () => { deckIndex = 0; renderDeck(); });
-    document.getElementById("deckAgainBtn")?.addEventListener("click", () => { deckFilter = "again"; document.getElementById("deckAgainBtn").classList.add("active"); document.getElementById("deckKnownBtn")?.classList.remove("active"); renderDeck(); });
-    document.getElementById("deckKnownBtn")?.addEventListener("click", () => { deckFilter = "known"; document.getElementById("deckKnownBtn").classList.add("active"); document.getElementById("deckAgainBtn")?.classList.remove("active"); renderDeck(); });
-    const fc = document.getElementById("flashcard");
-    fc?.addEventListener("click", () => { if(Math.abs(dx) < 10) fc.classList.toggle("flipped"); });
-    document.getElementById("btnFlipCard")?.addEventListener("click", () => fc?.classList.toggle("flipped"));
-    document.getElementById("btnSwipeLeft")?.addEventListener("click", () => rate("again"));
-    document.getElementById("btnSwipeRight")?.addEventListener("click", () => rate("known"));
-    fc?.addEventListener("pointerdown", e => { px = e.clientX; dx = 0; });
-    fc?.addEventListener("pointermove", e => {
-      if(px === null) return;
-      dx = e.clientX - px;
-      const flip = fc.classList.contains("flipped") ? " rotateY(180deg)" : "";
-      fc.style.transform = `translateX(${dx}px) rotate(${dx*0.05}deg)${flip}`;
-      document.getElementById("badgeSwipeRight").style.opacity = dx > 45 ? "1" : "0";
-      document.getElementById("badgeSwipeLeft").style.opacity = dx < -45 ? "1" : "0";
-    });
-    const endP = () => {
-      if(px === null) return;
-      if(dx > 90) rate("known");
-      else if(dx < -90) rate("again");
-      else { fc.style.transform = fc.classList.contains("flipped") ? "rotateY(180deg)" : ""; document.getElementById("badgeSwipeLeft").style.opacity = "0"; document.getElementById("badgeSwipeRight").style.opacity = "0"; }
-      px = null; dx = 0;
-    };
-    fc?.addEventListener("pointerup", endP);
-    fc?.addEventListener("pointercancel", endP);
-  });
-})();
-</script>
-
 </body>
 </html>
