@@ -542,53 +542,90 @@
     .room-msg { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
 
 
-    /* BOOKMARK / LASCHE MENÜ UNTER DEM LOGO */
-    .bookmark-anchor { position: relative; display: flex; align-items: center; }
-    .bookmark-tab {
-      position: absolute;
-      top: calc(100% + 10px);
-      inset-inline-start: 0;
+    /* OPTION 1: HEADER LAUNCHER PILL + FULL-SCREEN OVERLAY */
+    .launcher-trigger {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 7px 14px 9px;
-      border-radius: 0 0 14px 14px;
-      background: linear-gradient(135deg, var(--accent), var(--pink));
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.2);
-      border-top: none;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
       font-weight: 800;
-      font-size: 0.83rem;
-      box-shadow: 0 8px 20px var(--accent-glow);
-      z-index: 45;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      font-size: 0.85rem;
     }
-    .bookmark-tab:hover { transform: translateY(2px); border-color: rgba(255,255,255,0.45); }
-    .bookmark-panel {
-      position: absolute;
-      top: calc(100% + 44px);
-      inset-inline-start: 0;
-      width: min(300px, 86vw);
+    .launcher-trigger:hover {
+      border-color: var(--teal);
+      background: var(--surface);
+    }
+    .launcher-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 12, 20, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      animation: fadeIn 0.18s ease;
+    }
+    .launcher-sheet {
+      width: min(640px, 100%);
+      max-height: 92dvh;
+      overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
       display: flex;
       flex-direction: column;
+      gap: 16px;
+    }
+    .launcher-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 11px;
+    }
+    @media (max-width: 560px) {
+      .launcher-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .launcher-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       gap: 7px;
-      z-index: 50;
-      transform-origin: top left;
-      animation: bookmarkDrop 0.18s ease;
+      padding: 16px 10px;
+      border-radius: 18px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-align: center;
     }
-    @keyframes bookmarkDrop {
-      from { opacity: 0; transform: translateY(-8px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .bookmark-panel .drawer-nav-btn.active {
+    .launcher-tile .tile-ico { font-size: 1.55rem; line-height: 1.1; }
+    .launcher-tile.active {
       background: linear-gradient(135deg, var(--accent), #ff8359);
       color: #fff;
       border-color: transparent;
+      box-shadow: 0 8px 20px var(--accent-glow);
+    }
+    .launcher-footer-row {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .launcher-footer-row .drawer-nav-btn.active {
+      background: linear-gradient(135deg, var(--teal), #38bdf8);
+      color: #062229;
+      border-color: transparent;
+      font-weight: 800;
     }
 
     /* SCHWEBENDE SCHNELLWAHL-BUTTONS & WOLKE */
@@ -675,21 +712,6 @@
 
 
     /* V11: EINHEITLICHES BUCHZEICHEN & STARTSEITEN-SCHNELLWAHL */
-    .bookmark-tab {
-      background: var(--surface-glass);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-top: none;
-      border-radius: 0 0 16px 16px;
-      padding: 6px 15px 11px;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.28);
-      clip-path: polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%);
-    }
-    .bookmark-tab:hover {
-      border-color: var(--teal);
-      color: var(--teal);
-      transform: translateY(2px);
-    }
     .home-quick-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -789,7 +811,7 @@
 <body>
 
   <header id="mainHeader">
-    <div class="header-controls bookmark-anchor" id="bookmarkMenuRoot">
+    <div class="header-controls" id="bookmarkMenuRoot">
       <div class="brand-wrap" id="brandHomeBtn" style="border-inline-end:none;padding-inline-end:4px;">
         <div class="brand-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
@@ -800,23 +822,11 @@
         <span class="brand-title" style="font-weight:900;letter-spacing:-0.3px;">MerhaBlah</span>
       </div>
 
-      <button type="button" class="bookmark-tab" id="bookmarkToggleBtn" aria-expanded="false" aria-controls="bookmarkPanel">
-        <span>📑</span>
+      <button type="button" class="launcher-trigger" id="bookmarkToggleBtn" aria-expanded="false" aria-controls="bookmarkPanel">
+        <span>⋮⋮</span>
         <span data-i18n="menuTabLabel">Menü</span>
         <span id="bookmarkArrow">▾</span>
       </button>
-
-      <nav class="bookmark-panel hidden" id="bookmarkPanel" aria-label="Hauptmenü">
-        <button type="button" class="drawer-nav-btn active" data-tab="home" data-i18n="navHome">Start</button>
-        <button type="button" class="drawer-nav-btn" data-tab="translate" data-i18n="navTranslate">Übersetzer</button>
-        <button type="button" class="drawer-nav-btn" data-tab="tandem" data-i18n="navTandem">Tandem Talk</button>
-        <button type="button" class="drawer-nav-btn" data-tab="room" data-i18n="navRoom">Gruppengespräch</button>
-        <button type="button" class="drawer-nav-btn" data-tab="learn" data-i18n="navLearn">Doom-Learning</button>
-        <button type="button" class="drawer-nav-btn" data-tab="game" data-i18n="navGame">Tandem-Spiel</button>
-        <button type="button" class="drawer-nav-btn" data-tab="guidelines" data-i18n="navInfo">Info</button>
-        <div class="drawer-sep"></div>
-        <button type="button" class="drawer-nav-btn" id="openSettingsBtn" data-i18n="navSettings">⚙️ Einstellungen &amp; Schnittstellen</button>
-      </nav>
     </div>
 
     <div class="header-controls">
@@ -831,6 +841,51 @@
       <button type="button" class="icon-pill" id="themeToggleBtn">🌙</button>
     </div>
   </header>
+
+  <!-- FULL-SCREEN LAUNCHER OVERLAY (OPTION 1) -->
+  <div class="launcher-overlay hidden" id="bookmarkPanel" role="dialog" aria-modal="true" aria-label="Hauptmenü">
+    <div class="launcher-sheet">
+      <div class="row between">
+        <div class="row">
+          <span style="font-size:1.25rem;">🧭</span>
+          <strong style="font-size:1.08rem;">MerhaBlah</strong>
+        </div>
+        <button type="button" class="icon-pill" id="closeLauncherBtn" aria-label="Schließen">✕</button>
+      </div>
+
+      <nav class="launcher-grid" aria-label="Bereiche">
+        <button type="button" class="launcher-tile drawer-nav-btn active" data-tab="home">
+          <span class="tile-ico">🏠</span>
+          <span data-i18n="navHome">Start</span>
+        </button>
+        <button type="button" class="launcher-tile drawer-nav-btn" data-tab="translate">
+          <span class="tile-ico">✨</span>
+          <span data-i18n="navTranslate">Übersetzer</span>
+        </button>
+        <button type="button" class="launcher-tile drawer-nav-btn" data-tab="tandem">
+          <span class="tile-ico">🔄</span>
+          <span data-i18n="navTandem">Tandem Talk</span>
+        </button>
+        <button type="button" class="launcher-tile drawer-nav-btn" data-tab="room">
+          <span class="tile-ico">👥</span>
+          <span data-i18n="navRoom">Gruppengespräch</span>
+        </button>
+        <button type="button" class="launcher-tile drawer-nav-btn" data-tab="learn">
+          <span class="tile-ico">🃏</span>
+          <span data-i18n="navLearn">Doom-Learning</span>
+        </button>
+        <button type="button" class="launcher-tile drawer-nav-btn" data-tab="game">
+          <span class="tile-ico">🎲</span>
+          <span data-i18n="navGame">Tandem-Spiel</span>
+        </button>
+      </nav>
+
+      <div class="launcher-footer-row">
+        <button type="button" class="drawer-nav-btn" data-tab="guidelines" style="text-align:center;" data-i18n="navInfo">ℹ️ Info</button>
+        <button type="button" class="drawer-nav-btn" id="openSettingsBtn" style="text-align:center;" data-i18n="navSettings">⚙️ Einstellungen &amp; Schnittstellen</button>
+      </div>
+    </div>
+  </div>
 
   <main>
     <div class="native-first-banner hidden" id="firstVisitNativeBanner">
@@ -885,9 +940,6 @@
         </div>
       </div>
 
-      <div class="grid-3"></div>
-      </div>
-
       <div class="grid-3">
         <div class="card card-accent-top">
           <h3 data-i18n="card1Title">🚀 Ohne Hürden starten</h3>
@@ -936,6 +988,7 @@
       <div class="quick-float-bar">
         <button type="button" class="float-pill-btn" id="cloudStdBtn">☁️ <span data-i18n="btnCloudStd">Standardvorschläge</span></button>
         <button type="button" class="float-pill-btn" id="cloudOwnBtn">⚡ <span data-i18n="btnCloudOwn">Eigene Schnellwahl</span></button>
+        <button type="button" class="float-pill-btn" id="cloudIceBtn"><span data-i18n="btnCloudIce">🎲 Icebreaker-Mix</span></button>
       </div>
       <div class="quick-cloud hidden" id="quickCloudBox"></div>
 
@@ -972,12 +1025,24 @@
           <div class="row between">
             <div class="row">
               <button type="button" id="mode180Btn" class="active" data-i18n="mode180">180° Gegenüber</button>
-              <button type="button" id="modeFlipBtn" data-i18n="modeFlip">Karten-Wechsel</button>
+              <button type="button" id="modeFlipBtn" data-i18n="modeFlip">Kuschelmodus</button>
+              <button type="button" id="tandemIcebreakerBtn" class="teal" data-i18n="btnIcebreaker">🎲 Icebreaker</button>
             </div>
             <span class="small" id="flipTurnHint"></span>
           </div>
         </div>
         <button type="button" class="icon-pill" id="tandemInfoToggleBtn" title="Info" aria-label="Info" style="border-color:var(--sky);color:var(--sky);">ⓘ</button>
+      </div>
+
+      <div class="hint-box hidden" id="icebreakerBanner">
+        <div class="row between">
+          <strong id="icebreakerDeText">🎲 Icebreaker</strong>
+          <div class="row">
+            <button type="button" id="icebreakerSendMeBtn" style="padding:5px 10px;font-size:0.8rem;">⬇️</button>
+            <button type="button" id="icebreakerSendPartnerBtn" style="padding:5px 10px;font-size:0.8rem;">⬆️</button>
+          </div>
+        </div>
+        <div class="small" id="icebreakerTransText" style="margin-top:4px;"></div>
       </div>
 
       <div class="info-popover-box hidden" id="tandemInfoBox">
@@ -1030,20 +1095,25 @@
       </div>
     </section>
 
-    <!-- VIEW: RUNDE (KENNNUMMER FÜR 3–4 LEUTE) -->
+    <!-- VIEW: RUNDE & MEETING-MODUS -->
     <section id="view-room" class="view">
       <div class="card card-sky-top">
         <div class="row between">
           <div>
             <h2 data-i18n="roomTitle">Gruppengespräch (Kennnummer)</h2>
-            <p class="small">Für 3–4 Personen: Kennnummer erstellen oder beitreten. Hinweis: Ohne eigenen Server funktioniert die Live-Synchronisierung nur zwischen Tabs/Fenstern desselben Geräts; für getrennte Smartphones ist ein kleines Backend nötig.</p>
+            <p class="small">Für 3–4 Personen oder mehrsprachige Sitzungen: Kennnummer erstellen oder beitreten (Tab-Sync lokal aktiv, Supabase-Sync vorbereitet).</p>
           </div>
-          <button type="button" id="roomRefreshBtn">↻ Aktualisieren</button>
+          <div class="row">
+            <button type="button" id="roomMeetingToggleBtn">🎙️ Meeting-Modus: Aus</button>
+            <button type="button" id="roomExportPdfBtn" title="Sitzungsprotokoll als PDF drucken/speichern">📄 PDF-Export</button>
+            <button type="button" id="roomRefreshBtn">↻</button>
+          </div>
         </div>
         <div class="row">
           <button type="button" class="teal" id="roomCreateBtn">Kennnummer erstellen</button>
-          <input type="text" id="roomCodeInput" placeholder="Kennnummer (z. B. MRK-482)" style="max-width:220px;" />
-          <select id="roomLangSelect" style="max-width:210px;">
+          <input type="text" id="roomCodeInput" placeholder="Kennnummer (z. B. MRK-482)" style="max-width:190px;" />
+          <input type="text" id="roomSenderInput" placeholder="Dein Name / Rolle" style="max-width:170px;" />
+          <select id="roomLangSelect" style="max-width:185px;">
             <option value="de">🇩🇪 Deutsch</option>
             <option value="tr">🇹🇷 Türkçe</option>
             <option value="fr">🇫🇷 Français</option>
@@ -1053,13 +1123,26 @@
           </select>
           <button type="button" class="primary" id="roomJoinBtn">Beitreten</button>
         </div>
-        <span class="badge" id="roomStatusBadge">Kein Raum aktiv</span>
+        <div class="row between">
+          <span class="badge" id="roomStatusBadge">Kein Raum aktiv</span>
+          <div class="row" id="roomMeetingControls" style="display:none;">
+            <select id="roomMeetingRoleSelect" style="width:auto;padding:6px 10px;font-size:0.82rem;">
+              <option value="participant">💬 Teilnehmende (Input/Frage)</option>
+              <option value="interpreter">🎙️ Sitzungs-Dolmetschung (Newsfeed)</option>
+            </select>
+            <select id="roomFilterLangSelect" style="width:auto;padding:6px 10px;font-size:0.82rem;">
+              <option value="all">Alle Einträge</option>
+              <option value="interpreter">Nur Dolmetsch-Feed</option>
+              <option value="participant">Nur Inputs</option>
+            </select>
+          </div>
+        </div>
       </div>
 
       <div class="card">
         <div class="room-feed" id="roomFeed"></div>
         <div class="row">
-          <input type="text" id="roomMsgInput" placeholder="Nachricht in die Runde schreiben…" />
+          <input type="text" id="roomMsgInput" placeholder="Nachricht oder Sitzungs-Beitrag schreiben…" />
           <button type="button" class="primary" id="roomSendBtn">Senden</button>
         </div>
       </div>
@@ -1174,9 +1257,14 @@
           </div>
 
           <div class="game-answer-box">
-            <div class="small" data-i18n="gameAnswerHint">Passende Antwort / Gegenzug:</div>
-            <div class="game-line-main" style="font-size:1.08rem;margin-top:4px;" id="gameAnswerMain">–</div>
-            <div class="small" id="gameAnswerSub">–</div>
+            <div class="row between">
+              <div class="small" data-i18n="gameAnswerHint">Passende Antwort / Gegenzug:</div>
+              <button type="button" id="gameToggleAnswerBtn" style="padding:4px 10px;font-size:0.78rem;" data-i18n="btnHideAnswer">🙈 Antwort verdecken</button>
+            </div>
+            <div id="gameAnswerBody">
+              <div class="game-line-main" style="font-size:1.08rem;margin-top:4px;" id="gameAnswerMain">–</div>
+              <div class="small" id="gameAnswerSub">–</div>
+            </div>
           </div>
         </div>
 
@@ -1184,6 +1272,7 @@
           <div class="row">
             <button type="button" id="gameSwapRolesBtn">⇄ Rollenwechsel</button>
             <button type="button" id="gameStarBtn">⭐ Doom-Learning</button>
+            <button type="button" id="gameToTandemBtn" data-i18n="btnContinueTandem">🔄 Im 180°-Tandem</button>
           </div>
           <button type="button" class="game-next" id="gameNextBtn">Weiter / Next →</button>
         </div>
@@ -1277,6 +1366,17 @@
         <input type="url" id="ltUrl" placeholder="https://..." />
         <label for="ltKey" style="margin-top:8px;" data-i18n="labelLtKey">API-Key (optional)</label>
         <input type="password" id="ltKey" placeholder="Optional" />
+      </div>
+
+      <div class="usecase-box" style="display:flex;flex-direction:column;gap:8px;">
+        <strong style="font-size:0.9rem;" data-i18n="backupTitle">💾 Backup &amp; Wiederherstellung (JSON)</strong>
+        <p class="small" data-i18n="backupHint">Sichert Einstellungen, Doom-Learning-Karten, Lernstatus, eigene Schnellwahl (⚡) und Raum-Verläufe in einer portablen JSON-Datei (Supabase-kompatibel).</p>
+        <div class="row">
+          <button type="button" class="teal" id="exportBackupBtn" data-i18n="btnExportBackup">⬇️ Backup exportieren</button>
+          <button type="button" id="importBackupBtn" data-i18n="btnImportBackup">⬆️ Backup importieren</button>
+          <input type="file" id="importBackupFile" accept="application/json,.json" class="hidden" />
+        </div>
+        <span class="small" id="backupStatusText"></span>
       </div>
 
       </div>
@@ -1804,8 +1904,16 @@
 
     
     const EXTRA_I18N = {
-      de: { navGame: "Tandem-Spiel", gameTitle: "Geführter Dialog-Trainer", gameLabelCat: "Oberthema", gameLabelLevel: "Niveau", gameAnswerHint: "Passende Antwort / Gegenzug:" },
       de: {
+        navGame: "Tandem-Spiel",
+        gameTitle: "Geführter Dialog-Trainer",
+        gameLabelCat: "Oberthema",
+        gameLabelLevel: "Niveau",
+        gameAnswerHint: "Passende Antwort / Gegenzug:",
+        backupTitle: "💾 Backup & Wiederherstellung (JSON)",
+        backupHint: "Sichert Einstellungen, Doom-Learning-Karten, Lernstatus, eigene Schnellwahl (⚡) und Raum-Verläufe in einer portablen JSON-Datei (Supabase-kompatibel).",
+        btnExportBackup: "⬇️ Backup exportieren",
+        btnImportBackup: "⬆️ Backup importieren",
         menuTabLabel: "Menü",
         navTandem: "Tandem Talk",
         navRoom: "Gruppengespräch",
@@ -1820,7 +1928,13 @@
         statusAddedLearn: "⭐ Zu Doom-Learning hinzugefügt.",
         tandemInfoDiscrete: "ℹ️ Tandem Talk nutzt standardmäßig MyMemory (ohne Key) oder optional deinen eigenen LibreTranslate-Server bzw. einen Google Gemini API-Key in ⚙️ (für 3 kontextbezogene Antwortvorschläge).",
         mode180: "180° Gegenüber",
-        modeFlip: "Karten-Wechsel",
+        modeFlip: "Kuschelmodus",
+        btnIcebreaker: "🎲 Icebreaker",
+        btnCloudIce: "🎲 Icebreaker-Mix",
+        icebreakerPicked: "🎲 Icebreaker gezogen (übernommen ins Gespräch)",
+        btnRevealAnswer: "👁️ Antwort aufdecken",
+        btnHideAnswer: "🙈 Antwort verdecken",
+        btnContinueTandem: "🔄 Im 180°-Tandem",
         roomTitle: "Gruppengespräch (Kennnummer)",
         labelTargetLang: "Fremdsprache:",
         btnDeckAgain: "Wieder lernen",
@@ -1844,6 +1958,15 @@
       },
       tr: {
         menuTabLabel: "Menü",
+        navGame: "Tandem Oyunu",
+        gameTitle: "Rehberli Diyalog Eğitmeni",
+        gameLabelCat: "Ana Konu",
+        gameLabelLevel: "Seviye",
+        gameAnswerHint: "Uygun cevap / karşılık:",
+        backupTitle: "💾 Yedekleme & Geri Yükleme (JSON)",
+        backupHint: "Ayarları, Doom-Learning kartlarını, öğrenme durumunu, hızlı seçimleri (⚡) ve oda geçmişini taşınabilir JSON olarak kaydeder.",
+        btnExportBackup: "⬇️ Yedeği dışa aktar",
+        btnImportBackup: "⬆️ Yedeği içe aktar",
         navTandem: "Tandem Talk",
         navRoom: "Grup Sohbeti",
         navLearn: "Doom-Learning",
@@ -1857,7 +1980,13 @@
         statusAddedLearn: "⭐ Doom-Learning'e eklendi.",
         tandemInfoDiscrete: "ℹ️ Tandem Talk varsayılan olarak MyMemory (anahtarsız) veya isteğe bağlı kendi LibreTranslate sunucun ya da ⚙️ içindeki Google Gemini API anahtarıyla (3 akıllı cevap önerisi) çalışır.",
         mode180: "180° Karşılıklı",
-        modeFlip: "Kart Değişimi",
+        modeFlip: "Kuschelmodus",
+        btnIcebreaker: "🎲 Buzkıran",
+        btnCloudIce: "🎲 Buzkıran karışımı",
+        icebreakerPicked: "🎲 Buzkıran sorusu sohbete aktarıldı",
+        btnRevealAnswer: "👁️ Cevabı göster",
+        btnHideAnswer: "🙈 Cevabı gizle",
+        btnContinueTandem: "🔄 180° Tandem'de devam",
         roomTitle: "Grup Sohbeti (Oda Kodu)",
         labelTargetLang: "Yabancı dil:",
         btnDeckAgain: "Tekrar çalış",
@@ -1881,6 +2010,15 @@
       },
       fr: {
         menuTabLabel: "Menu",
+        navGame: "Jeu Tandem",
+        gameTitle: "Entraîneur de dialogue guidé",
+        gameLabelCat: "Thème principal",
+        gameLabelLevel: "Niveau",
+        gameAnswerHint: "Réponse adaptée :",
+        backupTitle: "💾 Sauvegarde & Restauration (JSON)",
+        backupHint: "Exporte ou restaure paramètres, cartes Doom-Learning, progression, raccourcis (⚡) et historique des salons.",
+        btnExportBackup: "⬇️ Exporter la sauvegarde",
+        btnImportBackup: "⬆️ Importer une sauvegarde",
         navTandem: "Tandem Talk",
         navRoom: "Discussion de groupe",
         navLearn: "Doom-Learning",
@@ -1894,7 +2032,13 @@
         statusAddedLearn: "⭐ Ajouté à Doom-Learning.",
         tandemInfoDiscrete: "ℹ️ Tandem Talk fonctionne avec MyMemory (sans clé) ou en option avec votre serveur LibreTranslate ou une clé Google Gemini dans ⚙️ (3 suggestions de réponses).",
         mode180: "Face à face 180°",
-        modeFlip: "Cartes alternées",
+        modeFlip: "Kuschelmodus",
+        btnIcebreaker: "🎲 Brise-glace",
+        btnCloudIce: "🎲 Mix brise-glace",
+        icebreakerPicked: "🎲 Question brise-glace ajoutée",
+        btnRevealAnswer: "👁️ Révéler la réponse",
+        btnHideAnswer: "🙈 Masquer la réponse",
+        btnContinueTandem: "🔄 Continuer en Tandem 180°",
         roomTitle: "Discussion de groupe (Code)",
         labelTargetLang: "Langue étrangère :",
         btnDeckAgain: "À revoir",
@@ -1918,6 +2062,15 @@
       },
       en: {
         menuTabLabel: "Menu",
+        navGame: "Tandem Game",
+        gameTitle: "Guided Dialogue Trainer",
+        gameLabelCat: "Main Topic",
+        gameLabelLevel: "Level",
+        gameAnswerHint: "Suggested reply / counter-move:",
+        backupTitle: "💾 Backup & Restore (JSON)",
+        backupHint: "Saves settings, Doom-Learning cards, progress, custom quick-picks (⚡), and room history in a portable JSON file.",
+        btnExportBackup: "⬇️ Export backup",
+        btnImportBackup: "⬆️ Import backup",
         navTandem: "Tandem Talk",
         navRoom: "Group Chat",
         navLearn: "Doom-Learning",
@@ -1931,7 +2084,13 @@
         statusAddedLearn: "⭐ Added to Doom-Learning.",
         tandemInfoDiscrete: "ℹ️ Tandem Talk works via MyMemory (no key needed) or optionally your own LibreTranslate server or a Google Gemini API key in ⚙️ (for 3 smart reply suggestions).",
         mode180: "180° Face-to-Face",
-        modeFlip: "Card Flip",
+        modeFlip: "Kuschelmodus",
+        btnIcebreaker: "🎲 Icebreaker",
+        btnCloudIce: "🎲 Icebreaker mix",
+        icebreakerPicked: "🎲 Icebreaker question loaded",
+        btnRevealAnswer: "👁️ Reveal answer",
+        btnHideAnswer: "🙈 Hide answer",
+        btnContinueTandem: "🔄 Continue in 180° Tandem",
         roomTitle: "Group Chat (Room Code)",
         labelTargetLang: "Target language:",
         btnDeckAgain: "Learn again",
@@ -1955,6 +2114,15 @@
       },
       ku: {
         menuTabLabel: "Menû",
+        navGame: "Lîstika Tandem",
+        gameTitle: "Rahênerê Diyalogê",
+        gameLabelCat: "Mijara Sereke",
+        gameLabelLevel: "Ast",
+        gameAnswerHint: "Bersiva guncan:",
+        backupTitle: "💾 Hilanîn & Vegerandin (JSON)",
+        backupHint: "Mîheng, kartên Doom-Learning, rewşa fêrbûnê û bijarteyên bilez (⚡) di pelê JSON de tomar dike.",
+        btnExportBackup: "⬇️ Yedek derxîne",
+        btnImportBackup: "⬆️ Yedek bîne hundir",
         navTandem: "Tandem Talk",
         navRoom: "Axaftina Komê",
         navLearn: "Doom-Learning",
@@ -1968,7 +2136,13 @@
         statusAddedLearn: "⭐ Li Doom-Learning hat zêdekirin.",
         tandemInfoDiscrete: "ℹ️ Tandem Talk bi MyMemory (bê mifte) an jî vebijêrkî bi servera LibreTranslate an mifteya Google Gemini di ⚙️ de (ji bo 3 pêşniyarên bersivê) dixebite.",
         mode180: "180° Rû bi rû",
-        modeFlip: "Guhertina Kartan",
+        modeFlip: "Kuschelmodus",
+        btnIcebreaker: "🎲 Pirsa Nasînê",
+        btnCloudIce: "🎲 Pirsên Nasînê",
+        icebreakerPicked: "🎲 Pirsa nasînê hat hilbijartin",
+        btnRevealAnswer: "👁️ Bersivê nîşan bide",
+        btnHideAnswer: "🙈 Bersivê veşêre",
+        btnContinueTandem: "🔄 Di 180° Tandem de bidomîne",
         roomTitle: "Axaftina Komê (Kod)",
         labelTargetLang: "Zimanê biyanî:",
         btnDeckAgain: "Dîsa fêr bibe",
@@ -1992,6 +2166,15 @@
       },
       ary: {
         menuTabLabel: "القائمة",
+        navGame: "لعبة Tandem",
+        gameTitle: "مدرب الحوار التفاعلي",
+        gameLabelCat: "الموضوع الرئيسي",
+        gameLabelLevel: "المستوى",
+        gameAnswerHint: "الرد المناسب:",
+        backupTitle: "💾 النسخ الاحتياطي والاسترجاع (JSON)",
+        backupHint: "كيحفظ الإعدادات، بطاقات Doom-Learning، التقدم، الاختيارات السريعة (⚡) وسجل الغرف فملف JSON.",
+        btnExportBackup: "⬇️ تصدير النسخة",
+        btnImportBackup: "⬆️ استيراد النسخة",
         navTandem: "Tandem Talk",
         navRoom: "دردشة جماعية",
         navLearn: "Doom-Learning",
@@ -2005,7 +2188,13 @@
         statusAddedLearn: "⭐ تزادت فـ Doom-Learning.",
         tandemInfoDiscrete: "ℹ️ Tandem Talk خدام بـ MyMemory (بلا مفتاح) ولا اختيارياً بسيرفر LibreTranslate ولا مفتاح Google Gemini فـ ⚙️ (باش يعطيك 3 اقتراحات للرد).",
         mode180: "180° وجه لوجه",
-        modeFlip: "تبديل البطاقات",
+        modeFlip: "Kuschelmodus",
+        btnIcebreaker: "🎲 سؤال تعارف",
+        btnCloudIce: "🎲 أسئلة تعارف",
+        icebreakerPicked: "🎲 تم اختيار سؤال تعارف",
+        btnRevealAnswer: "👁️ إظهار الجواب",
+        btnHideAnswer: "🙈 إخفاء الجواب",
+        btnContinueTandem: "🔄 كمل فحوار 180°",
         roomTitle: "دردشة جماعية (كود)",
         labelTargetLang: "اللغة الأجنبية:",
         btnDeckAgain: "نعاود نحفظها",
@@ -2092,16 +2281,14 @@
       applyUILanguage(settings.uiLang || "de", false);
       updateTandemLabels();
 
-      // Bookmark / Lasche Menü unter dem Logo
+      // Full-Screen Launcher Overlay (Option 1)
       document.getElementById("bookmarkToggleBtn").addEventListener("click", (e) => {
         e.stopPropagation();
         toggleBookmarkMenu();
       });
-      document.addEventListener("click", (e) => {
-        const root = document.getElementById("bookmarkMenuRoot");
-        if (root && !root.contains(e.target)) {
-          toggleBookmarkMenu(false);
-        }
+      document.getElementById("closeLauncherBtn")?.addEventListener("click", () => toggleBookmarkMenu(false));
+      document.getElementById("bookmarkPanel")?.addEventListener("click", (e) => {
+        if (e.target.id === "bookmarkPanel") toggleBookmarkMenu(false);
       });
 
       // Muttersprache direkt oben wählen
@@ -2188,7 +2375,24 @@
       document.getElementById("roomJoinBtn").addEventListener("click", () => joinRoom(document.getElementById("roomCodeInput").value));
       document.getElementById("roomRefreshBtn").addEventListener("click", renderRoomFeed);
       document.getElementById("roomLangSelect").addEventListener("change", renderRoomFeed);
-      document.getElementById("roomSendBtn").addEventListener("click", () => {
+      document.getElementById("cloudIceBtn")?.addEventListener("click", () => toggleQuickCloud("ice"));
+      document.getElementById("tandemIcebreakerBtn")?.addEventListener("click", triggerTandemIcebreaker);
+      document.getElementById("icebreakerSendMeBtn")?.addEventListener("click", () => sendTandemText("me"));
+      document.getElementById("icebreakerSendPartnerBtn")?.addEventListener("click", () => sendTandemText("partner"));
+
+      document.getElementById("roomMeetingToggleBtn")?.addEventListener("click", () => {
+        roomMeetingMode = !roomMeetingMode;
+        const btn = document.getElementById("roomMeetingToggleBtn");
+        const ctrls = document.getElementById("roomMeetingControls");
+        btn.classList.toggle("active", roomMeetingMode);
+        btn.textContent = roomMeetingMode ? "🎙️ Meeting-Modus: An" : "🎙️ Meeting-Modus: Aus";
+        if (ctrls) ctrls.style.display = roomMeetingMode ? "flex" : "none";
+        renderRoomFeed();
+      });
+      document.getElementById("roomFilterLangSelect")?.addEventListener("change", renderRoomFeed);
+      document.getElementById("roomExportPdfBtn")?.addEventListener("click", exportRoomPdf);
+
+      const sendRoomMessage = () => {
         if (!activeRoomCode) return;
         const inp = document.getElementById("roomMsgInput");
         const txt = inp.value.trim();
@@ -2196,10 +2400,20 @@
         inp.value = "";
         const key = roomStorageKey(activeRoomCode);
         const msgs = JSON.parse(localStorage.getItem(key) || "[]");
-        msgs.push({ lang: document.getElementById("roomLangSelect").value, text: txt, ts: Date.now() });
-        localStorage.setItem(key, JSON.stringify(msgs.slice(-60)));
+        msgs.push({
+          lang: document.getElementById("roomLangSelect").value,
+          sender: document.getElementById("roomSenderInput")?.value.trim() || "",
+          role: roomMeetingMode ? (document.getElementById("roomMeetingRoleSelect")?.value || "participant") : "participant",
+          text: txt,
+          ts: Date.now()
+        });
+        localStorage.setItem(key, JSON.stringify(msgs.slice(-120)));
         roomChannel?.postMessage("sync");
         renderRoomFeed();
+      };
+      document.getElementById("roomSendBtn").addEventListener("click", sendRoomMessage);
+      document.getElementById("roomMsgInput")?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") sendRoomMessage();
       });
 
       // Doom-Learning (vereinfachtes Flip & Tastatursteuerung)
@@ -2551,8 +2765,14 @@
       renderFlashcard();
     }
 
-    // --- GRUPPENGESPRÄCH ---
+    // --- GRUPPENGESPRÄCH & MEETING-MODUS ---
+    let roomMeetingMode = false;
     function roomStorageKey(code) { return "merhablah_room_" + code; }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+    }
+
     function renderRoomFeed() {
       const feed = document.getElementById("roomFeed");
       feed.innerHTML = "";
@@ -2560,19 +2780,30 @@
       let msgs = [];
       try { msgs = JSON.parse(localStorage.getItem(roomStorageKey(activeRoomCode)) || "[]"); } catch (_) {}
       const myLang = document.getElementById("roomLangSelect").value;
-      msgs.forEach((m) => {
-        const div = document.createElement("div");
-        div.className = "room-msg";
-        div.innerHTML = `<span class="small">${LANG_META[m.lang]?.name || m.lang}</span><strong>${m.text}</strong><span class="small" data-room-src="${m.lang}">${m.text}</span>`;
-        if (m.lang !== myLang) {
-          translateCore(m.text, m.lang, myLang, false).then((res) => {
-            const sub = div.querySelector("[data-room-src]");
-            if (sub && res.text) sub.textContent = `→ ${res.text}`;
-          }).catch(() => {});
-        }
-        feed.appendChild(div);
-      });
+      const filterType = document.getElementById("roomFilterLangSelect")?.value || "all";
+
+      msgs
+        .filter((m) => !roomMeetingMode || filterType === "all" || (m.role || "participant") === filterType)
+        .forEach((m) => {
+          const div = document.createElement("div");
+          div.className = "room-msg";
+          const isInterp = m.role === "interpreter";
+          if (isInterp) div.style.borderInlineStart = "4px solid var(--teal)";
+          const timeStr = m.ts ? new Date(m.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+          const senderTag = m.sender ? ` · ${escapeHtml(m.sender)}` : "";
+          const roleTag = isInterp ? "🎙️ Dolmetschung" : "💬 Beitrag";
+          div.innerHTML = `<div class="row between"><span class="small">${roleTag}${senderTag} · ${LANG_META[m.lang]?.name || m.lang}</span><span class="small">${timeStr}</span></div><strong>${escapeHtml(m.text)}</strong><span class="small" data-room-src="${m.lang}">${m.lang === myLang ? "" : "…"}</span>`;
+          if (m.lang !== myLang) {
+            translateCore(m.text, m.lang, myLang, false).then((res) => {
+              const sub = div.querySelector("[data-room-src]");
+              if (sub && res.text) sub.textContent = `→ ${res.text}`;
+            }).catch(() => {});
+          }
+          feed.appendChild(div);
+        });
+      feed.scrollTop = feed.scrollHeight;
     }
+
     function joinRoom(code) {
       activeRoomCode = code.trim().toUpperCase();
       if (!activeRoomCode) return;
@@ -2584,6 +2815,23 @@
         roomChannel.onmessage = () => renderRoomFeed();
       }
       renderRoomFeed();
+    }
+
+    function exportRoomPdf() {
+      if (!activeRoomCode) return;
+      let msgs = [];
+      try { msgs = JSON.parse(localStorage.getItem(roomStorageKey(activeRoomCode)) || "[]"); } catch (_) {}
+      const win = window.open("", "_blank");
+      if (!win) return;
+      const rows = msgs.map((m) => {
+        const ts = m.ts ? new Date(m.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+        const role = m.role === "interpreter" ? "Dolmetschung" : "Input";
+        return `<tr><td>${ts}</td><td>${escapeHtml(role)}${m.sender ? " (" + escapeHtml(m.sender) + ")" : ""}</td><td>${escapeHtml(m.lang.toUpperCase())}</td><td>${escapeHtml(m.text)}</td></tr>`;
+      }).join("");
+      win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>MerhaBlah Sitzung ${escapeHtml(activeRoomCode)}</title><style>body{font-family:system-ui,sans-serif;padding:24px;color:#111}table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border:1px solid #ccc;padding:8px;text-align:left;font-size:13px}th{background:#f3f4f6}</style></head><body><h1>MerhaBlah · Sitzungs- & Gesprächsprotokoll</h1><p>Raum: <strong>${escapeHtml(activeRoomCode)}</strong> · Datum: ${new Date().toLocaleDateString()}</p><table><thead><tr><th>Zeit</th><th>Rolle / Name</th><th>Sprache</th><th>Beitrag</th></tr></thead><tbody>${rows}</tbody></table></body></html>`);
+      win.document.close();
+      win.focus();
+      win.print();
     }
 
     function switchTab(tabName) {
@@ -2631,16 +2879,18 @@
 
     function toggleQuickCloud(mode) {
       const cloud = document.getElementById("quickCloudBox");
-      if (activeCloudMode === mode) {
+      if (activeCloudMode === mode && mode !== "ice") {
         activeCloudMode = null;
         cloud.classList.add("hidden");
         document.getElementById("cloudStdBtn").classList.remove("active");
         document.getElementById("cloudOwnBtn").classList.remove("active");
+        document.getElementById("cloudIceBtn")?.classList.remove("active");
         return;
       }
       activeCloudMode = mode;
       document.getElementById("cloudStdBtn").classList.toggle("active", mode === "std");
       document.getElementById("cloudOwnBtn").classList.toggle("active", mode === "own");
+      document.getElementById("cloudIceBtn")?.classList.toggle("active", mode === "ice");
       cloud.classList.remove("hidden");
       renderQuickCloud();
     }
@@ -2649,6 +2899,36 @@
       const cloud = document.getElementById("quickCloudBox");
       const src = document.getElementById("srcLang").value;
       cloud.innerHTML = "";
+
+      if (activeCloudMode === "ice") {
+        getRandomIcebreakerSample(5).forEach((qDe) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cloud-chip";
+          btn.textContent = `🎲 ${qDe}`;
+          btn.addEventListener("click", async () => {
+            activeCloudMode = null;
+            cloud.classList.add("hidden");
+            document.getElementById("cloudIceBtn")?.classList.remove("active");
+            if (src === "de") {
+              document.getElementById("inputText").value = qDe;
+              handleTranslate();
+            } else {
+              document.getElementById("liveStatus").textContent = t("statusTranslating");
+              try {
+                const res = await translateCore(qDe, "de", src, false);
+                document.getElementById("inputText").value = res.text;
+                handleTranslate();
+              } catch (_) {
+                document.getElementById("inputText").value = qDe;
+                handleTranslate();
+              }
+            }
+          });
+          cloud.appendChild(btn);
+        });
+        return;
+      }
 
       const list = activeCloudMode === "own"
         ? getQuickOwnPhrases()
@@ -3003,22 +3283,41 @@ ${clean}`;
 
 
     const TANDEM_GAMES = [
-      { id:"g1", cat:"meet", lvl:"A1", topic:"Begrüßung", a:{ de:"Hallo! Wie heißt du?", tr:"Merhaba! Adın ne?", fr:"Salut ! Tu t'appelles comment ?", en:"Hi! What's your name?", ku:"Silav! Navê te çi ye?", ary:"أهلا! شنو سميتك؟" }, b:{ de:"Ich heiße Samir. Und du?", tr:"Benim adım Samir. Ya sen?", fr:"Je m'appelle Samir. Et toi ?", en:"I'm Samir. And you?", ku:"Navê min Samîr e. Tu?", ary:"سميتي سمير. وأنت؟" } },
-      { id:"g2", cat:"meet", lvl:"A2", topic:"Herkunft", a:{ de:"Woher kommst du?", tr:"Nerelisin?", fr:"Tu viens d'où ?", en:"Where are you from?", ku:"Tu ji ku yî?", ary:"منين نتا؟" }, b:{ de:"Aus Biel. Und wo wohnst du?", tr:"Biel'liyim. Sen nerede yaşıyorsun?", fr:"De Bienne. Et tu habites où ?", en:"From Biel. Where do you live?", ku:"Ji Bîêlê. Tu li ku dijî?", ary:"من بيل. وفين ساكن؟" } },
-      { id:"g3", cat:"meet", lvl:"B1", topic:"Sprachen", a:{ de:"Welche Sprachen sprichst du zu Hause?", tr:"Evde hangi dilleri konuşuyorsun?", fr:"Quelles langues parles-tu à la maison ?", en:"Which languages do you speak at home?", ku:"Li malê bi kîjan zimanan diaxivî?", ary:"شنو اللغات اللي كتهضر بيهم فالدار؟" }, b:{ de:"Meistens Deutsch und Darija.", tr:"Çoğunlukla Almanca ve Darija.", fr:"Surtout allemand et darija.", en:"Mostly German and Darija.", ku:"Piraniya caran Almanî û Darija.", ary:"غالباً الألمانية والدارجة." } },
-      { id:"g4", cat:"meet", lvl:"B2+", topic:"Alltagstempo", a:{ de:"Was hat dich diese Woche überrascht?", tr:"Bu hafta seni en çok ne şaşırttı?", fr:"Qu'est-ce qui t'a surpris cette semaine ?", en:"What surprised you this week?", ku:"Vê hefteyê çi bala te kişand?", ary:"شنو اللي فاجأك هاد السيمانة؟" }, b:{ de:"Wie schnell alle freundlich waren.", tr:"Herkesin ne kadar içten olduğu.", fr:"La gentillesse des gens dès le début.", en:"How welcoming everyone was.", ku:"Çiqas zû herkes bû dost.", ary:"كيفاش الناس كانو ضراف دغيا." } },
-      { id:"g5", cat:"daily", lvl:"A1", topic:"Bäckerei", a:{ de:"Ein Brot und zwei Kaffee, bitte.", tr:"Bir ekmek ve iki kahve lütfen.", fr:"Un pain et deux cafés, s'il vous plaît.", en:"One bread and two coffees, please.", ku:"Nanek û du qehwe, ji kerema xwe.", ary:"خبزة وجوج قهاوي عافاك." }, b:{ de:"Gerne. Zum Hieressen oder Mitnehmen?", tr:"Tabii. Burada mı, paket mi?", fr:"Sur place ou à emporter ?", en:"For here or to go?", ku:"Li vir an ji bo birinê?", ary:"هنا ولا غادي تديها؟" } },
-      { id:"g6", cat:"daily", lvl:"A2", topic:"Wegbeschreibung", a:{ de:"Entschuldigung, wo ist die Haltestelle?", tr:"Affedersiniz, durak nerede?", fr:"Excusez-moi, où est l'arrêt ?", en:"Excuse me, where is the stop?", ku:"Bibore, rawestgeh li ku ye?", ary:"سمح ليا، فين كاينة المحطة؟" }, b:{ de:"Geradeaus und dann links.", tr:"Dümdüz git, sonra sola dön.", fr:"Tout droit puis à gauche.", en:"Straight ahead, then left.", ku:"Rast here, paşê çepê.", ary:"نيشان ومن بعد دور على ليسر." } },
-      { id:"g7", cat:"work", lvl:"A2", topic:"Termin", a:{ de:"Ich habe um 10 Uhr einen Termin.", tr:"Saat 10'da randevum var.", fr:"J'ai rendez-vous à 10 heures.", en:"I have an appointment at 10.", ku:"Saet 10an randevûya min heye.", ary:"عندي موعد فـ 10." }, b:{ de:"Bitte nehmen Sie kurz Platz.", tr:"Lütfen biraz bekleyin.", fr:"Veuillez patienter un instant.", en:"Please have a seat for a moment.", ku:"Ji kerema xwe hinekî rûnin.", ary:"جلس شوية عافاك." } },
-      { id:"g8", cat:"work", lvl:"B1", topic:"Nachfrage", a:{ de:"Können Sie das bitte einfacher erklären?", tr:"Bunu daha basit anlatabilir misiniz?", fr:"Pouvez-vous expliquer plus simplement ?", en:"Could you explain that more simply?", ku:"Ma hûn dikarin hêsantir şîrove bikin?", ary:"واش تقدر تشرحها ببساطة؟" }, b:{ de:"Klar, ich schreibe es kurz auf.", tr:"Tabii, kısaca not alayım.", fr:"Bien sûr, je le note brièvement.", en:"Sure, I'll jot it down.", ku:"Belê, ez ê kurt binivîsim.", ary:"واخا، نكتبها ليك دغيا." } },
-      { id:"g9", cat:"health", lvl:"A1", topic:"Apotheke", a:{ de:"Mir tut der Kopf weh.", tr:"Başım ağrıyor.", fr:"J'ai mal à la tête.", en:"I have a headache.", ku:"Serê min diêşe.", ary:"راسي كيضرني." }, b:{ de:"Hier ist ein Mittel, bitte fragen Sie den Arzt.", tr:"İşte bir seçenek, doktora da danışın.", fr:"Voici une option, demandez au médecin.", en:"Here's an option, check with a doctor.", ku:"Ev heye, ji bijîşk jî bipirse.", ary:"هادا كاين، وسول الطبيب." } },
-      { id:"g10", cat:"health", lvl:"B1", topic:"Ruhe", a:{ de:"Ich brauche heute Abend etwas Ruhe.", tr:"Bu akşam biraz dinlenmem lazım.", fr:"J'ai besoin de calme ce soir.", en:"I need some rest tonight.", ku:"Îşev hewcedarê bêhnvedanê me.", ary:"خاصني شوية دالراحة هاد الليلة." } },
-      { id:"g11", cat:"joy", lvl:"A1", topic:"Tee & Musik", a:{ de:"Magst du Minztee?", tr:"Nane çayı sever misin?", fr:"Tu aimes le thé à la menthe ?", en:"Do you like mint tea?", ku:"Tu ji çaya pûjanê hez dikî?", ary:"واش كيعجبك أتاي بالنعناع؟" }, b:{ de:"Sehr gern – besonders nach dem Essen.", tr:"Çok severim, özellikle yemekten sonra.", fr:"Oui, surtout après le repas.", en:"Love it, especially after dinner.", ku:"Gelek, nemaze piştî xwarinê.", ary:"بزاف، خصوصاً من بعد الماكلة." } },
-      { id:"g12", cat:"culture", lvl:"B2+", topic:"Höflichkeit", a:{ de:"Wann ist ein Nein in deiner Kultur direkt?", tr:"Senin kültüründe hayır ne zaman nettir?", fr:"Quand un non est-il direct chez toi ?", en:"When is a no direct in your culture?", ku:"Di çanda te de kengî 'na' rasterast e?", ary:"فوقاش كيكون 'لا' واضح فثقافتك؟" }, b:{ de:"Wenn man klar ablehnt, statt auszuweichen.", tr:"Geçiştirmeden doğrudan reddedince.", fr:"Quand on refuse sans détour.", en:"When declining instead of hedging.", ku:"Dema bêyî xapandinê tê redkirin.", ary:"ملي كيتقال الرفض نيشان." } }
+      // 1. Begegnung & Gegenwart (A1-B2+)
+      { id:"g1", cat:"meet", lvl:"A1", topic:"Begrüßung", phon_ku:"Si-law! Na-we te tschi je?", phon_ary:"Ah-lan! Schnu smi-tek?", a:{ de:"Hallo! Wie heißt du?", tr:"Merhaba! Adın ne?", fr:"Salut ! Tu t'appelles comment ?", en:"Hi! What's your name?", ku:"Silav! Navê te çi ye?", ary:"أهلا! شنو سميتك؟" }, b:{ de:"Ich heiße Samir. Und du?", tr:"Benim adım Samir. Ya sen?", fr:"Je m'appelle Samir. Et toi ?", en:"I'm Samir. And you?", ku:"Navê min Samîr e. Tu?", ary:"سميتي سمير. وأنت؟" } },
+      { id:"g2", cat:"meet", lvl:"A2", topic:"Herkunft & Wohnort", phon_ku:"Tu ji ku ji?", phon_ary:"Mnin nta?", a:{ de:"Woher kommst du?", tr:"Nerelisin?", fr:"Tu viens d'où ?", en:"Where are you from?", ku:"Tu ji ku yî?", ary:"منين نتا؟" }, b:{ de:"Aus Biel. Und wo wohnst du?", tr:"Biel'liyim. Sen nerede yaşıyorsun?", fr:"De Bienne. Et tu habites où ?", en:"From Biel. Where do you live?", ku:"Ji Bîêlê. Tu li ku dijî?", ary:"من بيل. وفين ساكن؟" } },
+      { id:"g3", cat:"meet", lvl:"B1", topic:"Mehrsprachigkeit", phon_ku:"Li ma-le bi ki-schan si-ma-nan di-a-chi-wi?", phon_ary:"Schnu el-lu-ghat li kat-hdar bi-hum?", a:{ de:"Welche Sprachen sprichst du zu Hause?", tr:"Evde hangi dilleri konuşuyorsun?", fr:"Quelles langues parles-tu à la maison ?", en:"Which languages do you speak at home?", ku:"Li malê bi kîjan zimanan diaxivî?", ary:"شنو اللغات اللي كتهضر بيهم فالدار؟" }, b:{ de:"Meistens Deutsch und Darija.", tr:"Çoğunlukla Almanca ve Darija.", fr:"Surtout allemand et darija.", en:"Mostly German and Darija.", ku:"Piraniya caran Almanî û Darija.", ary:"غالباً الألمانية والدارجة." } },
+      { id:"g4", cat:"meet", lvl:"B2+", topic:"Alltagstempo", phon_ku:"We hef-te-je tschi ba-la te ki-schand?", phon_ary:"Schnu li fa-ja-ek had es-si-ma-na?", a:{ de:"Was hat dich diese Woche überrascht?", tr:"Bu hafta seni en çok ne şaşırttı?", fr:"Qu'est-ce qui t'a surpris cette semaine ?", en:"What surprised you this week?", ku:"Vê hefteyê çi bala te kişand?", ary:"شنو اللي فاجأك هاد السيمانة؟" }, b:{ de:"Wie schnell alle freundlich waren.", tr:"Herkesin ne kadar içten olduğu.", fr:"La gentillesse des gens dès le début.", en:"How welcoming everyone was.", ku:"Çiqas zû herkes bû dost.", ary:"كيفاش الناس كانو ضراف دغيا." } },
+      // 2. Orientierung & Alltag (A1-B2+)
+      { id:"g5", cat:"daily", lvl:"A1", topic:"Bäckerei", phon_ku:"Na-nek u du qeh-we, ji ke-re-ma chwe.", phon_ary:"Khob-za u juj qha-wi aa-fak.", a:{ de:"Ein Brot und zwei Kaffee, bitte.", tr:"Bir ekmek ve iki kahve lütfen.", fr:"Un pain et deux cafés, s'il vous plaît.", en:"One bread and two coffees, please.", ku:"Nanek û du qehwe, ji kerema xwe.", ary:"خبزة وجوج قهاوي عافاك." }, b:{ de:"Gerne. Zum Hieressen oder Mitnehmen?", tr:"Tabii. Burada mı, paket mi?", fr:"Sur place ou à emporter ?", en:"For here or to go?", ku:"Li vir an ji bo birinê?", ary:"هنا ولا غادي تديها؟" } },
+      { id:"g6", cat:"daily", lvl:"A2", topic:"Wegbeschreibung", phon_ku:"Bi-bo-re, ra-west-geh li ku je?", phon_ary:"Smah li-ja, fin kay-na el-ma-hat-ta?", a:{ de:"Entschuldigung, wo ist die Haltestelle?", tr:"Affedersiniz, durak nerede?", fr:"Excusez-moi, où est l'arrêt ?", en:"Excuse me, where is the stop?", ku:"Bibore, rawestgeh li ku ye?", ary:"سمح ليا، فين كاينة المحطة؟" }, b:{ de:"Geradeaus und dann links.", tr:"Dümdüz git, sonra sola dön.", fr:"Tout droit puis à gauche.", en:"Straight ahead, then left.", ku:"Rast here, paşê çepê.", ary:"نيشان ومن بعد دور على ليسر." } },
+      { id:"g7", cat:"daily", lvl:"B1", topic:"Einkauf & Markt", phon_ku:"Ew bi tschi-qa-si je, he-wa-le min?", phon_ary:"B-schhal ha-da, khou-ja?", a:{ de:"Wie viel kostet das pro Kilo?", tr:"Kilosu ne kadar?", fr:"C'est combien le kilo ?", en:"How much is it per kilo?", ku:"Kîloya wê bi çiqasî ye?", ary:"بشحال الكيلو ديال هادا؟" }, b:{ de:"Drei Franken – alles frisch von heute.", tr:"Üç frank – hepsi bugünden taze.", fr:"Trois francs – tout est frais du jour.", en:"Three francs – all fresh today.", ku:"Sê frank – hemû îro teze ne.", ary:"تلاتة فرنك – كلشي طري داليوم." } },
+      { id:"g8", cat:"daily", lvl:"B2+", topic:"Nachbarschaft", phon_ku:"Li ta-cha we tschi-ja ta-ybet he-je?", phon_ary:"Schnu li zwin f-houm-tek?", a:{ de:"Was macht deine Nachbarschaft besonders?", tr:"Mahalleni özel kılan nedir?", fr:"Qu'est-ce qui rend ton quartier spécial ?", en:"What makes your neighborhood special?", ku:"Çi taxa te taybet dike?", ary:"شنو اللي كيخلي حومتك مميزة؟" }, b:{ de:"Dass sich Jung und Alt auf dem Platz grüßen.", tr:"Genç yaşlı herkesin meydanda selamlaşması.", fr:"Tout le monde se salue sur la place.", en:"Everyone greets each other in the square.", ku:"Li meydanê ciwan û kal silavê didin hev.", ary:"الصغير والكبير كيسلمو على بعضياتهم فالساحة." } },
+      // 3. Behörden & Arbeit (A1-B2+)
+      { id:"g9", cat:"work", lvl:"A1", topic:"Anmeldung", phon_ku:"Es ji bo to-mar-ki-ri-ne ha-tim.", phon_ary:"Jit bach n-tsaj-jal.", a:{ de:"Ich bin hier für die Anmeldung.", tr:"Kayıt için geldim.", fr:"Je viens pour l'inscription.", en:"I'm here for registration.", ku:"Ez ji bo tomarkirinê hatim.", ary:"جيت باش نتسجل." }, b:{ de:"Haben Sie Ihren Ausweis dabei?", tr:"Kimliğiniz yanınızda mı?", fr:"Avez-vous votre pièce d'identité ?", en:"Do you have your ID with you?", ku:"Nasnameya te bi te re ye?", ary:"واش معاك لاكارط ديالك؟" } },
+      { id:"g10", cat:"work", lvl:"A2", topic:"Termin", phon_ku:"Sa-et de-han ran-de-wu-ja min he-je.", phon_ary:"Aan-di maw-id f-el-aasch-ra.", a:{ de:"Ich habe um 10 Uhr einen Termin.", tr:"Saat 10'da randevum var.", fr:"J'ai rendez-vous à 10 heures.", en:"I have an appointment at 10.", ku:"Saet 10an randevûya min heye.", ary:"عندي موعد فـ 10." }, b:{ de:"Bitte nehmen Sie kurz Platz.", tr:"Lütfen biraz bekleyin.", fr:"Veuillez patienter un instant.", en:"Please have a seat for a moment.", ku:"Ji kerema xwe hinekî rûnin.", ary:"جلس شوية عافاك." } },
+      { id:"g11", cat:"work", lvl:"B1", topic:"Nachfrage", phon_ku:"Ma hun di-ka-rin he-san-tir schi-ro-we bi-kin?", phon_ary:"Wasch teq-dar tsch-rah-ha b-ba-sa-ta?", a:{ de:"Können Sie das bitte einfacher erklären?", tr:"Bunu daha basit anlatabilir misiniz?", fr:"Pouvez-vous expliquer plus simplement ?", en:"Could you explain that more simply?", ku:"Ma hûn dikarin hêsantir şîrove bikin?", ary:"واش تقدر تشرحها ببساطة؟" }, b:{ de:"Klar, ich schreibe es kurz auf.", tr:"Tabii, kısaca not alayım.", fr:"Bien sûr, je le note brièvement.", en:"Sure, I'll jot it down.", ku:"Belê, ez ê kurt binivîsim.", ary:"واخا، نكتبها ليك دغيا." } },
+      { id:"g12", cat:"work", lvl:"B2+", topic:"Zusammenarbeit", phon_ku:"Em tschi-wa di-ka-rin kar par-we bi-kin?", phon_ary:"Ki-fasch n-qad-ru n-qass-mu el-khad-ma?", a:{ de:"Wie teilen wir die Aufgaben am besten auf?", tr:"Görevleri en iyi nasıl paylaşalım?", fr:"Comment répartir au mieux les tâches ?", en:"How should we best split the tasks?", ku:"Em çawa dikarin karan parve bikin?", ary:"كيفاش نقسمو الخدمة بيناتنا مزيان؟" }, b:{ de:"Jeder übernimmt das, was er am liebsten macht.", tr:"Herkes en sevdiği kısmı alsın.", fr:"Chacun prend ce qu'il préfère faire.", en:"Everyone takes what they enjoy most.", ku:"Her kes tiştê ku jê hez dike bigire.", ary:"كل واحد ياخد الحاجة اللي كيرتاح فيها." } },
+      // 4. Gesundheit & Wohlbefinden (A1-B2+)
+      { id:"g13", cat:"health", lvl:"A1", topic:"Apotheke", phon_ku:"Se-re min di-e-sche.", phon_ary:"Ra-si kay-dar-ni.", a:{ de:"Mir tut der Kopf weh.", tr:"Başım ağrıyor.", fr:"J'ai mal à la tête.", en:"I have a headache.", ku:"Serê min diêşe.", ary:"راسي كيضرني." }, b:{ de:"Hier ist ein Mittel, bitte fragen Sie den Arzt.", tr:"İşte bir seçenek, doktora da danışın.", fr:"Voici une option, demandez au médecin.", en:"Here's an option, check with a doctor.", ku:"Ev heye, ji bijîşk jî bipirse.", ary:"هادا كاين، وسول الطبيب." } },
+      { id:"g14", cat:"health", lvl:"A2", topic:"Befinden", phon_ku:"I-ro ez hi-ne-ki wes-ti-ja-ji me.", phon_ary:"El-youm aa-jan schwi-ja.", a:{ de:"Heute bin ich etwas müde.", tr:"Bugün biraz yorgunum.", fr:"Aujourd'hui je suis un peu fatigué.", en:"I'm a bit tired today.", ku:"Îro ez hinekî westiyayî me.", ary:"اليوم عيان شوية." }, b:{ de:"Trink erst mal ein Glas Wasser.", tr:"Önce bir bardak su iç.", fr:"Bois d'abord un verre d'eau.", en:"Have a glass of water first.", ku:"Pêşî qedehek av vexwe.", ary:"شرب بعدا كاس دالما." } },
+      { id:"g15", cat:"health", lvl:"B1", topic:"Ruhe & Pause", phon_ku:"I-schew hew-ce-da-re behn-we-da-ne me.", phon_ary:"Khass-ni schwi-ja d-ra-ha had el-li-la.", a:{ de:"Ich brauche heute Abend etwas Ruhe.", tr:"Bu akşam biraz dinlenmem lazım.", fr:"J'ai besoin de calme ce soir.", en:"I need some rest tonight.", ku:"Îşev hewcedarê bêhnvedanê me.", ary:"خاصني شوية دالراحة هاد الليلة." }, b:{ de:"Gute Idee, wir verschieben das auf morgen.", tr:"İyi fikir, yarına erteleyelim.", fr:"Bonne idée, on reporte à demain.", en:"Good idea, let's move it to tomorrow.", ku:"Fikrek baş e, em bihêlin sibê.", ary:"فكرة زوينة، نخليوها لغدا." } },
+      { id:"g16", cat:"health", lvl:"B2+", topic:"Ausgleich", phon_ku:"Tschi al-i-ka-ri-ja te di-ke ku tu a-ram bi-bi?", phon_ary:"Schnu li kay-ri-hak mnin kat-kun ma-dagh-out?", a:{ de:"Was hilft dir, nach Stress abzuschalten?", tr:"Stresten sonra kafanı ne dağıtır?", fr:"Qu'est-ce qui t'aide à décompresser ?", en:"What helps you unwind after stress?", ku:"Çi alîkariya te dike ku tu aram bibî?", ary:"شنو اللي كيريحك منين كتكون مضغوط؟" }, b:{ de:"Ein langer Spaziergang ohne Handy.", tr:"Telefonsuz uzun bir yürüyüş.", fr:"Une longue marche sans téléphone.", en:"A long walk without my phone.", ku:"Meşek dirêj bêyî telefon.", ary:"مشية طويلة بلا تليفون." } },
+      // 5. Freude & Genuss (A1-B2+)
+      { id:"g17", cat:"joy", lvl:"A1", topic:"Tee & Gastfreundschaft", phon_ku:"Tu ji tscha-ja pu-scha-ne hes di-ki?", phon_ary:"Wasch kay-aaj-bek a-tay b-naa-naa?", a:{ de:"Magst du Minztee?", tr:"Nane çayı sever misin?", fr:"Tu aimes le thé à la menthe ?", en:"Do you like mint tea?", ku:"Tu ji çaya pûjanê hez dikî?", ary:"واش كيعجبك أتاي بالنعناع؟" }, b:{ de:"Sehr gern – besonders nach dem Essen.", tr:"Çok severim, özellikle yemekten sonra.", fr:"Oui, surtout après le repas.", en:"Love it, especially after dinner.", ku:"Gelek, nemaze piştî xwarinê.", ary:"بزاف، خصوصاً من بعد الماكلة." } },
+      { id:"g18", cat:"joy", lvl:"A2", topic:"Lieblingsessen", phon_ku:"Chwa-ri-na te ja bi-jan-de ki-schan e?", phon_ary:"Schnu hi-ja el-mak-la el-mu-fad-da-la aan-dek?", a:{ de:"Was ist dein Lieblingsgericht?", tr:"En sevdiğin yemek hangisi?", fr:"Quel est ton plat préféré ?", en:"What's your favorite dish?", ku:"Xwarina te ya bijarte kîjan e?", ary:"شنو هي الماكلة المفضلة عندك؟" }, b:{ de:"Alles, was man zusammen teilt.", tr:"Birlikte paylaşılan her şey.", fr:"Tout ce qu'on partage ensemble.", en:"Anything shared together.", ku:"Her tiştê ku bi hev re tê parvekirin.", ary:"أي حاجة كنتقاسموها مجموعين." } },
+      { id:"g19", cat:"joy", lvl:"B1", topic:"Musik & Stimmung", phon_ku:"Tu li ki-schan mu-si-ke guh-da-ri di-ki?", phon_ary:"Schnu el-mu-si-qa li kat-sma3 li-ha?", a:{ de:"Welche Musik hörst du gerne?", tr:"Ne tür müzik dinlersin?", fr:"Quel genre de musique écoutes-tu ?", en:"What music do you enjoy?", ku:"Tu li kîjan muzîkê guhdarî dikî?", ary:"شنو الموسيقى اللي كتسمع ليها؟" }, b:{ de:"Mischung aus alten Klassikern und neuen Beats.", tr:"Eski klasikler ve yeni ritimlerin karışımı.", fr:"Un mélange de classiques et de sons actuels.", en:"A mix of classics and fresh beats.", ku:"Tevliheviya klasîk û rîtmên nû.", ary:"خليط بين القديم والجديد." } },
+      { id:"g20", cat:"joy", lvl:"B2+", topic:"Gemeinsam kochen", phon_ku:"Ge-rek em i-ro bi hew re tschi bi-pe-schin?", phon_ary:"I-la tay-jab-na el-youm, schnu n-di-ru?", a:{ de:"Wenn wir heute zusammen kochen – was machen wir?", tr:"Bugün birlikte yemek yapsak ne pişirelim?", fr:"Si on cuisine ensemble aujourd'hui, on fait quoi ?", en:"If we cook together today, what should we make?", ku:"Ger em îro bi hev re xwarinê çêkin, em çi bikin?", ary:"إلا طيبنا اليوم مجموعين، شنو نديرو؟" }, b:{ de:"Du machst den Salat, ich kümmere mich um die Gewürze.", tr:"Salatayı sen yap, baharatlar bende.", fr:"Tu fais la salade, je gère les épices.", en:"You make the salad, I'll handle the spices.", ku:"Tu salatayê çêke, baharat li ser min in.", ary:"نتا صاوب الشلاضة وأنا عليا العطرية." } },
+      // 6. Miteinander & Kultur-Codes (A1-B2+)
+      { id:"g21", cat:"culture", lvl:"A1", topic:"Geste & Lächeln", phon_ku:"Bi-ke-nin di he-mu si-ma-nan de je-k e.", phon_ary:"Ed-dah-ka maf-hou-ma f-kull el-lu-ghat.", a:{ de:"Ein Lächeln versteht man in jeder Sprache.", tr:"Gülümseme her dilde anlaşılır.", fr:"Un sourire se comprend dans toutes les langues.", en:"A smile is understood in every language.", ku:"Bikenîn di hemû zimanan de yek e.", ary:"الضحكة مفهومة فكل اللغات." }, b:{ de:"Stimmt – das bricht sofort das Eis.", tr:"Doğru – hemen buzları eritiyor.", fr:"C'est vrai – ça brise tout de suite la glace.", en:"True – it breaks the ice right away.", ku:"Rast e – yekser qeşayê dişkîne.", ary:"بصح – كتذوب الثلج دغيا." } },
+      { id:"g22", cat:"culture", lvl:"A2", topic:"Begrüßungsritual", phon_ku:"Hun li ma-le tschi-wa si-la-we di-din hew?", phon_ary:"Ki-fasch kat-sal-mu a-la baad-kom?", a:{ de:"Wie begrüßt ihr euch in der Familie?", tr:"Ailede birbirinizi nasıl selamlarsınız?", fr:"Comment vous saluez-vous en famille ?", en:"How do you greet each other in your family?", ku:"Hûn li malê çawa silavê didin hev?", ary:"كيفاش كتسلمو على بعضياتكم فالعائلة؟" }, b:{ de:"Mit Umarmung und drei Fragen nach dem Befinden.", tr:"Sarılarak ve üç kez hal hatır sorarak.", fr:"Avec une accolade et plein de nouvelles.", en:"With a hug and asking how everyone's doing.", ku:"Bi hembêzkirin û pirskirina hal û ehwal.", ary:"بالتعناق والسؤال على الصحة والدار." } },
+      { id:"g23", cat:"culture", lvl:"B1", topic:"Missverständnisse", phon_ku:"Scha-schi-ti-jen si-ma-ni ge-lek ca-ran ke-ni-ne ne.", phon_ary:"El-agh-lat f-el-lu-gha mar-rat kat-dah-hak.", a:{ de:"Sprachfehler führen oft zu lustigen Momenten.", tr:"Dil hataları bazen çok komik anlar yaratır.", fr:"Les erreurs de langue créent souvent des fous rires.", en:"Language slip-ups often lead to funny moments.", ku:"Şaşitiyên zimanî gelek caran kenîne ne.", ary:"الأغلاط فاللغة مرات كتضحك بزاف." }, b:{ de:"Ja, dadurch merkt man sich das Wort für immer.", tr:"Evet, o kelimeyi bir daha asla unutmuyorsun.", fr:"Oui, on retient le mot pour toujours.", en:"Yes, you remember the word forever after that.", ku:"Belê, bi vî awayî peyv her dem tê bîra meriv.", ary:"إيه، هكاك كتبقى عاقل على الكلمة ديما." } },
+      { id:"g24", cat:"culture", lvl:"B2+", topic:"Direktheit & Höflichkeit", phon_ku:"Di tschan-da te de ken-gi na ras-te-rast e?", phon_ary:"Fou-qasch kay-kun la wa-dah f-ta-qaf-tek?", a:{ de:"Wann ist ein Nein in deiner Kultur direkt?", tr:"Senin kültüründe hayır ne zaman nettir?", fr:"Quand un non est-il direct chez toi ?", en:"When is a no direct in your culture?", ku:"Di çanda te de kengî 'na' rasterast e?", ary:"فوقاش كيكون 'لا' واضح فثقافتك؟" }, b:{ de:"Wenn man klar ablehnt, statt auszuweichen.", tr:"Geçiştirmeden doğrudan reddedince.", fr:"Quand on refuse sans détour.", en:"When declining instead of hedging.", ku:"Dema bêyî xapandinê tê redkirin.", ary:"ملي كيتقال الرفض نيشان." } }
     ];
 
     let gameIndex = 0;
     let gameSwapRoles = false;
+    let gameHideAnswer = false;
 
     function getFilteredGames() {
       const cat = document.getElementById("gameCatSelect")?.value || "all";
@@ -3035,6 +3334,7 @@ ${clean}`;
       const ui = settings.uiLang || "de";
       const first = gameSwapRoles ? item.b : item.a;
       const second = gameSwapRoles ? item.a : item.b;
+      const phon = (!gameSwapRoles && item["phon_" + tgt]) ? ` · 🗣️ ${item["phon_" + tgt]}` : "";
 
       document.getElementById("gameCounterBadge").textContent = `${gameIndex + 1} / ${list.length}`;
       document.getElementById("gameRoleBadge").textContent = gameSwapRoles
@@ -3043,9 +3343,14 @@ ${clean}`;
       document.getElementById("gameTopicTag").textContent = `${item.lvl} · ${item.topic}`;
       document.getElementById("gamePromptMain").dir = LANG_META[tgt]?.dir || "ltr";
       document.getElementById("gamePromptMain").textContent = first[tgt] || first.de;
-      document.getElementById("gamePromptSub").textContent = first[ui] || first.de;
+      document.getElementById("gamePromptSub").textContent = (first[ui] || first.de) + phon;
       document.getElementById("gameAnswerMain").textContent = second[ui] || second.de;
       document.getElementById("gameAnswerSub").textContent = second[tgt] || second.de;
+
+      const ansBody = document.getElementById("gameAnswerBody");
+      const toggleBtn = document.getElementById("gameToggleAnswerBtn");
+      if (ansBody) ansBody.classList.toggle("hidden", gameHideAnswer);
+      if (toggleBtn) toggleBtn.textContent = gameHideAnswer ? t("btnRevealAnswer") : t("btnHideAnswer");
     }
 
     function bindGameEvents() {
@@ -3054,6 +3359,10 @@ ${clean}`;
       });
       document.getElementById("gameSwapRolesBtn")?.addEventListener("click", () => {
         gameSwapRoles = !gameSwapRoles;
+        renderGameTurn();
+      });
+      document.getElementById("gameToggleAnswerBtn")?.addEventListener("click", () => {
+        gameHideAnswer = !gameHideAnswer;
         renderGameTurn();
       });
       document.getElementById("gameNextBtn")?.addEventListener("click", () => {
@@ -3066,13 +3375,280 @@ ${clean}`;
         const item = list[gameIndex % list.length];
         const tgt = document.getElementById("gameLangSelect")?.value || "ary";
         const ui = settings.uiLang || "de";
-        addPairToDoomLearning({ [tgt]: item.a[tgt] || item.a.de, [ui]: item.a[ui] || item.a.de });
+        addPairToDoomLearning({
+          [tgt]: item.a[tgt] || item.a.de,
+          [ui]: item.a[ui] || item.a.de,
+          ...(item["phon_" + tgt] ? { ["phon_" + tgt]: item["phon_" + tgt] } : {})
+        });
         document.getElementById("gameTopicTag").textContent = t("statusAddedLearn");
+      });
+      document.getElementById("gameToTandemBtn")?.addEventListener("click", () => {
+        const list = getFilteredGames();
+        const item = list[gameIndex % list.length];
+        const tgt = document.getElementById("gameLangSelect")?.value || "ary";
+        const ui = settings.uiLang || "de";
+        document.getElementById("srcLang").value = ui;
+        document.getElementById("tgtLang").value = tgt;
+        onLangChange();
+        switchTab("tandem");
+        setTandemMode("180");
+        document.getElementById("meInput").value = item.a[ui] || item.a.de;
+        document.getElementById("partnerInput").value = item.b[tgt] || item.b.de;
+      });
+    }
+
+
+
+    const ICEBREAKER_QUESTIONS = [
+      // 1. Worte, Stimmen & Mehrsprachigkeit
+      "Welches Wort – egal aus welcher Sprache oder welchem Dialekt – magst du einfach wegen seines Klangs?",
+      "Welches Wort oder welchen Ausdruck benutzt du im Alltag ständig, obwohl er eigentlich aus einer anderen Sprache stammt?",
+      "Gibt es einen Zungenbrecher oder ein lustiges Wortspiel, das du mir jetzt beibringen kannst?",
+      "Welches Wort aus einer deiner Sprachen beschreibt ein Gefühl so gut, dass es eigentlich in allen Sprachen existieren müsste?",
+      "Welche Redewendung aus deiner Familie ergibt wörtlich übersetzt ein völlig absurdes Bild?",
+      "Welches kleine Missverständnis beim Sprachenlernen bringt dich heute noch zum Schmunzeln?",
+      "Fühlst du dich in manchen Sprachen mutiger, humorvoller oder ruhiger als in anderen?",
+      "Wie klingt für dich die Melodie einer Sprache, wenn du sie noch gar nicht verstehst – eher wie Musik oder wie ein Rätsel?",
+      "Welche Sprache oder Ausdrucksweise würdest du gerne lernen, um jemanden, der dir wichtig ist, noch besser zu verstehen?",
+      "Wann hat dir einmal ein einziges Wort oder ein kurzer Satz in einer anderen Sprache eine Tür geöffnet?",
+      // 2. Alltag, Gewohnheiten & Lebenswelten
+      "Was ist das erste Geräusch oder Ritual, mit dem dein Tag meistens beginnt?",
+      "Welche kleine Alltagsgewohnheit aus deinem Umfeld findest du selbst manchmal lustig, wenn du sie von außen betrachtest?",
+      "Wie begrüßt man sich in deinem Freundeskreis oder deiner Familie, wenn man sich lange nicht gesehen hat?",
+      "Was bedeutet „Entspannung“ an einem freien Sonntag für dich ganz konkret?",
+      "Welches ungeschriebene Gesetz gilt in der Nachbarschaft oder Stadt, in der du gerade lebst?",
+      "Gibt es eine Gewohnheit, die du dir von Menschen aus einem ganz anderen Umfeld abgeschaut hast?",
+      "Was macht einen Raum oder einen Ort für dich sofort gemütlich und einladend?",
+      "Wann hast du zuletzt gemerkt, dass zwei Menschen dieselbe Situation völlig unterschiedlich wahrnehmen – und beide recht haben?",
+      "Welcher Teil deiner eigenen Herkunft oder Lebensgeschichte wird von Außenstehenden oft übersehen?",
+      "Was bedeutet „Zuhause“ für dich heute – ist es ein Ort, eine Sprache, eine bestimmte Gruppe von Menschen oder ein Gefühl?",
+      // 3. Genuss, Küche & Gastfreundschaft
+      "Welches einfache Gericht kannst du immer essen, egal wie spät es ist?",
+      "Was ist dein liebstes Streetfood oder dein liebster schneller Snack für zwischendurch?",
+      "Welches Gewürz oder welche Zutat darf in deiner Küche auf keinen Fall fehlen?",
+      "Welches Gericht aus deiner Kindheit sieht vielleicht unspektakulär aus, schmeckt aber nach purer Geborgenheit?",
+      "Was war die überraschendste Geschmackskombination, die du jemals probiert hast?",
+      "Wie zeigt man in deinem Umfeld, dass ein Gast wirklich herzlich willkommen ist?",
+      "Gibt es ein Ritual rund ums Essen oder Trinken (wie Teetrinken, Anstoßen oder Teilen), das du besonders magst?",
+      "Welcher Geruch aus einer Küche oder einer Bäckerei weckt bei dir sofort schöne Erinnerungen?",
+      "Wenn wir heute zusammen kochen würden: Welches Rezept würdest du vorschlagen und was wäre meine Aufgabe dabei?",
+      "Warum glaubst du, fällt es uns beim gemeinsamen Essen oft so leicht, uns wirklich zu öffnen?",
+      // 4. Unterwegssein, Ankommen & Perspektivwechsel
+      "Bist du unterwegs lieber mit einem genauen Plan ausgestattet oder lässt du dich gerne treiben?",
+      "Welches Fortbewegungsmittel magst du am liebsten, um eine neue Gegend zu entdecken?",
+      "Welcher Ort hat dich einmal komplett überrascht, weil er ganz anders war, als du ihn dir vorgestellt hattest?",
+      "Welche Kleinigkeit hast du auf Reisen oder Ausflügen fast immer in deiner Tasche dabei?",
+      "Welcher Stadtteil oder welche Gegend – egal wo auf der Welt – hat für dich eine ganz besondere Energie?",
+      "Wann hast du dich an einem völlig fremden Ort zum ersten Mal richtig willkommen gefühlt?",
+      "Was war deine schönste Begegnung mit einem Menschen, mit dem du kaum eine gemeinsame Sprache hattest?",
+      "Welche Erfahrung unterwegs hat dir geholfen, im Alltag gelassener zu werden?",
+      "Was hast du über deinen eigenen Wohnort erst verstanden, als du einmal für eine Weile weg warst?",
+      "Wenn wir jetzt sofort gemeinsam losziehen könnten: Würdest du uns eher an einen belebten Marktplatz oder an einen ruhigen Ort in der Natur führen?",
+      // 5. Humor, Nonverbales & Sprachbarrieren
+      "Worüber kannst du fast immer lachen, selbst wenn dein Tag anstrengend war?",
+      "Welche Handbewegung oder Mimik nutzt du so oft, dass man dich auch ohne Ton verstehen würde?",
+      "Welches Wort hast du früher einmal völlig falsch ausgesprochen oder verwendet – und niemand hat es dir gesagt?",
+      "Welche Geste bedeutet in verschiedenen Regionen ganz unterschiedliche Dinge, sodass man leicht ins Fettnäpfchen tritt?",
+      "Was ist deine beste Strategie, wenn dir mitten im Satz plötzlich das passende Wort fehlt?",
+      "Welcher Film oder welche Comedy-Show funktioniert deiner Meinung nach auch dann, wenn man kaum ein Wort versteht?",
+      "Wann hast du zuletzt herzlich über dich selbst gelacht?",
+      "Welche Situation hat dir gezeigt, dass ein Lächeln oder ein Blick manchmal mehr klärt als zehn Sätze?",
+      "Was hilft dir am meisten, die Angst vor Fehlern beim Sprechen einer neuen Sprache loszulassen?",
+      "Wann hat ein gemeinsames Lachen einmal eine angespannte Situation komplett aufgelöst?",
+      // 6. Musik, Geschichten & Kreativität
+      "Welcher Song bringt dich sofort in Bewegung oder hebt deine Laune?",
+      "Welchen Film oder welche Serie schaust du am liebsten im Originalton – vielleicht sogar mit Untertiteln?",
+      "Gibt es ein Lied in einer Sprache, die du gar nicht sprichst, das dich trotzdem tief berührt?",
+      "Welche Kindergeschichte, Serie oder Figur aus deiner Jugend begleitet dich gedanklich bis heute?",
+      "Welchen Podcast, Kanal oder welche Musik würdest du mir empfehlen, um ein Gefühl für deine Lebenswelt zu bekommen?",
+      "Welches Buch oder welche Geschichte hat deinen Blick auf andere Menschen einmal nachhaltig erweitert?",
+      "Gibt es ein Fest, einen Tanz oder eine kreative Tradition aus deinem Umfeld, die man einmal miterlebt haben muss?",
+      "Welche Rolle spielt Musik oder Kunst in deinem Alltag – eher als Hintergrund oder als echtes Ventil?",
+      "Wenn du eine Playlist für unsere nächste gemeinsame Sprachsession zusammenstellen würdest: Welcher Track wäre als Erstes drauf?",
+      "Welche Ausdrucksform (Musik, Tanz, Kochen, Zeichnen, Sport) verbindet Menschen deiner Meinung nach am schnellsten ohne Worte?",
+      // 7. Prägungen, Kindheit & Weitergabe
+      "Welches Spiel draußen auf der Straße oder auf dem Schulhof hast du als Kind am liebsten gespielt?",
+      "Welchen Berufswunsch hattest du als Kind, über den du heute schmunzeln musst?",
+      "Welches Schulfach oder welche Aktivität hat dir als Kind das Gefühl gegeben, richtig gut in etwas zu sein?",
+      "Welche kleine Tradition aus deiner Familie oder deinem Umfeld möchtest du unbedingt weiterführen?",
+      "Welchen Satz haben Erwachsene in deiner Kindheit oft gesagt, den du heute selbst manchmal benutzt?",
+      "Gab es eine Person außerhalb deiner eigenen Familie, die dich beim Aufwachsen besonders inspiriert hat?",
+      "Welches Wissen oder welche Fähigkeit hast du von einer älteren Generation gelernt?",
+      "Wann hast du als Jugendlicher zum ersten Mal gemerkt, dass deine eigene Sicht auf die Welt anders ist als die deines Umfelds?",
+      "Was hättest du deinem jüngeren Ich gerne mit auf den Weg gegeben, als es einmal unsicher war?",
+      "Welche Werte aus deiner Erziehung sind dir heute noch wichtig – und welche hast du bewusst für dich neu definiert?",
+      // 8. Werte, Perspektiven & Voneinander lernen
+      "Wofür bist du in deinem Leben gerade besonders dankbar?",
+      "Welche Eigenschaft bewunderst du an anderen Menschen am meisten?",
+      "Wann hat dir zuletzt jemand etwas beigebracht, womit du überhaupt nicht gerechnet hast?",
+      "Welche Fähigkeit, die ich vielleicht habe, würdest du gerne einmal ausprobieren oder lernen?",
+      "Wann hast du deine Meinung zu einem Thema geändert, weil dir jemand seine Sichtweise ruhig und ehrlich erklärt hat?",
+      "Was gibt dir neue Kraft, wenn du das Gefühl hast, dass im Alltag alles zu schnell läuft?",
+      "Was bedeutet „Respekt“ im täglichen Miteinander für dich ganz konkret?",
+      "Welche Begegnung mit jemandem aus einem ganz anderen Lebensumfeld hat deinen Horizont erweitert?",
+      "Was braucht es deiner Meinung nach, damit sich Menschen mit unterschiedlichen Hintergründen wirklich auf Augenhöhe begegnen können?",
+      "Welchen Wunsch oder welche Hoffnung hast du für das Miteinander in unserer immer vielfältigeren Welt?",
+      // 9. Gedankenspiele & Gemeinsame Ideen
+      "Wenn wir heute eine Stunde Zeit hätten und ich dir etwas zeigen dürfte, was ich gut kann – was würdest du dir wünschen?",
+      "Welche völlig alltägliche Fähigkeit hättest du gerne sofort auf Profi-Niveau, ohne dafür üben zu müssen?",
+      "Wenn du ein kleines Nachbarschafts- oder Community-Projekt starten könntest: Worum würde es gehen?",
+      "Stell dir vor, wir planen einen gemeinsamen Themenabend für Freunde – welches Motto schlägst du vor?",
+      "Wenn du dir eine Sprache aussuchen dürftest, die du über Nacht fließend sprichst: Welche wäre es und wen würdest du zuerst anrufen?",
+      "Welche Erfindung wäre für Menschen, die sich über Sprach- und Kulturgrenzen hinweg begegnen, am nützlichsten?",
+      "Wenn dein aktueller Lebensabschnitt ein Buchkapitel wäre: Wie würde die Überschrift lauten?",
+      "Welches Talent schätzt du an Freunden so sehr, dass du sie dafür immer wieder um Rat fragst?",
+      "Wenn du für einen Tag in den Alltag einer anderen Person schlüpfen könntest – wessen Perspektive würde dich am meisten interessieren?",
+      "Was wäre eine kleine Sache, die wir uns nach diesem Gespräch vornehmen könnten, um das Gelernte direkt auszuprobieren?",
+      // 10. Zuhören, Vertrauen & Miteinander
+      "Hörst du in Gesprächen lieber erst einmal zu oder erzählst du gerne direkt drauflos?",
+      "Woran merkst du in einem Gespräch sofort, dass dein Gegenüber dir wirklich aufmerksam zuhört?",
+      "Was ist das schönste Kompliment, das dir jemand einmal für deine Art zu kommunizieren gemacht hat?",
+      "Magst du im digitalen Austausch lieber kurze Textnachrichten, Sprachnachrichten oder ein direktes Telefonat?",
+      "Bei welchem Thema leuchten deine Augen sofort auf, sodass du die Zeit um dich herum vergisst?",
+      "Wie gehst du damit um, wenn du merkst, dass ihr in einem Gespräch gerade aneinander vorbeiredet?",
+      "Was hilft dir, dich in einer neuen Gruppe oder bei einer neuen Bekanntschaft schnell wohlzufühlen?",
+      "Wann fällt es dir leichter, etwas in einer anderen Sprache auszudrücken als in deiner eigenen?",
+      "Welche Frage würdest du anderen Menschen gerne viel öfter stellen, weil sie immer zu spannenden Antworten führt?",
+      "Was macht ein Gespräch für dich so wertvoll, dass du noch Tage später gerne daran zurückdenkst?"
+    ];
+
+    let currentIcebreakerDe = "";
+    let lastIcebreakerIdx = -1;
+
+    function pickRandomIcebreaker() {
+      let idx = Math.floor(Math.random() * ICEBREAKER_QUESTIONS.length);
+      if (idx === lastIcebreakerIdx) idx = (idx + 1) % ICEBREAKER_QUESTIONS.length;
+      lastIcebreakerIdx = idx;
+      return ICEBREAKER_QUESTIONS[idx];
+    }
+
+    function getRandomIcebreakerSample(count = 5) {
+      const pool = [...ICEBREAKER_QUESTIONS];
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      return pool.slice(0, count);
+    }
+
+    async function triggerTandemIcebreaker() {
+      const qDe = pickRandomIcebreaker();
+      currentIcebreakerDe = qDe;
+      const src = document.getElementById("srcLang").value;
+      const tgt = document.getElementById("tgtLang").value;
+      const banner = document.getElementById("icebreakerBanner");
+      const deEl = document.getElementById("icebreakerDeText");
+      const trEl = document.getElementById("icebreakerTransText");
+      banner.classList.remove("hidden");
+      deEl.textContent = `🎲 ${qDe}`;
+      trEl.textContent = t("statusTranslating");
+
+      try {
+        const srcRes = src === "de" ? { text: qDe } : await translateCore(qDe, "de", src, false);
+        const tgtRes = tgt === "de" ? { text: qDe } : await translateCore(qDe, "de", tgt, false);
+        deEl.textContent = `🎲 ${srcRes.text}`;
+        trEl.textContent = `${LANG_META[tgt]?.name || tgt}: ${tgtRes.text}`;
+        document.getElementById("meInput").value = srcRes.text;
+        document.getElementById("partnerInput").value = tgtRes.text;
+      } catch (_) {
+        trEl.textContent = qDe;
+        document.getElementById("meInput").value = qDe;
+      }
+    }
+
+    function buildBackupPayload() {
+      const rooms = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("merhablah_room_")) {
+          try { rooms[k] = JSON.parse(localStorage.getItem(k) || "[]"); } catch (_) {}
+        }
+      }
+      return {
+        app: "MerhaBlah",
+        schemaVersion: 1,
+        exportedAt: new Date().toISOString(),
+        data: {
+          settings,
+          customPhrases: JSON.parse(localStorage.getItem(CUSTOM_PHRASES_KEY) || "[]"),
+          learnStatus: getLearnStatus(),
+          quickOwn: getQuickOwnPhrases(),
+          rooms
+        }
+      };
+    }
+
+    function exportBackupJson() {
+      const payload = buildBackupPayload();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `merhablah-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      const st = document.getElementById("backupStatusText");
+      if (st) st.textContent = "✅ Backup-Datei heruntergeladen.";
+    }
+
+    function importBackupJson(file) {
+      if (!file) return;
+      const st = document.getElementById("backupStatusText");
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          if (parsed.app !== "MerhaBlah" || !parsed.data || typeof parsed.data !== "object") {
+            throw new Error("Ungültiges MerhaBlah-Backup-Format.");
+          }
+          const d = parsed.data;
+          if (d.settings && typeof d.settings === "object") {
+            settings = { ...settings, ...d.settings };
+            persistSettings();
+          }
+          if (Array.isArray(d.customPhrases)) {
+            localStorage.setItem(CUSTOM_PHRASES_KEY, JSON.stringify(d.customPhrases.slice(0, 200)));
+          }
+          if (d.learnStatus && typeof d.learnStatus === "object") {
+            localStorage.setItem(LEARN_STATUS_KEY, JSON.stringify(d.learnStatus));
+          }
+          if (Array.isArray(d.quickOwn)) {
+            localStorage.setItem(QUICK_OWN_KEY, JSON.stringify(d.quickOwn.slice(0, 100)));
+          }
+          if (d.rooms && typeof d.rooms === "object") {
+            Object.entries(d.rooms).forEach(([k, val]) => {
+              if (k.startsWith("merhablah_room_") && Array.isArray(val)) {
+                localStorage.setItem(k, JSON.stringify(val.slice(-60)));
+              }
+            });
+          }
+          applyTheme(settings.theme || "dark");
+          applyUILanguage(settings.uiLang || "de", false);
+          openSettings();
+          if (st) st.textContent = `✅ Backup erfolgreich wiederhergestellt (${parsed.exportedAt ? parsed.exportedAt.slice(0, 10) : "OK"}).`;
+        } catch (err) {
+          if (st) st.textContent = `⚠️ Import fehlgeschlagen: ${err.message}`;
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function bindBackupEvents() {
+      document.getElementById("exportBackupBtn")?.addEventListener("click", exportBackupJson);
+      document.getElementById("importBackupBtn")?.addEventListener("click", () => {
+        const inp = document.getElementById("importBackupFile");
+        if (inp) { inp.value = ""; inp.click(); }
+      });
+      document.getElementById("importBackupFile")?.addEventListener("change", (e) => {
+        importBackupJson(e.target.files?.[0]);
       });
     }
 
     init();
     bindGameEvents();
+    bindBackupEvents();
   </script>
 </body>
 </html>
