@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="512x512" href="./icons/android-chrome-512x512.jpg" />
   <link rel="manifest" href="./site.webmanifest" />
-  <title>MerhaBlah v13 — 6-Sprachen Übersetzer, Schnellwahl-Dialoggraph, Tandem Talk & Gruppengespräch</title>
+  <title>MerhaBlah v14 — 6-Sprachen Übersetzer, Schnellwahl-Dialoggraph, Tandem Talk & Gruppengespräch</title>
   <style>
     :root, [data-theme="dark"] {
       --bg: #0c1017;
@@ -1029,15 +1029,17 @@
       background: var(--accent);
     }
 
-    /* 180° Tandem-Spiel Erweiterung */
+    /* 180° Tandem-Spiel Erweiterung (symmetrischer Split-Screen) */
     .game-stage.split-180 {
       gap: 14px;
       border-color: var(--gold);
+      min-height: 420px;
+      justify-content: space-between;
     }
     .game-partner-half {
       transform: rotate(180deg);
-      background: var(--surface);
-      border: 1px solid var(--teal);
+      background: linear-gradient(180deg, rgba(45, 212, 191, 0.08), transparent 55%), var(--surface);
+      border: 2px solid var(--teal);
       border-radius: 16px;
       padding: 14px 16px;
       display: flex;
@@ -1045,7 +1047,24 @@
       gap: 8px;
     }
     .game-half-me {
-      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.08), transparent 55%), var(--surface);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .game-split-divider {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 6px;
+    }
+    .game-stage.split-180 .game-split-divider {
+      display: flex;
     }
 
     /* Mobile 5er Bottom-Tab-Bar */
@@ -1104,7 +1123,7 @@
       cursor: pointer;
     }
 
-    /* V14: HEADERLESS BOTTOM-TAB-BAR (SVG ONLY, NO LABELS), FLOATING WORD CLOUD & MENU CONTROLS */
+    /* V14 STEP 2: HEADERLESS BOTTOM-TAB-BAR (INSTAGRAM/WHATSAPP + AJZ ROLLOVER), CLEAN STARTSCREEN & ABOUT */
     header#mainHeader {
       display: none !important;
     }
@@ -1114,34 +1133,93 @@
       left: 0;
       right: 0;
       z-index: 50;
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      align-items: center;
-      gap: 4px;
+      display: flex;
+      justify-content: center;
       padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
       background: var(--surface-glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
+      box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.18);
+    }
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 680px;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      align-items: center;
+      gap: 4px;
     }
     .bn-btn {
+      position: relative;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      height: 44px;
+      height: 46px;
       border-radius: 14px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
       padding: 0;
       cursor: pointer;
+      overflow: hidden;
+      transition: background 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.22s ease,
+                  color 0.22s ease,
+                  transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bn-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(45, 212, 191, 0.32);
+      transform: translateY(-1px);
+    }
+    [data-theme="light"] .bn-btn:hover {
+      background: rgba(15, 23, 42, 0.05);
+    }
+    .bn-btn:active {
+      transform: scale(0.94);
+    }
+    /* ajz-style dual-layer icon rollover */
+    .bn-roll {
+      position: relative;
+      display: block;
+      width: 22px;
+      height: 22px;
+      overflow: hidden;
+    }
+    .bn-roll-layer {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+    .bn-roll-layer.primary {
+      transform: translateY(0%);
+      opacity: 1;
+    }
+    .bn-roll-layer.hover {
+      transform: translateY(115%);
+      opacity: 0;
+      color: var(--accent);
+    }
+    .bn-btn:hover .bn-roll-layer.primary,
+    .bn-btn:focus-visible .bn-roll-layer.primary {
+      transform: translateY(-115%);
+      opacity: 0;
+    }
+    .bn-btn:hover .bn-roll-layer.hover,
+    .bn-btn:focus-visible .bn-roll-layer.hover {
+      transform: translateY(0%);
+      opacity: 1;
     }
     .bn-btn svg {
       width: 21px;
       height: 21px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 1.85;
+      stroke-width: 1.9;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
@@ -1150,64 +1228,172 @@
       background: var(--surface-2);
       border-color: var(--border);
     }
-    .bn-blitz {
-      width: 46px;
-      height: 46px;
-      margin: -14px auto 0;
+    .bn-btn.active .bn-roll-layer.primary {
+      color: var(--accent);
+    }
+    .bn-btn.active .bn-roll-layer.hover {
+      color: var(--teal);
+    }
+    .bn-btn::after {
+      content: "";
+      position: absolute;
+      bottom: 4px;
+      width: 16px;
+      height: 3px;
       border-radius: 999px;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      background: linear-gradient(135deg, var(--accent), var(--pink));
-      color: #fff;
-      box-shadow: 0 8px 20px var(--accent-glow);
+      background: linear-gradient(90deg, var(--accent), var(--teal));
+      transform: scaleX(0);
+      opacity: 0;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .bn-btn.active::after {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+
+    /* Clean Startscreen */
+    .home-clean-stage {
+      min-height: calc(100dvh - 126px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      padding: 18px 18px 24px;
+      border-radius: 26px;
+      background:
+        linear-gradient(145deg, rgba(255, 107, 74, 0.12), rgba(56, 189, 248, 0.09) 55%, rgba(45, 212, 191, 0.10)),
+        var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .home-clean-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+    .home-pulldown-cue {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
     }
     .word-cloud-stage {
       position: relative;
+      z-index: 2;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 9px;
-      padding: 12px 6px;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 8px;
+      min-height: 220px;
     }
     .cloud-float-chip {
       border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 0.85rem;
+      padding: 9px 15px;
+      font-size: 0.86rem;
       font-weight: 700;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
       cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
       animation: cloudDrift 5.5s ease-in-out infinite;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .cloud-float-chip:hover {
+      border-color: var(--accent);
+      box-shadow: 0 10px 22px var(--accent-glow);
     }
     .cloud-float-chip:nth-child(2n) { animation-delay: -1.4s; }
     .cloud-float-chip:nth-child(3n) { animation-delay: -2.8s; }
     .cloud-float-chip.pinned {
       border-color: var(--teal);
-      box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.25);
+      box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.3);
     }
     @keyframes cloudDrift {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
-    }
-    .menu-category-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .menu-cat-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      50% { transform: translateY(-6px); }
     }
     .menu-utility-row {
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 8px;
       align-items: center;
+    }
+
+    /* Onboarding Feature Cards & About-the-App Box */
+    .onb-feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 4px;
+    }
+    .onb-feature-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .onb-feature-card.accent { border-inline-start: 3px solid var(--accent); }
+    .onb-feature-card.teal { border-inline-start: 3px solid var(--teal); }
+    .onb-feature-card.sky { border-inline-start: 3px solid var(--sky); }
+    .about-app-box {
+      background: linear-gradient(145deg, rgba(45, 212, 191, 0.07), rgba(56, 189, 248, 0.06)), var(--surface-2);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--teal);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .about-app-box h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+    .about-app-slogan {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .about-app-list {
+      list-style: none;
+      padding-inline-start: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .about-app-list li {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.48;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .about-app-list li strong {
+      color: var(--text);
     }
   </style>
 </head>
@@ -1245,19 +1431,24 @@
     </div>
   </header>
 
-  <!-- FULL-SCREEN LAUNCHER OVERLAY (OPTION 1) -->
+  <!-- FULL-SCREEN LAUNCHER OVERLAY -->
   <div class="launcher-overlay hidden" id="bookmarkPanel" role="dialog" aria-modal="true" aria-label="Hauptmenü">
     <div class="launcher-sheet">
       <div class="row between">
         <div class="row">
-          <img src="./icons/favicon-32x32.png" alt="MerhaBlah" style="width:26px;height:26px;border-radius:8px;object-fit:cover;" />
+          <div class="brand-icon" aria-hidden="true" style="width:30px;height:30px;border-radius:9px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              <path d="M8 9h8"/><path d="M8 13h5"/>
+            </svg>
+          </div>
           <strong style="font-size:1.08rem;">MerhaBlah</strong>
         </div>
         <button type="button" class="icon-pill" id="closeLauncherBtn" aria-label="Schließen">✕</button>
       </div>
 
       <div class="menu-utility-row">
-        <select id="headerNativeSelect" class="native-compact-select" style="width:100%;" aria-label="Muttersprache">
+        <select id="menuNativeSelect" class="native-compact-select" style="width:100%;" aria-label="Muttersprache">
           <option value="de">🇩🇪 Deutsch</option>
           <option value="tr">🇹🇷 Türkçe</option>
           <option value="fr">🇫🇷 Français</option>
@@ -1265,7 +1456,7 @@
           <option value="ku">☀️ Kurdî</option>
           <option value="ary">🇲🇦 الدارجة</option>
         </select>
-        <button type="button" class="icon-pill" id="themeToggleBtn" aria-label="Theme">🌙</button>
+        <button type="button" class="icon-pill" id="menuThemeToggleBtn" aria-label="Theme">🌙</button>
       </div>
 
       <nav class="launcher-grid" aria-label="Bereiche">
@@ -1295,9 +1486,6 @@
         </button>
       </nav>
 
-      <button type="button" class="drawer-nav-btn" id="menuToggleAllPhrasesBtn" style="text-align:center;">📚 Alle 8 Kategorien &amp; Phrasen</button>
-      <div class="menu-category-grid hidden" id="menuAllCategoriesBox"></div>
-
       <div class="launcher-footer-row">
         <button type="button" class="drawer-nav-btn" data-tab="guidelines" style="text-align:center;" data-i18n="navInfo">ℹ️ Info</button>
         <button type="button" class="drawer-nav-btn" id="openSettingsBtn" style="text-align:center;" data-i18n="navSettings">⚙️ Einstellungen &amp; Schnittstellen</button>
@@ -1321,72 +1509,29 @@
       </div>
     </div>
 
-    <!-- VIEW 1: VERSPIELTES DASHBOARD -->
+    <!-- VIEW 1: CLEANER STARTSCREEN MIT DYNAMISCHER WORTWOLKE -->
     <section id="view-home" class="view active">
-      <div class="dashboard-hero">
-        <div class="floating-words" aria-hidden="true">
-          <span class="float-word fw1">Hallo 🇩🇪</span>
-          <span class="float-word fw2">Merhaba 🇹🇷</span>
-          <span class="float-word fw3">Bonjour 🇫🇷</span>
-          <span class="float-word fw4">Hello 🇬🇧</span>
-          <span class="float-word fw5">Silav ☀️</span>
-          <span class="float-word fw6">Salam · لاباس 🇲🇦</span>
-        </div>
-
-        <div class="hero-content">
-          <span class="badge" id="dashEngineBadge">⚡ Plug &amp; Play · Sofort bereit</span>
-
-          <h1 class="hero-title" id="heroTitleHtml">Sprachen verbinden mit <span>MerhaBlah</span></h1>
-          <p class="hero-sub" data-i18n="heroSub">
-            Dein Begleiter für Deutsch, Türkisch, Französisch, Englisch, Kurdisch (Kurmancî) &amp; Marokkanisches Arabisch (Darija) – direkt starten oder im Spiel entdecken.
-          </p>
-
-          <div class="home-quick-grid">
-            <button type="button" class="home-quick-btn" data-jump="translate">
-              <span class="ico">✨</span>
-              <span data-i18n="navTranslate">Übersetzer</span>
-            </button>
-            <button type="button" class="home-quick-btn" data-jump="tandem">
-              <span class="ico">🔄</span>
-              <span data-i18n="navTandem">Tandem Talk</span>
-            </button>
-            <button type="button" class="home-quick-btn" data-jump="room">
-              <span class="ico">👥</span>
-              <span data-i18n="navRoom">Gruppengespräch</span>
-            </button>
-          </div>
-
-          <div class="home-phrase-panel">
-            <div class="row between">
-              <strong style="font-size:0.88rem;">☁️ Wortwolke</strong>
-              <div class="row">
-                <button type="button" id="shuffleHomeQuickBtn" style="padding:5px 10px;font-size:0.78rem;" title="Neu mischen">↻</button>
-                <button type="button" class="primary" id="openDialogOverlayBtn" style="padding:5px 12px;font-size:0.78rem;">⚡</button>
-              </div>
+      <div class="home-clean-stage">
+        <div class="home-clean-top">
+          <div class="row">
+            <div class="brand-icon" aria-hidden="true" style="width:32px;height:32px;border-radius:10px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                <path d="M8 9h8"/><path d="M8 13h5"/>
+              </svg>
             </div>
-            <div class="word-cloud-stage" id="homeQuickChips"></div>
+            <strong style="font-size:1.08rem;letter-spacing:-0.3px;">MerhaBlah</strong>
+          </div>
+          <div class="row">
+            <span class="badge" id="dashEngineBadge">⚡ Plug &amp; Play · Sofort bereit</span>
+            <button type="button" id="shuffleHomeQuickBtn" class="icon-pill" style="padding:6px 11px;font-size:0.82rem;" title="Neu mischen" aria-label="Wortwolke neu mischen">↻</button>
           </div>
         </div>
-      </div>
 
-      <div class="grid-3">
-        <div class="card card-accent-top">
-          <h3 data-i18n="card1Title">🚀 Ohne Hürden starten</h3>
-          <p class="small" data-i18n="card1Text">
-            Funktioniert direkt nach dem Öffnen ohne Anmeldung oder API-Key für alle 6 Sprachen inkl. Kurmancî &amp; Marokkanisch-Darija.
-          </p>
-        </div>
-        <div class="card card-teal-top">
-          <h3 data-i18n="card2Title">🔄 180° Gesprächs-Modus</h3>
-          <p class="small" data-i18n="card2Text">
-            Handy auf den Tisch legen: Die obere Hälfte dreht sich um 180° zu deinem Gegenüber – mit Gemini-Key sogar mit 3 smarten Antwortvorschlägen.
-          </p>
-        </div>
-        <div class="card card-sky-top">
-          <h3 data-i18n="card3Title">⭐ Deine Offline-Merkliste</h3>
-          <p class="small" data-i18n="card3Text">
-            Wichtige Sätze und Aussprache-Hilfen lassen sich mit einem Klick speichern und bleiben auch ohne Netz griffbereit.
-          </p>
+        <div class="word-cloud-stage" id="homeQuickChips"></div>
+
+        <div class="home-pulldown-cue" data-i18n="pullDownCue">
+          ↓ Nach unten ziehen für alle Schnellwahl-Kategorien &amp; Dialogpfade
         </div>
       </div>
     </section>
@@ -1454,7 +1599,7 @@
           <div class="row between">
             <div class="row">
               <button type="button" id="mode180Btn" class="active" data-i18n="mode180">180° Gegenüber</button>
-              <button type="button" id="modeFlipBtn" data-i18n="modeFlip">Kuschelmodus</button>
+              <button type="button" id="modeFlipBtn" data-i18n="modeFlip">0° Nebeneinander</button>
               <button type="button" id="tandemIcebreakerBtn" class="teal" data-i18n="btnIcebreaker">🎲 Icebreaker</button>
             </div>
             <span class="small" id="flipTurnHint"></span>
@@ -1530,7 +1675,7 @@
         <div class="row between">
           <div>
             <h2 data-i18n="roomTitle">Gruppengespräch (Kennnummer)</h2>
-            <p class="small">Für 3–4 Personen oder mehrsprachige Sitzungen: Kennnummer erstellen oder beitreten (Tab-Sync lokal aktiv, Supabase-Sync vorbereitet).</p>
+            <p class="small" data-i18n="roomSubHint">Für 30+ Teilnehmende und mehrsprachige Sitzungen: Kennnummer erstellen oder beitreten. Lokal im Browser (Tab-Sync) ohne Teilnehmenden-Limit aktiv; geräteübergreifender Live-Sync über mehrere Geräte erfordert optionales Supabase-Setup.</p>
           </div>
           <div class="row">
             <button type="button" id="roomMeetingToggleBtn">🎙️ Meeting-Modus: Aus</button>
@@ -1553,7 +1698,10 @@
           <button type="button" class="primary" id="roomJoinBtn">Beitreten</button>
         </div>
         <div class="row between">
-          <span class="badge" id="roomStatusBadge">Kein Raum aktiv</span>
+          <div class="row">
+            <span class="badge" id="roomStatusBadge">Kein Raum aktiv</span>
+            <span class="badge ok hidden" id="roomParticipantsBadge">0 aktiv · 30+ Kapazität</span>
+          </div>
           <div class="row" id="roomMeetingControls" style="display:none;">
             <select id="roomMeetingRoleSelect" style="width:auto;padding:6px 10px;font-size:0.82rem;">
               <option value="participant">💬 Teilnehmende (Input/Frage)</option>
@@ -1684,6 +1832,10 @@
             <div class="game-line-sub" id="gamePartnerSub">–</div>
           </div>
 
+          <div class="game-split-divider" id="gameSplitDivider" aria-hidden="true">
+            <span>↕ 180° Tisch-Ansicht · Karte bleibt aktiv</span>
+          </div>
+
           <div id="gameMainCard" style="display:flex;flex-direction:column;gap:12px;">
             <div class="row between">
               <span class="game-role-pill" id="gameRoleBadge">Sprecher A · Fremdsprache</span>
@@ -1712,7 +1864,7 @@
           <div class="row">
             <button type="button" id="gameSwapRolesBtn">⇄ Rollenwechsel</button>
             <button type="button" id="gameStarBtn">⭐ Doom-Learning</button>
-            <button type="button" id="gameToTandemBtn" data-i18n="btnContinueTandem">🔄 Im 180°-Tandem</button>
+            <button type="button" id="gameToTandemBtn" aria-pressed="false" data-i18n="btnContinueTandem">🔄 Im 180°-Tandem</button>
           </div>
           <button type="button" class="game-next" id="gameNextBtn">Weiter / Next →</button>
         </div>
@@ -1781,6 +1933,18 @@
       </div>
 
       <div>
+        <label for="modalDefaultTargetLang" data-i18n="labelDefaultTargetLang">Standard-Zielsprache / Fremdsprache</label>
+        <select id="modalDefaultTargetLang">
+          <option value="de">🇩🇪 Deutsch (DE)</option>
+          <option value="tr">🇹🇷 Türkçe (TR)</option>
+          <option value="fr">🇫🇷 Français (FR)</option>
+          <option value="en">🇬🇧 English (EN)</option>
+          <option value="ku">☀️ Kurdî / Kurmancî (KU)</option>
+          <option value="ary">🇲🇦 العربية المغربية / Darija (MA)</option>
+        </select>
+      </div>
+
+      <div>
         <label for="providerSelect" data-i18n="labelEngine">Übersetzungs-Engine</label>
         <select id="providerSelect">
           <option value="mymemory" data-i18n="optMyMemory">MyMemory (Plug &amp; Play · Kein Key nötig · inkl. Kurdisch &amp; Darija)</option>
@@ -1832,9 +1996,35 @@
       </div>
 
       <div class="row between">
-        <span class="small">Kurze Einführung erneut ansehen:</span>
-        <button type="button" id="replayOnboardingBtn" style="padding:6px 12px;font-size:0.82rem;">👋 Einführung starten</button>
+        <span class="small" data-i18n="replayOnboardingLabel">Kurze Einführung erneut ansehen:</span>
+        <button type="button" id="replayOnboardingBtn" style="padding:6px 12px;font-size:0.82rem;" data-i18n="btnReplayOnboarding">👋 Einführung starten</button>
       </div>
+
+      <section class="about-app-box" aria-labelledby="aboutAppHeading">
+        <h3 id="aboutAppHeading" data-i18n="aboutTitle">ℹ️ About the App · Über MerhaBlah</h3>
+        <div class="about-app-slogan" id="aboutAppSlogan">Sprachen verbinden mit MerhaBlah</div>
+        <p class="small" data-i18n="heroSub">
+          Dein Begleiter für Deutsch, Türkisch, Französisch, Englisch, Kurdisch (Kurmancî) &amp; Marokkanisches Arabisch (Darija) – einfach öffnen, losschreiben oder im 180°-Tandem gegenübersitzen.
+        </p>
+        <ul class="about-app-list">
+          <li>
+            <strong data-i18n="aboutOriginTitle">Entstehung &amp; Zweck:</strong>
+            <span data-i18n="aboutOriginText">Entstanden aus dem persönlichen Bedarf nach barrierefreiem, mehrsprachigem Austausch in vielfältigen Freundeskreisen und alltäglichen Begegnungen ohne gemeinsame Sprache.</span>
+          </li>
+          <li>
+            <strong data-i18n="aboutVibeTitle">Entwicklungstransparenz (Vibecoding):</strong>
+            <span data-i18n="aboutVibeText">Mit KI-gestützter Entwicklung („Vibecoding“) aufgebaut – nicht perfekt, aber kontinuierlich weiterentwickelt. Rückmeldungen, Korrekturen und Ideen sind ausdrücklich willkommen.</span>
+          </li>
+          <li>
+            <strong data-i18n="aboutLangReqTitle">Weitere Sprachen:</strong>
+            <span data-i18n="aboutLangReqText">Zusätzliche Sprachen oder Dialekte können auf Wunsch jederzeit ergänzt werden.</span>
+          </li>
+          <li>
+            <strong data-i18n="aboutCostTitle">Kosten &amp; API-Transparenz:</strong>
+            <span data-i18n="aboutCostText">Nicht-kommerzielle Privatinitiative, 100 % kostenlos und ohne versteckte Gebühren. Kostenfreie Übersetzungs-APIs haben tägliche Limits (z. B. MyMemory: ca. 5.000 Zeichen/Tag ohne E-Mail bzw. ca. 50.000 Zeichen/Tag mit E-Mail). Bei Eingabe eines eigenen Google Gemini API-Keys können je nach persönlichem Google-Kontingent nutzerseitige API-Kosten entstehen.</span>
+          </li>
+        </ul>
+      </section>
 
       </div>
       <div id="spanel-api" class="hidden" style="display:flex;flex-direction:column;gap:8px;"><ul><li><strong>MyMemory:</strong> Standarddienst ohne Schlüssel (inkl. Kurdisch &amp; Arabisch/Darija).</li><li><strong>LibreTranslate:</strong> Freie Alternative über eigene Server-Adresse.</li><li><strong>Google Gemini:</strong> Optionale Ergänzung für Antwortvorschläge.</li><li><strong>Datenschutz:</strong> Texte gehen nur an den gewählten Dienst. Keine Passwörter eingeben.</li></ul></div>
@@ -1895,26 +2085,52 @@
     </div>
   </div>
 
-  <!-- MINIMALISTISCHE BOTTOM-TAB-BAR (OHNE LABELS, SVG-LINIEN) -->
+  <!-- MODERN BOTTOM-TAB-BAR (OHNE ⚡, MIT DOOM-LEARNING & TANDEM-SPIEL + AJZ ROLLOVER) -->
   <nav class="bottom-nav-v14" aria-label="Schnellnavigation">
-    <button type="button" class="bn-btn active" data-tab="home" aria-label="Start" title="Start">
-      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-    </button>
-    <button type="button" class="bn-btn" data-tab="translate" aria-label="Übersetzer" title="Übersetzer">
-      <svg viewBox="0 0 24 24"><path d="M4 5h7M7 3v2m3 2c-1 3-3 5-6 7m1-4c2 2 4 3 6 4"/><path d="M14 19l4-9 4 9m-6.5-2.5h5"/></svg>
-    </button>
-    <button type="button" class="bn-btn bn-blitz" id="bottomBlitzBtn" aria-label="Schnellwahl" title="Schnellwahl">
-      <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
-    </button>
-    <button type="button" class="bn-btn" data-tab="tandem" aria-label="Tandem" title="Tandem">
-      <svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>
-    </button>
-    <button type="button" class="bn-btn" data-tab="room" aria-label="Runde" title="Runde">
-      <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-    </button>
-    <button type="button" class="bn-btn" id="bottomMenuBtn" aria-label="Menü" title="Menü">
-      <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-    </button>
+    <div class="bottom-nav-inner">
+      <button type="button" class="bn-btn active" data-tab="home" aria-label="Start" title="Start">
+        <span class="bn-roll" aria-hidden="true">
+          <span class="bn-roll-layer primary"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg></span>
+          <span class="bn-roll-layer hover"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg></span>
+        </span>
+      </button>
+      <button type="button" class="bn-btn" data-tab="translate" aria-label="Übersetzer" title="Übersetzer">
+        <span class="bn-roll" aria-hidden="true">
+          <span class="bn-roll-layer primary"><svg viewBox="0 0 24 24"><path d="M4 5h7M7 3v2m3 2c-1 3-3 5-6 7m1-4c2 2 4 3 6 4"/><path d="M14 19l4-9 4 9m-6.5-2.5h5"/></svg></span>
+          <span class="bn-roll-layer hover"><svg viewBox="0 0 24 24"><path d="M4 5h7M7 3v2m3 2c-1 3-3 5-6 7m1-4c2 2 4 3 6 4"/><path d="M14 19l4-9 4 9m-6.5-2.5h5"/></svg></span>
+        </span>
+      </button>
+      <button type="button" class="bn-btn" data-tab="tandem" aria-label="Tandem Talk" title="Tandem Talk">
+        <span class="bn-roll" aria-hidden="true">
+          <span class="bn-roll-layer primary"><svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span>
+          <span class="bn-roll-layer hover"><svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span>
+        </span>
+      </button>
+      <button type="button" class="bn-btn" data-tab="room" aria-label="Gruppengespräch" title="Gruppengespräch">
+        <span class="bn-roll" aria-hidden="true">
+          <span class="bn-roll-layer primary"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <span class="bn-roll-layer hover"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        </span>
+      </button>
+      <button type="button" class="bn-btn" data-tab="learn" aria-label="Doom-Learning" title="Doom-Learning">
+        <span class="bn-roll" aria-hidden="true">
+          <span class="bn-roll-layer primary"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="12" height="16" rx="2"/><path d="M9 2h8a2 2 0 0 1 2 2v12"/><path d="M8.5 10h5"/><path d="M8.5 14h3.5"/></svg></span>
+          <span class="bn-roll-layer hover"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="12" height="16" rx="2"/><path d="M9 2h8a2 2 0 0 1 2 2v12"/><path d="M8.5 10h5"/><path d="M8.5 14h3.5"/></svg></span>
+        </span>
+      </button>
+      <button type="button" class="bn-btn" data-tab="game" aria-label="Tandem-Spiel" title="Tandem-Spiel">
+        <span class="bn-roll" aria-hidden="true">
+          <span class="bn-roll-layer primary"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/></svg></span>
+          <span class="bn-roll-layer hover"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/></svg></span>
+        </span>
+      </button>
+      <button type="button" class="bn-btn" id="bottomMenuBtn" aria-label="Menü" title="Menü">
+        <span class="bn-roll" aria-hidden="true">
+          <span class="bn-roll-layer primary"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></span>
+          <span class="bn-roll-layer hover"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></span>
+        </span>
+      </button>
+    </div>
   </nav>
 
   <!-- EINGEBETTETES 6-SPRACHEN-PHRASEBOOK (inkl. Marokkanisch-Darija + Lautschrift) -->
@@ -2457,7 +2673,7 @@
         statusAddedLearn: "⭐ Zu Doom-Learning hinzugefügt.",
         tandemInfoDiscrete: "ℹ️ Tandem Talk nutzt standardmäßig MyMemory (ohne Key) oder optional deinen eigenen LibreTranslate-Server bzw. einen Google Gemini API-Key in ⚙️ (für 3 kontextbezogene Antwortvorschläge).",
         mode180: "180° Gegenüber",
-        modeFlip: "Kuschelmodus",
+        modeFlip: "0° Nebeneinander",
         btnIcebreaker: "🎲 Icebreaker",
         btnCloudIce: "🎲 Icebreaker-Mix",
         icebreakerPicked: "🎲 Icebreaker gezogen (übernommen ins Gespräch)",
@@ -2509,7 +2725,7 @@
         statusAddedLearn: "⭐ Doom-Learning'e eklendi.",
         tandemInfoDiscrete: "ℹ️ Tandem Talk varsayılan olarak MyMemory (anahtarsız) veya isteğe bağlı kendi LibreTranslate sunucun ya da ⚙️ içindeki Google Gemini API anahtarıyla (3 akıllı cevap önerisi) çalışır.",
         mode180: "180° Karşılıklı",
-        modeFlip: "Kuschelmodus",
+        modeFlip: "0° Yan yana",
         btnIcebreaker: "🎲 Buzkıran",
         btnCloudIce: "🎲 Buzkıran karışımı",
         icebreakerPicked: "🎲 Buzkıran sorusu sohbete aktarıldı",
@@ -2561,7 +2777,7 @@
         statusAddedLearn: "⭐ Ajouté à Doom-Learning.",
         tandemInfoDiscrete: "ℹ️ Tandem Talk fonctionne avec MyMemory (sans clé) ou en option avec votre serveur LibreTranslate ou une clé Google Gemini dans ⚙️ (3 suggestions de réponses).",
         mode180: "Face à face 180°",
-        modeFlip: "Kuschelmodus",
+        modeFlip: "0° Côte à côte",
         btnIcebreaker: "🎲 Brise-glace",
         btnCloudIce: "🎲 Mix brise-glace",
         icebreakerPicked: "🎲 Question brise-glace ajoutée",
@@ -2613,7 +2829,7 @@
         statusAddedLearn: "⭐ Added to Doom-Learning.",
         tandemInfoDiscrete: "ℹ️ Tandem Talk works via MyMemory (no key needed) or optionally your own LibreTranslate server or a Google Gemini API key in ⚙️ (for 3 smart reply suggestions).",
         mode180: "180° Face-to-Face",
-        modeFlip: "Kuschelmodus",
+        modeFlip: "0° Side-by-Side",
         btnIcebreaker: "🎲 Icebreaker",
         btnCloudIce: "🎲 Icebreaker mix",
         icebreakerPicked: "🎲 Icebreaker question loaded",
@@ -2665,7 +2881,7 @@
         statusAddedLearn: "⭐ Li Doom-Learning hat zêdekirin.",
         tandemInfoDiscrete: "ℹ️ Tandem Talk bi MyMemory (bê mifte) an jî vebijêrkî bi servera LibreTranslate an mifteya Google Gemini di ⚙️ de (ji bo 3 pêşniyarên bersivê) dixebite.",
         mode180: "180° Rû bi rû",
-        modeFlip: "Kuschelmodus",
+        modeFlip: "0° Li kêleka hev",
         btnIcebreaker: "🎲 Pirsa Nasînê",
         btnCloudIce: "🎲 Pirsên Nasînê",
         icebreakerPicked: "🎲 Pirsa nasînê hat hilbijartin",
@@ -2717,7 +2933,7 @@
         statusAddedLearn: "⭐ تزادت فـ Doom-Learning.",
         tandemInfoDiscrete: "ℹ️ Tandem Talk خدام بـ MyMemory (بلا مفتاح) ولا اختيارياً بسيرفر LibreTranslate ولا مفتاح Google Gemini فـ ⚙️ (باش يعطيك 3 اقتراحات للرد).",
         mode180: "180° وجه لوجه",
-        modeFlip: "Kuschelmodus",
+        modeFlip: "0° جنباً لجنب",
         btnIcebreaker: "🎲 سؤال تعارف",
         btnCloudIce: "🎲 أسئلة تعارف",
         icebreakerPicked: "🎲 تم اختيار سؤال تعارف",
@@ -2746,7 +2962,111 @@
         ]
       }
     };
-    Object.keys(EXTRA_I18N).forEach((k) => { if (UI_I18N[k]) Object.assign(UI_I18N[k], EXTRA_I18N[k]); });
+    const V14_I18N = {
+      de: {
+        labelDefaultTargetLang: "Standard-Zielsprache / Fremdsprache",
+        btnExitGame180: "✓ 180°-Ansicht beenden",
+        pullDownCue: "↓ Nach unten ziehen für alle Schnellwahl-Kategorien & Dialogpfade",
+        roomSubHint: "Für 30+ Teilnehmende und mehrsprachige Sitzungen: Kennnummer erstellen oder beitreten. Lokal im Browser (Tab-Sync) ohne Teilnehmenden-Limit aktiv; geräteübergreifender Live-Sync über mehrere Geräte erfordert optionales Supabase-Setup.",
+        replayOnboardingLabel: "Kurze Einführung erneut ansehen:",
+        btnReplayOnboarding: "👋 Einführung starten",
+        aboutTitle: "ℹ️ About the App · Über MerhaBlah",
+        aboutOriginTitle: "Entstehung & Zweck:",
+        aboutOriginText: "Entstanden aus dem persönlichen Bedarf nach barrierefreiem, mehrsprachigem Austausch in vielfältigen Freundeskreisen und alltäglichen Begegnungen ohne gemeinsame Sprache.",
+        aboutVibeTitle: "Entwicklungstransparenz (Vibecoding):",
+        aboutVibeText: "Mit KI-gestützter Entwicklung („Vibecoding“) aufgebaut – nicht perfekt, aber kontinuierlich weiterentwickelt. Rückmeldungen, Korrekturen und Ideen sind ausdrücklich willkommen.",
+        aboutLangReqTitle: "Weitere Sprachen:",
+        aboutLangReqText: "Zusätzliche Sprachen oder Dialekte können auf Wunsch jederzeit ergänzt werden.",
+        aboutCostTitle: "Kosten & API-Transparenz:",
+        aboutCostText: "Nicht-kommerzielle Privatinitiative, 100 % kostenlos und ohne versteckte Gebühren. Kostenfreie Übersetzungs-APIs haben tägliche Limits (z. B. MyMemory: ca. 5.000 Zeichen/Tag ohne E-Mail bzw. ca. 50.000 Zeichen/Tag mit E-Mail). Bei Eingabe eines eigenen Google Gemini API-Keys können je nach persönlichem Google-Kontingent nutzerseitige API-Kosten entstehen."
+      },
+      tr: {
+        labelDefaultTargetLang: "Varsayılan hedef dil / Yabancı dil",
+        btnExitGame180: "✓ 180° görünümü kapat",
+        pullDownCue: "↓ Tüm hızlı seçim kategorileri ve diyalog yolları için aşağı çek",
+        roomSubHint: "30+ katılımcı ve çok dilli oturumlar için: Oda kodu oluştur veya katıl. Tarayıcı içi sekme senkronizasyonu katılımcı sınırı olmadan aktiftir; cihazlar arası canlı senkronizasyon isteğe bağlı Supabase kurulumu gerektirir.",
+        replayOnboardingLabel: "Kısa tanıtımı tekrar izle:",
+        btnReplayOnboarding: "👋 Tanıtımı başlat",
+        aboutTitle: "ℹ️ Uygulama Hakkında · MerhaBlah",
+        aboutOriginTitle: "Köken ve Amaç:",
+        aboutOriginText: "Ortak bir dili olmayan arkadaş gruplarında ve günlük karşılaşmalarda engelsiz, çok dilli iletişim ihtiyacından doğdu.",
+        aboutVibeTitle: "Geliştirme Şeffaflığı (Vibecoding):",
+        aboutVibeText: "Yapay zekâ destekli geliştirme („Vibecoding“) ile oluşturuldu – kusursuz değil, sürekli gelişiyor. Geri bildirim ve öneriler her zaman memnuniyetle karşılanır.",
+        aboutLangReqTitle: "Ek Diller:",
+        aboutLangReqText: "Talep üzerine yeni diller veya lehçeler eklenebilir.",
+        aboutCostTitle: "Maliyet ve API Şeffaflığı:",
+        aboutCostText: "Ticari olmayan kişisel bir girişimdir, %100 ücretsizdir ve gizli maliyet yoktur. Ücretsiz API'lerin günlük limitleri vardır (ör. MyMemory: e-postasız ~5.000 karakter/gün, e-posta ile ~50.000 karakter/gün). Kendi Google Gemini API anahtarını girersen Google kullanım kotana bağlı olarak kullanıcı tarafında ücret oluşabilir."
+      },
+      fr: {
+        labelDefaultTargetLang: "Langue cible par défaut / Langue étrangère",
+        btnExitGame180: "✓ Quitter la vue 180°",
+        pullDownCue: "↓ Tire vers le bas pour toutes les catégories rapides et parcours de dialogue",
+        roomSubHint: "Pour 30+ personnes et réunions multilingues : créez ou rejoignez un code de salon. Synchronisation locale par onglets active sans limite de participation ; la synchro multi-appareils nécessite une configuration Supabase optionnelle.",
+        replayOnboardingLabel: "Revoir la courte introduction :",
+        btnReplayOnboarding: "👋 Lancer l'introduction",
+        aboutTitle: "ℹ️ À propos de l'application · MerhaBlah",
+        aboutOriginTitle: "Origine & objectif :",
+        aboutOriginText: "Créée à partir d'un besoin personnel d'échanges multilingues sans barrières dans des groupes d'amis diversifiés et des rencontres du quotidien sans langue commune.",
+        aboutVibeTitle: "Transparence de développement (Vibecoding) :",
+        aboutVibeText: "Développée avec assistance IA (« vibecoding ») – pas parfaite, en évolution continue. Les retours et suggestions sont les bienvenus.",
+        aboutLangReqTitle: "Demandes de langues :",
+        aboutLangReqText: "D'autres langues ou dialectes peuvent être ajoutés sur demande.",
+        aboutCostTitle: "Coûts & transparence des API :",
+        aboutCostText: "Initiative personnelle non commerciale, 100 % gratuite et sans frais cachés. Les API gratuites ont des limites quotidiennes (ex. MyMemory : ~5 000 caractères/jour sans e-mail, ~50 000 avec e-mail). L'utilisation d'une clé personnelle Google Gemini API peut entraîner des frais côté utilisateur selon votre forfait Google."
+      },
+      en: {
+        labelDefaultTargetLang: "Default target language / Foreign language",
+        btnExitGame180: "✓ Exit 180° view",
+        pullDownCue: "↓ Pull down for all quick-phrase categories & dialog paths",
+        roomSubHint: "For 30+ participants and multilingual sessions: create or join a room code. Local browser tab sync is active with no participant cap; cross-device live sync requires optional Supabase setup.",
+        replayOnboardingLabel: "Watch the quick intro again:",
+        btnReplayOnboarding: "👋 Start intro",
+        aboutTitle: "ℹ️ About the App · MerhaBlah",
+        aboutOriginTitle: "Origin & Purpose:",
+        aboutOriginText: "Created out of a personal need for barrier-free multilingual exchange in diverse friend groups and everyday encounters without a shared language.",
+        aboutVibeTitle: "Development Transparency (Vibecoding):",
+        aboutVibeText: "Built via AI-assisted development (“vibecoding”) — not perfect, continuously evolving, and feedback is always welcome.",
+        aboutLangReqTitle: "Language Requests:",
+        aboutLangReqText: "Additional languages or dialects can be added upon request.",
+        aboutCostTitle: "Cost & API Transparency:",
+        aboutCostText: "Non-commercial personal initiative, 100% free with no hidden costs. Free translation APIs have daily limits (e.g., MyMemory ~5,000 chars/day without email, ~50,000 with email). Entering a personal Google Gemini API key may incur user-side API charges depending on your Google account quota."
+      },
+      ku: {
+        labelDefaultTargetLang: "Zimanê armancê yê standard / Zimanê biyanî",
+        btnExitGame180: "✓ Dîtina 180° bigire",
+        pullDownCue: "↓ Ji bo hemû kategoriyên bilez û rêyên diyalogê ber bi jêr ve bikişîne",
+        roomSubHint: "Ji bo 30+ beşdarvanan û civînên pirzimanî: Koda odeyê çêke an tevlî bibe. Senkronîzasyona herêmî di gerokê de bê sînorê beşdaran çalak e; senkronîzasyona di navbera cîhazan de sazkirina Supabase ya vebijêrkî hewce dike.",
+        replayOnboardingLabel: "Danasîna kurt dîsa bibîne:",
+        btnReplayOnboarding: "👋 Danasînê dest pê bike",
+        aboutTitle: "ℹ️ Derbarê Sepanê de · MerhaBlah",
+        aboutOriginTitle: "Çavkanî û Armanc:",
+        aboutOriginText: "Ji pêdiviya kesane ya ji bo ragihandina pirzimanî ya bê asteng di komên hevalan û hevdîtinên rojane de çêbû.",
+        aboutVibeTitle: "Zelaliya Pêşvebirinê (Vibecoding):",
+        aboutVibeText: "Bi alîkariya AI („Vibecoding“) hatiye çêkirin – ne bêkêmasî ye, her tim tê pêşxistin. Pêşniyar û nirxandin bi kêfxweşî tên pêşwazîkirin.",
+        aboutLangReqTitle: "Daxwazên Zimanan:",
+        aboutLangReqText: "Li ser daxwazê ziman an zaravayên nû dikarin werin zêdekirin.",
+        aboutCostTitle: "Mesref û Zelaliya API:",
+        aboutCostText: "Destpêşxeriyek kesane ya ne-bazirganî ye, 100 % belaş e. API-yên belaş sînorên rojane hene (mînak MyMemory: bê e-name ~5.000 tîp/roj, bi e-name ~50.000 tîp/roj). Heke tu mifteya xwe ya Google Gemini API binivîsî, li gorî hesabê te yê Google dibe ku mesrefên bikarhêner çêbibin."
+      },
+      ary: {
+        labelDefaultTargetLang: "اللغة المستهدفة الافتراضية / اللغة الأجنبية",
+        btnExitGame180: "✓ خروج من وضع 180°",
+        pullDownCue: "↓ جر لتحت باش تفتح جميع فئات الجمل السريعة ومسارات الحوار",
+        roomSubHint: "لأكثر من 30 مشارك ومشاركة والاجتماعات متعددة اللغات: أنشئ كود غرفة أو انضم إليه. المزامنة المحلية داخل المتصفح خدامة بلا حد للمشاركين؛ المزامنة المباشرة بين أجهزة مختلفة كتحتاج إعداد Supabase اختياري.",
+        replayOnboardingLabel: "عاود شوف التقديم القصير:",
+        btnReplayOnboarding: "👋 بدا التقديم",
+        aboutTitle: "ℹ️ حول التطبيق · MerhaBlah",
+        aboutOriginTitle: "الأصل والهدف:",
+        aboutOriginText: "تدار هاد التطبيق من حاجة شخصية للتواصل المتعدد اللغات بلا حواجز وسط مجموعات الأصدقاء واللقاءات اليومية بلا لغة مشتركة.",
+        aboutVibeTitle: "شفافية التطوير (Vibecoding):",
+        aboutVibeText: "تّبنى باستعمال التطوير بمساعدة الذكاء الاصطناعي («Vibecoding») – ماشي مثالي وكيتطور باستمرار، وأي ملاحظة ولا اقتراح مرحب به.",
+        aboutLangReqTitle: "طلب لغات إضافية:",
+        aboutLangReqText: "يمكن نزيدو لغات ولا لهجات أخرى حسب الطلب.",
+        aboutCostTitle: "التكلفة وشفافية API:",
+        aboutCostText: "مبادرة شخصية غير ربحية ومجانية 100% بلا مصاريف مخفية. خدمات الترجمة المجانية عندها حدود يومية (مثلاً MyMemory: حوالي 5.000 حرف/يوم بلا إيميل و50.000 بالإيميل). إلا دخلتي مفتاح Google Gemini API خاص بيك، تقدر تكون تكاليف حسب استهلاكك وحسابك في Google."
+      }
+    };
+    Object.keys(EXTRA_I18N).forEach((k) => { if (UI_I18N[k]) Object.assign(UI_I18N[k], EXTRA_I18N[k], V14_I18N[k] || {}); });
 
     const SEND_WORD_BY_LANG = {
       de: "Senden",
@@ -2758,10 +3078,12 @@
     };
 
     const STORAGE_KEY = "merhablah_v10_settings";
+    const APP_STATE_KEY = "merhablah_app_state";
     const CUSTOM_PHRASES_KEY = "merhablah_v6_custom_phrases";
     const QUICK_OWN_KEY = "merhablah_v10_quick_own";
     const SEEN_NATIVE_KEY = "merhablah_v9_seen_native";
     const LEARN_STATUS_KEY = "merhablah_v9_learn_status";
+    const VALID_LANGS = Object.keys(LANG_META);
 
     let settings = {
       uiLang: "de",
@@ -2774,6 +3096,138 @@
       sbUrl: "",
       sbAnonKey: ""
     };
+
+    // Globaler reaktiver Sprach-State (Single Source of Truth -> behebt Darija-Reset-Bug)
+    const AppState = {
+      appLang: "de",
+      sourceLang: "de",
+      defaultTargetLang: "en",
+      _listeners: new Set(),
+
+      isValidLang(code) {
+        return typeof code === "string" && VALID_LANGS.includes(code);
+      },
+
+      fallbackOtherLang(lang) {
+        return lang === "de" ? "en" : "de";
+      },
+
+      load() {
+        let persisted = null;
+        try {
+          persisted = JSON.parse(localStorage.getItem(APP_STATE_KEY) || "null");
+        } catch (_) {}
+
+        const initialApp = this.isValidLang(persisted?.appLang)
+          ? persisted.appLang
+          : (this.isValidLang(settings.uiLang) ? settings.uiLang : "de");
+
+        const initialSrc = this.isValidLang(persisted?.sourceLang)
+          ? persisted.sourceLang
+          : initialApp;
+
+        let initialTgt = this.isValidLang(persisted?.defaultTargetLang)
+          ? persisted.defaultTargetLang
+          : this.fallbackOtherLang(initialSrc);
+
+        if (initialTgt === initialSrc) {
+          initialTgt = this.fallbackOtherLang(initialSrc);
+        }
+
+        this.appLang = initialApp;
+        this.sourceLang = initialSrc;
+        this.defaultTargetLang = initialTgt;
+        settings.uiLang = this.appLang;
+        this.save();
+      },
+
+      save() {
+        settings.uiLang = this.appLang;
+        try {
+          localStorage.setItem(APP_STATE_KEY, JSON.stringify({
+            appLang: this.appLang,
+            sourceLang: this.sourceLang,
+            defaultTargetLang: this.defaultTargetLang
+          }));
+        } catch (_) {}
+        persistSettings();
+      },
+
+      subscribe(fn) {
+        if (typeof fn === "function") this._listeners.add(fn);
+        return () => this._listeners.delete(fn);
+      },
+
+      set(patch = {}, meta = {}) {
+        const prev = {
+          appLang: this.appLang,
+          sourceLang: this.sourceLang,
+          defaultTargetLang: this.defaultTargetLang
+        };
+
+        const nextApp = this.isValidLang(patch.appLang) ? patch.appLang : this.appLang;
+        let nextSrc = this.isValidLang(patch.sourceLang) ? patch.sourceLang : this.sourceLang;
+        let nextTgt = this.isValidLang(patch.defaultTargetLang) ? patch.defaultTargetLang : this.defaultTargetLang;
+
+        if (patch.appLang && !patch.sourceLang && meta.syncSourceWithApp !== false) {
+          if (nextTgt === nextApp) {
+            nextTgt = prev.sourceLang !== nextApp ? prev.sourceLang : this.fallbackOtherLang(nextApp);
+          }
+          nextSrc = nextApp;
+        }
+
+        if (nextSrc === nextTgt) {
+          if (patch.sourceLang && !patch.defaultTargetLang) {
+            nextTgt = prev.sourceLang !== nextSrc ? prev.sourceLang : this.fallbackOtherLang(nextSrc);
+          } else if (patch.defaultTargetLang && !patch.sourceLang) {
+            nextSrc = prev.defaultTargetLang !== nextTgt ? prev.defaultTargetLang : this.fallbackOtherLang(nextTgt);
+          } else {
+            nextTgt = this.fallbackOtherLang(nextSrc);
+          }
+        }
+
+        const changed =
+          nextApp !== prev.appLang ||
+          nextSrc !== prev.sourceLang ||
+          nextTgt !== prev.defaultTargetLang;
+
+        this.appLang = nextApp;
+        this.sourceLang = nextSrc;
+        this.defaultTargetLang = nextTgt;
+        this.save();
+
+        if (changed || meta.force) {
+          this._listeners.forEach((fn) => {
+            try { fn({ ...this }, prev, meta); } catch (_) {}
+          });
+        }
+      },
+
+      swapSourceAndTarget() {
+        this.set({
+          sourceLang: this.defaultTargetLang,
+          defaultTargetLang: this.sourceLang
+        }, { origin: "swap" });
+      }
+    };
+
+    function syncAllLanguageControls() {
+      const bindings = [
+        ["headerNativeSelect", AppState.appLang],
+        ["menuNativeSelect", AppState.appLang],
+        ["modalNativeLang", AppState.appLang],
+        ["modalDefaultTargetLang", AppState.defaultTargetLang],
+        ["srcLang", AppState.sourceLang],
+        ["tgtLang", AppState.defaultTargetLang],
+        ["learnTargetLang", AppState.defaultTargetLang],
+        ["gameLangSelect", AppState.defaultTargetLang],
+        ["roomLangSelect", AppState.sourceLang]
+      ];
+      bindings.forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el && el.value !== val) el.value = val;
+      });
+    }
 
     let lastTranslation = "";
     let activeCloudMode = null; // null | 'std' | 'own'
@@ -2788,7 +3242,7 @@
     let roomChannel = null;
 
     function t(key) {
-      const pack = UI_I18N[settings.uiLang] || UI_I18N.de;
+      const pack = UI_I18N[AppState.appLang] || UI_I18N.de;
       return pack[key] || UI_I18N.de[key] || key;
     }
 
@@ -2808,12 +3262,34 @@
         if (saved) settings = { ...settings, ...saved };
       } catch (_) {}
 
+      AppState.load();
+      syncAllLanguageControls();
+
+      AppState.subscribe((state, prev) => {
+        syncAllLanguageControls();
+        if (state.appLang !== prev.appLang) {
+          applyUILanguage(state.appLang, false);
+        }
+        onLangChange();
+        if (document.getElementById("view-learn")?.classList.contains("active")) {
+          deckIndex = 0;
+          renderFlashcard();
+        }
+        if (document.getElementById("view-game")?.classList.contains("active")) {
+          renderGameTurn();
+        }
+        if (document.getElementById("view-room")?.classList.contains("active")) {
+          renderRoomFeed();
+        }
+      });
+
       applyTheme(settings.theme || "dark");
-      applyUILanguage(settings.uiLang || "de", false);
+      applyUILanguage(AppState.appLang, false);
+      syncAllLanguageControls();
       updateTandemLabels();
 
-      // Full-Screen Launcher Overlay (Option 1)
-      document.getElementById("bookmarkToggleBtn").addEventListener("click", (e) => {
+      // Full-Screen Launcher Overlay
+      document.getElementById("bookmarkToggleBtn")?.addEventListener("click", (e) => {
         e.stopPropagation();
         toggleBookmarkMenu();
       });
@@ -2828,18 +3304,22 @@
       });
 
       if (!localStorage.getItem(SEEN_NATIVE_KEY)) {
-        document.getElementById("firstVisitNativeBanner").classList.remove("hidden");
+        document.getElementById("firstVisitNativeBanner")?.classList.remove("hidden");
       }
-      const hdrSel = document.getElementById("headerNativeSelect");
-      hdrSel.value = settings.uiLang || "de";
-      hdrSel.addEventListener("change", () => setNativeLanguage(hdrSel.value));
+      ["headerNativeSelect", "menuNativeSelect"].forEach((id) => {
+        const sel = document.getElementById(id);
+        if (sel) {
+          sel.value = AppState.appLang;
+          sel.addEventListener("change", () => setNativeLanguage(sel.value));
+        }
+      });
 
       window.addEventListener("scroll", () => {
-        document.getElementById("mainHeader").classList.toggle("scrolled", window.scrollY > 24);
+        document.getElementById("mainHeader")?.classList.toggle("scrolled", window.scrollY > 24);
       }, { passive: true });
 
       // Navigation
-      document.getElementById("brandHomeBtn").addEventListener("click", () => {
+      document.getElementById("brandHomeBtn")?.addEventListener("click", () => {
         toggleBookmarkMenu(false);
         switchTab("home");
       });
@@ -2853,16 +3333,22 @@
         btn.addEventListener("click", () => switchTab(btn.dataset.jump));
       });
 
-      // Theme Toggle
-      document.getElementById("themeToggleBtn").addEventListener("click", () => {
-        settings.theme = settings.theme === "light" ? "dark" : "light";
-        applyTheme(settings.theme);
-        persistSettings();
+      // Theme Toggle (Header + Menü synchron)
+      ["themeToggleBtn", "menuThemeToggleBtn"].forEach((id) => {
+        document.getElementById(id)?.addEventListener("click", () => {
+          settings.theme = settings.theme === "light" ? "dark" : "light";
+          applyTheme(settings.theme);
+          persistSettings();
+        });
       });
 
-      // Sprachwahl Übersetzer
-      document.getElementById("srcLang").addEventListener("change", onLangChange);
-      document.getElementById("tgtLang").addEventListener("change", onLangChange);
+      // Sprachwahl Übersetzer & Tandem -> zentral über AppState
+      document.getElementById("srcLang").addEventListener("change", (e) => {
+        AppState.set({ sourceLang: e.target.value }, { origin: "srcLang" });
+      });
+      document.getElementById("tgtLang").addEventListener("change", (e) => {
+        AppState.set({ defaultTargetLang: e.target.value }, { origin: "tgtLang" });
+      });
       document.getElementById("swapLangBtn").addEventListener("click", swapLangs);
 
       // Schwebende Schnellwahl-Buttons (Standard vs. Eigene)
@@ -2905,7 +3391,9 @@
       document.getElementById("roomCreateBtn").addEventListener("click", () => joinRoom("MRK-" + Math.floor(100 + Math.random() * 900)));
       document.getElementById("roomJoinBtn").addEventListener("click", () => joinRoom(document.getElementById("roomCodeInput").value));
       document.getElementById("roomRefreshBtn").addEventListener("click", renderRoomFeed);
-      document.getElementById("roomLangSelect").addEventListener("change", renderRoomFeed);
+      document.getElementById("roomLangSelect").addEventListener("change", (e) => {
+        AppState.set({ sourceLang: e.target.value }, { origin: "roomLangSelect" });
+      });
       document.getElementById("cloudIceBtn")?.addEventListener("click", () => toggleQuickCloud("ice"));
       document.getElementById("tandemIcebreakerBtn")?.addEventListener("click", triggerTandemIcebreaker);
       document.getElementById("icebreakerSendMeBtn")?.addEventListener("click", () => sendTandemText("me"));
@@ -2930,7 +3418,9 @@
         if (!txt) return;
         inp.value = "";
         const msgObj = {
-          lang: document.getElementById("roomLangSelect").value,
+          id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          sessionId: roomSessionId,
+          lang: AppState.sourceLang,
           sender: document.getElementById("roomSenderInput")?.value.trim() || "",
           role: roomMeetingMode ? (document.getElementById("roomMeetingRoleSelect")?.value || "participant") : "participant",
           text: txt,
@@ -2939,11 +3429,11 @@
         const key = roomStorageKey(activeRoomCode);
         const msgs = JSON.parse(localStorage.getItem(key) || "[]");
         msgs.push(msgObj);
-        localStorage.setItem(key, JSON.stringify(msgs.slice(-120)));
+        localStorage.setItem(key, JSON.stringify(msgs.slice(-ROOM_MAX_MESSAGES)));
         if (isSupabaseConfigured()) {
           try { await supabaseInsertRoomMessage(activeRoomCode, msgObj); } catch (_) {}
         }
-        roomChannel?.postMessage("sync");
+        roomChannel?.postMessage({ type: "sync", sessionId: roomSessionId });
         renderRoomFeed();
       };
       document.getElementById("roomSendBtn").addEventListener("click", sendRoomMessage);
@@ -2951,12 +3441,15 @@
         if (e.key === "Enter") sendRoomMessage();
       });
 
-      // Doom-Learning (vereinfachtes Flip & Tastatursteuerung)
+      // Doom-Learning (synchronisiert über AppState -> kein Darija-Reset)
       const learnSel = document.getElementById("learnTargetLang");
-      if (learnSel && learnSel.value === (settings.uiLang || "de")) {
-        learnSel.value = (settings.uiLang === "ary" ? "de" : "ary");
+      if (learnSel) {
+        learnSel.value = AppState.defaultTargetLang;
+        learnSel.addEventListener("change", (e) => {
+          deckIndex = 0;
+          AppState.set({ defaultTargetLang: e.target.value }, { origin: "learnTargetLang" });
+        });
       }
-      learnSel.addEventListener("change", () => { deckIndex = 0; renderFlashcard(); });
       document.getElementById("deckAgainBtn").addEventListener("click", () => {
         deckFilter = "again"; deckIndex = 0;
         document.getElementById("deckAgainBtn").classList.add("active");
@@ -3066,14 +3559,10 @@
     }
 
     function setNativeLanguage(langCode) {
-      if (!UI_I18N[langCode]) return;
-      settings.uiLang = langCode;
-      persistSettings();
+      if (!AppState.isValidLang(langCode)) return;
       try { localStorage.setItem(SEEN_NATIVE_KEY, "1"); } catch (_) {}
       document.getElementById("firstVisitNativeBanner")?.classList.add("hidden");
-      const hdrSel = document.getElementById("headerNativeSelect");
-      if (hdrSel) hdrSel.value = langCode;
-      applyUILanguage(langCode, true);
+      AppState.set({ appLang: langCode }, { origin: "nativePicker", syncSourceWithApp: true, force: true });
     }
 
     function applyUILanguage(langCode, syncTranslatorSource) {
@@ -3092,9 +3581,13 @@
         el.textContent = t(key);
       });
 
-      document.getElementById("heroTitleHtml").innerHTML = t("heroTitle");
+      const heroEl = document.getElementById("heroTitleHtml");
+      if (heroEl) heroEl.innerHTML = t("heroTitle");
+      const aboutSloganEl = document.getElementById("aboutAppSlogan");
+      if (aboutSloganEl) aboutSloganEl.innerHTML = t("heroTitle");
+
       document.getElementById("inputText").placeholder = t("inputPlaceholder");
-      document.getElementById("inputText").dir = LANG_META[document.getElementById("srcLang").value]?.dir || "ltr";
+      document.getElementById("inputText").dir = LANG_META[AppState.sourceLang]?.dir || "ltr";
       if (!lastTranslation) {
         document.getElementById("outputText").textContent = t("outputPlaceholder");
       }
@@ -3103,6 +3596,28 @@
       document.getElementById("meDisplay").textContent = t("meWaiting");
       document.getElementById("partnerInput").placeholder = t("tandemInputPlaceholder");
       document.getElementById("meInput").placeholder = t("tandemInputPlaceholder");
+
+      // Bottom-Tab-Bar Tooltips & aria-labels aktualisieren
+      const bnLabelMap = {
+        home: t("navHome"),
+        translate: t("navTranslate"),
+        tandem: t("navTandem"),
+        room: t("navRoom"),
+        learn: t("navLearn"),
+        game: t("navGame")
+      };
+      document.querySelectorAll(".bn-btn[data-tab]").forEach((btn) => {
+        const lbl = bnLabelMap[btn.dataset.tab];
+        if (lbl) {
+          btn.setAttribute("aria-label", lbl);
+          btn.setAttribute("title", lbl);
+        }
+      });
+      const bnMenu = document.getElementById("bottomMenuBtn");
+      if (bnMenu) {
+        bnMenu.setAttribute("aria-label", t("menuTabLabel"));
+        bnMenu.setAttribute("title", t("menuTabLabel"));
+      }
 
       // Info-Szenarien & Guidelines
       const scenGrid = document.getElementById("scenarioGrid");
@@ -3117,32 +3632,36 @@
       }
 
       const guideUl = document.getElementById("guideList");
-      guideUl.innerHTML = "";
-      (UI_I18N[code].guides || UI_I18N.de.guides).forEach((htmlLine) => {
-        const li = document.createElement("li");
-        li.innerHTML = htmlLine;
-        guideUl.appendChild(li);
-      });
-
-      if (syncTranslatorSource) {
-        const srcSel = document.getElementById("srcLang");
-        const tgtSel = document.getElementById("tgtLang");
-        if (srcSel.value !== code) {
-          if (tgtSel.value === code) tgtSel.value = srcSel.value;
-          srcSel.value = code;
-        }
-        onLangChange();
+      if (guideUl) {
+        guideUl.innerHTML = "";
+        (UI_I18N[code].guides || UI_I18N.de.guides).forEach((htmlLine) => {
+          const li = document.createElement("li");
+          li.innerHTML = htmlLine;
+          guideUl.appendChild(li);
+        });
       }
 
+      if (syncTranslatorSource) {
+        AppState.set({ appLang: code }, { origin: "applyUILanguage", syncSourceWithApp: true });
+      }
+
+      syncAllLanguageControls();
       updateEngineUI();
       updateTandemLabels();
       if (activeCloudMode) renderQuickCloud();
+      if (!document.getElementById("onboardingModal")?.classList.contains("hidden")) {
+        renderOnboardingSlide();
+      }
     }
 
     function applyTheme(theme) {
       const activeTheme = theme === "light" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", activeTheme);
-      document.getElementById("themeToggleBtn").textContent = activeTheme === "dark" ? "🌙" : "☀️";
+      const icon = activeTheme === "dark" ? "🌙" : "☀️";
+      ["themeToggleBtn", "menuThemeToggleBtn"].forEach((id) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.textContent = icon;
+      });
     }
 
     function setTandemMode(mode) {
@@ -3175,8 +3694,8 @@
       try { localStorage.setItem(LEARN_STATUS_KEY, JSON.stringify(st)); } catch (_) {}
     }
     function getDeckCards() {
-      const tgt = document.getElementById("learnTargetLang").value;
-      const ui = settings.uiLang || "de";
+      const tgt = AppState.defaultTargetLang;
+      const ui = AppState.appLang;
       const st = getLearnStatus();
       const all = getAllPhrases().filter((p) => p[tgt] && p[ui]);
       document.getElementById("deckKnownBadge").textContent = `${all.filter((p) => st[p.id] === "known").length} sitzt`;
@@ -3185,8 +3704,8 @@
       return filtered;
     }
     function renderFlashcard() {
-      const tgt = document.getElementById("learnTargetLang").value;
-      const ui = settings.uiLang || "de";
+      const tgt = AppState.defaultTargetLang;
+      const ui = AppState.appLang;
       const cards = getDeckCards();
       const cardEl = document.getElementById("flashcard");
       cardShowingBack = false;
@@ -3225,8 +3744,8 @@
     function flipCurrentCard() {
       const cards = getDeckCards();
       if (!cards.length) return;
-      const tgt = document.getElementById("learnTargetLang").value;
-      const ui = settings.uiLang || "de";
+      const tgt = AppState.defaultTargetLang;
+      const ui = AppState.appLang;
       cardShowingBack = !cardShowingBack;
       updateCardFaceDisplay(cards[deckIndex % cards.length], tgt, ui);
     }
@@ -3250,8 +3769,8 @@
       const cards = getDeckCards();
       if (!cards.length) return;
       const item = cards[deckIndex % cards.length];
-      const tgt = document.getElementById("learnTargetLang").value;
-      const ui = settings.uiLang || "de";
+      const tgt = AppState.defaultTargetLang;
+      const ui = AppState.appLang;
       editingCardId = item.id;
       document.getElementById("editFrontLabel").textContent = LANG_META[tgt]?.name || tgt;
       document.getElementById("editBackLabel").textContent = LANG_META[ui]?.name || ui;
@@ -3265,8 +3784,8 @@
     }
     function saveCardEdit() {
       if (!editingCardId) return;
-      const tgt = document.getElementById("learnTargetLang").value;
-      const ui = settings.uiLang || "de";
+      const tgt = AppState.defaultTargetLang;
+      const ui = AppState.appLang;
       const frontVal = document.getElementById("editFrontInput").value.trim();
       const backVal = document.getElementById("editBackInput").value.trim();
       const phonVal = document.getElementById("editPhonInput").value.trim();
@@ -3351,23 +3870,80 @@
       return String(str || "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
     }
 
+    const ROOM_MAX_MESSAGES = 500;
+    const roomSessionId = "s_" + Math.random().toString(36).slice(2, 10);
+    const roomPresenceMap = new Map();
+    const roomTranslationCache = new Map();
+    const roomTranslationInFlight = new Map();
+    let roomPresenceTimer = null;
+
+    function translateRoomMessageCached(text, srcLang, tgtLang) {
+      const cacheKey = `${srcLang}|${tgtLang}|${text}`;
+      if (roomTranslationCache.has(cacheKey)) {
+        return Promise.resolve(roomTranslationCache.get(cacheKey));
+      }
+      if (roomTranslationInFlight.has(cacheKey)) {
+        return roomTranslationInFlight.get(cacheKey);
+      }
+      const promise = translateCore(text, srcLang, tgtLang, false)
+        .then((res) => {
+          const out = res?.text || "";
+          if (out) roomTranslationCache.set(cacheKey, out);
+          return out;
+        })
+        .catch(() => "")
+        .finally(() => {
+          roomTranslationInFlight.delete(cacheKey);
+        });
+      roomTranslationInFlight.set(cacheKey, promise);
+      return promise;
+    }
+
+    function updateRoomParticipantsBadge(msgs = []) {
+      const badge = document.getElementById("roomParticipantsBadge");
+      if (!badge) return;
+      if (!activeRoomCode) {
+        badge.classList.add("hidden");
+        return;
+      }
+      const now = Date.now();
+      for (const [sid, ts] of roomPresenceMap.entries()) {
+        if (now - ts > 35000) roomPresenceMap.delete(sid);
+      }
+      roomPresenceMap.set(roomSessionId, now);
+
+      const distinctSenders = new Set();
+      msgs.forEach((m) => {
+        if (m.sessionId) distinctSenders.add(m.sessionId);
+        else if (m.sender) distinctSenders.add("name:" + m.sender.toLowerCase());
+      });
+      const activeCount = Math.max(roomPresenceMap.size, distinctSenders.size, 1);
+      badge.classList.remove("hidden");
+      badge.textContent = `👥 ${activeCount} aktiv · 30+ Kapazität`;
+    }
+
     async function renderRoomFeed() {
       const feed = document.getElementById("roomFeed");
       if (!feed) return;
-      if (!activeRoomCode) { feed.innerHTML = ""; return; }
+      if (!activeRoomCode) {
+        feed.innerHTML = "";
+        updateRoomParticipantsBadge([]);
+        return;
+      }
       let msgs = [];
       try { msgs = JSON.parse(localStorage.getItem(roomStorageKey(activeRoomCode)) || "[]"); } catch (_) {}
       if (isSupabaseConfigured()) {
         try {
           msgs = await supabaseFetchRoomMessages(activeRoomCode);
-          localStorage.setItem(roomStorageKey(activeRoomCode), JSON.stringify(msgs.slice(-120)));
+          localStorage.setItem(roomStorageKey(activeRoomCode), JSON.stringify(msgs.slice(-ROOM_MAX_MESSAGES)));
           document.getElementById("roomStatusBadge").textContent = `☁️ Raum: ${activeRoomCode} (Supabase)`;
         } catch (_) {
           document.getElementById("roomStatusBadge").textContent = `⚠️ Raum: ${activeRoomCode} (Offline-Fallback)`;
         }
       }
+      updateRoomParticipantsBadge(msgs);
       feed.innerHTML = "";
-      const myLang = document.getElementById("roomLangSelect").value;
+      const myLang = AppState.sourceLang;
       const filterType = document.getElementById("roomFilterLangSelect")?.value || "all";
 
       msgs
@@ -3380,12 +3956,15 @@
           const timeStr = m.ts ? new Date(m.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
           const senderTag = m.sender ? ` · ${escapeHtml(m.sender)}` : "";
           const roleTag = isInterp ? "🎙️ Dolmetschung" : "💬 Beitrag";
-          div.innerHTML = `<div class="row between"><span class="small">${roleTag}${senderTag} · ${LANG_META[m.lang]?.name || m.lang}</span><span class="small">${timeStr}</span></div><strong>${escapeHtml(m.text)}</strong><span class="small" data-room-src="${m.lang}">${m.lang === myLang ? "" : "…"}</span>`;
-          if (m.lang !== myLang) {
-            translateCore(m.text, m.lang, myLang, false).then((res) => {
+          const cacheKey = `${m.lang}|${myLang}|${m.text}`;
+          const cached = m.lang === myLang ? "" : (roomTranslationCache.get(cacheKey) || null);
+
+          div.innerHTML = `<div class="row between"><span class="small">${roleTag}${senderTag} · ${LANG_META[m.lang]?.name || m.lang}</span><span class="small">${timeStr}</span></div><strong>${escapeHtml(m.text)}</strong><span class="small" data-room-src="${m.lang}">${m.lang === myLang ? "" : (cached ? `→ ${escapeHtml(cached)}` : "…")}</span>`;
+          if (m.lang !== myLang && !cached) {
+            translateRoomMessageCached(m.text, m.lang, myLang).then((translated) => {
               const sub = div.querySelector("[data-room-src]");
-              if (sub && res.text) sub.textContent = `→ ${res.text}`;
-            }).catch(() => {});
+              if (sub && translated) sub.textContent = `→ ${translated}`;
+            });
           }
           feed.appendChild(div);
         });
@@ -3396,12 +3975,36 @@
       activeRoomCode = code.trim().toUpperCase();
       if (!activeRoomCode) return;
       document.getElementById("roomCodeInput").value = activeRoomCode;
-      document.getElementById("roomStatusBadge").textContent = `Raum: ${activeRoomCode}`;
+      document.getElementById("roomStatusBadge").textContent = `Raum: ${activeRoomCode} (Lokal · Tab-Sync)`;
       if (roomChannel) roomChannel.close();
       if (roomPollTimer) { clearInterval(roomPollTimer); roomPollTimer = null; }
+      if (roomPresenceTimer) { clearInterval(roomPresenceTimer); roomPresenceTimer = null; }
+      roomPresenceMap.clear();
+      roomPresenceMap.set(roomSessionId, Date.now());
+
       if ("BroadcastChannel" in window) {
         roomChannel = new BroadcastChannel(roomStorageKey(activeRoomCode));
-        roomChannel.onmessage = () => renderRoomFeed();
+        roomChannel.onmessage = (ev) => {
+          const data = ev?.data;
+          if (data && typeof data === "object" && data.type === "ping") {
+            roomPresenceMap.set(data.sessionId, Date.now());
+            roomChannel.postMessage({ type: "pong", sessionId: roomSessionId });
+            updateRoomParticipantsBadge();
+            return;
+          }
+          if (data && typeof data === "object" && data.type === "pong") {
+            roomPresenceMap.set(data.sessionId, Date.now());
+            updateRoomParticipantsBadge();
+            return;
+          }
+          renderRoomFeed();
+        };
+        roomChannel.postMessage({ type: "ping", sessionId: roomSessionId });
+        roomPresenceTimer = setInterval(() => {
+          if (activeRoomCode && roomChannel) {
+            roomChannel.postMessage({ type: "ping", sessionId: roomSessionId });
+          }
+        }, 15000);
       }
       if (isSupabaseConfigured()) {
         document.getElementById("roomStatusBadge").textContent = `☁️ Raum: ${activeRoomCode} (Supabase)`;
@@ -3411,6 +4014,12 @@
       }
       renderRoomFeed();
     }
+
+    window.addEventListener("storage", (e) => {
+      if (activeRoomCode && e.key === roomStorageKey(activeRoomCode)) {
+        renderRoomFeed();
+      }
+    });
 
     function exportRoomPdf() {
       if (!activeRoomCode) return;
@@ -3438,6 +4047,7 @@
       });
       const showLangBar = tabName === "translate" || tabName === "tandem";
       document.getElementById("globalLangBar").classList.toggle("hidden", !showLangBar);
+      syncAllLanguageControls();
       if (tabName === "tandem") updateTandemLabels();
       if (tabName === "learn") renderFlashcard();
       if (tabName === "room") renderRoomFeed();
@@ -3559,8 +4169,9 @@
     }
 
     function onLangChange() {
-      const src = document.getElementById("srcLang").value;
-      const tgt = document.getElementById("tgtLang").value;
+      const src = AppState.sourceLang;
+      const tgt = AppState.defaultTargetLang;
+      syncAllLanguageControls();
       document.getElementById("inputText").dir = LANG_META[src]?.dir || "ltr";
       document.getElementById("outputText").dir = LANG_META[tgt]?.dir || "ltr";
       if (activeCloudMode) renderQuickCloud();
@@ -3568,15 +4179,12 @@
     }
 
     function swapLangs() {
-      const s = document.getElementById("srcLang");
-      const tg = document.getElementById("tgtLang");
-      [s.value, tg.value] = [tg.value, s.value];
-      onLangChange();
+      AppState.swapSourceAndTarget();
     }
 
     function updateTandemLabels() {
-      const s = document.getElementById("srcLang").value;
-      const tCode = document.getElementById("tgtLang").value;
+      const s = AppState.sourceLang;
+      const tCode = AppState.defaultTargetLang;
       document.getElementById("meLangLabel").textContent = `${t("meLabel")} (${LANG_META[s].name})`;
       document.getElementById("partnerLangLabel").textContent = `${t("partnerLabel")} (${LANG_META[tCode].name})`;
       document.getElementById("meInput").dir = LANG_META[s]?.dir || "ltr";
@@ -3837,7 +4445,9 @@ ${clean}`;
     }
 
     function openSettings() {
-      document.getElementById("modalNativeLang").value = settings.uiLang || "de";
+      document.getElementById("modalNativeLang").value = AppState.appLang;
+      const defTgtEl = document.getElementById("modalDefaultTargetLang");
+      if (defTgtEl) defTgtEl.value = AppState.defaultTargetLang;
       document.getElementById("providerSelect").value = settings.provider;
       document.getElementById("mmEmail").value = settings.mmEmail || "";
       document.getElementById("gmKey").value = settings.gmKey || "";
@@ -3870,7 +4480,8 @@ ${clean}`;
 
     function saveSettings() {
       const chosenUiLang = document.getElementById("modalNativeLang").value;
-      const uiChanged = chosenUiLang !== settings.uiLang;
+      const chosenDefaultTarget = document.getElementById("modalDefaultTargetLang")?.value || AppState.defaultTargetLang;
+      const uiChanged = chosenUiLang !== AppState.appLang;
 
       settings = {
         ...settings,
@@ -3884,7 +4495,15 @@ ${clean}`;
         sbAnonKey: (document.getElementById("sbAnonInput")?.value || "").trim()
       };
       persistSettings();
-      applyUILanguage(chosenUiLang, uiChanged);
+      AppState.set({
+        appLang: chosenUiLang,
+        defaultTargetLang: chosenDefaultTarget
+      }, {
+        origin: "settings",
+        syncSourceWithApp: uiChanged,
+        force: true
+      });
+      updateEngineUI();
       closeSettings();
     }
 
@@ -3938,8 +4557,8 @@ ${clean}`;
       const list = getFilteredGames();
       if (gameIndex >= list.length) gameIndex = 0;
       const item = list[gameIndex];
-      const tgt = document.getElementById("gameLangSelect")?.value || "ary";
-      const ui = settings.uiLang || "de";
+      const tgt = AppState.defaultTargetLang;
+      const src = AppState.sourceLang;
       const first = gameSwapRoles ? item.b : item.a;
       const second = gameSwapRoles ? item.a : item.b;
       const phon = (!gameSwapRoles && item["phon_" + tgt]) ? ` · 🗣️ ${item["phon_" + tgt]}` : "";
@@ -3948,8 +4567,15 @@ ${clean}`;
       const partnerHalf = document.getElementById("gamePartnerHalf");
       const mainCard = document.getElementById("gameMainCard");
       const answerWrap = document.getElementById("gameAnswerWrap");
+      const toggle180Btn = document.getElementById("gameToTandemBtn");
 
       document.getElementById("gameCounterBadge").textContent = `${gameIndex + 1} / ${list.length}`;
+
+      if (toggle180Btn) {
+        toggle180Btn.classList.toggle("active", game180Mode);
+        toggle180Btn.setAttribute("aria-pressed", game180Mode ? "true" : "false");
+        toggle180Btn.textContent = game180Mode ? t("btnExitGame180") : t("btnContinueTandem");
+      }
 
       if (game180Mode) {
         stage?.classList.add("split-180");
@@ -3961,12 +4587,14 @@ ${clean}`;
         document.getElementById("gamePartnerTopicTag").textContent = `${item.lvl} · ${item.topic}`;
         document.getElementById("gamePartnerMain").dir = LANG_META[tgt]?.dir || "ltr";
         document.getElementById("gamePartnerMain").textContent = second[tgt] || second.de;
-        document.getElementById("gamePartnerSub").textContent = second[ui] || second.de;
+        document.getElementById("gamePartnerSub").dir = LANG_META[src]?.dir || "ltr";
+        document.getElementById("gamePartnerSub").textContent = second[src] || second.de;
 
-        document.getElementById("gameRoleBadge").textContent = `Deine Seite · ${LANG_META[ui]?.name || ui}`;
+        document.getElementById("gameRoleBadge").textContent = `Deine Seite · ${LANG_META[src]?.name || src}`;
         document.getElementById("gameTopicTag").textContent = `${item.lvl} · ${item.topic}`;
-        document.getElementById("gamePromptMain").dir = LANG_META[ui]?.dir || "ltr";
-        document.getElementById("gamePromptMain").textContent = first[ui] || first.de;
+        document.getElementById("gamePromptMain").dir = LANG_META[src]?.dir || "ltr";
+        document.getElementById("gamePromptMain").textContent = first[src] || first.de;
+        document.getElementById("gamePromptSub").dir = LANG_META[tgt]?.dir || "ltr";
         document.getElementById("gamePromptSub").textContent = (first[tgt] || first.de) + phon;
       } else {
         stage?.classList.remove("split-180");
@@ -3980,8 +4608,11 @@ ${clean}`;
         document.getElementById("gameTopicTag").textContent = `${item.lvl} · ${item.topic}`;
         document.getElementById("gamePromptMain").dir = LANG_META[tgt]?.dir || "ltr";
         document.getElementById("gamePromptMain").textContent = first[tgt] || first.de;
-        document.getElementById("gamePromptSub").textContent = (first[ui] || first.de) + phon;
-        document.getElementById("gameAnswerMain").textContent = second[ui] || second.de;
+        document.getElementById("gamePromptSub").dir = LANG_META[src]?.dir || "ltr";
+        document.getElementById("gamePromptSub").textContent = (first[src] || first.de) + phon;
+        document.getElementById("gameAnswerMain").dir = LANG_META[src]?.dir || "ltr";
+        document.getElementById("gameAnswerMain").textContent = second[src] || second.de;
+        document.getElementById("gameAnswerSub").dir = LANG_META[tgt]?.dir || "ltr";
         document.getElementById("gameAnswerSub").textContent = second[tgt] || second.de;
 
         const ansBody = document.getElementById("gameAnswerBody");
@@ -3992,7 +4623,11 @@ ${clean}`;
     }
 
     function bindGameEvents() {
-      ["gameLangSelect", "gameCatSelect", "gameLevelSelect"].forEach((id) => {
+      document.getElementById("gameLangSelect")?.addEventListener("change", (e) => {
+        gameIndex = 0;
+        AppState.set({ defaultTargetLang: e.target.value }, { origin: "gameLangSelect" });
+      });
+      ["gameCatSelect", "gameLevelSelect"].forEach((id) => {
         document.getElementById(id)?.addEventListener("change", () => { gameIndex = 0; renderGameTurn(); });
       });
       document.getElementById("gameSwapRolesBtn")?.addEventListener("click", () => {
@@ -4011,19 +4646,17 @@ ${clean}`;
       document.getElementById("gameStarBtn")?.addEventListener("click", () => {
         const list = getFilteredGames();
         const item = list[gameIndex % list.length];
-        const tgt = document.getElementById("gameLangSelect")?.value || "ary";
-        const ui = settings.uiLang || "de";
+        const tgt = AppState.defaultTargetLang;
+        const src = AppState.sourceLang;
         addPairToDoomLearning({
           [tgt]: item.a[tgt] || item.a.de,
-          [ui]: item.a[ui] || item.a.de,
+          [src]: item.a[src] || item.a.de,
           ...(item["phon_" + tgt] ? { ["phon_" + tgt]: item["phon_" + tgt] } : {})
         });
-        document.getElementById("gameTopicTag").textContent = t("statusAddedLearn");
+        showAppToast(t("statusAddedLearn"));
       });
       document.getElementById("gameToTandemBtn")?.addEventListener("click", () => {
         game180Mode = !game180Mode;
-        const btn = document.getElementById("gameToTandemBtn");
-        if (btn) btn.classList.toggle("active", game180Mode);
         renderGameTurn();
       });
     }
@@ -4201,6 +4834,11 @@ ${clean}`;
         exportedAt: new Date().toISOString(),
         data: {
           settings,
+          appState: {
+            appLang: AppState.appLang,
+            sourceLang: AppState.sourceLang,
+            defaultTargetLang: AppState.defaultTargetLang
+          },
           customPhrases: JSON.parse(localStorage.getItem(CUSTOM_PHRASES_KEY) || "[]"),
           learnStatus: getLearnStatus(),
           quickOwn: getQuickOwnPhrases(),
@@ -4255,8 +4893,13 @@ ${clean}`;
               }
             });
           }
+          if (d.appState && typeof d.appState === "object") {
+            AppState.set(d.appState, { origin: "backupImport", syncSourceWithApp: false, force: true });
+          } else if (d.settings?.uiLang) {
+            AppState.set({ appLang: d.settings.uiLang }, { origin: "backupImport", force: true });
+          }
           applyTheme(settings.theme || "dark");
-          applyUILanguage(settings.uiLang || "de", false);
+          applyUILanguage(AppState.appLang, false);
           openSettings();
           if (st) st.textContent = `✅ Backup erfolgreich wiederhergestellt (${parsed.exportedAt ? parsed.exportedAt.slice(0, 10) : "OK"}).`;
         } catch (err) {
@@ -4780,69 +5423,58 @@ ${clean}`;
       });
     }
 
-    function renderMenuAllCategories() {
-      const box = document.getElementById("menuAllCategoriesBox");
-      if (!box) return;
-      box.innerHTML = "";
-      DIALOG_GRAPH_CATEGORIES.forEach((cat) => {
-        const card = document.createElement("div");
-        card.className = "menu-cat-card";
-        card.innerHTML = `<strong style="font-size:0.84rem;">${escapeHtml(cat.title)}</strong>`;
-        const wrap = document.createElement("div");
-        wrap.className = "cat-chips";
-        cat.nodes.forEach((node) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "graph-chip";
-          btn.textContent = node.text;
-          btn.addEventListener("click", () => {
-            toggleBookmarkMenu(false);
-            openDialogGraphOverlay();
-            selectDialogNode(node, false);
-          });
-          wrap.appendChild(btn);
-        });
-        card.appendChild(wrap);
-        box.appendChild(card);
-      });
+    // =========================================================================
+    // V14 MODUL C: ONCE-ONLY WELCOME ONBOARDING (SLOGAN + 3 FEATURE-KARTEN)
+    // =========================================================================
+    function getOnboardingSlides() {
+      return [
+        {
+          html: `<h2 style="font-size:1.32rem;line-height:1.28;">🌍 ${t("heroTitle")}</h2>
+                 <p style="color:var(--muted);font-size:0.92rem;line-height:1.52;">${escapeHtml(t("heroSub"))}</p>`
+        },
+        {
+          html: `<h2 style="font-size:1.18rem;">✨ MerhaBlah Highlights</h2>
+                 <div class="onb-feature-list">
+                   <div class="onb-feature-card accent">
+                     <strong style="font-size:0.9rem;">${escapeHtml(t("card1Title"))}</strong>
+                     <span class="small">${escapeHtml(t("card1Text"))}</span>
+                   </div>
+                   <div class="onb-feature-card teal">
+                     <strong style="font-size:0.9rem;">${escapeHtml(t("card2Title"))}</strong>
+                     <span class="small">${escapeHtml(t("card2Text"))}</span>
+                   </div>
+                   <div class="onb-feature-card sky">
+                     <strong style="font-size:0.9rem;">${escapeHtml(t("card3Title"))}</strong>
+                     <span class="small">${escapeHtml(t("card3Text"))}</span>
+                   </div>
+                 </div>`
+        },
+        {
+          html: `<h2 style="font-size:1.25rem;">⬇️ Schnellwahl per Pull-Down</h2>
+                 <p style="color:var(--muted);font-size:0.93rem;line-height:1.55;">Ziehe den Bildschirm auf jeder Seite nach unten (oder tippe eine Phrase in der Start-Wortwolke an): Der Schnellwahl-Dialogbaum öffnet sich mit Auto-Copy und mehrsprachiger Vorzeige-Karte.</p>`
+        },
+        {
+          html: `<h2 style="font-size:1.25rem;">👥 Gruppengespräch (30+) &amp; Lernmodi</h2>
+                 <p style="color:var(--muted);font-size:0.93rem;line-height:1.55;">Unten in der Navigationsleiste erreichst du direkt Übersetzer, 180° Tandem, Gruppengespräch (für 30+ Teilnehmende), Doom-Learning und das 180°-Tandem-Spiel.</p>`
+        }
+      ];
     }
-
-    // =========================================================================
-    // V13 MODUL C: INITIALES SWIPE-ONBOARDING (NUR BEIM ALLERERSTEN APP-START)
-    // =========================================================================
-    const ONBOARDING_SLIDES = [
-      {
-        title: "🌍 Sprachen verbinden mit MerhaBlah",
-        body: "Dein Begleiter für Deutsch, Türkisch, Französisch, Englisch, Kurdisch (Kurmancî) & Marokkanisches Arabisch (Darija) – direkt starten ohne Anmeldung oder API-Key."
-      },
-      {
-        title: "⬇️ Schnellwahl-Dialogbaum per Pull-Down",
-        body: "Ziehe den Bildschirm auf jeder Seite nach unten: Es öffnet sich dein mehrstufiger Dialogbaum mit 49 Alltagssätzen, Auto-Copy und mehrsprachiger Vorzeige-Karte."
-      },
-      {
-        title: "🔄 180° Tandem & Gruppengespräch",
-        body: "Lege das Handy auf den Tisch für den 180°-Gesprächsmodus oder nutze das Gruppengespräch & Meeting-Protokoll für mehrsprachige Runden."
-      },
-      {
-        title: "🃏 Doom-Learning & Tandem-Spiel",
-        body: "Speichere wichtige Sätze per ⭐ auf deiner Offline-Merkliste und trainiere sie spielerisch per Karteikarten oder im geführten 180°-Dialog-Spiel."
-      }
-    ];
 
     let onbSlideIdx = 0;
 
     function renderOnboardingSlide() {
-      const slide = ONBOARDING_SLIDES[onbSlideIdx] || ONBOARDING_SLIDES[0];
+      const slides = getOnboardingSlides();
+      const slide = slides[onbSlideIdx] || slides[0];
       const bodyEl = document.getElementById("onboardingSlideBody");
       const dotsEl = document.getElementById("onboardingDots");
       const prevBtn = document.getElementById("onbPrevBtn");
       const nextBtn = document.getElementById("onbNextBtn");
       if (!bodyEl) return;
 
-      bodyEl.innerHTML = `<h2 style="font-size:1.3rem;">${slide.title}</h2><p style="color:var(--muted);font-size:0.95rem;line-height:1.55;">${slide.body}</p>`;
-      dotsEl.innerHTML = ONBOARDING_SLIDES.map((_, i) => `<span class="onb-dot ${i === onbSlideIdx ? "active" : ""}"></span>`).join("");
+      bodyEl.innerHTML = slide.html;
+      dotsEl.innerHTML = slides.map((_, i) => `<span class="onb-dot ${i === onbSlideIdx ? "active" : ""}"></span>`).join("");
       prevBtn.disabled = onbSlideIdx === 0;
-      nextBtn.textContent = onbSlideIdx === ONBOARDING_SLIDES.length - 1 ? "Los geht's ✨" : "Weiter →";
+      nextBtn.textContent = onbSlideIdx === slides.length - 1 ? "Los geht's ✨" : "Weiter →";
     }
 
     function openOnboardingModal() {
@@ -4872,7 +5504,8 @@ ${clean}`;
         if (onbSlideIdx > 0) { onbSlideIdx--; renderOnboardingSlide(); }
       });
       document.getElementById("onbNextBtn")?.addEventListener("click", () => {
-        if (onbSlideIdx < ONBOARDING_SLIDES.length - 1) {
+        const maxIdx = getOnboardingSlides().length - 1;
+        if (onbSlideIdx < maxIdx) {
           onbSlideIdx++;
           renderOnboardingSlide();
         } else {
@@ -4880,7 +5513,7 @@ ${clean}`;
         }
       });
 
-      // Touch-Swipe auf der Onboarding-Karte (3-4 Swipes)
+      // Touch-Swipe auf der Onboarding-Karte
       const card = document.getElementById("onboardingCard");
       let startX = null;
       card?.addEventListener("touchstart", (e) => { startX = e.changedTouches[0]?.clientX ?? null; }, { passive: true });
@@ -4888,7 +5521,8 @@ ${clean}`;
         if (startX === null) return;
         const dx = (e.changedTouches[0]?.clientX ?? startX) - startX;
         startX = null;
-        if (dx < -45 && onbSlideIdx < ONBOARDING_SLIDES.length - 1) { onbSlideIdx++; renderOnboardingSlide(); }
+        const maxIdx = getOnboardingSlides().length - 1;
+        if (dx < -45 && onbSlideIdx < maxIdx) { onbSlideIdx++; renderOnboardingSlide(); }
         else if (dx > 45 && onbSlideIdx > 0) { onbSlideIdx--; renderOnboardingSlide(); }
       }, { passive: true });
     }
@@ -5041,8 +5675,8 @@ ${clean}`;
       backBtn.classList.toggle("hidden", dialogHistoryStack.length === 0);
 
       // Zielsprachen: aktive Zielsprache + Muttersprache + alle weiteren verfügbaren App-Sprachen
-      const activeTgt = document.getElementById("tgtLang")?.value || "ary";
-      const uiLang = settings.uiLang || "de";
+      const activeTgt = AppState.defaultTargetLang;
+      const uiLang = AppState.appLang;
       const orderedLangs = Array.from(new Set([activeTgt, uiLang, "de", "tr", "fr", "en", "ku", "ary"]));
 
       gridEl.innerHTML = "";
@@ -5098,7 +5732,6 @@ ${clean}`;
     }
 
     function initDialogOverlayAndPullDown() {
-      document.getElementById("openDialogOverlayBtn")?.addEventListener("click", openDialogGraphOverlay);
       document.getElementById("closeDialogOverlayBtn")?.addEventListener("click", closeDialogGraphOverlay);
       document.getElementById("shuffleHomeQuickBtn")?.addEventListener("click", renderDynamicHomeChips);
 
@@ -5144,26 +5777,45 @@ ${clean}`;
         renderDialogCategories();
       });
 
-      // Minimalistische Bottom-Nav Klicks verbinden
+      // Bottom-Nav Klicks verbinden (ohne ⚡-Button; Schnellwahl exklusiv per Pull-Down & Wortwolke)
       document.querySelectorAll(".bn-btn[data-tab]").forEach((btn) => {
         btn.addEventListener("click", () => switchTab(btn.dataset.tab));
       });
-      document.getElementById("bottomBlitzBtn")?.addEventListener("click", openDialogGraphOverlay);
       document.getElementById("bottomMenuBtn")?.addEventListener("click", (e) => {
         e.stopPropagation();
-        renderMenuAllCategories();
         toggleBookmarkMenu();
-      });
-      document.getElementById("menuToggleAllPhrasesBtn")?.addEventListener("click", () => {
-        renderMenuAllCategories();
-        document.getElementById("menuAllCategoriesBox")?.classList.toggle("hidden");
       });
       window.addEventListener("resize", renderDynamicHomeChips, { passive: true });
 
       // Pull-Down-Geste am oberen Seitenrand (Touch + Maus-Wheel-Overscroll)
+      const indicator = document.getElementById("pulldownIndicator");
       let pullStartY = null;
       let pullTriggered = false;
-      const indicator = document.getElementById("pulldownIndicator");
+
+      // Desktop-Ergänzung: Wheel-Up-Overscroll ganz oben auf der Seite öffnet ebenfalls den Schnellwahl-Dialogbaum
+      let wheelPullAccum = 0;
+      let wheelResetTimer = null;
+      window.addEventListener("wheel", (e) => {
+        const overlayOpen = !document.getElementById("dialogGraphOverlay")?.classList.contains("hidden");
+        const modalOpen = !document.getElementById("onboardingModal")?.classList.contains("hidden") ||
+                          !document.getElementById("settingsModal")?.classList.contains("hidden") ||
+                          !document.getElementById("bookmarkPanel")?.classList.contains("hidden");
+        if (overlayOpen || modalOpen) return;
+        if (window.scrollY <= 2 && e.deltaY < -18) {
+          wheelPullAccum += Math.abs(e.deltaY);
+          indicator?.classList.add("visible");
+          clearTimeout(wheelResetTimer);
+          wheelResetTimer = setTimeout(() => {
+            wheelPullAccum = 0;
+            indicator?.classList.remove("visible");
+          }, 360);
+          if (wheelPullAccum > 140) {
+            wheelPullAccum = 0;
+            indicator?.classList.remove("visible");
+            openDialogGraphOverlay();
+          }
+        }
+      }, { passive: true });
 
       window.addEventListener("touchstart", (e) => {
         const overlayOpen = !document.getElementById("dialogGraphOverlay")?.classList.contains("hidden");
