@@ -1,4 +1,4 @@
-// MerhaBlah Schnellwahl Dialog-Graph (14 Kategorien, 66 Einstiegssätze, 3-5-stufige Pfade)
+// MerhaBlah Schnellwahl Dialog-Graph (15 Kategorien, 96 Einstiegssätze, 563 Offline-Sätze)
 window.MERHABLAH_DIALOG_TREE = [
   {
     "id": "cat1",
@@ -957,6 +957,75 @@ window.MERHABLAH_DIALOG_TREE = [
             ]
           }
         ]
+      },
+      {
+        "id": "p85",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p85_s2_1"
+              },
+              {
+                "id": "p85_s2_2"
+              },
+              {
+                "id": "p85_s2_3"
+              },
+              {
+                "id": "p85_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p86",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p86_s2_1"
+              },
+              {
+                "id": "p86_s2_2"
+              },
+              {
+                "id": "p86_s2_3"
+              },
+              {
+                "id": "p86_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p87",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p87_s2_1"
+              },
+              {
+                "id": "p87_s2_2"
+              },
+              {
+                "id": "p87_s2_3"
+              },
+              {
+                "id": "p87_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -1160,6 +1229,99 @@ window.MERHABLAH_DIALOG_TREE = [
             ]
           }
         ]
+      },
+      {
+        "id": "p81",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p81_s2_1"
+              },
+              {
+                "id": "p81_s2_2"
+              },
+              {
+                "id": "p81_s2_3"
+              },
+              {
+                "id": "p81_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ],
+        "isQuickChip": true
+      },
+      {
+        "id": "p82",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p82_s2_1"
+              },
+              {
+                "id": "p82_s2_2"
+              },
+              {
+                "id": "p82_s2_3"
+              },
+              {
+                "id": "p82_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p83",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p83_s2_1"
+              },
+              {
+                "id": "p83_s2_2"
+              },
+              {
+                "id": "p83_s2_3"
+              },
+              {
+                "id": "p83_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p84",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p84_s2_1"
+              },
+              {
+                "id": "p84_s2_2"
+              },
+              {
+                "id": "p84_s2_3"
+              },
+              {
+                "id": "p84_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -1328,6 +1490,52 @@ window.MERHABLAH_DIALOG_TREE = [
               },
               {
                 "id": "p38_s3_2"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p92",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p92_s2_1"
+              },
+              {
+                "id": "p92_s2_2"
+              },
+              {
+                "id": "p92_s2_3"
+              },
+              {
+                "id": "p92_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p93",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p93_s2_1"
+              },
+              {
+                "id": "p93_s2_2"
+              },
+              {
+                "id": "p93_s2_3"
+              },
+              {
+                "id": "p93_tandem",
+                "tandemJump": true
               }
             ]
           }
@@ -1610,6 +1818,147 @@ window.MERHABLAH_DIALOG_TREE = [
             ]
           }
         ]
+      },
+      {
+        "id": "p75",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p75_s2_1"
+              },
+              {
+                "id": "p75_s2_2"
+              },
+              {
+                "id": "p75_s2_3"
+              },
+              {
+                "id": "p75_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ],
+        "isQuickChip": true
+      },
+      {
+        "id": "p76",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p76_s2_1"
+              },
+              {
+                "id": "p76_s2_2"
+              },
+              {
+                "id": "p76_s2_3"
+              },
+              {
+                "id": "p76_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ],
+        "isQuickChip": true
+      },
+      {
+        "id": "p77",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p77_s2_1"
+              },
+              {
+                "id": "p77_s2_2"
+              },
+              {
+                "id": "p77_s2_3"
+              },
+              {
+                "id": "p77_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ],
+        "isQuickChip": true
+      },
+      {
+        "id": "p78",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p78_s2_1"
+              },
+              {
+                "id": "p78_s2_2"
+              },
+              {
+                "id": "p78_s2_3"
+              },
+              {
+                "id": "p78_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p79",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p79_s2_1"
+              },
+              {
+                "id": "p79_s2_2"
+              },
+              {
+                "id": "p79_s2_3"
+              },
+              {
+                "id": "p79_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p80",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p80_s2_1"
+              },
+              {
+                "id": "p80_s2_2"
+              },
+              {
+                "id": "p80_s2_3"
+              },
+              {
+                "id": "p80_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -1710,6 +2059,29 @@ window.MERHABLAH_DIALOG_TREE = [
               },
               {
                 "id": "p49_s3_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p94",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p94_s2_1"
+              },
+              {
+                "id": "p94_s2_2"
+              },
+              {
+                "id": "p94_s2_3"
+              },
+              {
+                "id": "p94_tandem",
                 "tandemJump": true
               }
             ]
@@ -1947,6 +2319,29 @@ window.MERHABLAH_DIALOG_TREE = [
             ]
           }
         ]
+      },
+      {
+        "id": "p95",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p95_s2_1"
+              },
+              {
+                "id": "p95_s2_2"
+              },
+              {
+                "id": "p95_s2_3"
+              },
+              {
+                "id": "p95_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -2048,6 +2443,29 @@ window.MERHABLAH_DIALOG_TREE = [
               },
               {
                 "id": "p59_s3_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p96",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p96_s2_1"
+              },
+              {
+                "id": "p96_s2_2"
+              },
+              {
+                "id": "p96_s2_3"
+              },
+              {
+                "id": "p96_tandem",
                 "tandemJump": true
               }
             ]
@@ -2294,6 +2712,296 @@ window.MERHABLAH_DIALOG_TREE = [
             ]
           }
         ]
+      },
+      {
+        "id": "p88",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p88_s2_1"
+              },
+              {
+                "id": "p88_s2_2"
+              },
+              {
+                "id": "p88_s2_3"
+              },
+              {
+                "id": "p88_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ],
+        "isQuickChip": true
+      },
+      {
+        "id": "p89",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p89_s2_1"
+              },
+              {
+                "id": "p89_s2_2"
+              },
+              {
+                "id": "p89_s2_3"
+              },
+              {
+                "id": "p89_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p90",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p90_s2_1"
+              },
+              {
+                "id": "p90_s2_2"
+              },
+              {
+                "id": "p90_s2_3"
+              },
+              {
+                "id": "p90_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p91",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p91_s2_1"
+              },
+              {
+                "id": "p91_s2_2"
+              },
+              {
+                "id": "p91_s2_3"
+              },
+              {
+                "id": "p91_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cat15",
+    "nodes": [
+      {
+        "id": "p67",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p67_s2_1"
+              },
+              {
+                "id": "p67_s2_2"
+              },
+              {
+                "id": "p67_s2_3"
+              },
+              {
+                "id": "p67_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ],
+        "isQuickChip": true
+      },
+      {
+        "id": "p68",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p68_s2_1"
+              },
+              {
+                "id": "p68_s2_2"
+              },
+              {
+                "id": "p68_s2_3"
+              },
+              {
+                "id": "p68_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ],
+        "isQuickChip": true
+      },
+      {
+        "id": "p69",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p69_s2_1"
+              },
+              {
+                "id": "p69_s2_2"
+              },
+              {
+                "id": "p69_s2_3"
+              },
+              {
+                "id": "p69_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ],
+        "isQuickChip": true
+      },
+      {
+        "id": "p70",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p70_s2_1"
+              },
+              {
+                "id": "p70_s2_2"
+              },
+              {
+                "id": "p70_s2_3"
+              },
+              {
+                "id": "p70_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ],
+        "isQuickChip": true
+      },
+      {
+        "id": "p71",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p71_s2_1"
+              },
+              {
+                "id": "p71_s2_2"
+              },
+              {
+                "id": "p71_s2_3"
+              },
+              {
+                "id": "p71_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ],
+        "isQuickChip": true
+      },
+      {
+        "id": "p72",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p72_s2_1"
+              },
+              {
+                "id": "p72_s2_2"
+              },
+              {
+                "id": "p72_s2_3"
+              },
+              {
+                "id": "p72_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ],
+        "isQuickChip": true
+      },
+      {
+        "id": "p73",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p73_s2_1"
+              },
+              {
+                "id": "p73_s2_2"
+              },
+              {
+                "id": "p73_s2_3"
+              },
+              {
+                "id": "p73_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ],
+        "isQuickChip": true
+      },
+      {
+        "id": "p74",
+        "stages": [
+          {
+            "level": 2,
+            "options": [
+              {
+                "id": "p74_s2_1"
+              },
+              {
+                "id": "p74_s2_2"
+              },
+              {
+                "id": "p74_s2_3"
+              },
+              {
+                "id": "p74_tandem",
+                "tandemJump": true
+              }
+            ]
+          }
+        ],
+        "isQuickChip": true
       }
     ]
   }

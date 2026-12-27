@@ -811,8 +811,12 @@
     }
 
     /* V13: OVERSCROLL, HOME QUICK-CHIPS, DIALOG-GRAPH OVERLAY, ONBOARDING, 180°-GAME & BOTTOM-TAB-BAR */
+    html {
+      background-color: var(--bg);
+      overscroll-behavior: none;
+    }
     html, body {
-      overscroll-behavior-y: contain;
+      overscroll-behavior-y: none;
     }
     main {
       padding-bottom: 92px;
@@ -1455,56 +1459,150 @@
       color: #062229;
     }
 
-    /* Fullpage Floating-Cloud Dialog Overlay (Swipe-Up to Close, no X button) */
+    /* Fullpage 2D Fisheye Dialog Overlay (Smooth 360ms Transition, Swipe-Up to Close) */
     .dialog-overlay {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-      padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      opacity: 0;
+      transform: translateY(-26px) scale(0.985);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease;
+      padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      overscroll-behavior: none;
+    }
+    .dialog-overlay.is-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
     .dialog-overlay-inner {
       width: 100%;
       flex: 1;
-      margin: 0 auto 12px;
+      margin: 0 auto 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    /* HOW-WE-FEEL INSPIRED LARGE ORGANIC BUBBLE FIELD */
+
+    /* Filtersuche oben im Overlay mit großzügigem Spacing */
+    .dialog-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 4px 0 6px;
+      padding: 4px 12px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .dialog-filter-bar:focus-within {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.16);
+    }
+    .dialog-filter-bar input {
+      border: none;
+      background: transparent;
+      padding: 8px 4px;
+      font-size: 0.94rem;
+      box-shadow: none !important;
+    }
+
+    /* APPLE-WATCH / HOW-WE-FEEL 2D FISHEYE PANNING ARENA (KEIN SCROLLEN) */
     .dialog-cloud-arena {
       position: relative;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-content: center;
-      align-items: center;
-      gap: 14px 14px;
-      padding: 24px 12px 32px;
-      min-height: min(68dvh, 560px);
+      height: min(64dvh, 540px);
+      min-height: 350px;
       border-radius: 28px;
       background:
-        radial-gradient(circle at 18% 18%, color-mix(in srgb, var(--arena-accent-1, #ff6b4a) 16%, transparent), transparent 48%),
-        radial-gradient(circle at 82% 78%, color-mix(in srgb, var(--arena-accent-2, #2dd4bf) 16%, transparent), transparent 52%),
+        radial-gradient(circle at 22% 20%, color-mix(in srgb, var(--arena-accent-1, #ff6b4a) 16%, transparent), transparent 48%),
+        radial-gradient(circle at 78% 80%, color-mix(in srgb, var(--arena-accent-2, #2dd4bf) 16%, transparent), transparent 52%),
         var(--surface);
       border: 1px solid var(--border);
       overflow: hidden;
-      touch-action: pan-y;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
       transition: background 0.35s ease;
     }
-    .dialog-cloud-arena.stage-orbs {
-      gap: 16px 14px;
-      padding: 26px 12px 36px;
+    .dialog-cloud-arena.is-dragging {
+      cursor: grabbing;
     }
-    @keyframes bubblePopIn {
-      0% { opacity: 0; scale: 0.72; }
-      70% { opacity: 1; scale: 1.03; }
-      100% { opacity: 1; scale: 1; }
+    .cloud-quadrant-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.25s ease;
     }
-    .bubble-chip {
-      position: relative;
-      border-radius: 28px;
-      padding: 15px 20px;
-      font-size: 0.92rem;
+    .cloud-quadrant-bg.hidden {
+      display: none;
+    }
+    .cloud-axis-h {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 50%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--border) 65%, transparent) 20%, color-mix(in srgb, var(--border) 65%, transparent) 80%, transparent);
+    }
+    .cloud-axis-v {
+      position: absolute;
+      top: 8%;
+      bottom: 8%;
+      left: 50%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--border) 65%, transparent) 20%, color-mix(in srgb, var(--border) 65%, transparent) 80%, transparent);
+    }
+    .cloud-q-label {
+      position: absolute;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.58;
+      padding: 4px 8px;
+    }
+    .cloud-q-label.tl { top: 10px; left: 12px; color: #fb923c; }
+    .cloud-q-label.tr { top: 10px; right: 12px; color: #2dd4bf; text-align: right; }
+    .cloud-q-label.bl { bottom: 10px; left: 12px; color: #c084fc; }
+    .cloud-q-label.br { bottom: 10px; right: 12px; color: #60a5fa; text-align: right; }
+
+    .cloud-canvas {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 0;
+      height: 0;
+      z-index: 2;
+    }
+    .cloud-pan-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      pointer-events: none;
+      font-size: 0.72rem;
       font-weight: 700;
-      line-height: 1.3;
+      color: var(--muted);
+      background: color-mix(in srgb, var(--surface) 78%, transparent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      opacity: 0.72;
+      white-space: nowrap;
+    }
+
+    .bubble-chip {
+      position: absolute;
+      left: 0;
+      top: 0;
+      border-radius: 26px;
+      padding: 13px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.28;
       background:
         radial-gradient(circle at 26% 20%, rgba(255, 255, 255, 0.16), transparent 60%),
         var(--surface-2);
@@ -1512,41 +1610,40 @@
       color: var(--text);
       cursor: pointer;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      will-change: transform;
-      transition: border-color 0.2s ease, box-shadow 0.22s ease, background 0.22s ease;
-      max-width: min(100%, 320px);
+      will-change: transform, opacity;
+      transition: border-color 0.2s ease, box-shadow 0.22s ease;
+      max-width: 240px;
+      width: max-content;
       text-align: center;
-      animation: bubblePopIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: calc(var(--b-idx, 0) * 24ms);
     }
     [data-theme="light"] .bubble-chip {
-      box-shadow: 0 10px 24px rgba(25, 20, 12, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      box-shadow: 0 10px 22px rgba(25, 20, 12, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.65);
     }
     .bubble-chip:hover,
     .bubble-chip:focus-visible {
       border-color: var(--b-c1, var(--accent));
       box-shadow: 0 14px 32px color-mix(in srgb, var(--b-c1, var(--accent)) 42%, transparent);
-      z-index: 4;
       outline: none;
     }
 
-    /* Stage 0: Large Circular How-We-Feel Orbs */
+    /* Stage 0: Circular How-We-Feel Orbs mit semitransparentem Hintergrund-Icon */
     .bubble-chip.cat-bubble {
-      width: clamp(114px, 28vw, 148px);
-      height: clamp(114px, 28vw, 148px);
+      width: 136px;
+      height: 136px;
+      max-width: none;
       border-radius: 50%;
       padding: 14px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      font-size: clamp(0.76rem, 2.2vw, 0.85rem);
+      gap: 4px;
+      font-size: 0.82rem;
       font-weight: 800;
-      line-height: 1.22;
+      line-height: 1.2;
       color: #ffffff;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
-      border: 1.5px solid rgba(255, 255, 255, 0.26);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
       background:
         radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.34), transparent 56%),
         linear-gradient(145deg, var(--b-c1, #ff6b4a), var(--b-c2, #fb923c));
@@ -1555,30 +1652,27 @@
         inset 0 2px 6px rgba(255, 255, 255, 0.28);
       overflow: hidden;
     }
-    .bubble-chip.cat-bubble[data-size="lg"] {
-      width: clamp(124px, 30vw, 160px);
-      height: clamp(124px, 30vw, 160px);
+    .bubble-chip.cat-bubble .orb-bg-ico {
+      position: absolute;
+      inset: 14px;
+      display: grid;
+      place-items: center;
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 1;
     }
-    .bubble-chip.cat-bubble:nth-child(2n) {
-      margin-top: 10px;
-    }
-    .bubble-chip.cat-bubble .orb-ico {
-      width: 22px;
-      height: 22px;
-      flex-shrink: 0;
-      opacity: 0.95;
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
-    }
-    .bubble-chip.cat-bubble .orb-ico svg {
-      width: 100%;
-      height: 100%;
+    .bubble-chip.cat-bubble .orb-bg-ico svg {
+      width: 76px;
+      height: 76px;
       stroke: #ffffff;
       fill: none;
-      stroke-width: 2;
+      stroke-width: 1.5;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
     .bubble-chip.cat-bubble .orb-label {
+      position: relative;
+      z-index: 2;
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
@@ -1586,55 +1680,81 @@
       word-break: break-word;
     }
 
-    /* Stage 1: Category-Tinted Organic Phrase Bubbles */
+    /* Stage 1 & 2+: Phrase Bubbles, Followups, Hubs & Eigene Sätze (andersfarbige Umrandung) */
     .bubble-chip.phrase-bubble {
       background:
         radial-gradient(circle at 20% 18%, color-mix(in srgb, var(--b-c1, var(--accent)) 22%, transparent), transparent 64%),
         var(--surface-2);
       border-color: color-mix(in srgb, var(--b-c1, var(--accent)) 52%, var(--border));
-      padding: 15px 21px;
-      font-size: 0.93rem;
+      padding: 13px 18px;
     }
     .bubble-chip.quick-bubble {
       border-color: var(--b-c1, var(--accent));
-      box-shadow: 0 10px 24px color-mix(in srgb, var(--b-c1, var(--accent)) 22%, rgba(0, 0, 0, 0.18));
+    }
+    .bubble-chip.custom-user-bubble {
+      border: 2px dashed var(--gold) !important;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(251, 191, 36, 0.16), transparent 65%),
+        var(--surface-2);
+      padding-inline-end: 34px;
     }
     .bubble-chip.followup-bubble {
       background:
         radial-gradient(circle at 22% 20%, color-mix(in srgb, var(--b-c2, var(--teal)) 24%, transparent), transparent 65%),
         var(--surface-2);
       border-color: var(--b-c2, var(--teal));
-      padding: 15px 21px;
     }
     .bubble-chip.tandem-jump-bubble {
       background: linear-gradient(135deg, var(--b-c1, var(--accent)), var(--b-c2, #ff8359));
       border-color: rgba(255, 255, 255, 0.24);
       color: #fff;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
-      padding: 15px 24px;
-      box-shadow: 0 12px 26px color-mix(in srgb, var(--b-c1, var(--accent)) 44%, transparent);
+      padding: 14px 22px;
     }
     .bubble-chip.hub-mini {
-      width: 64px;
-      height: 64px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
       padding: 6px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 800;
       background:
         radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.22), transparent 60%),
         linear-gradient(145deg, color-mix(in srgb, var(--b-c1, var(--accent)) 28%, var(--surface-2)), var(--surface-2));
     }
     .bubble-chip.hub-mini.hub-wide {
-      width: auto;
-      min-width: 78px;
-      height: 52px;
+      width: max-content;
+      min-width: 82px;
+      height: 50px;
       border-radius: 999px;
       padding: 8px 16px;
     }
+    .bubble-del-badge {
+      position: absolute;
+      top: 50%;
+      right: 8px;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(251, 113, 133, 0.2);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      font-size: 0.72rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .bubble-del-badge:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* Aktive Vorzeigekarte (klickbar für Vollbild-Vorzeige-Modus) */
     .dialog-active-card {
       padding: 12px 14px;
       gap: 9px;
@@ -1646,27 +1766,81 @@
     }
     .dialog-ml-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 6px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 7px;
     }
     .ml-item {
-      padding: 7px 10px;
-      gap: 2px;
+      padding: 9px 11px;
+      gap: 6px;
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .ml-item:hover {
+      border-color: var(--teal);
+      background: var(--surface);
     }
     .ml-item-text {
       display: flex;
       flex-direction: column;
-      gap: 1px;
+      gap: 2px;
       min-width: 0;
     }
     .ml-item-text strong {
-      font-size: 0.92rem;
-      line-height: 1.3;
+      font-size: 0.98rem;
+      line-height: 1.32;
       word-break: break-word;
     }
+
+    /* VOLLBILD-VORZEIGEKARTE (GROSS & KONTRASTREICH ZUM HINHALTEN) */
+    .showcard-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 115;
+      background: rgba(6, 10, 16, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 22px;
+      text-align: center;
+      gap: 20px;
+      cursor: pointer;
+      animation: fadeIn 0.24s ease;
+    }
+    [data-theme="light"] .showcard-backdrop {
+      background: rgba(250, 248, 244, 0.98);
+    }
+    .showcard-lang-tag {
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+    .showcard-main-text {
+      font-size: clamp(1.85rem, 6vw, 3.35rem);
+      font-weight: 900;
+      line-height: 1.24;
+      color: var(--text);
+      max-width: 820px;
+      word-break: break-word;
+    }
+    .showcard-sub-text {
+      font-size: clamp(0.98rem, 2.2vw, 1.22rem);
+      color: var(--muted);
+      max-width: 680px;
+    }
+    .showcard-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
     .dialog-swipe-handle-wrap {
       position: sticky;
       bottom: 0;
@@ -1696,7 +1870,7 @@
       background: var(--accent);
     }
     .dialog-swipe-hint {
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       color: var(--muted);
       font-weight: 600;
     }
@@ -1924,22 +2098,266 @@
       opacity: 0.55;
     }
 
-    /* PUNKT 4: PERSONAL DASHBOARD (STATS, LIVE SEARCH, TRANSLATION HISTORY) */
+    /* PUNKT 2 (DURCHGANG): LEBENDIGES, GUT LESBARES, RESPONSIVES DASHBOARD */
     .home-clean-stage {
       justify-content: flex-start;
-      min-height: calc(100dvh - 126px);
-      gap: 14px;
+      min-height: calc(100dvh - 116px);
+      gap: 18px;
+      padding: 6px 2px 22px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      border-radius: 0;
     }
+    .dash-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (min-width: 860px) {
+      .dash-layout {
+        grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+        gap: 24px;
+      }
+    }
+    .dash-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+    .dash-col-side {
+      gap: 16px;
+    }
+    @media (max-width: 859px) {
+      .dash-desktop-only { display: none !important; }
+      .dash-mobile-only { display: flex !important; }
+    }
+    @media (min-width: 860px) {
+      .dash-desktop-only { display: flex !important; }
+      .dash-mobile-only { display: none !important; }
+    }
+
+    /* Rahmenlose, typo-künstlerische Begrüßung mit Schreibmaschinen-Effekt */
+    @keyframes greetTextFlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @keyframes greetFadeRise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes caretBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .dash-compliment-banner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      text-align: start;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 6px 2px 4px;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      cursor: pointer;
+      animation: greetFadeRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: opacity 0.22s ease, transform 0.2s ease;
+    }
+    .dash-compliment-banner:hover {
+      border-color: transparent;
+      transform: none;
+    }
+    @media (min-width: 860px) {
+      .dash-compliment-banner {
+        padding: 16px 4px 14px;
+      }
+    }
+    .dash-compliment-text {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+      max-width: 780px;
+    }
+    .dash-compliment-kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(0.76rem, 1.2vw, 0.88rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      opacity: 0.92;
+    }
+    .dash-compliment-hello {
+      font-size: clamp(1.28rem, 3.1vw, 2.25rem);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      background: linear-gradient(118deg, var(--text) 10%, var(--accent) 46%, var(--teal) 78%, var(--sky) 100%);
+      background-size: 220% 220%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: greetTextFlow 14s ease-in-out infinite;
+    }
+    [data-theme="light"] .dash-compliment-hello {
+      background: linear-gradient(118deg, #1c2430 12%, #ea5838 50%, #0d9488 82%, #0284c7 100%);
+      background-size: 220% 220%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    /* Stimmige Typo-Variationen für den Kompliment-Spruch */
+    .dash-compliment-hello.typo-editorial {
+      font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+    .dash-compliment-hello.typo-modern {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-weight: 300;
+      letter-spacing: -0.025em;
+    }
+    .dash-compliment-hello.typo-display {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+    }
+    .dash-compliment-caret {
+      display: inline-block;
+      width: 2.5px;
+      height: 0.95em;
+      margin-inline-start: 4px;
+      vertical-align: -0.1em;
+      border-radius: 2px;
+      background: var(--accent);
+      -webkit-text-fill-color: initial;
+      animation: caretBlink 0.95s steps(1, end) infinite;
+      transition: opacity 0.45s ease;
+    }
+    .dash-compliment-caret.done {
+      animation: none;
+      opacity: 0;
+    }
+    .dash-compliment-dismiss {
+      font-size: 0.78rem;
+      color: var(--muted);
+      flex-shrink: 0;
+      opacity: 0.38;
+      padding: 4px 6px;
+      transition: opacity 0.18s ease, color 0.18s ease;
+    }
+    .dash-compliment-banner:hover .dash-compliment-dismiss {
+      opacity: 0.9;
+      color: var(--text);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dash-compliment-banner,
+      .dash-compliment-hello,
+      .dash-compliment-caret {
+        animation: none;
+      }
+    }
+
+    /* Farblich klar hervorgehobener Kombi-Schnellübersetzer (mehrzeilig) */
+    .dash-quick-translator {
+      position: relative;
+      border-radius: 22px;
+      padding: 14px 16px;
+      background:
+        linear-gradient(145deg, rgba(255, 107, 74, 0.14), rgba(45, 212, 191, 0.12) 55%, rgba(56, 189, 248, 0.10)),
+        var(--surface);
+      border: 1.5px solid rgba(255, 107, 74, 0.52);
+      box-shadow: 0 14px 32px rgba(255, 107, 74, 0.14), 0 8px 22px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    [data-theme="light"] .dash-quick-translator {
+      background:
+        linear-gradient(145deg, rgba(255, 107, 74, 0.10), rgba(45, 212, 191, 0.10) 60%, rgba(56, 189, 248, 0.08)),
+        #ffffff;
+      box-shadow: 0 12px 26px rgba(234, 88, 56, 0.12);
+    }
+    .dash-qt-input {
+      width: 100%;
+      min-height: 54px;
+      max-height: 140px;
+      resize: vertical;
+      border: none;
+      background: transparent;
+      padding: 2px 2px;
+      font-size: 1.02rem;
+      line-height: 1.42;
+      color: var(--text);
+      box-shadow: none !important;
+    }
+    @media (min-width: 860px) {
+      .dash-qt-input {
+        min-height: 82px;
+        font-size: 1.06rem;
+      }
+    }
+    .dash-qt-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+    }
+    .dash-qt-code-select {
+      width: auto;
+      min-width: 70px;
+      padding: 6px 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid rgba(45, 212, 191, 0.48);
+      color: var(--teal);
+      text-align: center;
+      cursor: pointer;
+    }
+    .dash-qt-result {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+    }
+    .dash-qt-out-text {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--teal);
+      line-height: 1.42;
+      word-break: break-word;
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Klar gerahmte, gut lesbare Suche */
     .dash-search-box {
       position: relative;
       z-index: 2;
       display: flex;
       align-items: center;
-      gap: 8px;
-      background: var(--bg);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 4px 10px 4px 12px;
+      gap: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 3px 10px 3px 13px;
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
     .dash-search-box:focus-within {
@@ -1949,8 +2367,8 @@
     .dash-search-box input {
       border: none;
       background: transparent;
-      padding: 8px 4px;
-      font-size: 0.92rem;
+      padding: 9px 4px;
+      font-size: 0.94rem;
       box-shadow: none !important;
     }
     .dash-search-results {
@@ -1958,13 +2376,14 @@
       z-index: 2;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       max-height: 260px;
       overflow-y: auto;
       padding: 10px;
-      border-radius: 16px;
-      background: var(--bg);
+      border-radius: 15px;
+      background: var(--surface);
       border: 1px solid var(--teal);
+      box-shadow: var(--shadow);
     }
     .dash-result-item {
       display: flex;
@@ -1974,13 +2393,14 @@
       width: 100%;
       text-align: start;
       padding: 9px 11px;
-      border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: transparent;
+      border: none;
       font-weight: 600;
     }
     .dash-result-item:hover {
-      border-color: var(--accent);
+      background: var(--surface-2);
+      transform: none;
     }
     .dash-result-main {
       display: flex;
@@ -1990,106 +2410,534 @@
       flex: 1;
     }
     .dash-result-main strong {
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .dash-result-main span {
-      font-size: 0.78rem;
+      font-size: 0.84rem;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .dash-stats-grid {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 9px;
-    }
-    @media (max-width: 600px) {
-      .dash-stats-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-    .dash-stat-tile {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 3px;
-      padding: 12px 13px;
-      border-radius: 16px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      text-align: start;
-      cursor: pointer;
-    }
-    .dash-stat-tile:hover {
-      border-color: var(--teal);
-    }
-    .dash-stat-num {
-      font-size: 1.32rem;
-      font-weight: 900;
-      line-height: 1.1;
-      color: var(--text);
-    }
-    .dash-stat-label {
-      font-size: 0.74rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .dash-section-card {
-      position: relative;
-      z-index: 2;
-      background: var(--surface-2);
+
+    /* Klar abgegrenzte Text-Sektionen (Verlauf, Fortschritt, Satz des Tages, Wort-Sprint) */
+    .dash-soft-surface {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 13px 14px;
+      padding: 15px 16px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 12px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
     }
+    [data-theme="light"] .dash-soft-surface {
+      box-shadow: 0 6px 18px rgba(28, 36, 48, 0.06);
+    }
+    .dash-section-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Kompakte Mobile-Fortschrittszeile */
+    .dash-mobile-progress-bar {
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 15px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .dash-mini-track {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+      min-width: 60px;
+    }
+    .dash-mini-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--teal), var(--sky));
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* Verlauf: klar getrennte Einträge mit gut lesbarer Schrift & Copy-Button */
     .dash-history-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
     }
     .dash-history-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 9px 11px;
-      border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      gap: 10px;
+      padding: 11px 8px;
+      border-bottom: 1px solid var(--border);
       cursor: pointer;
-      transition: border-color 0.15s ease;
+      transition: background 0.14s ease;
+      border-radius: 8px;
+    }
+    .dash-history-row:last-child {
+      border-bottom: none;
+      padding-bottom: 4px;
     }
     .dash-history-row:hover {
-      border-color: var(--teal);
+      background: var(--surface-2);
     }
     .dash-history-text {
       display: flex;
       flex-direction: column;
-      gap: 1px;
+      gap: 2px;
       min-width: 0;
       flex: 1;
     }
     .dash-history-text strong {
-      font-size: 0.88rem;
+      font-size: 0.94rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .dash-history-text span {
-      font-size: 0.8rem;
+      font-size: 0.88rem;
       color: var(--teal);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    /* Desktop SVG-Grafiken (Donut-Ring, 7-Tage-Balken, Sprachen-Mix) */
+    .dash-visual-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .dash-ring-wrap {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+    .dash-ring-wrap svg {
+      width: 76px;
+      height: 76px;
+      transform: rotate(-90deg);
+    }
+    .dash-ring-center {
+      position: absolute;
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+    .dash-spark-bars {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      align-items: end;
+      gap: 6px;
+      height: 60px;
+      padding-top: 6px;
+    }
+    .dash-spark-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .dash-spark-bar {
+      width: 100%;
+      max-width: 20px;
+      border-radius: 6px 6px 3px 3px;
+      background: linear-gradient(180deg, var(--teal), var(--sky));
+      min-height: 5px;
+      opacity: 0.9;
+      transition: height 0.3s ease;
+    }
+    .dash-spark-bar.empty {
+      background: var(--surface-2);
+      opacity: 0.55;
+    }
+    .dash-spark-lbl {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .dash-lang-mix {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .dash-mix-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.84rem;
+    }
+    .dash-mix-code {
+      width: 38px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .dash-mix-bar-wrap {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .dash-mix-bar {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+    }
+
+    /* Wort-Sprint Mini-Blitzquiz (Option A) */
+    .dash-sprint-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .dash-sprint-opt {
+      width: 100%;
+      text-align: start;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .dash-sprint-opt.correct {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+    .dash-sprint-opt.wrong {
+      background: rgba(251, 113, 133, 0.14);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* PUNKT 1 (DURCHGANG): PERSONALISIERTES ONBOARDING & DASHBOARD QUICK-START */
+    #onboardingModal {
+      overflow: hidden;
+    }
+    .onb-hello-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      user-select: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    .onb-hello-backdrop.active {
+      opacity: 1;
+    }
+    .onb-hello-word {
+      position: absolute;
+      white-space: nowrap;
+      color: var(--text);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: onbHelloFloat var(--dur, 12s) ease-in-out var(--delay, 0s) infinite;
+    }
+    .onb-hello-word.f-serif { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; }
+    .onb-hello-word.f-light { font-family: system-ui, -apple-system, sans-serif; font-weight: 200; letter-spacing: 0.08em; }
+    .onb-hello-word.f-bold  { font-family: system-ui, -apple-system, sans-serif; font-weight: 800; letter-spacing: -0.03em; }
+    .onb-hello-word.f-mono  { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 400; letter-spacing: 0.04em; }
+    @keyframes onbHelloFloat {
+      0%   { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.97); }
+      20%  { opacity: var(--peak, 0.14); }
+      55%  { opacity: var(--peak, 0.14); transform: translate3d(var(--dx, 10px), -10px, 0) scale(1.02); }
+      85%  { opacity: 0; }
+      100% { opacity: 0; transform: translate3d(var(--dx, 10px), -18px, 0) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .onb-hello-word { animation: none; opacity: 0.09; }
+    }
+    #onboardingCard {
+      position: relative;
+      z-index: 2;
+      max-width: 500px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .onb-cycle-title {
+      font-size: 1.48rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      min-height: 2.1rem;
+      transition: opacity 0.32s ease, transform 0.32s ease;
+    }
+    .onb-cycle-title.fading {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    .onb-lang-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      max-height: 240px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+
+    /* iOS-WECKER ROLL-AUSWAHL (PICKER WHEEL) */
+    .onb-wheel-wrap {
+      position: relative;
+      height: 220px;
+      border-radius: 18px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      user-select: none;
+    }
+    .onb-wheel-highlight {
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      right: 10px;
+      height: 44px;
+      transform: translateY(-50%);
+      border-radius: 12px;
+      background: rgba(45, 212, 191, 0.14);
+      border: 1.5px solid rgba(45, 212, 191, 0.55);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .onb-wheel-scroller {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      padding: 88px 14px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 18%, #000 38%, #000 62%, rgba(0,0,0,0.45) 82%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 18%, #000 38%, #000 62%, rgba(0,0,0,0.45) 82%, transparent 100%);
+    }
+    .onb-wheel-scroller::-webkit-scrollbar {
+      display: none;
+    }
+    .onb-wheel-item {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      padding: 0 12px;
+      scroll-snap-align: center;
+      color: var(--text);
+      font-size: 1.02rem;
+      font-weight: 600;
+      transform-origin: center center;
+      transition: color 0.14s ease;
+      cursor: pointer;
+    }
+    .onb-wheel-item:hover {
+      border-color: transparent;
+      transform: none;
+    }
+    .onb-wheel-item.is-center {
+      font-weight: 800;
+      color: var(--text);
+    }
+    .onb-wheel-item .wheel-code {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--teal);
+      opacity: 0.85;
+    }
+    .onb-choice-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: start;
+    }
+    .onb-choice-pill.selected {
+      background: rgba(45, 212, 191, 0.16);
+      border-color: var(--teal);
+      box-shadow: 0 4px 12px rgba(45, 212, 191, 0.18);
+    }
+    .onb-theme-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .onb-theme-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 12px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      font-weight: 800;
+    }
+    .onb-theme-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px var(--accent-glow);
+    }
+    .onb-theme-swatch {
+      width: 48px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .onb-usecase-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .onb-usecase-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      text-align: start;
+    }
+    .onb-usecase-btn.selected {
+      border-color: var(--teal);
+      background: rgba(45, 212, 191, 0.14);
+    }
+    .onb-usecase-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .onb-usecase-text strong { font-size: 0.88rem; }
+    .onb-usecase-text span { font-size: 0.76rem; color: var(--muted); font-weight: 500; }
+    .onb-check-mark {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      flex-shrink: 0;
+    }
+    .onb-usecase-btn.selected .onb-check-mark {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #062229;
+      font-weight: 900;
+    }
+
+    /* Dashboard Quick-Start Cards: farbig akzentuiert + leicht überstehendes Hintergrund-Icon */
+    .dash-quickstart-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      padding: 2px 4px 4px 0;
+    }
+    @keyframes qsIconFloat {
+      0%, 100% { transform: translateY(0px) rotate(-6deg); }
+      50% { transform: translateY(-4px) rotate(-2deg); }
+    }
+    .dash-qs-card {
+      position: relative;
+      overflow: visible;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 4px;
+      min-height: 78px;
+      padding: 14px 42px 14px 15px;
+      border-radius: 18px;
+      background:
+        linear-gradient(135deg, color-mix(in srgb, var(--qs-c, var(--teal)) 18%, transparent), transparent 68%),
+        var(--surface);
+      border: 1px solid color-mix(in srgb, var(--qs-c, var(--teal)) 44%, var(--border));
+      text-align: start;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .dash-qs-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--qs-c, var(--teal));
+      box-shadow: 0 10px 24px color-mix(in srgb, var(--qs-c, var(--teal)) 24%, transparent);
+    }
+    .dash-qs-card strong {
+      position: relative;
+      z-index: 2;
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .dash-qs-card span.qs-sub {
+      position: relative;
+      z-index: 2;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.32;
+    }
+    .dash-qs-bg-ico {
+      position: absolute;
+      right: -8px;
+      bottom: -8px;
+      width: 58px;
+      height: 58px;
+      color: var(--qs-c, var(--teal));
+      opacity: 0.24;
+      pointer-events: none;
+      z-index: 1;
+      animation: qsIconFloat 7s ease-in-out infinite;
+      transition: transform 0.24s ease, opacity 0.24s ease;
+    }
+    .dash-qs-card:hover .dash-qs-bg-ico {
+      opacity: 0.38;
+      transform: scale(1.08) rotate(2deg);
+    }
+    .dash-qs-bg-ico svg {
+      width: 100%;
+      height: 100%;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
   </style>
 </head>
@@ -2211,7 +3059,7 @@
       </div>
     </div>
 
-    <!-- VIEW 1: PERSÖNLICHES DASHBOARD (STATISTIKEN, LIVE-SUCHE & VERLAUF) -->
+    <!-- VIEW 1: PERSÖNLICHES DASHBOARD (FARBIG, VERSPIELT, GUT LESBAR & RESPONSIV) -->
     <section id="view-home" class="view active">
       <div class="home-clean-stage">
         <div class="home-clean-top">
@@ -2222,55 +3070,160 @@
                 <path d="M8 9h8"/><path d="M8 13h5"/>
               </svg>
             </div>
-            <strong style="font-size:1.08rem;letter-spacing:-0.3px;">MerhaBlah</strong>
+            <strong style="font-size:1.12rem;letter-spacing:-0.3px;">MerhaBlah</strong>
           </div>
-          <div class="row">
-            <button type="button" class="home-lang-pill" id="homeLangPairBtn" data-jump="translate" style="padding:5px 12px;font-size:0.78rem;">
-              <span id="homeLangPairLabel">Deutsch ⇄ English</span>
-            </button>
-            <span class="badge" id="dashEngineBadge">Plug &amp; Play · Sofort bereit</span>
+          <button type="button" class="home-lang-pill" id="homeLangPairBtn" data-jump="translate" style="padding:6px 14px;font-size:0.86rem;">
+            <span id="homeLangPairLabel">Deutsch ⇄ English</span>
+          </button>
+        </div>
+
+        <!-- RAHMENLOSE TYPO-BEGRÜSSUNG MIT KOMPLIMENT & SCHREIBMASCHINEN-EFFEKT (KLICKBAR ZUM AUSBLENDEN) -->
+        <button type="button" class="dash-compliment-banner" id="dashComplimentBanner" title="Antippen zum Ausblenden">
+          <div class="dash-compliment-text">
+            <span class="dash-compliment-kicker hidden" id="dashComplimentKicker"></span>
+            <span class="dash-compliment-hello typo-editorial" id="dashComplimentText"><span id="dashComplimentTyped"></span><span class="dash-compliment-caret" id="dashComplimentCaret" aria-hidden="true"></span></span>
+          </div>
+          <span class="dash-compliment-dismiss" aria-hidden="true">✕</span>
+        </button>
+
+        <div class="dash-layout">
+          <!-- LINKE SPALTE (MOBILE & DESKTOP): AKTION -->
+          <div class="dash-col">
+            <!-- FARBLICH HERVORGEHOBENER KOMBI-SCHNELLÜBERSETZER (MEHRZEILIG) -->
+            <div class="dash-quick-translator">
+              <textarea id="dashQuickInput" class="dash-qt-input" rows="2" placeholder="Schnell übersetzen oder eigenen Satz erfassen…"></textarea>
+              <div class="dash-qt-toolbar">
+                <div class="row" style="gap:6px;">
+                  <button type="button" class="audio-icon-btn hidden" id="micDashBtn" aria-label="Spracheingabe" title="Spracheingabe">
+                    <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+                  </button>
+                  <select id="dashQuickTgtSelect" class="dash-qt-code-select" aria-label="Zielsprache"></select>
+                </div>
+                <button type="button" class="primary btn-ico-wrap" id="dashQuickGoBtn" style="padding:8px 15px;font-size:0.9rem;">
+                  <span>Übersetzen</span>
+                  <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+              </div>
+              <div class="dash-qt-result hidden" id="dashQuickResultRow">
+                <div class="dash-qt-out-text" id="dashQuickOutput"></div>
+                <div class="row" style="gap:6px;flex-wrap:nowrap;">
+                  <button type="button" class="icon-only-btn sm" id="dashQuickCopyBtn" aria-label="Kopieren" title="Kopieren">
+                    <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  </button>
+                  <button type="button" class="icon-only-btn sm" id="dashQuickFavBtn" aria-label="Als Favorit speichern" title="Als Favorit speichern">
+                    <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  </button>
+                  <button type="button" class="icon-only-btn sm" id="dashQuickLearnBtn" aria-label="Als Lernkarte speichern" title="Als Lernkarte speichern">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- LIVE-SUCHE ÜBER VERLAUF, FAVORITEN & ALLTAGSSÄTZE -->
+            <div class="dash-search-box">
+              <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--muted);width:17px;height:17px;"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="homeSearchInput" placeholder="Verlauf, Favoriten &amp; Alltagssätze suchen…" autocomplete="off" />
+              <button type="button" class="icon-only-btn sm hidden" id="homeSearchClearBtn" aria-label="Suche leeren">✕</button>
+            </div>
+            <div class="dash-search-results hidden" id="homeSearchResults"></div>
+
+            <!-- SCHNELLSTART-KARTEN (FARBIG + LEICHT ÜBERSTEHENDE HINTERGRUND-ICONS) -->
+            <div class="dash-quickstart-grid" id="dashQuickStartGrid" aria-label="Schnellstart"></div>
+
+            <!-- KOMPAKTE MOBILE FORTSCHRITTSZEILE + WORT-SPRINT TRIGGER -->
+            <div class="dash-mobile-progress-bar dash-mobile-only">
+              <span style="white-space:nowrap;font-weight:700;font-size:0.86rem;" id="dashMobileProgressText">0 / 0 sitzen</span>
+              <div class="dash-mini-track"><div class="dash-mini-fill" id="dashMobileProgressFill"></div></div>
+              <button type="button" class="teal" id="dashMobileSprintToggle" style="padding:5px 12px;font-size:0.82rem;border-radius:999px;">Wort-Sprint</button>
+            </div>
+
+            <!-- LETZTE ÜBERSETZUNGEN (KLAR GERAHMT + TRENNLINIEN + COPY-BUTTON) -->
+            <div class="dash-soft-surface">
+              <div class="row between">
+                <span class="dash-section-label">Verlauf</span>
+                <button type="button" class="hidden" id="dashClearHistoryBtn" style="padding:3px 9px;font-size:0.8rem;">Leeren</button>
+              </div>
+              <div class="dash-history-list" id="dashHistoryList"></div>
+            </div>
+          </div>
+
+          <!-- RECHTE SPALTE (DESKTOP: FORTSCHRITT, SATZ DES TAGES & WORT-SPRINT) -->
+          <div class="dash-col dash-col-side">
+            <!-- VISUELLER LERNFORTSCHRITT & AKTIVITÄT (DESKTOP) -->
+            <div class="dash-soft-surface dash-desktop-only" id="dashProgressBlock">
+              <div class="row between">
+                <span class="dash-section-label">Fortschritt</span>
+                <span class="small" style="font-weight:700;" id="dashProgressLangTag"></span>
+              </div>
+              <div class="dash-visual-row">
+                <div class="dash-ring-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 80 80">
+                    <circle cx="40" cy="40" r="32" fill="none" stroke="var(--surface-2)" stroke-width="7"></circle>
+                    <circle id="dashRingCircle" cx="40" cy="40" r="32" fill="none" stroke="var(--teal)" stroke-width="7" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="201.06" style="transition:stroke-dashoffset 0.45s ease;"></circle>
+                  </svg>
+                  <span class="dash-ring-center" id="dashRingPct">0%</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:3px;min-width:0;">
+                  <strong style="font-size:1rem;" id="dashKnownHeadline">0 Karten sitzen</strong>
+                  <span class="small" id="dashKnownSub">Karten per Stern sammeln &amp; üben</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="row between" style="margin-bottom:4px;">
+                  <span class="small">Letzte 7 Tage</span>
+                  <span class="small" style="font-weight:700;" id="dashWeekTotal">0</span>
+                </div>
+                <div class="dash-spark-bars" id="dashSparkBars"></div>
+              </div>
+
+              <div class="dash-lang-mix hidden" id="dashLangMixWrap">
+                <span class="small">Sprachen-Mix</span>
+                <div id="dashLangMixList" style="display:flex;flex-direction:column;gap:6px;"></div>
+              </div>
+            </div>
+
+            <!-- SATZ DES TAGES (MIT RANDOMIZE-BUTTON) -->
+            <div class="dash-soft-surface dash-desktop-only" id="dashDailyPhraseBlock">
+              <div class="row between">
+                <span class="dash-section-label">Satz des Tages</span>
+                <div class="row" style="gap:5px;">
+                  <button type="button" class="icon-only-btn sm" id="dashDailyRandomBtn" aria-label="Zufälliger Satz" title="Neuer Zufallssatz">
+                    <svg viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                  </button>
+                  <button type="button" class="icon-only-btn sm" id="dashDailyCopyBtn" aria-label="Kopieren" title="Kopieren">
+                    <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  </button>
+                  <button type="button" class="icon-only-btn sm" id="dashDailyLearnBtn" aria-label="Als Lernkarte speichern" title="Als Lernkarte speichern">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  </button>
+                </div>
+              </div>
+              <strong style="font-size:1.05rem;line-height:1.4;" id="dashDailyTarget">–</strong>
+              <span class="small" style="font-size:0.9rem;" id="dashDailySource">–</span>
+            </div>
+
+            <!-- WORT-SPRINT MINI-BLITZQUIZ (OPTION A: DESKTOP SICHTBAR, MOBILE PER TOGGLE) -->
+            <div class="dash-soft-surface dash-desktop-only" id="dashSprintBlock">
+              <div class="row between">
+                <span class="dash-section-label">Wort-Sprint</span>
+                <span class="small" style="font-weight:700;" id="dashSprintScore">Serie: 0 · Best: 0</span>
+              </div>
+              <div id="dashSprintIdle" class="row between">
+                <span class="small" style="font-size:0.9rem;">3er-Blitzquiz aus deinen Sprachen</span>
+                <button type="button" class="teal" id="dashSprintStartBtn" style="padding:7px 14px;font-size:0.86rem;">Starten</button>
+              </div>
+              <div id="dashSprintActive" class="hidden" style="display:flex;flex-direction:column;gap:9px;">
+                <strong style="font-size:1.02rem;line-height:1.38;" id="dashSprintQuestion">–</strong>
+                <div class="dash-sprint-options" id="dashSprintOptions"></div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- LIVE-SUCHE ÜBER VERLAUF, FAVORITEN & 442 OFFLINE-SÄTZE -->
-        <div class="dash-search-box">
-          <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--muted);"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="search" id="homeSearchInput" placeholder="Verlauf, Favoriten &amp; 442 Offline-Sätze durchsuchen…" autocomplete="off" />
-          <button type="button" class="icon-only-btn sm hidden" id="homeSearchClearBtn" aria-label="Suche leeren">✕</button>
-        </div>
-        <div class="dash-search-results hidden" id="homeSearchResults"></div>
-
-        <!-- KOMPAKTE PERSÖNLICHE STATISTIKEN -->
-        <div class="dash-stats-grid" aria-label="Persönliche Übersicht">
-          <button type="button" class="dash-stat-tile" data-jump="translate">
-            <span class="dash-stat-num" id="dashStatHistory">0</span>
-            <span class="dash-stat-label">Übersetzungen</span>
-          </button>
-          <button type="button" class="dash-stat-tile" data-jump="learn">
-            <span class="dash-stat-num" id="dashStatKnown">0</span>
-            <span class="dash-stat-label">Karten sitzen</span>
-          </button>
-          <button type="button" class="dash-stat-tile" id="dashStatFavBtn">
-            <span class="dash-stat-num" id="dashStatFavs">0</span>
-            <span class="dash-stat-label">Favoriten</span>
-          </button>
-          <button type="button" class="dash-stat-tile" id="dashStatQuickBtn">
-            <span class="dash-stat-num" id="dashStatQuickUses">0</span>
-            <span class="dash-stat-label">Schnellwahl</span>
-          </button>
-        </div>
-
-        <!-- LETZTE ÜBERSETZUNGEN (LOKALER VERLAUF) -->
-        <div class="dash-section-card">
-          <div class="row between">
-            <strong style="font-size:0.9rem;">Letzte Übersetzungen</strong>
-            <button type="button" class="hidden" id="dashClearHistoryBtn" style="padding:3px 9px;font-size:0.74rem;">Verlauf leeren</button>
-          </div>
-          <div class="dash-history-list" id="dashHistoryList"></div>
-        </div>
-
-        <div class="home-pulldown-cue" style="opacity:0.78;margin-top:auto;" data-i18n="pullDownCue">
-          ↓ Nach unten ziehen für alle Schnellwahl-Kategorien &amp; Dialogpfade
+        <div class="home-pulldown-cue" style="opacity:0.8;margin-top:auto;font-size:0.84rem;">
+          ↓ Nach unten ziehen: Gesprächshilfe für den Alltag
         </div>
       </div>
     </section>
@@ -2851,50 +3804,113 @@
 
   <!-- PULL-DOWN INDICATOR (iOS-STYLE WITH PROGRESS) -->
   <div class="pulldown-indicator" id="pulldownIndicator">
-    <span id="pulldownIndicatorText">↓ Weiterziehen für Schnellwahl</span>
+    <span id="pulldownIndicatorText">↓ Weiterziehen für Gesprächshilfe</span>
     <div class="pulldown-progress-track"><div class="pulldown-progress-fill" id="pulldownProgressFill"></div></div>
   </div>
 
-  <!-- FULLPAGE FLOATING-CLOUD DIALOG-GRAPH OVERLAY (SWIPE-UP TO CLOSE, NO X BUTTON) -->
-  <div class="dialog-overlay hidden" id="dialogGraphOverlay" role="dialog" aria-modal="true" aria-label="Schnellwahl-Dialogbaum">
+  <!-- FULLPAGE 2D-FISHEYE DIALOG-GRAPH OVERLAY (SWIPE-UP TO CLOSE) -->
+  <div class="dialog-overlay hidden" id="dialogGraphOverlay" role="dialog" aria-modal="true" aria-label="Gesprächshilfe für den Alltag">
     <div class="dialog-overlay-inner" id="dialogOverlayInner">
       <div class="row between">
-        <strong style="font-size:0.98rem;" id="dialogOverlayHeading" data-i18n="dialogOverlayTitle">Schnellwahl &amp; Gesprächspfad (14 Kategorien)</strong>
-        <div class="row">
-          <button type="button" class="hidden" id="dialogToCatsBtn" style="padding:5px 11px;font-size:0.8rem;" data-i18n="dialogBackCats">← Alle Kategorien</button>
-          <button type="button" id="dialogManageFavBtn" style="padding:5px 11px;font-size:0.8rem;" data-i18n="dialogFavBtn">Favoriten</button>
+        <strong style="font-size:1.02rem;" id="dialogOverlayHeading">Gesprächshilfe für den Alltag</strong>
+        <div class="row" style="gap:6px;">
+          <button type="button" class="hidden" id="dialogToCatsBtn" style="padding:6px 11px;font-size:0.82rem;" data-i18n="dialogBackCats">← Kategorien</button>
+          <button type="button" class="hidden" id="dialogAddCustomBtn" style="padding:6px 11px;font-size:0.82rem;border-color:var(--gold);color:var(--gold);" title="Eigenen Satz hinzufügen">+ Satz</button>
+          <button type="button" id="dialogManageFavBtn" style="padding:6px 11px;font-size:0.82rem;" data-i18n="dialogFavBtn">Favoriten</button>
         </div>
+      </div>
+
+      <!-- FILTERSUCHE OBEN MIT GROßZÜGIGEM SPACING -->
+      <div class="dialog-filter-bar">
+        <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--muted);width:16px;height:16px;"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="dialogFilterInput" placeholder="Kategorien &amp; Alltagssätze filtern…" autocomplete="off" />
+        <button type="button" class="icon-only-btn sm hidden" id="dialogFilterClearBtn" aria-label="Filter leeren">✕</button>
       </div>
 
       <div class="dialog-active-card hidden" id="dialogActiveCard">
         <div class="row between">
-          <button type="button" class="hidden" id="dialogBackBtn" style="padding:5px 11px;font-size:0.78rem;" data-i18n="dialogBackStep">← Schritt zurück</button>
-          <div class="row">
-            <button type="button" id="dialogCopyAgainBtn" style="padding:5px 10px;font-size:0.78rem;" data-i18n="dialogCopyBtn">Kopieren</button>
-            <button type="button" id="dialogPinBtn" style="padding:5px 10px;font-size:0.78rem;" data-i18n="dialogPinBtn">Anpinnen</button>
+          <button type="button" class="hidden" id="dialogBackBtn" style="padding:5px 11px;font-size:0.8rem;" data-i18n="dialogBackStep">← Schritt zurück</button>
+          <div class="row" style="gap:6px;">
+            <span class="small" style="font-size:0.74rem;">Antippen = Groß anzeigen</span>
+            <button type="button" id="dialogCopyAgainBtn" style="padding:5px 10px;font-size:0.8rem;" data-i18n="dialogCopyBtn">Kopieren</button>
+            <button type="button" id="dialogPinBtn" style="padding:5px 10px;font-size:0.8rem;" data-i18n="dialogPinBtn">Anpinnen</button>
           </div>
         </div>
         <div class="dialog-source-hero" id="dialogActiveSourceText">–</div>
         <div class="dialog-ml-grid" id="dialogMultiLangGrid"></div>
       </div>
 
-      <div class="dialog-cloud-arena" id="dialogCloudArena"></div>
+      <!-- 2D FISHEYE PANNING ARENA -->
+      <div class="dialog-cloud-arena" id="dialogCloudArena">
+        <div class="cloud-quadrant-bg" id="cloudQuadrantBg" aria-hidden="true">
+          <div class="cloud-axis-h"></div>
+          <div class="cloud-axis-v"></div>
+          <span class="cloud-q-label tl">Sofort &amp; Verständigung</span>
+          <span class="cloud-q-label tr">Unterwegs &amp; Draußen</span>
+          <span class="cloud-q-label bl">Zuhause &amp; Miteinander</span>
+          <span class="cloud-q-label br">Termine &amp; Ämter</span>
+        </div>
+        <div class="cloud-canvas" id="cloudCanvas"></div>
+        <div class="cloud-pan-hint" id="cloudPanHint">↔ ↕ Frei verschieben</div>
+      </div>
     </div>
 
     <div class="dialog-swipe-handle-wrap" id="dialogSwipeCloseHandle" role="button" tabindex="0" aria-label="Nach oben wischen zum Schließen">
       <div class="dialog-swipe-pill"></div>
-      <span class="dialog-swipe-hint">↑ Nach oben wischen</span>
+      <span class="dialog-swipe-hint">↑ Nach oben wischen · Esc</span>
     </div>
   </div>
 
-  <!-- INITIALES SWIPE-ONBOARDING MODAL -->
-  <div class="modal-backdrop hidden" id="onboardingModal">
-    <div class="modal" id="onboardingCard" role="dialog" aria-modal="true" aria-label="Willkommen bei MerhaBlah" style="max-width:460px;">
+  <!-- VOLLBILD-VORZEIGEKARTE (ZUM HINHALTEN IM ALLTAG) -->
+  <div class="showcard-backdrop hidden" id="fullscreenShowCard" role="dialog" aria-modal="true" aria-label="Vorzeigekarte">
+    <span class="showcard-lang-tag" id="showCardLangTag">–</span>
+    <div class="showcard-main-text" id="showCardMainText">–</div>
+    <div class="showcard-sub-text" id="showCardSubText">–</div>
+    <div class="showcard-actions">
+      <button type="button" class="teal btn-ico-wrap hidden" id="showCardSpeakBtn">
+        <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+        <span>Vorlesen</span>
+      </button>
+      <button type="button" class="btn-ico-wrap" id="showCardCopyBtn">
+        <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>Kopieren</span>
+      </button>
+    </div>
+    <span class="small" style="margin-top:12px;opacity:0.7;">Antippen zum Schließen</span>
+  </div>
+
+  <!-- MODAL: EIGENEN SATZ & FOLGESÄTZE ZUR KATEGORIE HINZUFÜGEN -->
+  <div class="modal-backdrop hidden" id="customDialogPhraseModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="customDialogPhraseTitle">
       <div class="row between">
-        <span class="badge" style="border-color:var(--accent);color:var(--accent);">MerhaBlah</span>
+        <h2 id="customDialogPhraseTitle" style="font-size:1.12rem;">Eigenen Satz ergänzen</h2>
+        <button type="button" id="closeCustomDialogPhraseBtn" aria-label="Schließen">✕</button>
+      </div>
+      <p class="small" id="customDialogCatNote">Erscheint mit goldener Umrandung direkt in dieser Kategorie.</p>
+      <div>
+        <label for="customDialogMainInput">Dein Satz (in deiner Sprache)</label>
+        <input type="text" id="customDialogMainInput" placeholder="z. B. Wo finde ich hier den Teekocher?" />
+      </div>
+      <div>
+        <label for="customDialogFollowupsInput">Optionale Folgesätze (jeweils eine neue Zeile)</label>
+        <textarea id="customDialogFollowupsInput" rows="3" placeholder="z. B. Danke, ich habe ihn gefunden!&#10;Brauchst du auch heißes Wasser?" style="min-height:76px;"></textarea>
+      </div>
+      <div class="row" style="justify-content:flex-end;">
+        <button type="button" id="cancelCustomDialogPhraseBtn">Abbrechen</button>
+        <button type="button" class="primary" id="saveCustomDialogPhraseBtn">Hinzufügen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INITIALES PERSONALISIERTES ONBOARDING MODAL -->
+  <div class="modal-backdrop hidden" id="onboardingModal">
+    <div class="onb-hello-backdrop" id="onbHelloBackdrop" aria-hidden="true"></div>
+    <div class="modal" id="onboardingCard" role="dialog" aria-modal="true" aria-label="Willkommen bei MerhaBlah">
+      <div class="row between">
+        <span class="badge" id="onbStepBadge" style="border-color:var(--accent);color:var(--accent);">MerhaBlah · 1 / 6</span>
         <button type="button" id="skipOnboardingBtn" style="padding:5px 11px;font-size:0.8rem;">Überspringen</button>
       </div>
-      <div id="onboardingSlideBody" style="min-height:130px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:8px 2px;"></div>
+      <div id="onboardingSlideBody" style="min-height:210px;display:flex;flex-direction:column;justify-content:center;gap:11px;padding:4px 2px;"></div>
       <div class="onb-dots" id="onboardingDots"></div>
       <div class="row between" style="margin-top:4px;">
         <button type="button" id="onbPrevBtn">← Zurück</button>
@@ -3095,12 +4111,22 @@
         return out;
       }
       return {
-        de: { name: "Deutsch", dir: "ltr", mm: "de", lt: "de", speech: "de-DE", geminiName: "Deutsch" },
-        tr: { name: "Türkçe", dir: "ltr", mm: "tr", lt: "tr", speech: "tr-TR", geminiName: "Türkisch" },
-        fr: { name: "Français", dir: "ltr", mm: "fr", lt: "fr", speech: "fr-FR", geminiName: "Französisch" },
-        en: { name: "English", dir: "ltr", mm: "en", lt: "en", speech: "en-US", geminiName: "Englisch" },
-        ku: { name: "Kurdî (Kurmancî)", dir: "ltr", mm: "ku", lt: "ku", speech: "ku", geminiName: "Kurdisch (Kurmancî)" },
-        ary: { name: "العربية المغربية (Darija)", dir: "rtl", mm: "ar", lt: "ar", speech: "ar-MA", geminiName: "Marokkanisches Arabisch (Darija, authentisch wie in Marokko gesprochen)" }
+        de:  { name: "Deutsch",                      label: "Deutsch",                  dir: "ltr", mm: "de", lt: "de", speech: "de-DE", geminiName: "Deutsch" },
+        tr:  { name: "Türkçe",                       label: "Türkisch",                 dir: "ltr", mm: "tr", lt: "tr", speech: "tr-TR", geminiName: "Türkisch" },
+        fr:  { name: "Français",                     label: "Französisch",              dir: "ltr", mm: "fr", lt: "fr", speech: "fr-FR", geminiName: "Französisch" },
+        en:  { name: "English",                      label: "Englisch",                 dir: "ltr", mm: "en", lt: "en", speech: "en-US", geminiName: "Englisch" },
+        ku:  { name: "Kurdî (Kurmancî)",             label: "Kurdisch (Kurmancî)",      dir: "ltr", mm: "ku", lt: "ku", speech: "ku",    geminiName: "Kurdisch (Kurmancî)" },
+        ary: { name: "العربية المغربية (Darija)",     label: "Marokkanisch (Darija)",    dir: "rtl", mm: "ar", lt: "ar", speech: "ar-MA", geminiName: "Marokkanisches Arabisch (Darija, authentisch wie in Marokko gesprochen)" },
+        it:  { name: "Italiano",                     label: "Italienisch",              dir: "ltr", mm: "it", lt: "it", speech: "it-IT", geminiName: "Italienisch" },
+        es:  { name: "Español",                      label: "Spanisch",                 dir: "ltr", mm: "es", lt: "es", speech: "es-ES", geminiName: "Spanisch" },
+        pt:  { name: "Português",                    label: "Portugiesisch",            dir: "ltr", mm: "pt", lt: "pt", speech: "pt-PT", geminiName: "Portugiesisch" },
+        sq:  { name: "Shqip",                        label: "Albanisch",                dir: "ltr", mm: "sq", lt: "sq", speech: "sq-AL", geminiName: "Albanisch" },
+        bks: { name: "Bosanski / Hrvatski / Srpski", label: "Bosnisch/Kroatisch/Serb.", dir: "ltr", mm: "hr", lt: "hr", speech: "hr-HR", geminiName: "Bosnisch/Kroatisch/Serbisch (lateinische Schrift)" },
+        pl:  { name: "Polski",                       label: "Polnisch",                 dir: "ltr", mm: "pl", lt: "pl", speech: "pl-PL", geminiName: "Polnisch" },
+        ta:  { name: "தமிழ்",                         label: "Tamil",                    dir: "ltr", mm: "ta", lt: "ta", speech: "ta-IN", geminiName: "Tamil" },
+        ti:  { name: "ትግርኛ",                         label: "Tigrinya",                 dir: "ltr", mm: "ti", lt: "ti", speech: "ti-ER", geminiName: "Tigrinya" },
+        uk:  { name: "Українська",                   label: "Ukrainisch",               dir: "ltr", mm: "uk", lt: "uk", speech: "uk-UA", geminiName: "Ukrainisch" },
+        ru:  { name: "Русский",                      label: "Russisch",                 dir: "ltr", mm: "ru", lt: "ru", speech: "ru-RU", geminiName: "Russisch" }
       };
     })();
 
@@ -3963,7 +4989,9 @@
       ltKey: "",
       sbUrl: "",
       sbAnonKey: "",
-      quickCardLangs: []
+      quickCardLangs: [],
+      userName: "",
+      useCases: []
     };
 
     // Globaler reaktiver Sprach-State (Single Source of Truth -> behebt Darija-Reset-Bug)
@@ -4199,6 +5227,9 @@
         if (document.getElementById("view-room")?.classList.contains("active")) {
           renderRoomFeed();
         }
+        if (document.getElementById("view-home")?.classList.contains("active")) {
+          renderDashboard();
+        }
       });
 
       applyTheme(settings.theme || "dark");
@@ -4221,8 +5252,10 @@
         btn.addEventListener("click", () => setNativeLanguage(btn.dataset.uiLang));
       });
 
-      if (!localStorage.getItem(SEEN_NATIVE_KEY)) {
-        document.getElementById("firstVisitNativeBanner")?.classList.remove("hidden");
+      // firstVisitNativeBanner wird durch Schritt 1 des personalisierten Onboardings abgelöst
+      if (settings.userName) {
+        const rs = document.getElementById("roomSenderInput");
+        if (rs && !rs.value.trim()) rs.value = settings.userName;
       }
       ["headerNativeSelect", "menuNativeSelect"].forEach((id) => {
         const sel = document.getElementById(id);
@@ -4409,7 +5442,22 @@
 
       // Tastatursteuerung im Doom-Learning
       document.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          const ov = document.getElementById("dialogGraphOverlay");
+          if (ov && !ov.classList.contains("hidden")) closeDialogGraphOverlay();
+          else { resetToDialogCategories(); openDialogGraphOverlay(); }
+          return;
+        }
         if (e.key === "Escape") {
+          if (!document.getElementById("fullscreenShowCard")?.classList.contains("hidden")) {
+            closeFullscreenShowCard();
+            return;
+          }
+          if (!document.getElementById("customDialogPhraseModal")?.classList.contains("hidden")) {
+            document.getElementById("customDialogPhraseModal")?.classList.add("hidden");
+            return;
+          }
           closeDialogGraphOverlay();
           closeSettings(false);
           closeCardEditModal();
@@ -4599,7 +5647,7 @@
       updateTandemLabels();
       updateAudioControlsVisibility();
       if (activeCloudMode) renderQuickCloud();
-      if (!document.getElementById("onboardingModal")?.classList.contains("hidden")) {
+      if (!document.getElementById("onboardingModal")?.classList.contains("hidden") && !isOnbWheelUpdating) {
         renderOnboardingSlide();
       }
       if (!document.getElementById("dialogGraphOverlay")?.classList.contains("hidden")) {
@@ -4647,6 +5695,7 @@
       const st = getLearnStatus();
       st[id] = status;
       try { localStorage.setItem(LEARN_STATUS_KEY, JSON.stringify(st)); } catch (_) {}
+      recordDailyActivity();
     }
     function getDeckCards() {
       const tgt = AppState.defaultTargetLang;
@@ -5012,6 +6061,7 @@
 
     function updateEngineUI() {
       const dashBadge = document.getElementById("dashEngineBadge");
+      if (!dashBadge) return;
       const hasGemini = settings.provider === "gemini" && !!settings.gmKey;
       if (hasGemini) {
         dashBadge.textContent = t("badgeGemini");
@@ -5901,6 +6951,8 @@ ${clean}`;
           learnStatus: getLearnStatus(),
           quickOwn: getQuickOwnPhrases(),
           history: getTranslationHistory(),
+          activity: getDailyActivity(),
+          customDialogNodes: getCustomDialogNodes(),
           rooms
         }
       };
@@ -5947,6 +6999,12 @@ ${clean}`;
           }
           if (Array.isArray(d.history)) {
             localStorage.setItem(HISTORY_KEY, JSON.stringify(d.history.slice(0, 80)));
+          }
+          if (d.activity && typeof d.activity === "object") {
+            localStorage.setItem(ACTIVITY_KEY, JSON.stringify(d.activity));
+          }
+          if (d.customDialogNodes && typeof d.customDialogNodes === "object") {
+            localStorage.setItem(CUSTOM_DIALOG_NODES_KEY, JSON.stringify(d.customDialogNodes));
           }
           if (d.rooms && typeof d.rooms === "object") {
             Object.entries(d.rooms).forEach(([k, val]) => {
@@ -6009,6 +7067,7 @@ ${clean}`;
       const freq = getPhraseFrequency();
       freq[key] = (freq[key] || 0) + 1;
       try { localStorage.setItem(FREQ_TRACKING_KEY, JSON.stringify(freq)); } catch (_) {}
+      recordDailyActivity();
     }
 
     // --- HELPER: Text aus window.MERHABLAH_LANGS holen (100% offline vorübersetzt) ---
@@ -6168,7 +7227,7 @@ ${clean}`;
 
     function updateAudioControlsVisibility() {
       const hasMic = !!SpeechRecCtor;
-      ["micLiveBtn", "micMeBtn", "micPartnerBtn"].forEach((id) => {
+      ["micLiveBtn", "micMeBtn", "micPartnerBtn", "micDashBtn"].forEach((id) => {
         const b = document.getElementById(id);
         if (b) {
           b.classList.toggle("hidden", !hasMic);
@@ -6198,6 +7257,9 @@ ${clean}`;
       document.getElementById("micLiveBtn")?.addEventListener("click", (e) => {
         startVoiceInput(e.currentTarget, document.getElementById("inputText"), AppState.sourceLang, () => handleTranslate());
       });
+      document.getElementById("micDashBtn")?.addEventListener("click", (e) => {
+        startVoiceInput(e.currentTarget, document.getElementById("dashQuickInput"), AppState.sourceLang, () => runDashQuickTranslate());
+      });
       document.getElementById("micMeBtn")?.addEventListener("click", (e) => {
         startVoiceInput(e.currentTarget, document.getElementById("meInput"), AppState.sourceLang, () => sendTandemText("me"));
       });
@@ -6221,57 +7283,359 @@ ${clean}`;
     }
 
     // =========================================================================
-    // V14.3 MODUL C: ONCE-ONLY WELCOME ONBOARDING
+    // V14.6 MODUL C: INTERAKTIVES PERSONALISIERTES ONBOARDING (6 SCHRITTE)
     // =========================================================================
-    function getOnboardingSlides() {
-      return [
-        {
-          html: `<h2 style="font-size:1.32rem;line-height:1.28;">${t("heroTitle")}</h2>
-                 <p style="color:var(--muted);font-size:0.92rem;line-height:1.52;">${escapeHtml(t("heroSub"))}</p>`
-        },
-        {
-          html: `<h2 style="font-size:1.18rem;">MerhaBlah</h2>
-                 <div class="onb-feature-list">
-                   <div class="onb-feature-card accent">
-                     <strong style="font-size:0.9rem;">${escapeHtml(t("card1Title"))}</strong>
-                     <span class="small">${escapeHtml(t("card1Text"))}</span>
-                   </div>
-                   <div class="onb-feature-card teal">
-                     <strong style="font-size:0.9rem;">${escapeHtml(t("card2Title"))}</strong>
-                     <span class="small">${escapeHtml(t("card2Text"))}</span>
-                   </div>
-                   <div class="onb-feature-card sky">
-                     <strong style="font-size:0.9rem;">${escapeHtml(t("card3Title"))}</strong>
-                     <span class="small">${escapeHtml(t("card3Text"))}</span>
-                   </div>
-                 </div>`
-        },
-        {
-          html: `<h2 style="font-size:1.22rem;">↓ ${escapeHtml(t("dialogOverlayTitle"))}</h2>
-                 <p style="color:var(--muted);font-size:0.92rem;line-height:1.55;">${escapeHtml(t("pullDownCue"))}</p>`
-        },
-        {
-          html: `<h2 style="font-size:1.22rem;">${escapeHtml(t("navRoom"))} &amp; ${escapeHtml(t("navGame"))}</h2>
-                 <p style="color:var(--muted);font-size:0.92rem;line-height:1.55;">${escapeHtml(t("roomSubHint"))}</p>`
-        }
-      ];
+    const ONB_HELLO_PHRASES = [
+      { text: "Deine Sprache?",  font: "f-serif", top: "7%",  left: "6%",  size: "1.9rem", dx: "12px", dur: "11s", delay: "0s",   peak: "0.15" },
+      { text: "Your language?",  font: "f-light", top: "14%", left: "64%", size: "1.6rem", dx: "-10px",dur: "13s", delay: "-2s",  peak: "0.13" },
+      { text: "Ta langue ?",     font: "f-serif", top: "24%", left: "12%", size: "1.5rem", dx: "8px",  dur: "12s", delay: "-4s",  peak: "0.12" },
+      { text: "Dilin?",          font: "f-bold",  top: "29%", left: "74%", size: "2.1rem", dx: "-14px",dur: "10s", delay: "-1s",  peak: "0.14" },
+      { text: "Zimanê te?",      font: "f-light", top: "41%", left: "4%",  size: "1.45rem",dx: "10px", dur: "14s", delay: "-6s",  peak: "0.12" },
+      { text: "لغتك؟",           font: "f-serif", top: "46%", left: "78%", size: "2.2rem", dx: "-12px",dur: "11s", delay: "-3s",  peak: "0.16" },
+      { text: "La tua lingua?",  font: "f-serif", top: "58%", left: "7%",  size: "1.55rem",dx: "12px", dur: "13s", delay: "-5s",  peak: "0.12" },
+      { text: "¿Tu idioma?",     font: "f-bold",  top: "64%", left: "68%", size: "1.65rem",dx: "-8px", dur: "12s", delay: "-7s",  peak: "0.13" },
+      { text: "Sua língua?",     font: "f-light", top: "74%", left: "14%", size: "1.45rem",dx: "10px", dur: "14s", delay: "-2.5s",peak: "0.12" },
+      { text: "Gjuha jote?",     font: "f-mono",  top: "79%", left: "62%", size: "1.3rem", dx: "-10px",dur: "13s", delay: "-8s",  peak: "0.11" },
+      { text: "Tvoj jezik?",     font: "f-light", top: "86%", left: "8%",  size: "1.5rem", dx: "10px", dur: "12s", delay: "-4.5s",peak: "0.12" },
+      { text: "Twój język?",     font: "f-serif", top: "90%", left: "58%", size: "1.55rem",dx: "-12px",dur: "11s", delay: "-6.5s",peak: "0.13" },
+      { text: "உங்கள் மொழி?",    font: "f-light", top: "18%", left: "38%", size: "1.25rem",dx: "8px",  dur: "15s", delay: "-9s",  peak: "0.11" },
+      { text: "ቋንቋኻ?",           font: "f-bold",  top: "82%", left: "36%", size: "1.6rem", dx: "-8px", dur: "12s", delay: "-3.5s",peak: "0.13" },
+      { text: "Твоя мова?",      font: "f-serif", top: "5%",  left: "44%", size: "1.45rem",dx: "10px", dur: "13s", delay: "-5.5s",peak: "0.12" },
+      { text: "Твой язык?",      font: "f-mono",  top: "92%", left: "26%", size: "1.25rem",dx: "10px", dur: "14s", delay: "-1.5s",peak: "0.11" }
+    ];
+
+    const ONB_USE_CASES = [
+      { id: "everyday", title: "Alltag & Schnellzugriff", shortDesc: "15 Situationen sofort parat", desc: "Alltagssituationen, Sofort-Sätze & Live-Übersetzer", action: "quick",  color: "#ff6b4a", svg: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>' },
+      { id: "tandem",   title: "Gespräche zu zweit",      shortDesc: "180° gegenüber am Tisch",     desc: "180°-Tandem-Modus für entspannte Dialoge am Tisch",  action: "tandem", color: "#2dd4bf", svg: '<path d="M7 7h11l-3-3M17 17H6l3 3"/>' },
+      { id: "group",    title: "Gruppen & Meetings",      shortDesc: "Live-Feed für alle",          desc: "Simultane Textübersetzung im Live-Feed – eigene Geräte optional", action: "room",   color: "#38bdf8", svg: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>' },
+      { id: "practice", title: "Sprachtandem & Üben",     shortDesc: "Karten & Rollenspiele",       desc: "Gesprächsübungen, Rollenspiele & Karteikarten",      action: "learn",  color: "#c084fc", svg: '<rect x="5" y="4" width="12" height="16" rx="2"/><path d="M9 2h8a2 2 0 0 1 2 2v12"/><path d="M8.5 10h5"/><path d="M8.5 14h3.5"/>' }
+    ];
+
+    const ONB_TOTAL_STEPS = 6;
+    let onbSlideIdx = 0;
+    let onbCycleTimer = null;
+    let onbCyclePos = 0;
+    let isOnbWheelUpdating = false;
+
+    function createLanguageWheel(langList, selectedCode, onSelect) {
+      const ITEM_H = 44;
+      const wrap = document.createElement("div");
+      wrap.className = "onb-wheel-wrap";
+
+      const hl = document.createElement("div");
+      hl.className = "onb-wheel-highlight";
+      wrap.appendChild(hl);
+
+      const scroller = document.createElement("div");
+      scroller.className = "onb-wheel-scroller";
+      scroller.setAttribute("role", "listbox");
+      scroller.setAttribute("aria-label", "Sprachauswahl");
+      wrap.appendChild(scroller);
+
+      let currentCode = selectedCode;
+      let settleTimer = null;
+
+      const items = langList.map((l, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "onb-wheel-item";
+        btn.dataset.code = l.code;
+        btn.dataset.idx = String(idx);
+        btn.setAttribute("role", "option");
+        btn.innerHTML = `<span>${escapeHtml(l.native)}</span><span class="wheel-code">${l.code.toUpperCase()}</span>`;
+        btn.addEventListener("click", () => {
+          scroller.scrollTo({ top: idx * ITEM_H, behavior: "smooth" });
+        });
+        scroller.appendChild(btn);
+        return btn;
+      });
+
+      const updateVisuals = () => {
+        const centerScroll = scroller.scrollTop;
+        let closestIdx = 0;
+        let minDist = Infinity;
+
+        items.forEach((btn, idx) => {
+          const distPx = Math.abs(idx * ITEM_H - centerScroll);
+          const norm = Math.min(1, distPx / (ITEM_H * 2.2));
+          const scale = 1.08 - norm * 0.28;
+          const opacity = Math.max(0.22, 1 - norm * 0.78);
+          btn.style.transform = `scale(${scale.toFixed(3)})`;
+          btn.style.opacity = opacity.toFixed(2);
+          if (distPx < minDist) {
+            minDist = distPx;
+            closestIdx = idx;
+          }
+        });
+
+        items.forEach((btn, idx) => {
+          const isCenter = idx === closestIdx;
+          btn.classList.toggle("is-center", isCenter);
+          btn.setAttribute("aria-selected", isCenter ? "true" : "false");
+        });
+
+        return langList[closestIdx]?.code || currentCode;
+      };
+
+      scroller.addEventListener("scroll", () => {
+        const centeredCode = updateVisuals();
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => {
+          if (centeredCode && centeredCode !== currentCode) {
+            currentCode = centeredCode;
+            onSelect(centeredCode);
+          }
+        }, 120);
+      }, { passive: true });
+
+      const initIdx = Math.max(0, langList.findIndex((l) => l.code === selectedCode));
+      requestAnimationFrame(() => {
+        scroller.scrollTop = initIdx * ITEM_H;
+        updateVisuals();
+      });
+
+      return wrap;
     }
 
-    let onbSlideIdx = 0;
+    function buildHelloBackdrop() {
+      const box = document.getElementById("onbHelloBackdrop");
+      if (!box || box.childElementCount > 0) return;
+      ONB_HELLO_PHRASES.forEach((item) => {
+        const span = document.createElement("span");
+        span.className = `onb-hello-word ${item.font}`;
+        span.textContent = item.text;
+        span.style.top = item.top;
+        span.style.left = item.left;
+        span.style.fontSize = item.size;
+        span.style.setProperty("--dx", item.dx);
+        span.style.setProperty("--dur", item.dur);
+        span.style.setProperty("--delay", item.delay);
+        span.style.setProperty("--peak", item.peak);
+        box.appendChild(span);
+      });
+    }
+
+    function stopHelloCycle() {
+      if (onbCycleTimer) {
+        clearInterval(onbCycleTimer);
+        onbCycleTimer = null;
+      }
+    }
+
+    function startHelloCycle() {
+      stopHelloCycle();
+      const titleEl = document.getElementById("onbCycleTitle");
+      if (!titleEl) return;
+      onbCyclePos = 0;
+      titleEl.textContent = ONB_HELLO_PHRASES[0].text;
+      onbCycleTimer = setInterval(() => {
+        const el = document.getElementById("onbCycleTitle");
+        if (!el) { stopHelloCycle(); return; }
+        el.classList.add("fading");
+        setTimeout(() => {
+          onbCyclePos = (onbCyclePos + 1) % ONB_HELLO_PHRASES.length;
+          el.textContent = ONB_HELLO_PHRASES[onbCyclePos].text;
+          el.classList.remove("fading");
+        }, 300);
+      }, 2400);
+    }
 
     function renderOnboardingSlide() {
-      const slides = getOnboardingSlides();
-      const slide = slides[onbSlideIdx] || slides[0];
       const bodyEl = document.getElementById("onboardingSlideBody");
       const dotsEl = document.getElementById("onboardingDots");
       const prevBtn = document.getElementById("onbPrevBtn");
       const nextBtn = document.getElementById("onbNextBtn");
+      const stepBadge = document.getElementById("onbStepBadge");
+      const backdrop = document.getElementById("onbHelloBackdrop");
       if (!bodyEl) return;
 
-      bodyEl.innerHTML = slide.html;
-      dotsEl.innerHTML = slides.map((_, i) => `<span class="onb-dot ${i === onbSlideIdx ? "active" : ""}"></span>`).join("");
+      stopHelloCycle();
+      buildHelloBackdrop();
+      if (backdrop) backdrop.classList.toggle("active", onbSlideIdx === 0);
+      if (stepBadge) stepBadge.textContent = `MerhaBlah · ${onbSlideIdx + 1} / ${ONB_TOTAL_STEPS}`;
+
+      dotsEl.innerHTML = Array.from({ length: ONB_TOTAL_STEPS }, (_, i) =>
+        `<span class="onb-dot ${i === onbSlideIdx ? "active" : ""}"></span>`
+      ).join("");
       prevBtn.disabled = onbSlideIdx === 0;
-      nextBtn.textContent = onbSlideIdx === slides.length - 1 ? "OK" : t("gameNext");
+      nextBtn.textContent = onbSlideIdx === ONB_TOTAL_STEPS - 1 ? "Los geht's" : t("gameNext");
+
+      bodyEl.innerHTML = "";
+      const langs = window.MERHABLAH_REGISTRY?.languages || VALID_LANGS.map((code) => ({
+        code, native: LANG_META[code]?.name || code
+      }));
+
+      // SCHRITT 1: Muttersprache / App-Sprache (iPhone-Hello + Roll-Auswahl)
+      if (onbSlideIdx === 0) {
+        const h = document.createElement("h2");
+        h.id = "onbCycleTitle";
+        h.className = "onb-cycle-title";
+        h.textContent = "Deine Sprache?";
+        bodyEl.appendChild(h);
+
+        const p = document.createElement("p");
+        p.id = "onbNativeSub";
+        p.className = "small";
+        p.textContent = t("nativePrompt");
+        bodyEl.appendChild(p);
+
+        const wheel = createLanguageWheel(langs, AppState.appLang, (code) => {
+          isOnbWheelUpdating = true;
+          AppState.set({ appLang: code }, { origin: "onboarding", syncSourceWithApp: true, force: true });
+          isOnbWheelUpdating = false;
+          const sub = document.getElementById("onbNativeSub");
+          if (sub) sub.textContent = t("nativePrompt");
+          const nxt = document.getElementById("onbNextBtn");
+          if (nxt) nxt.textContent = t("gameNext");
+        });
+        bodyEl.appendChild(wheel);
+        startHelloCycle();
+        return;
+      }
+
+      // SCHRITT 2: Name (optional)
+      if (onbSlideIdx === 1) {
+        bodyEl.innerHTML = `
+          <h2 style="font-size:1.25rem;">Wie heißt du?</h2>
+          <p class="small">Optional – für eine persönliche Begrüßung auf deinem Dashboard und als Vorschlag für deinen Namen im Gruppengespräch.</p>
+          <input type="text" id="onbNameInput" placeholder="Dein Vorname oder Spitzname (optional)" autocomplete="given-name" />
+        `;
+        const inp = document.getElementById("onbNameInput");
+        if (inp) {
+          inp.value = settings.userName || "";
+          inp.addEventListener("input", (e) => {
+            settings.userName = e.target.value.trim().slice(0, 40);
+            persistSettings();
+          });
+          setTimeout(() => inp.focus(), 40);
+        }
+        return;
+      }
+
+      // SCHRITT 3: Bevorzugte Zielsprache (Roll-Auswahl über alle 15 weiteren Sprachen)
+      if (onbSlideIdx === 2) {
+        const h = document.createElement("h2");
+        h.style.fontSize = "1.22rem";
+        h.textContent = t("labelDefaultTargetLang");
+        bodyEl.appendChild(h);
+
+        const p = document.createElement("p");
+        p.className = "small";
+        p.textContent = "Wähle deine bevorzugte Übersetzungs- oder Übungssprache – jederzeit umstellbar.";
+        bodyEl.appendChild(p);
+
+        const targetLangs = langs.filter((l) => l.code !== AppState.appLang);
+        const wheel = createLanguageWheel(targetLangs, AppState.defaultTargetLang, (code) => {
+          isOnbWheelUpdating = true;
+          AppState.set({ defaultTargetLang: code }, { origin: "onboardingTarget", force: true });
+          isOnbWheelUpdating = false;
+        });
+        bodyEl.appendChild(wheel);
+        return;
+      }
+
+      // SCHRITT 4: Darstellung (Dark / Light Mode)
+      if (onbSlideIdx === 3) {
+        bodyEl.innerHTML = `
+          <h2 style="font-size:1.22rem;">Darstellung wählen</h2>
+          <p class="small">Wähle deinen bevorzugten Look – direkt live sichtbar.</p>
+          <div class="onb-theme-grid">
+            <button type="button" class="onb-theme-card ${settings.theme !== "light" ? "selected" : ""}" id="onbThemeDarkBtn">
+              <span class="onb-theme-swatch" style="background:linear-gradient(135deg,#0c1017,#1e2838);"></span>
+              <span>Dark Mode</span>
+            </button>
+            <button type="button" class="onb-theme-card ${settings.theme === "light" ? "selected" : ""}" id="onbThemeLightBtn">
+              <span class="onb-theme-swatch" style="background:linear-gradient(135deg,#f6f3ee,#ffffff);"></span>
+              <span>Light Mode</span>
+            </button>
+          </div>
+        `;
+        document.getElementById("onbThemeDarkBtn")?.addEventListener("click", () => {
+          settings.theme = "dark";
+          applyTheme("dark");
+          persistSettings();
+          renderOnboardingSlide();
+        });
+        document.getElementById("onbThemeLightBtn")?.addEventListener("click", () => {
+          settings.theme = "light";
+          applyTheme("light");
+          persistSettings();
+          renderOnboardingSlide();
+        });
+        return;
+      }
+
+      // SCHRITT 5: Haupt-Nutzungszwecke (bis zu 3 wählbar)
+      if (onbSlideIdx === 4) {
+        const chosen = Array.isArray(settings.useCases) ? settings.useCases : [];
+        const head = document.createElement("div");
+        head.className = "row between";
+        head.innerHTML = `<h2 style="font-size:1.2rem;">Wozu nutzt du MerhaBlah?</h2><span class="badge">${chosen.length} / 3</span>`;
+        bodyEl.appendChild(head);
+
+        const sub = document.createElement("p");
+        sub.className = "small";
+        sub.textContent = "Wähle bis zu 3 Schwerpunkte – wir legen dir passende Schnellstart-Karten aufs Dashboard.";
+        bodyEl.appendChild(sub);
+
+        const list = document.createElement("div");
+        list.className = "onb-usecase-list";
+        ONB_USE_CASES.forEach((uc) => {
+          const isSel = chosen.includes(uc.id);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "onb-usecase-btn" + (isSel ? " selected" : "");
+          btn.innerHTML = `<span class="onb-usecase-text"><strong>${escapeHtml(uc.title)}</strong><span>${escapeHtml(uc.desc)}</span></span><span class="onb-check-mark">${isSel ? "✓" : ""}</span>`;
+          btn.addEventListener("click", () => {
+            const cur = Array.isArray(settings.useCases) ? [...settings.useCases] : [];
+            const idx = cur.indexOf(uc.id);
+            if (idx >= 0) {
+              cur.splice(idx, 1);
+            } else {
+              if (cur.length >= 3) {
+                showAppToast("Maximal 3 Schwerpunkte wählbar.");
+                return;
+              }
+              cur.push(uc.id);
+            }
+            settings.useCases = cur;
+            persistSettings();
+            renderOnboardingSlide();
+          });
+          list.appendChild(btn);
+        });
+        bodyEl.appendChild(list);
+        return;
+      }
+
+      // SCHRITT 6: Kurze System- & Geräte-Hinweise
+      const hasMic = !!SpeechRecCtor;
+      const hasTts = canSpeakLang(AppState.defaultTargetLang);
+      const tgtName = LANG_META[AppState.defaultTargetLang]?.name || AppState.defaultTargetLang;
+      const micNote = hasMic
+        ? "Mikrofon-Spracheingabe ist bereit (Freigabe beim ersten Tipp)."
+        : "Keine Browser-Spracherkennung aktiv – nutze ggf. die Tastatur-Diktierfunktion.";
+      const ttsNote = hasTts
+        ? `Vorlese-Stimme für ${tgtName} ist verfügbar.`
+        : `Für ${tgtName} fehlt ggf. noch eine Systemstimme in den Geräte-Einstellungen.`;
+
+      bodyEl.innerHTML = `
+        <h2 style="font-size:1.22rem;">Alles bereit${settings.userName ? ", " + escapeHtml(settings.userName) : ""}!</h2>
+        <div class="onb-feature-list">
+          <div class="onb-feature-card accent">
+            <strong style="font-size:0.88rem;">Ein Wisch nach unten: Gesprächshilfe für den Alltag</strong>
+            <span class="small">Ziehe oben nach unten für 15 Alltagskategorien mit sofortigen Sätzen und kurzen Gesprächspfaden – ideal, wenn es schnell gehen muss. Zum Schließen einfach am unteren Griff wieder nach oben wischen.</span>
+          </div>
+          <div class="onb-feature-card teal">
+            <strong style="font-size:0.88rem;">Einstellungen &amp; Infos</strong>
+            <span class="small">Im Menü unten rechts kannst du jederzeit Sprachen, API-Optionen, Backup, App-Infos und Zurücksetzen verwalten.</span>
+          </div>
+          <div class="onb-feature-card sky">
+            <strong style="font-size:0.88rem;">Spracheingabe &amp; Vorlesen</strong>
+            <span class="small">${escapeHtml(micNote)} ${escapeHtml(ttsNote)}</span>
+          </div>
+        </div>
+      `;
     }
 
     function openOnboardingModal() {
@@ -6281,8 +7645,18 @@ ${clean}`;
     }
 
     function finishOnboarding() {
-      try { localStorage.setItem(ONBOARDING_KEY, "true"); } catch (_) {}
+      stopHelloCycle();
+      try {
+        localStorage.setItem(ONBOARDING_KEY, "true");
+        localStorage.setItem(SEEN_NATIVE_KEY, "1");
+      } catch (_) {}
+      document.getElementById("onbHelloBackdrop")?.classList.remove("active");
       document.getElementById("onboardingModal")?.classList.add("hidden");
+      if (settings.userName) {
+        const rs = document.getElementById("roomSenderInput");
+        if (rs && !rs.value.trim()) rs.value = settings.userName;
+      }
+      renderDashboard();
     }
 
     function initOnboarding() {
@@ -6301,42 +7675,59 @@ ${clean}`;
         if (onbSlideIdx > 0) { onbSlideIdx--; renderOnboardingSlide(); }
       });
       document.getElementById("onbNextBtn")?.addEventListener("click", () => {
-        const maxIdx = getOnboardingSlides().length - 1;
-        if (onbSlideIdx < maxIdx) { onbSlideIdx++; renderOnboardingSlide(); }
+        if (onbSlideIdx < ONB_TOTAL_STEPS - 1) { onbSlideIdx++; renderOnboardingSlide(); }
         else finishOnboarding();
       });
 
       const card = document.getElementById("onboardingCard");
       let startX = null;
-      card?.addEventListener("touchstart", (e) => { startX = e.changedTouches[0]?.clientX ?? null; }, { passive: true });
+      card?.addEventListener("touchstart", (e) => {
+        if (e.target.closest("input, textarea, .onb-lang-grid, .onb-wheel-wrap")) { startX = null; return; }
+        startX = e.changedTouches[0]?.clientX ?? null;
+      }, { passive: true });
       card?.addEventListener("touchend", (e) => {
         if (startX === null) return;
         const dx = (e.changedTouches[0]?.clientX ?? startX) - startX;
         startX = null;
-        const maxIdx = getOnboardingSlides().length - 1;
-        if (dx < -45 && onbSlideIdx < maxIdx) { onbSlideIdx++; renderOnboardingSlide(); }
-        else if (dx > 45 && onbSlideIdx > 0) { onbSlideIdx--; renderOnboardingSlide(); }
+        if (dx < -55 && onbSlideIdx < ONB_TOTAL_STEPS - 1) { onbSlideIdx++; renderOnboardingSlide(); }
+        else if (dx > 55 && onbSlideIdx > 0) { onbSlideIdx--; renderOnboardingSlide(); }
       }, { passive: true });
     }
 
     // =========================================================================
-    // V14.3 MODUL D: INTERAKTIVE FLOATING-BUBBLE-CLOUD (STUFEN 0–4) +
-    //                iOS PULL-DOWN (MIT VERZÖGERUNG/SCHWELLE) & SWIPE-UP CLOSE
+    // V14.7 MODUL D: 2D-FISHEYE PANNING ENGINE (APPLE WATCH / HOW WE FEEL),
+    //                4 QUADRANTEN, FILTERSUCHE, VOLLBILD-VORZEIGEKARTE,
+    //                FAVORITEN & EIGENE SÄTZE + FEHLERTOLERANTER PULL-DOWN
     // =========================================================================
-    let cloudLevel = 0;            // 0 = 14 Kategorien, 1 = Einstiegssätze, 2+ = Dialogpfad
+    const CUSTOM_DIALOG_NODES_KEY = "merhablah_v14_custom_dialog_nodes";
+
+    let cloudLevel = 0;            // 0 = Kategorien (4 Quadranten), 1 = Einstiegssätze, 2+ = Dialogpfad
     let activeCategoryObj = null;
     let activeRootNode = null;
-    let currentStageIdx = -1;      // -1 = Einstiegssatz gewählt, 0 = Stufe 2, 1 = Stufe 3, ...
+    let currentStageIdx = -1;
     let currentPhraseId = null;
     let currentTemplateVal = undefined;
     let currentCustomText = null;
+    let currentCustomFollowups = [];
     let dialogHistoryStack = [];
     let showOnlyPinnedInOverlay = false;
+    let dialogFilterQuery = "";
+    let dialogCloseTimer = null;
 
-    // Organische Floating-Cloud-Physics (immer aktiv, Cursor-/Daumen-Annäherung + sanftes Driften)
+    // 2D Panning + Inertia + Fisheye State
     let cloudRafId = null;
-    let cloudPointer = { x: -9999, y: -9999, active: false };
     let cloudBubbles = [];
+    let panX = 0, panY = 0, velX = 0, velY = 0;
+    let maxPanX = 240, maxPanY = 220;
+    let isPanDragging = false;
+    let panMovedDist = 0;
+
+    function getCustomDialogNodes() {
+      try { return JSON.parse(localStorage.getItem(CUSTOM_DIALOG_NODES_KEY) || "{}"); } catch (_) { return {}; }
+    }
+    function saveCustomDialogNodes(map) {
+      try { localStorage.setItem(CUSTOM_DIALOG_NODES_KEY, JSON.stringify(map)); } catch (_) {}
+    }
 
     function stopCloudAnimation() {
       if (cloudRafId) {
@@ -6346,25 +7737,41 @@ ${clean}`;
       cloudBubbles = [];
     }
 
+    // 4-Quadranten-Zuordnung & Startgewichtung (häufigste Alltagskategorien etwas größer)
     const CAT_THEMES = {
-      cat1:  { c1: "#f97316", c2: "#fb923c", size: "lg", svg: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>' },
-      cat2:  { c1: "#0284c7", c2: "#38bdf8", size: "md", svg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' },
-      cat3:  { c1: "#d97706", c2: "#fbbf24", size: "lg", svg: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>' },
-      cat4:  { c1: "#0d9488", c2: "#2dd4bf", size: "md", svg: '<polygon points="3 11 22 2 13 21 11 13 3 11"/>' },
-      cat5:  { c1: "#059669", c2: "#34d399", size: "md", svg: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>' },
-      cat6:  { c1: "#e11d48", c2: "#fb7185", size: "lg", svg: '<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>' },
-      cat7:  { c1: "#4f46e5", c2: "#818cf8", size: "md", svg: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>' },
-      cat8:  { c1: "#0891b2", c2: "#22d3ee", size: "md", svg: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>' },
-      cat9:  { c1: "#7c3aed", c2: "#a78bfa", size: "md", svg: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/>' },
-      cat10: { c1: "#2563eb", c2: "#60a5fa", size: "md", svg: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>' },
-      cat11: { c1: "#db2777", c2: "#f472b6", size: "md", svg: '<circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 0 0 18"/><path d="M3 12h18"/>' },
-      cat12: { c1: "#9333ea", c2: "#c084fc", size: "lg", svg: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>' },
-      cat13: { c1: "#0369a1", c2: "#38bdf8", size: "md", svg: '<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>' },
-      cat14: { c1: "#dc2626", c2: "#f97316", size: "lg", svg: '<path d="M12 2v20M2 12h20"/>' }
+      // OBEN LINKS: Sofort & Verständigung
+      cat1:  { c1: "#f97316", c2: "#fb923c", q: "TL", gx: -105, gy: -85,  w: 1.09, svg: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>' },
+      cat2:  { c1: "#ea580c", c2: "#fbbf24", q: "TL", gx: -245, gy: -115, w: 1.04, svg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' },
+      cat14: { c1: "#dc2626", c2: "#f97316", q: "TL", gx: -155, gy: -220, w: 1.08, svg: '<path d="M12 2v20M2 12h20"/>' },
+      cat15: { c1: "#f59e0b", c2: "#f97316", q: "TL", gx: -295, gy: -245, w: 1.07, svg: '<circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>' },
+      // OBEN RECHTS: Unterwegs & Draußen
+      cat4:  { c1: "#0d9488", c2: "#2dd4bf", q: "TR", gx: 105,  gy: -85,  w: 1.07, svg: '<polygon points="3 11 22 2 13 21 11 13 3 11"/>' },
+      cat5:  { c1: "#059669", c2: "#34d399", q: "TR", gx: 245,  gy: -115, w: 1.05, svg: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>' },
+      cat6:  { c1: "#e11d48", c2: "#fb7185", q: "TR", gx: 145,  gy: -225, w: 1.05, svg: '<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>' },
+      cat11: { c1: "#db2777", c2: "#f472b6", q: "TR", gx: 295,  gy: -245, w: 0.96, svg: '<circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 0 0 18"/><path d="M3 12h18"/>' },
+      // UNTEN LINKS: Zuhause & Miteinander
+      cat3:  { c1: "#d97706", c2: "#fbbf24", q: "BL", gx: -105, gy: 85,   w: 1.06, svg: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>' },
+      cat8:  { c1: "#0891b2", c2: "#22d3ee", q: "BL", gx: -245, gy: 115,  w: 1.03, svg: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>' },
+      cat12: { c1: "#9333ea", c2: "#c084fc", q: "BL", gx: -145, gy: 225,  w: 1.0,  svg: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>' },
+      cat9:  { c1: "#7c3aed", c2: "#a78bfa", q: "BL", gx: -295, gy: 245,  w: 0.96, svg: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/>' },
+      // UNTEN RECHTS: Termine & Ämter
+      cat7:  { c1: "#4f46e5", c2: "#818cf8", q: "BR", gx: 105,  gy: 85,   w: 1.02, svg: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>' },
+      cat10: { c1: "#2563eb", c2: "#60a5fa", q: "BR", gx: 245,  gy: 115,  w: 0.99, svg: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>' },
+      cat13: { c1: "#0369a1", c2: "#38bdf8", q: "BR", gx: 155,  gy: 225,  w: 0.98, svg: '<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>' }
     };
 
     function getCatTheme(catId) {
-      return CAT_THEMES[catId] || { c1: "#ff6b4a", c2: "#2dd4bf", size: "md", svg: '<circle cx="12" cy="12" r="6"/>' };
+      return CAT_THEMES[catId] || { c1: "#ff6b4a", c2: "#2dd4bf", q: "TL", gx: 0, gy: 0, w: 1, svg: '<circle cx="12" cy="12" r="6"/>' };
+    }
+
+    function getCategoryUsageBoost(catObj) {
+      if (!catObj || !Array.isArray(catObj.nodes)) return 1;
+      const freq = getPhraseFrequency();
+      let sum = 0;
+      catObj.nodes.forEach((n) => {
+        if (n.id && freq[n.id]) sum += Number(freq[n.id]) || 0;
+      });
+      return 1 + Math.min(0.15, sum * 0.015);
     }
 
     function applyArenaTheme(catId) {
@@ -6380,25 +7787,83 @@ ${clean}`;
       }
     }
 
-    function startCloudAnimation() {
+    function layoutOrganic2DPositions(els, isOrbStage, catsList) {
+      const n = els.length;
+      if (!n) return [];
+      const positions = [];
+
+      if (isOrbStage && Array.isArray(catsList) && catsList.length === n) {
+        catsList.forEach((cat, i) => {
+          const th = getCatTheme(cat.id);
+          // Fallback spiral for any future extra categories without explicit gx/gy
+          if (typeof th.gx === "number" && typeof th.gy === "number" && (th.gx !== 0 || th.gy !== 0)) {
+            positions.push({ x: th.gx, y: th.gy, weight: (th.w || 1) * getCategoryUsageBoost(cat) });
+          } else {
+            const ang = i * 2.39996;
+            const rad = 115 + Math.sqrt(i) * 74;
+            positions.push({ x: Math.cos(ang) * rad, y: Math.sin(ang) * rad, weight: 1 });
+          }
+        });
+        return positions;
+      }
+
+      // Staggered organic honeycomb grid for phrase bubbles (prevents overlaps & supports X/Y panning)
+      const cols = n <= 3 ? n : (n <= 6 ? 2 : (n <= 12 ? 3 : 4));
+      const rows = Math.ceil(n / cols);
+      const stepX = 215;
+      const stepY = 82;
+
+      for (let i = 0; i < n; i++) {
+        const r = Math.floor(i / cols);
+        const c = i % cols;
+        const rowCount = Math.min(cols, n - r * cols);
+        const stagger = (r % 2 === 1) ? 34 : -18;
+        const x = (c - (rowCount - 1) / 2) * stepX + (rows > 1 ? stagger : 0);
+        const y = (r - (rows - 1) / 2) * stepY;
+        positions.push({ x, y, weight: 1 });
+      }
+      return positions;
+    }
+
+    function startCloudAnimation(isOrbStage = false, catsList = null) {
       stopCloudAnimation();
       const arena = document.getElementById("dialogCloudArena");
-      if (!arena) return;
-      const els = Array.from(arena.querySelectorAll(".bubble-chip"));
-      cloudBubbles = els.map((el, i) => ({
-        el,
-        isOrb: el.classList.contains("cat-bubble"),
-        phaseX: (i * 1.41) % (Math.PI * 2),
-        phaseY: (i * 2.19) % (Math.PI * 2),
-        phaseS: (i * 0.93) % (Math.PI * 2),
-        speedX: 0.00055 + (i % 5) * 0.00011,
-        speedY: 0.00068 + (i % 4) * 0.00013,
-        ampX: el.classList.contains("cat-bubble") ? 4.2 + (i % 3) * 1.6 : 3.0 + (i % 3) * 1.2,
-        ampY: el.classList.contains("cat-bubble") ? 5.0 + (i % 4) * 1.5 : 3.4 + (i % 4) * 1.2,
-        curX: 0,
-        curY: 0,
-        curScale: 1
-      }));
+      const canvas = document.getElementById("cloudCanvas");
+      if (!arena || !canvas) return;
+
+      const els = Array.from(canvas.querySelectorAll(".bubble-chip"));
+      const positions = layoutOrganic2DPositions(els, isOrbStage, catsList);
+
+      panX = 0;
+      panY = 0;
+      velX = 0;
+      velY = 0;
+
+      let boundX = 120;
+      let boundY = 120;
+
+      cloudBubbles = els.map((el, i) => {
+        const pos = positions[i] || { x: 0, y: 0, weight: 1 };
+        boundX = Math.max(boundX, Math.abs(pos.x));
+        boundY = Math.max(boundY, Math.abs(pos.y));
+        return {
+          el,
+          isOrb: el.classList.contains("cat-bubble"),
+          baseX: pos.x,
+          baseY: pos.y,
+          weight: pos.weight || 1,
+          phaseX: (i * 1.37) % (Math.PI * 2),
+          phaseY: (i * 2.11) % (Math.PI * 2),
+          speedX: 0.0005 + (i % 5) * 0.00009,
+          speedY: 0.0006 + (i % 4) * 0.0001
+        };
+      });
+
+      maxPanX = Math.max(80, boundX + 40);
+      maxPanY = Math.max(80, boundY + 40);
+
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const quadBg = document.getElementById("cloudQuadrantBg");
 
       const tick = (ts) => {
         const ov = document.getElementById("dialogGraphOverlay");
@@ -6406,41 +7871,52 @@ ${clean}`;
           stopCloudAnimation();
           return;
         }
-        const arenaRect = arena.getBoundingClientRect();
+
+        if (!isPanDragging) {
+          panX += velX;
+          panY += velY;
+          velX *= 0.91;
+          velY *= 0.91;
+          if (Math.abs(velX) < 0.05) velX = 0;
+          if (Math.abs(velY) < 0.05) velY = 0;
+
+          // Soft elastic spring-back at edges
+          if (panX > maxPanX) panX += (maxPanX - panX) * 0.16;
+          if (panX < -maxPanX) panX += (-maxPanX - panX) * 0.16;
+          if (panY > maxPanY) panY += (maxPanY - panY) * 0.16;
+          if (panY < -maxPanY) panY += (-maxPanY - panY) * 0.16;
+        }
+
+        const arenaW = Math.max(280, arena.clientWidth);
+        const arenaH = Math.max(280, arena.clientHeight);
+        const rx = arenaW * 0.56;
+        const ry = arenaH * 0.56;
+
+        if (quadBg && !quadBg.classList.contains("hidden")) {
+          quadBg.style.transform = `translate3d(${(panX * 0.18).toFixed(1)}px, ${(panY * 0.18).toFixed(1)}px, 0)`;
+        }
+
         cloudBubbles.forEach((b) => {
-          let targetX = Math.sin(ts * b.speedX + b.phaseX) * b.ampX;
-          let targetY = Math.cos(ts * b.speedY + b.phaseY) * b.ampY;
-          let targetScale = 1 + Math.sin(ts * 0.0011 + b.phaseS) * (b.isOrb ? 0.018 : 0.008);
+          const driftX = reduceMotion ? 0 : Math.sin(ts * b.speedX + b.phaseX) * (b.isOrb ? 3.2 : 2.0);
+          const driftY = reduceMotion ? 0 : Math.cos(ts * b.speedY + b.phaseY) * (b.isOrb ? 3.8 : 2.2);
 
-          if (cloudPointer.active) {
-            const r = b.el.getBoundingClientRect();
-            const cx = r.left + r.width / 2 - arenaRect.left;
-            const cy = r.top + r.height / 2 - arenaRect.top;
-            const dx = cx - cloudPointer.x;
-            const dy = cy - cloudPointer.y;
-            const dist = Math.hypot(dx, dy);
-            const radius = b.isOrb ? 185 : 145;
-            const focusDist = b.isOrb ? 68 : 52;
-            if (dist < radius && dist > 0.1) {
-              const force = 1 - dist / radius;
-              if (dist < focusDist) {
-                targetScale = 1 + force * (b.isOrb ? 0.13 : 0.09);
-                targetX *= 0.35;
-                targetY *= 0.35;
-              } else {
-                const push = b.isOrb ? 18 : 13;
-                targetX += (dx / dist) * force * push;
-                targetY += (dy / dist) * force * push;
-                targetScale = 1 - force * 0.03;
-              }
-            }
-          }
+          const rawX = b.baseX + panX + driftX;
+          const rawY = b.baseY + panY + driftY;
 
-          b.curX += (targetX - b.curX) * 0.11;
-          b.curY += (targetY - b.curY) * 0.11;
-          b.curScale += (targetScale - b.curScale) * 0.15;
-          b.el.style.transform = `translate3d(${b.curX.toFixed(2)}px, ${b.curY.toFixed(2)}px, 0) scale(${b.curScale.toFixed(3)})`;
+          // Apple-Watch / How-We-Feel Fisheye Distortion
+          const distNorm = Math.hypot(rawX / rx, rawY / ry);
+          const fisheye = Math.max(0.54, Math.min(1.13, 1.12 - distNorm * 0.42));
+          const finalScale = fisheye * b.weight;
+          const pull = distNorm > 0.72 ? 1 - Math.min(0.14, (distNorm - 0.72) * 0.12) : 1;
+          const sx = rawX * pull;
+          const sy = rawY * pull;
+          const opacity = Math.max(0.24, Math.min(1, 1.08 - Math.max(0, distNorm - 0.65) * 0.8));
+
+          b.el.style.transform = `translate3d(calc(-50% + ${sx.toFixed(1)}px), calc(-50% + ${sy.toFixed(1)}px), 0) scale(${finalScale.toFixed(3)})`;
+          b.el.style.opacity = opacity.toFixed(2);
+          b.el.style.zIndex = String(Math.max(1, Math.round(20 - distNorm * 10)));
         });
+
         cloudRafId = requestAnimationFrame(tick);
       };
       cloudRafId = requestAnimationFrame(tick);
@@ -6449,6 +7925,10 @@ ${clean}`;
     function openDialogGraphOverlay() {
       const ov = document.getElementById("dialogGraphOverlay");
       if (!ov) return;
+      if (dialogCloseTimer) {
+        clearTimeout(dialogCloseTimer);
+        dialogCloseTimer = null;
+      }
       ov.style.transform = "";
       ov.style.opacity = "";
       ov.classList.remove("hidden");
@@ -6459,18 +7939,27 @@ ${clean}`;
         activeRootNode = null;
         currentPhraseId = null;
         currentCustomText = null;
+        currentCustomFollowups = [];
         dialogHistoryStack = [];
       }
       renderDialogOverlayView();
+      requestAnimationFrame(() => {
+        ov.classList.add("is-open");
+      });
     }
 
     function closeDialogGraphOverlay() {
       const ov = document.getElementById("dialogGraphOverlay");
-      if (!ov) return;
-      stopCloudAnimation();
-      ov.classList.add("hidden");
-      ov.style.transform = "";
-      ov.style.opacity = "";
+      if (!ov || ov.classList.contains("hidden")) return;
+      ov.classList.remove("is-open");
+      if (dialogCloseTimer) clearTimeout(dialogCloseTimer);
+      dialogCloseTimer = setTimeout(() => {
+        stopCloudAnimation();
+        ov.classList.add("hidden");
+        ov.style.transform = "";
+        ov.style.opacity = "";
+        dialogCloseTimer = null;
+      }, 340);
     }
 
     function resetToDialogCategories() {
@@ -6481,8 +7970,13 @@ ${clean}`;
       currentPhraseId = null;
       currentTemplateVal = undefined;
       currentCustomText = null;
+      currentCustomFollowups = [];
       dialogHistoryStack = [];
       showOnlyPinnedInOverlay = false;
+      dialogFilterQuery = "";
+      const fInp = document.getElementById("dialogFilterInput");
+      if (fInp) fInp.value = "";
+      document.getElementById("dialogFilterClearBtn")?.classList.add("hidden");
       document.getElementById("dialogManageFavBtn")?.classList.remove("active");
       document.getElementById("dialogActiveCard")?.classList.add("hidden");
       renderDialogOverlayView();
@@ -6492,6 +7986,53 @@ ${clean}`;
       if (currentCustomText) return currentCustomText;
       if (!currentPhraseId) return "";
       return getDialogText(currentPhraseId, langCode, currentTemplateVal);
+    }
+
+    function isCurrentPhrasePinned() {
+      const txtDe = getCurrentActiveText("de");
+      if (!txtDe) return false;
+      return getQuickOwnPhrases().some((x) => (currentPhraseId && x.phraseId === currentPhraseId) || x.de === txtDe);
+    }
+
+    function updateDialogPinButtonState() {
+      const btn = document.getElementById("dialogPinBtn");
+      if (!btn) return;
+      const pinned = isCurrentPhrasePinned();
+      btn.classList.toggle("active", pinned);
+      btn.textContent = pinned ? "Angepinnt ✓" : t("dialogPinBtn");
+    }
+
+    function openFullscreenShowCard(mainText, langCode, subText) {
+      const el = document.getElementById("fullscreenShowCard");
+      const tag = document.getElementById("showCardLangTag");
+      const main = document.getElementById("showCardMainText");
+      const sub = document.getElementById("showCardSubText");
+      const spk = document.getElementById("showCardSpeakBtn");
+      const cpy = document.getElementById("showCardCopyBtn");
+      if (!el || !main) return;
+
+      if (tag) tag.textContent = LANG_META[langCode]?.name || langCode;
+      main.dir = LANG_META[langCode]?.dir || "ltr";
+      main.textContent = mainText;
+      if (sub) sub.textContent = subText || "";
+
+      if (spk) {
+        const canSpk = canSpeakLang(langCode);
+        spk.classList.toggle("hidden", !canSpk);
+        spk.onclick = (ev) => { ev.stopPropagation(); speakText(mainText, langCode); };
+      }
+      if (cpy) {
+        cpy.onclick = (ev) => {
+          ev.stopPropagation();
+          navigator.clipboard?.writeText(mainText);
+          showAppToast(t("statusCopied"));
+        };
+      }
+      el.classList.remove("hidden");
+    }
+
+    function closeFullscreenShowCard() {
+      document.getElementById("fullscreenShowCard")?.classList.add("hidden");
     }
 
     function jumpToTandemWithCurrentPhrase() {
@@ -6507,7 +8048,7 @@ ${clean}`;
       if (srcTxt) {
         document.getElementById("meDisplay").textContent = srcTxt;
         document.getElementById("partnerDisplay").textContent = tgtTxt || srcTxt;
-        document.getElementById("partnerSub").textContent = "Schnellwahl → 180° Tandem";
+        document.getElementById("partnerSub").textContent = "Gesprächshilfe → 180° Tandem";
         lastMePair = { [srcLang]: srcTxt, [tgtLang]: tgtTxt || srcTxt };
         updateAudioControlsVisibility();
       }
@@ -6531,6 +8072,7 @@ ${clean}`;
       srcTextEl.dir = LANG_META[uiLang]?.dir || "ltr";
       srcTextEl.textContent = heroTxt;
       backBtn?.classList.toggle("hidden", dialogHistoryStack.length === 0);
+      updateDialogPinButtonState();
 
       const displayLangs = getQuickCardLangs();
       gridEl.innerHTML = "";
@@ -6540,11 +8082,18 @@ ${clean}`;
         const box = document.createElement("div");
         box.className = "ml-item";
         box.dir = LANG_META[lCode]?.dir || "ltr";
+        box.title = "Antippen für Vollbild-Vorzeigekarte";
 
         const txtWrap = document.createElement("div");
         txtWrap.className = "ml-item-text";
         txtWrap.innerHTML = `<span class="small">${escapeHtml(LANG_META[lCode]?.name || lCode)}</span><strong>${escapeHtml(translated)}</strong>`;
         box.appendChild(txtWrap);
+
+        const openShow = () => {
+          const curVal = txtWrap.querySelector("strong")?.textContent || translated;
+          openFullscreenShowCard(curVal, lCode, lCode === uiLang ? "" : heroTxt);
+        };
+        box.addEventListener("click", openShow);
 
         if (canSpeakLang(lCode)) {
           const spkBtn = document.createElement("button");
@@ -6555,12 +8104,12 @@ ${clean}`;
           spkBtn.innerHTML = `<svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>`;
           spkBtn.addEventListener("click", (ev) => {
             ev.stopPropagation();
-            speakText(translated, lCode);
+            const curVal = txtWrap.querySelector("strong")?.textContent || translated;
+            speakText(curVal, lCode);
           });
           box.appendChild(spkBtn);
         }
 
-        // If custom text without pre-translation, translate online on demand
         if (currentCustomText && lCode !== uiLang) {
           const strongEl = txtWrap.querySelector("strong");
           if (strongEl) strongEl.textContent = "…";
@@ -6573,7 +8122,7 @@ ${clean}`;
       });
     }
 
-    async function selectPhraseStep({ phraseId, templateVal, customText, rootNode, stageIdx, pushHistory = true }) {
+    async function selectPhraseStep({ phraseId, templateVal, customText, customFollowups = [], rootNode, stageIdx, pushHistory = true }) {
       if (pushHistory && (currentPhraseId || currentCustomText)) {
         dialogHistoryStack.push({
           cloudLevel,
@@ -6582,7 +8131,8 @@ ${clean}`;
           currentStageIdx,
           currentPhraseId,
           currentTemplateVal,
-          currentCustomText
+          currentCustomText,
+          currentCustomFollowups: [...currentCustomFollowups]
         });
       }
 
@@ -6592,43 +8142,122 @@ ${clean}`;
       currentPhraseId = phraseId || null;
       currentTemplateVal = templateVal;
       currentCustomText = customText || null;
+      currentCustomFollowups = Array.isArray(customFollowups) ? customFollowups : [];
 
       trackPhraseUsage(phraseId || "custom", getCurrentActiveText("de"));
 
-      // Auto-Copy in der Zielsprache
       const copyTxt = getCurrentActiveText(AppState.defaultTargetLang) || getCurrentActiveText(AppState.appLang);
       try { await navigator.clipboard?.writeText(copyTxt); } catch (_) {}
       showAppToast(`${t("dialogCopyBtn")}: „${copyTxt}“`);
 
       renderDialogOverlayView();
-      document.getElementById("dialogGraphOverlay")?.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function attachSafeBubbleClick(btn, handler) {
+      btn.addEventListener("click", (ev) => {
+        if (panMovedDist > 8) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          return;
+        }
+        handler(ev);
+      });
     }
 
     function renderDialogOverlayView() {
-      const arena = document.getElementById("dialogCloudArena");
+      const canvas = document.getElementById("cloudCanvas");
+      const quadBg = document.getElementById("cloudQuadrantBg");
       const toCatsBtn = document.getElementById("dialogToCatsBtn");
+      const addCustomBtn = document.getElementById("dialogAddCustomBtn");
       const heading = document.getElementById("dialogOverlayHeading");
-      if (!arena) return;
+      if (!canvas) return;
 
       const tree = window.MERHABLAH_DIALOG_TREE || [];
       const uiLang = AppState.appLang;
-      arena.innerHTML = "";
-      arena.classList.remove("stage-orbs");
+      const q = dialogFilterQuery.trim().toLowerCase();
+      canvas.innerHTML = "";
+      quadBg?.classList.add("hidden");
 
-      const styleBubble = (btn, catId, idx) => {
+      const styleBubble = (btn, catId) => {
         const th = getCatTheme(catId);
         btn.style.setProperty("--b-c1", th.c1);
         btn.style.setProperty("--b-c2", th.c2);
-        btn.style.setProperty("--b-idx", String(idx));
       };
 
+      // GLOBALE FILTERSUCHE (wenn Text im Filterfeld steht)
+      if (q) {
+        applyArenaTheme(activeCategoryObj?.id || "cat1");
+        toCatsBtn?.classList.remove("hidden");
+        addCustomBtn?.classList.add("hidden");
+        if (heading) heading.textContent = `Filter: „${dialogFilterQuery.trim()}“`;
+        document.getElementById("dialogActiveCard")?.classList.add("hidden");
+
+        const matches = [];
+        const uiPhrases = window.MERHABLAH_LANGS?.[uiLang]?.phrases || {};
+        tree.forEach((cat) => {
+          const catTitle = getDialogText(cat.id, uiLang);
+          if (catTitle.toLowerCase().includes(q)) {
+            matches.push({ type: "cat", cat, label: catTitle });
+          }
+          (cat.nodes || []).forEach((node) => {
+            const txt = getDialogText(node.id, uiLang);
+            if (txt.toLowerCase().includes(q) && matches.length < 18) {
+              matches.push({ type: "node", cat, node, label: txt });
+            }
+          });
+          // Auch eigene Sätze dieser Kategorie durchsuchen
+          const customList = getCustomDialogNodes()[cat.id] || [];
+          customList.forEach((cn) => {
+            if (cn.text.toLowerCase().includes(q) && matches.length < 18) {
+              matches.push({ type: "custom", cat, cn, label: cn.text });
+            }
+          });
+        });
+
+        matches.slice(0, 16).forEach((m) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "bubble-chip " + (m.type === "custom" ? "custom-user-bubble" : "phrase-bubble");
+          styleBubble(btn, m.cat.id);
+          btn.dir = LANG_META[uiLang]?.dir || "ltr";
+          btn.textContent = m.label;
+          attachSafeBubbleClick(btn, () => {
+            dialogFilterQuery = "";
+            const fInp = document.getElementById("dialogFilterInput");
+            if (fInp) fInp.value = "";
+            document.getElementById("dialogFilterClearBtn")?.classList.add("hidden");
+            activeCategoryObj = m.cat;
+            if (m.type === "cat") {
+              cloudLevel = 1;
+              renderDialogOverlayView();
+            } else if (m.type === "custom") {
+              selectPhraseStep({ customText: m.cn.text, customFollowups: m.cn.followups || [], rootNode: null, stageIdx: -1, pushHistory: false });
+            } else {
+              selectPhraseStep({ phraseId: m.node.id, rootNode: m.node, stageIdx: 0, pushHistory: false });
+            }
+          });
+          canvas.appendChild(btn);
+        });
+
+        if (!matches.length) {
+          const empty = document.createElement("div");
+          empty.className = "bubble-chip phrase-bubble";
+          empty.textContent = "Keine Treffer gefunden";
+          canvas.appendChild(empty);
+        }
+        startCloudAnimation(false);
+        return;
+      }
+
+      // FAVORITEN-ANSICHT (MIT DIREKTEM LÖSCHEN / ENTPINNEN)
       if (showOnlyPinnedInOverlay) {
         applyArenaTheme("cat1");
         toCatsBtn?.classList.remove("hidden");
+        addCustomBtn?.classList.add("hidden");
         if (heading) heading.textContent = t("dialogFavBtn");
         renderActiveDialogCard();
         const pinned = getQuickOwnPhrases();
-        pinned.forEach((p, idx) => {
+        pinned.forEach((p) => {
           const txt = p.phraseId
             ? getDialogText(p.phraseId, uiLang)
             : (p[uiLang] || p.de || Object.values(p).find((v) => typeof v === "string" && !v.startsWith("q_")) || "");
@@ -6636,10 +8265,25 @@ ${clean}`;
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "bubble-chip phrase-bubble quick-bubble";
-          styleBubble(btn, "cat1", idx);
+          btn.style.paddingInlineEnd = "34px";
+          styleBubble(btn, "cat1");
           btn.dir = LANG_META[uiLang]?.dir || "ltr";
-          btn.textContent = txt;
-          btn.addEventListener("click", () => {
+          btn.innerHTML = `<span>${escapeHtml(txt)}</span><span class="bubble-del-badge" title="Entfernen" aria-label="Entfernen">✕</span>`;
+
+          btn.querySelector(".bubble-del-badge")?.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            const remaining = getQuickOwnPhrases().filter((x) => x.id !== p.id);
+            try { localStorage.setItem(QUICK_OWN_KEY, JSON.stringify(remaining)); } catch (_) {}
+            showAppToast("Favorit entfernt.");
+            updateDialogPinButtonState();
+            if (!remaining.length) {
+              showOnlyPinnedInOverlay = false;
+              document.getElementById("dialogManageFavBtn")?.classList.remove("active");
+            }
+            renderDialogOverlayView();
+          });
+
+          attachSafeBubbleClick(btn, () => {
             selectPhraseStep({
               phraseId: p.phraseId || null,
               customText: p.phraseId ? null : txt,
@@ -6647,53 +8291,86 @@ ${clean}`;
               stageIdx: -1
             });
           });
-          arena.appendChild(btn);
+          canvas.appendChild(btn);
         });
-        startCloudAnimation();
+        startCloudAnimation(false);
         return;
       }
 
-      // STUFE 0: 14 Kategorien als großflächige How-We-Feel Orbs
+      // STUFE 0: 14 KATEGORIEN IM 4-QUADRANTEN 2D-FISHEYE-FELD
       if (cloudLevel === 0 || !activeCategoryObj) {
         applyArenaTheme(null);
-        arena.classList.add("stage-orbs");
+        quadBg?.classList.remove("hidden");
         toCatsBtn?.classList.add("hidden");
+        addCustomBtn?.classList.add("hidden");
         document.getElementById("dialogActiveCard")?.classList.add("hidden");
-        if (heading) heading.textContent = t("dialogOverlayTitle");
+        if (heading) heading.textContent = "Gesprächshilfe für den Alltag";
 
-        tree.forEach((cat, idx) => {
+        tree.forEach((cat) => {
           const th = getCatTheme(cat.id);
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "bubble-chip cat-bubble";
-          btn.dataset.size = th.size;
-          styleBubble(btn, cat.id, idx);
+          styleBubble(btn, cat.id);
           btn.dir = LANG_META[uiLang]?.dir || "ltr";
-          btn.innerHTML = `<span class="orb-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${th.svg}</svg></span><span class="orb-label">${escapeHtml(getDialogText(cat.id, uiLang))}</span>`;
-          btn.addEventListener("click", () => {
+          btn.innerHTML = `<span class="orb-bg-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${th.svg}</svg></span><span class="orb-label">${escapeHtml(getDialogText(cat.id, uiLang))}</span>`;
+          attachSafeBubbleClick(btn, () => {
             activeCategoryObj = cat;
             activeRootNode = null;
             currentStageIdx = -1;
             currentPhraseId = null;
             currentCustomText = null;
+            currentCustomFollowups = [];
             dialogHistoryStack = [];
             cloudLevel = 1;
             renderDialogOverlayView();
           });
-          arena.appendChild(btn);
+          canvas.appendChild(btn);
         });
-        startCloudAnimation();
+        startCloudAnimation(true, tree);
         return;
       }
 
       applyArenaTheme(activeCategoryObj.id);
       toCatsBtn?.classList.remove("hidden");
+      addCustomBtn?.classList.remove("hidden");
       if (heading) heading.textContent = getDialogText(activeCategoryObj.id, uiLang);
 
-      // STUFE 1: Einstiegssätze der gewählten Kategorie im Farbschema der Kategorie
+      // STUFE 1: EINSTIEGSSÄTZE DER KATEGORIE + EIGENE SÄTZE (GOLDENE UMRANDUNG)
       if (cloudLevel === 1) {
         document.getElementById("dialogActiveCard")?.classList.add("hidden");
-        let bIdx = 0;
+
+        // Eigene Sätze in dieser Kategorie zuerst mit goldener Umrandung einbinden
+        const customNodes = getCustomDialogNodes()[activeCategoryObj.id] || [];
+        customNodes.forEach((cn) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "bubble-chip custom-user-bubble";
+          styleBubble(btn, activeCategoryObj.id);
+          btn.dir = LANG_META[uiLang]?.dir || "ltr";
+          btn.innerHTML = `<span>${escapeHtml(cn.text)}</span><span class="bubble-del-badge" title="Löschen" aria-label="Löschen">✕</span>`;
+
+          btn.querySelector(".bubble-del-badge")?.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            const map = getCustomDialogNodes();
+            map[activeCategoryObj.id] = (map[activeCategoryObj.id] || []).filter((x) => x.id !== cn.id);
+            saveCustomDialogNodes(map);
+            showAppToast("Eigener Satz gelöscht.");
+            renderDialogOverlayView();
+          });
+
+          attachSafeBubbleClick(btn, () => {
+            selectPhraseStep({
+              customText: cn.text,
+              customFollowups: cn.followups || [],
+              rootNode: null,
+              stageIdx: -1,
+              pushHistory: false
+            });
+          });
+          canvas.appendChild(btn);
+        });
+
         activeCategoryObj.nodes.forEach((node) => {
           if (node.isQuantityHub && Array.isArray(node.quantities)) {
             node.quantities.forEach((qItem) => {
@@ -6701,10 +8378,10 @@ ${clean}`;
               const btn = document.createElement("button");
               btn.type = "button";
               btn.className = "bubble-chip hub-mini quick-bubble" + (isKey ? " hub-wide" : "");
-              styleBubble(btn, activeCategoryObj.id, bIdx++);
+              styleBubble(btn, activeCategoryObj.id);
               btn.dir = LANG_META[uiLang]?.dir || "ltr";
               btn.textContent = isKey ? getDialogText(qItem, uiLang) : qItem;
-              btn.addEventListener("click", () => {
+              attachSafeBubbleClick(btn, () => {
                 selectPhraseStep({
                   phraseId: isKey ? qItem : null,
                   customText: isKey ? null : qItem,
@@ -6713,7 +8390,7 @@ ${clean}`;
                   pushHistory: false
                 });
               });
-              arena.appendChild(btn);
+              canvas.appendChild(btn);
             });
             return;
           }
@@ -6723,10 +8400,10 @@ ${clean}`;
               const btn = document.createElement("button");
               btn.type = "button";
               btn.className = "bubble-chip hub-mini hub-wide";
-              styleBubble(btn, activeCategoryObj.id, bIdx++);
+              styleBubble(btn, activeCategoryObj.id);
               btn.dir = LANG_META[uiLang]?.dir || "ltr";
               btn.textContent = getDialogText("p34_tpl", uiLang, pCount);
-              btn.addEventListener("click", () => {
+              attachSafeBubbleClick(btn, () => {
                 selectPhraseStep({
                   phraseId: "p34_tpl",
                   templateVal: pCount,
@@ -6735,7 +8412,7 @@ ${clean}`;
                   pushHistory: false
                 });
               });
-              arena.appendChild(btn);
+              canvas.appendChild(btn);
             });
             return;
           }
@@ -6743,10 +8420,10 @@ ${clean}`;
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "bubble-chip phrase-bubble" + (node.isQuickChip ? " quick-bubble" : "");
-          styleBubble(btn, activeCategoryObj.id, bIdx++);
+          styleBubble(btn, activeCategoryObj.id);
           btn.dir = LANG_META[uiLang]?.dir || "ltr";
           btn.textContent = getDialogText(node.id, uiLang);
-          btn.addEventListener("click", () => {
+          attachSafeBubbleClick(btn, () => {
             selectPhraseStep({
               phraseId: node.id,
               rootNode: node,
@@ -6754,57 +8431,66 @@ ${clean}`;
               pushHistory: false
             });
           });
-          arena.appendChild(btn);
+          canvas.appendChild(btn);
         });
-        startCloudAnimation();
+        startCloudAnimation(false);
         return;
       }
 
-      // STUFE 2–4: Aktive Vorzeigekarte + Folge-Wolke (inkl. Tandem-Absprung)
+      // STUFE 2–4: AKTIVE VORZEIGEKARTE + FOLGE-WOLKE (INKL. EIGENER FOLGESÄTZE & TANDEM-ABSPRUNG)
       renderActiveDialogCard();
 
       const stages = activeRootNode?.stages || [];
       const nextStage = currentStageIdx >= 0 && currentStageIdx < stages.length ? stages[currentStageIdx] : null;
       const activeCatId = activeCategoryObj?.id || "cat1";
 
-      if (!nextStage || !nextStage.options?.length) {
-        const endMsg = document.createElement("p");
-        endMsg.className = "small";
-        endMsg.style.textAlign = "center";
-        endMsg.style.width = "100%";
-        endMsg.textContent = t("dialogEndHint");
-        arena.appendChild(endMsg);
+      // Eigene Folgesätze anzeigen (falls vorhanden)
+      if (currentCustomFollowups.length) {
+        currentCustomFollowups.forEach((fText) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "bubble-chip custom-user-bubble";
+          btn.style.paddingInlineEnd = "18px";
+          styleBubble(btn, activeCatId);
+          btn.textContent = fText;
+          attachSafeBubbleClick(btn, () => {
+            selectPhraseStep({ customText: fText, customFollowups: [], rootNode: null, stageIdx: -1, pushHistory: true });
+          });
+          canvas.appendChild(btn);
+        });
+      }
 
+      if (!nextStage || !nextStage.options?.length) {
         const tandemBtn = document.createElement("button");
         tandemBtn.type = "button";
         tandemBtn.className = "bubble-chip tandem-jump-bubble";
-        styleBubble(tandemBtn, activeCatId, 0);
+        styleBubble(tandemBtn, activeCatId);
         tandemBtn.textContent = t("dialogTandemJump");
-        tandemBtn.addEventListener("click", jumpToTandemWithCurrentPhrase);
-        arena.appendChild(tandemBtn);
+        attachSafeBubbleClick(tandemBtn, jumpToTandemWithCurrentPhrase);
+        canvas.appendChild(tandemBtn);
 
         const backCatBtn = document.createElement("button");
         backCatBtn.type = "button";
         backCatBtn.className = "bubble-chip phrase-bubble";
-        styleBubble(backCatBtn, activeCatId, 1);
+        styleBubble(backCatBtn, activeCatId);
         backCatBtn.textContent = t("dialogBackCats");
-        backCatBtn.addEventListener("click", resetToDialogCategories);
-        arena.appendChild(backCatBtn);
+        attachSafeBubbleClick(backCatBtn, resetToDialogCategories);
+        canvas.appendChild(backCatBtn);
       } else {
-        nextStage.options.forEach((opt, idx) => {
+        nextStage.options.forEach((opt) => {
           const btn = document.createElement("button");
           btn.type = "button";
           if (opt.tandemJump) {
             btn.className = "bubble-chip tandem-jump-bubble";
-            styleBubble(btn, activeCatId, idx);
+            styleBubble(btn, activeCatId);
             btn.textContent = t("dialogTandemJump");
-            btn.addEventListener("click", jumpToTandemWithCurrentPhrase);
+            attachSafeBubbleClick(btn, jumpToTandemWithCurrentPhrase);
           } else {
             btn.className = "bubble-chip followup-bubble";
-            styleBubble(btn, activeCatId, idx);
+            styleBubble(btn, activeCatId);
             btn.dir = LANG_META[uiLang]?.dir || "ltr";
             btn.textContent = getDialogText(opt.id, uiLang);
-            btn.addEventListener("click", () => {
+            attachSafeBubbleClick(btn, () => {
               selectPhraseStep({
                 phraseId: opt.id,
                 rootNode: activeRootNode,
@@ -6813,11 +8499,11 @@ ${clean}`;
               });
             });
           }
-          arena.appendChild(btn);
+          canvas.appendChild(btn);
         });
       }
 
-      startCloudAnimation();
+      startCloudAnimation(false);
     }
 
     function initDialogOverlayAndPullDown() {
@@ -6827,21 +8513,104 @@ ${clean}`;
       const indicatorText = document.getElementById("pulldownIndicatorText");
       const progressFill = document.getElementById("pulldownProgressFill");
 
-      // Cursor- & Daumen-Annäherungsreaktion in der Bubble-Wolke
-      const updatePointer = (clientX, clientY) => {
-        if (!arena) return;
-        const r = arena.getBoundingClientRect();
-        cloudPointer.x = clientX - r.left;
-        cloudPointer.y = clientY - r.top;
-        cloudPointer.active = true;
+      // --- 2D POINTER-PANNING IN DER BUBBLE-ARENA (TOUCH + MAUS + TRACKPAD) ---
+      let dragLastX = 0, dragLastY = 0, dragStartX = 0, dragStartY = 0;
+
+      arena?.addEventListener("pointerdown", (e) => {
+        if (e.target.closest(".bubble-del-badge")) return;
+        isPanDragging = true;
+        panMovedDist = 0;
+        dragStartX = dragLastX = e.clientX;
+        dragStartY = dragLastY = e.clientY;
+        velX = 0;
+        velY = 0;
+        arena.classList.add("is-dragging");
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!isPanDragging) return;
+        const dx = e.clientX - dragLastX;
+        const dy = e.clientY - dragLastY;
+        dragLastX = e.clientX;
+        dragLastY = e.clientY;
+        panMovedDist = Math.max(panMovedDist, Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY));
+
+        // Rubber resistance outside bounds
+        const resistX = Math.abs(panX) > maxPanX ? 0.35 : 1;
+        const resistY = Math.abs(panY) > maxPanY ? 0.35 : 1;
+        panX += dx * resistX;
+        panY += dy * resistY;
+        velX = dx * 0.72;
+        velY = dy * 0.72;
+      });
+
+      const endPanDrag = () => {
+        if (!isPanDragging) return;
+        isPanDragging = false;
+        arena?.classList.remove("is-dragging");
+        setTimeout(() => { panMovedDist = 0; }, 50);
       };
-      arena?.addEventListener("mousemove", (e) => updatePointer(e.clientX, e.clientY), { passive: true });
-      arena?.addEventListener("mouseleave", () => { cloudPointer.active = false; }, { passive: true });
-      arena?.addEventListener("touchmove", (e) => {
-        const pt = e.touches[0];
-        if (pt) updatePointer(pt.clientX, pt.clientY);
-      }, { passive: true });
-      arena?.addEventListener("touchend", () => { cloudPointer.active = false; }, { passive: true });
+      window.addEventListener("pointerup", endPanDrag);
+      window.addEventListener("pointercancel", endPanDrag);
+
+      // 2-Finger Trackpad / Mausrad Panning innerhalb der 2D-Arena
+      arena?.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        panX = Math.max(-maxPanX, Math.min(maxPanX, panX - e.deltaX * 0.85));
+        panY = Math.max(-maxPanY, Math.min(maxPanY, panY - e.deltaY * 0.85));
+      }, { passive: false });
+
+      // Filtersuche im Overlay
+      const filterInp = document.getElementById("dialogFilterInput");
+      const filterClr = document.getElementById("dialogFilterClearBtn");
+      filterInp?.addEventListener("input", (e) => {
+        dialogFilterQuery = e.target.value;
+        filterClr?.classList.toggle("hidden", !dialogFilterQuery.trim());
+        renderDialogOverlayView();
+      });
+      filterClr?.addEventListener("click", () => {
+        dialogFilterQuery = "";
+        if (filterInp) filterInp.value = "";
+        filterClr.classList.add("hidden");
+        renderDialogOverlayView();
+        filterInp?.focus();
+      });
+
+      // Vollbild-Vorzeigekarte schließen per Klick
+      document.getElementById("fullscreenShowCard")?.addEventListener("click", closeFullscreenShowCard);
+
+      // Eigener Satz (+ Modal)
+      const customModal = document.getElementById("customDialogPhraseModal");
+      const openCustomModal = () => {
+        if (!activeCategoryObj) return;
+        const note = document.getElementById("customDialogCatNote");
+        if (note) note.textContent = `Wird mit goldener Umrandung in „${getDialogText(activeCategoryObj.id, AppState.appLang)}“ ergänzt.`;
+        document.getElementById("customDialogMainInput").value = "";
+        document.getElementById("customDialogFollowupsInput").value = "";
+        customModal?.classList.remove("hidden");
+        setTimeout(() => document.getElementById("customDialogMainInput")?.focus(), 40);
+      };
+      const closeCustomModal = () => customModal?.classList.add("hidden");
+      document.getElementById("dialogAddCustomBtn")?.addEventListener("click", openCustomModal);
+      document.getElementById("closeCustomDialogPhraseBtn")?.addEventListener("click", closeCustomModal);
+      document.getElementById("cancelCustomDialogPhraseBtn")?.addEventListener("click", closeCustomModal);
+      customModal?.addEventListener("click", (e) => { if (e.target.id === "customDialogPhraseModal") closeCustomModal(); });
+      document.getElementById("saveCustomDialogPhraseBtn")?.addEventListener("click", () => {
+        if (!activeCategoryObj) return;
+        const mainVal = document.getElementById("customDialogMainInput").value.trim();
+        if (!mainVal) return;
+        const followRaw = document.getElementById("customDialogFollowupsInput").value || "";
+        const followups = followRaw.split(/
++/).map((s) => s.trim()).filter(Boolean).slice(0, 5);
+        const map = getCustomDialogNodes();
+        if (!Array.isArray(map[activeCategoryObj.id])) map[activeCategoryObj.id] = [];
+        map[activeCategoryObj.id].unshift({ id: "cd_" + Date.now(), text: mainVal, followups });
+        saveCustomDialogNodes(map);
+        closeCustomModal();
+        cloudLevel = 1;
+        showAppToast("Eigener Satz hinzugefügt ✓");
+        renderDialogOverlayView();
+      });
 
       document.getElementById("dialogToCatsBtn")?.addEventListener("click", resetToDialogCategories);
 
@@ -6862,6 +8631,7 @@ ${clean}`;
         currentPhraseId = prev.currentPhraseId;
         currentTemplateVal = prev.currentTemplateVal;
         currentCustomText = prev.currentCustomText;
+        currentCustomFollowups = prev.currentCustomFollowups || [];
         renderDialogOverlayView();
       });
 
@@ -6872,12 +8642,18 @@ ${clean}`;
         showAppToast(`${t("dialogCopyBtn")}: „${txt}“`);
       });
 
+      // Anpinnen / Entpinnen Toggle
       document.getElementById("dialogPinBtn")?.addEventListener("click", () => {
         const txtDe = getCurrentActiveText("de");
         if (!txtDe) return;
         try {
           const list = getQuickOwnPhrases();
-          if (!list.some((x) => (currentPhraseId && x.phraseId === currentPhraseId) || x.de === txtDe)) {
+          const existsIdx = list.findIndex((x) => (currentPhraseId && x.phraseId === currentPhraseId) || x.de === txtDe);
+          if (existsIdx >= 0) {
+            list.splice(existsIdx, 1);
+            localStorage.setItem(QUICK_OWN_KEY, JSON.stringify(list));
+            showAppToast("Aus Favoriten entfernt.");
+          } else {
             list.unshift({
               id: "q_" + Date.now(),
               ...(currentPhraseId ? { phraseId: currentPhraseId } : {}),
@@ -6885,15 +8661,16 @@ ${clean}`;
               [AppState.appLang]: getCurrentActiveText(AppState.appLang)
             });
             localStorage.setItem(QUICK_OWN_KEY, JSON.stringify(list.slice(0, 60)));
+            showAppToast(t("dialogPinBtn") + " ✓");
           }
-          showAppToast(t("dialogPinBtn") + " ✓");
+          updateDialogPinButtonState();
         } catch (_) {}
       });
 
       document.getElementById("dialogManageFavBtn")?.addEventListener("click", () => {
         const pinned = getQuickOwnPhrases();
-        if (!pinned.length) {
-          showAppToast("–");
+        if (!pinned.length && !showOnlyPinnedInOverlay) {
+          showAppToast("Noch keine Favoriten angepinnt.");
           return;
         }
         showOnlyPinnedInOverlay = !showOnlyPinnedInOverlay;
@@ -6910,74 +8687,56 @@ ${clean}`;
         toggleBookmarkMenu();
       });
 
-      // --- SWIPE-UP ZUM SCHLIESSEN DES OVERLAYS (INKL. UNTERER DRAG-HANDLE) ---
+      // --- SWIPE-UP ZUM SCHLIESSEN DES OVERLAYS (UNTERER HANDLE) ---
       const closeHandle = document.getElementById("dialogSwipeCloseHandle");
       let closeSwipeStartY = null;
-      let closeSwipeStartX = null;
       let closeSwipeDy = 0;
 
-      const onOverlayTouchStart = (e) => {
-        if (!overlay || overlay.classList.contains("hidden")) return;
-        const onHandle = !!e.target.closest("#dialogSwipeCloseHandle");
-        const atBottom = overlay.scrollTop + overlay.clientHeight >= overlay.scrollHeight - 6;
-        if (onHandle || atBottom) {
-          closeSwipeStartY = e.touches[0]?.clientY ?? null;
-          closeSwipeStartX = e.touches[0]?.clientX ?? null;
-          closeSwipeDy = 0;
-        } else {
-          closeSwipeStartY = null;
-        }
-      };
-
-      const onOverlayTouchMove = (e) => {
+      closeHandle?.addEventListener("touchstart", (e) => {
+        closeSwipeStartY = e.touches[0]?.clientY ?? null;
+        closeSwipeDy = 0;
+      }, { passive: true });
+      closeHandle?.addEventListener("touchmove", (e) => {
         if (closeSwipeStartY === null || !overlay) return;
-        const curY = e.touches[0]?.clientY ?? closeSwipeStartY;
-        const curX = e.touches[0]?.clientX ?? closeSwipeStartX;
-        const dy = curY - closeSwipeStartY;
-        const dx = Math.abs(curX - closeSwipeStartX);
-        if (dy < -12 && Math.abs(dy) > dx * 1.2) {
+        const dy = (e.touches[0]?.clientY ?? closeSwipeStartY) - closeSwipeStartY;
+        if (dy < -10) {
           closeSwipeDy = dy;
           const damped = Math.max(-220, dy * 0.72);
           overlay.style.transition = "none";
           overlay.style.transform = `translateY(${damped}px)`;
-          overlay.style.opacity = String(Math.max(0.45, 1 + damped / 380));
+          overlay.style.opacity = String(Math.max(0.4, 1 + damped / 360));
         }
-      };
-
-      const onOverlayTouchEnd = () => {
+      }, { passive: true });
+      closeHandle?.addEventListener("touchend", () => {
         if (closeSwipeStartY === null || !overlay) return;
         overlay.style.transition = "";
-        if (closeSwipeDy <= -85) {
-          overlay.style.transform = "translateY(-100%)";
-          overlay.style.opacity = "0";
-          setTimeout(() => closeDialogGraphOverlay(), 170);
+        if (closeSwipeDy <= -70) {
+          closeDialogGraphOverlay();
         } else {
           overlay.style.transform = "";
           overlay.style.opacity = "";
         }
         closeSwipeStartY = null;
         closeSwipeDy = 0;
-      };
-
-      overlay?.addEventListener("touchstart", onOverlayTouchStart, { passive: true });
-      overlay?.addEventListener("touchmove", onOverlayTouchMove, { passive: true });
-      overlay?.addEventListener("touchend", onOverlayTouchEnd, { passive: true });
+      }, { passive: true });
       closeHandle?.addEventListener("click", closeDialogGraphOverlay);
 
-      // --- iOS-INSPIRIERTE PULL-DOWN-GESTE (MIT WIDERSTAND, SCHWELLE & LEICHTER VERZÖGERUNG) ---
+      // --- FEHLERTOLERANTE PULL-DOWN-GESTE (OHNE WEISSEN STREIFEN OBEN) ---
       let pullStartY = null;
       let pullStartX = null;
       let pullStartTime = 0;
+      let pullPeakDy = 0;
       let pullArmed = false;
 
-      const PULL_MIN_SHOW = 34;      // Erste leichte Bewegung ignorieren
-      const PULL_TRIGGER_PX = 115;   // Klare, bewusste Ziehstärke erforderlich
-      const PULL_MIN_MS = 140;       // Leichte Verzögerung (iOS-Widget-Feeling)
+      const PULL_MIN_SHOW = 20;
+      const PULL_TRIGGER_PX = 95;
+      const PULL_MIN_MS = 100;
 
       const resetPullUI = () => {
         indicator?.classList.remove("visible", "armed");
         if (progressFill) progressFill.style.width = "0%";
         pullArmed = false;
+        pullPeakDy = 0;
       };
 
       window.addEventListener("touchstart", (e) => {
@@ -6990,6 +8749,7 @@ ${clean}`;
           pullStartY = e.touches[0]?.clientY ?? null;
           pullStartX = e.touches[0]?.clientX ?? null;
           pullStartTime = performance.now();
+          pullPeakDy = 0;
           pullArmed = false;
         } else {
           pullStartY = null;
@@ -7004,23 +8764,30 @@ ${clean}`;
         const dx = Math.abs(curX - pullStartX);
         const elapsed = performance.now() - pullStartTime;
 
-        if (dy > PULL_MIN_SHOW && dy > dx * 1.35 && window.scrollY <= 2) {
-          const pct = Math.min(100, Math.round(((dy - PULL_MIN_SHOW) / (PULL_TRIGGER_PX - PULL_MIN_SHOW)) * 100));
-          indicator?.classList.add("visible");
-          if (progressFill) progressFill.style.width = `${pct}%`;
-          if (dy >= PULL_TRIGGER_PX && elapsed >= PULL_MIN_MS) {
-            pullArmed = true;
-            indicator?.classList.add("armed");
-            if (indicatorText) indicatorText.textContent = "✓ Loslassen";
-          } else {
-            pullArmed = false;
-            indicator?.classList.remove("armed");
-            if (indicatorText) indicatorText.textContent = "↓ Weiterziehen…";
+        if (dy > 10 && dy > dx * 0.75 && window.scrollY <= 2) {
+          // Verhindert den weißen Browser-Rubberband-Streifen oben
+          if (e.cancelable) e.preventDefault();
+          pullPeakDy = Math.max(pullPeakDy, dy);
+          const effectiveDy = Math.max(dy, pullPeakDy * 0.85);
+
+          if (effectiveDy > PULL_MIN_SHOW) {
+            const pct = Math.min(100, Math.round(((effectiveDy - PULL_MIN_SHOW) / (PULL_TRIGGER_PX - PULL_MIN_SHOW)) * 100));
+            indicator?.classList.add("visible");
+            if (progressFill) progressFill.style.width = `${pct}%`;
+            if (effectiveDy >= PULL_TRIGGER_PX && elapsed >= PULL_MIN_MS) {
+              pullArmed = true;
+              indicator?.classList.add("armed");
+              if (indicatorText) indicatorText.textContent = "✓ Loslassen";
+            } else {
+              pullArmed = false;
+              indicator?.classList.remove("armed");
+              if (indicatorText) indicatorText.textContent = "↓ Weiterziehen…";
+            }
           }
-        } else {
+        } else if (dy < 6) {
           resetPullUI();
         }
-      }, { passive: true });
+      }, { passive: false });
 
       window.addEventListener("touchend", () => {
         const shouldOpen = pullArmed;
@@ -7032,7 +8799,7 @@ ${clean}`;
         }
       }, { passive: true });
 
-      // Desktop-Ergänzung: Bewusstes Wheel-Up-Overscroll bei scrollY <= 2 (höhere Schwelle)
+      // Desktop-Ergänzung: Bewusstes Wheel-Up-Overscroll bei scrollY <= 2
       let wheelPullAccum = 0;
       let wheelResetTimer = null;
       window.addEventListener("wheel", (e) => {
@@ -7041,17 +8808,17 @@ ${clean}`;
                           !document.getElementById("settingsModal")?.classList.contains("hidden") ||
                           !document.getElementById("bookmarkPanel")?.classList.contains("hidden");
         if (overlayOpen || modalOpen) return;
-        if (window.scrollY <= 2 && e.deltaY < -22) {
+        if (window.scrollY <= 2 && e.deltaY < -18) {
           wheelPullAccum += Math.abs(e.deltaY);
-          const pct = Math.min(100, Math.round((wheelPullAccum / 280) * 100));
+          const pct = Math.min(100, Math.round((wheelPullAccum / 240) * 100));
           indicator?.classList.add("visible");
           if (progressFill) progressFill.style.width = `${pct}%`;
           clearTimeout(wheelResetTimer);
           wheelResetTimer = setTimeout(() => {
             wheelPullAccum = 0;
             resetPullUI();
-          }, 380);
-          if (wheelPullAccum >= 280) {
+          }, 420);
+          if (wheelPullAccum >= 240) {
             wheelPullAccum = 0;
             resetPullUI();
             resetToDialogCategories();
@@ -7062,9 +8829,39 @@ ${clean}`;
     }
 
     // =========================================================================
-    // V14.5 MODUL E: PERSÖNLICHES DASHBOARD, VERLAUF & LIVE-SUCHE
+    // V14.6 MODUL E: LUFTIGES RESPONSIVES DASHBOARD, KOMBI-ÜBERSETZER,
+    //                SVG-FORTSCHRITT, SATZ DES TAGES & WORT-SPRINT
     // =========================================================================
     const HISTORY_KEY = "merhablah_v14_history";
+    const ACTIVITY_KEY = "merhablah_v14_activity";
+    const SPRINT_BEST_KEY = "merhablah_v14_sprint_best";
+
+    let dashLastQuickPair = null;
+    let dashDailyPair = null;
+    let sprintStreak = 0;
+    let sprintBest = 0;
+    let sprintLocked = false;
+
+    function getTodayDateKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function getDailyActivity() {
+      try { return JSON.parse(localStorage.getItem(ACTIVITY_KEY) || "{}"); } catch (_) { return {}; }
+    }
+
+    function recordDailyActivity() {
+      const act = getDailyActivity();
+      const k = getTodayDateKey();
+      act[k] = (act[k] || 0) + 1;
+      // Keep last 30 days
+      const keys = Object.keys(act).sort();
+      while (keys.length > 30) {
+        delete act[keys.shift()];
+      }
+      try { localStorage.setItem(ACTIVITY_KEY, JSON.stringify(act)); } catch (_) {}
+    }
 
     function getTranslationHistory() {
       try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch (_) { return []; }
@@ -7085,6 +8882,7 @@ ${clean}`;
         ts: Date.now()
       });
       try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 80))); } catch (_) {}
+      recordDailyActivity();
       if (document.getElementById("view-home")?.classList.contains("active")) {
         renderDashboard();
       }
@@ -7108,23 +8906,469 @@ ${clean}`;
       }
     }
 
+    function syncDashQuickLangSelect() {
+      const sel = document.getElementById("dashQuickTgtSelect");
+      if (!sel) return;
+      if (sel.options.length !== VALID_LANGS.length) {
+        sel.innerHTML = "";
+        VALID_LANGS.forEach((code) => {
+          const opt = document.createElement("option");
+          opt.value = code;
+          opt.textContent = code.toUpperCase();
+          opt.title = LANG_META[code]?.name || code;
+          sel.appendChild(opt);
+        });
+      }
+      if (sel.value !== AppState.defaultTargetLang) {
+        sel.value = AppState.defaultTargetLang;
+      }
+    }
+
+    async function runDashQuickTranslate() {
+      const inp = document.getElementById("dashQuickInput");
+      const row = document.getElementById("dashQuickResultRow");
+      const outEl = document.getElementById("dashQuickOutput");
+      const sel = document.getElementById("dashQuickTgtSelect");
+      const goBtn = document.getElementById("dashQuickGoBtn");
+      if (!inp || !row || !outEl) return;
+
+      const txt = inp.value.trim();
+      if (!txt) {
+        row.classList.add("hidden");
+        dashLastQuickPair = null;
+        return;
+      }
+      const src = AppState.sourceLang;
+      const tgt = sel?.value || AppState.defaultTargetLang;
+
+      row.classList.remove("hidden");
+      outEl.textContent = t("statusTranslating");
+      if (goBtn) goBtn.disabled = true;
+
+      try {
+        const res = await translateCore(txt, src, tgt, false);
+        outEl.dir = LANG_META[tgt]?.dir || "ltr";
+        outEl.textContent = res.text;
+        dashLastQuickPair = { src, tgt, srcText: txt, tgtText: res.text };
+        recordTranslationHistory(txt, res.text, src, tgt, "dashboard");
+      } catch (err) {
+        outEl.textContent = `⚠️ ${err.message}`;
+        dashLastQuickPair = null;
+      } finally {
+        if (goBtn) goBtn.disabled = false;
+      }
+    }
+
+    const DASH_COMPLIMENTS = [
+      "Schön, dass du heute hier bist.",
+      "Deine Neugier auf Sprachen ist richtig stark.",
+      "Mit dir werden Gespräche lebendiger.",
+      "Du baust Brücken, wo andere schweigen.",
+      "Jedes neue Wort öffnet eine kleine Tür – und du gehst durch.",
+      "Deine Offenheit macht Begegnungen leicht.",
+      "Du hörst wirklich zu – das spürt man.",
+      "Mutig, einfach drauflos zu reden.",
+      "Deine Energie tut jedem Gespräch gut.",
+      "Du machst Mehrsprachigkeit ganz selbstverständlich.",
+      "Schön, wie gelassen du an Neues herangehst.",
+      "Du bringst Wärme in jeden Austausch.",
+      "Kleine Schritte, große Wirkung – du bleibst dran.",
+      "Deine Art zu fragen zeigt echtes Interesse.",
+      "Du hast ein feines Gespür für Zwischentöne.",
+      "Mit dir fühlt man sich schnell willkommen.",
+      "Du lässt dich von Sprachgrenzen nicht bremsen.",
+      "Heute ist ein guter Tag für ein neues Wort.",
+      "Deine Geduld im Gespräch ist Gold wert.",
+      "Du machst es deinem Gegenüber leicht, sich zu öffnen.",
+      "Toll, wie du dir Zeit für echte Verständigung nimmst.",
+      "Ein Lächeln und ein paar Worte – du kannst beides.",
+      "Deine Neugier steckt an.",
+      "Du wächst mit jedem Gespräch ein Stück weiter.",
+      "Schön, dass du auf Augenhöhe kommunizierst.",
+      "Du findest immer einen Weg, verstanden zu werden.",
+      "Deine Lernfreude macht einfach Spaß.",
+      "Du bringst Menschen zusammen.",
+      "Fehler sind nur Abkürzungen zum Ziel – weiter so.",
+      "Du hast heute schon das Wichtigste getan: angefangen.",
+      "Deine Aufmerksamkeit macht den Unterschied.",
+      "Mit dir wird selbst Smalltalk interessant.",
+      "Du bleibst neugierig, statt zu urteilen – stark.",
+      "Dein Tempo ist genau richtig.",
+      "Du machst den Alltag ein Stück verbinden­der.",
+      "Deine Freundlichkeit versteht man in jeder Sprache.",
+      "Schön, wie mutig du neue Ausdrücke ausprobierst.",
+      "Du gibst anderen Raum zum Sprechen.",
+      "Deine Mischung aus Humor und Respekt wirkt.",
+      "Du schaffst entspannte Momente, auch wenn Worte fehlen.",
+      "Jede Sprache klingt besser, wenn man sie mit Freude lernt.",
+      "Du nimmst dir die Freiheit, Neues zu entdecken.",
+      "Deine Präsenz macht Gespräche angenehm.",
+      "Du denkst weiter als bis zur nächsten Sprachgrenze.",
+      "Stark, wie du dranbleibst – ganz ohne Druck.",
+      "Du hast ein gutes Ohr für neue Klänge.",
+      "Deine Fragen öffnen spannende Perspektiven.",
+      "Mit dir fühlt sich Austausch ehrlich an.",
+      "Du machst aus Fremdem ganz nebenbei Vertrautes.",
+      "Dein Blick für Details fällt positiv auf.",
+      "Schön, dass du dir selbst Zeit zum Lernen gibst.",
+      "Du zeigst, dass Verständigung keine Perfektion braucht.",
+      "Deine Offenheit schafft Vertrauen.",
+      "Ein kurzer Satz von dir kann jemandem den Tag retten.",
+      "Du bleibst ruhig, auch wenn es mal holpert.",
+      "Deine Kreativität beim Erklären ist beeindruckend.",
+      "Du nimmst Begegnungen ernst – das merkt man.",
+      "Schön, dass du andere Sprachen wertschätzt.",
+      "Du machst den ersten Schritt – das ist oft der schwerste.",
+      "Dein Interesse an anderen Lebenswelten bereichert dich.",
+      "Du bringst Klarheit in komplizierte Momente.",
+      "Mit dir lernt es sich entspannt.",
+      "Du strahlst Ruhe aus, wenn andere hektisch werden.",
+      "Deine Wortwahl hat oft genau den richtigen Ton.",
+      "Du zeigst echte Wertschätzung im Kleinen.",
+      "Toll, wie du Alltag und Lernen verbindest.",
+      "Du bist heute genau am richtigen Ort.",
+      "Deine Ausdauer zahlt sich leise aus.",
+      "Du traust dich, nachzufragen – das ist echte Stärke.",
+      "Schön, wie du Vielfalt ganz natürlich lebst.",
+      "Du hörst zwischen den Zeilen mit.",
+      "Deine gute Laune findet ihren Weg durch jede Sprache.",
+      "Du machst aus Missverständnissen charmante Momente.",
+      "Dein Mut zum Ausprobieren inspiriert.",
+      "Du hältst Gespräche freundlich am Laufen.",
+      "Deine Art verbindet statt zu trennen.",
+      "Du lernst nicht für Noten, sondern für echte Menschen.",
+      "Schön, dass du heute wieder ein Stück weiterkommst.",
+      "Deine Neugier hält den Kopf wach.",
+      "Du begegnest Menschen mit echtem Respekt.",
+      "Ein paar klare Worte – du bringst es auf den Punkt.",
+      "Deine Gelassenheit macht Mut.",
+      "Du entdeckst in jeder Sprache etwas Schönes.",
+      "Schön, wie aufmerksam du unterwegs bist.",
+      "Du machst Kommunikation menschlicher.",
+      "Deine Hilfsbereitschaft fällt auf.",
+      "Du lässt dir den Spaß am Lernen nicht nehmen.",
+      "Jedes Gespräch mit dir hinterlässt ein gutes Gefühl.",
+      "Du nimmst dir Zeit für das, was zählt.",
+      "Deine Offenheit ist ein Geschenk für dein Umfeld.",
+      "Du gehst deinen eigenen, stimmigen Weg.",
+      "Schön, wie leicht du ins Gespräch findest.",
+      "Du siehst Menschen, nicht nur Sprachen.",
+      "Dein Engagement im Alltag macht einen Unterschied.",
+      "Du bleibst echt – in jeder Sprache.",
+      "Deine Neugier macht den Tag bunter.",
+      "Du schaffst Verbindung ohne große Gesten.",
+      "Schön, dass du da bist – leg einfach los.",
+      "Deine Stimme zählt, egal in welcher Sprache.",
+      "Auf gute Gespräche heute!"
+    ];
+
+    let dashComplimentDismissed = false;
+    let dashComplimentIdx = Math.floor(Math.random() * DASH_COMPLIMENTS.length);
+    const dashComplimentTypoClass = ["typo-editorial", "typo-modern", "typo-display"][dashComplimentIdx % 3];
+    const dashComplimentTransCache = new Map();
+    let dashComplimentTypeTimer = null;
+    let dashLastTypedSignature = "";
+    let dashDailyRandomIdx = null;
+
+    function typeDashComplimentText(fullText, dir) {
+      const txtEl = document.getElementById("dashComplimentText");
+      const typedEl = document.getElementById("dashComplimentTyped");
+      const caretEl = document.getElementById("dashComplimentCaret");
+      if (!txtEl || !typedEl) return;
+
+      txtEl.dir = dir || "ltr";
+      txtEl.classList.remove("typo-editorial", "typo-modern", "typo-display");
+      txtEl.classList.add(dashComplimentTypoClass);
+
+      const sig = `${dir}|${fullText}`;
+      if (sig === dashLastTypedSignature) return;
+      dashLastTypedSignature = sig;
+
+      if (dashComplimentTypeTimer) {
+        clearInterval(dashComplimentTypeTimer);
+        dashComplimentTypeTimer = null;
+      }
+
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduceMotion) {
+        typedEl.textContent = fullText;
+        caretEl?.classList.add("done");
+        return;
+      }
+
+      const chars = Array.from(fullText);
+      let pos = 0;
+      typedEl.textContent = "";
+      caretEl?.classList.remove("done");
+
+      dashComplimentTypeTimer = setInterval(() => {
+        pos++;
+        typedEl.textContent = chars.slice(0, pos).join("");
+        if (pos >= chars.length) {
+          clearInterval(dashComplimentTypeTimer);
+          dashComplimentTypeTimer = null;
+          setTimeout(() => caretEl?.classList.add("done"), 1400);
+        }
+      }, 30);
+    }
+
+    function renderDashCompliment() {
+      const banner = document.getElementById("dashComplimentBanner");
+      const kickerEl = document.getElementById("dashComplimentKicker");
+      if (!banner) return;
+
+      if (dashComplimentDismissed) {
+        banner.classList.add("hidden");
+        return;
+      }
+      banner.classList.remove("hidden");
+
+      if (kickerEl) {
+        if (settings.userName) {
+          kickerEl.textContent = `Hallo, ${settings.userName}`;
+          kickerEl.classList.remove("hidden");
+        } else {
+          kickerEl.classList.add("hidden");
+        }
+      }
+
+      const baseDe = DASH_COMPLIMENTS[dashComplimentIdx % DASH_COMPLIMENTS.length];
+      const uiLang = AppState.appLang;
+
+      if (uiLang === "de") {
+        typeDashComplimentText(baseDe, "ltr");
+        return;
+      }
+
+      const cacheKey = `${uiLang}|${dashComplimentIdx}`;
+      if (dashComplimentTransCache.has(cacheKey)) {
+        typeDashComplimentText(dashComplimentTransCache.get(cacheKey), LANG_META[uiLang]?.dir || "ltr");
+        return;
+      }
+
+      typeDashComplimentText(baseDe, "ltr");
+      translateCore(baseDe, "de", uiLang, false)
+        .then((res) => {
+          if (res?.text) {
+            dashComplimentTransCache.set(cacheKey, res.text);
+            if (!dashComplimentDismissed && AppState.appLang === uiLang) {
+              typeDashComplimentText(res.text, LANG_META[uiLang]?.dir || "ltr");
+            }
+          }
+        })
+        .catch(() => {});
+    }
+
+    function renderDailyPhrase(forceRandom = false) {
+      const src = AppState.sourceLang;
+      const tgt = AppState.defaultTargetLang;
+      const srcEl = document.getElementById("dashDailySource");
+      const tgtEl = document.getElementById("dashDailyTarget");
+      if (!srcEl || !tgtEl) return;
+
+      const pool = getAllPhrases().filter((p) => p[src] && p[tgt]);
+      if (!pool.length) {
+        tgtEl.textContent = "–";
+        srcEl.textContent = "";
+        dashDailyPair = null;
+        return;
+      }
+
+      let idx;
+      if (forceRandom) {
+        idx = Math.floor(Math.random() * pool.length);
+        if (pool.length > 1 && idx === dashDailyRandomIdx) {
+          idx = (idx + 1) % pool.length;
+        }
+        dashDailyRandomIdx = idx;
+      } else if (dashDailyRandomIdx !== null) {
+        idx = dashDailyRandomIdx % pool.length;
+      } else {
+        idx = Math.floor(Date.now() / 86400000) % pool.length;
+      }
+
+      const item = pool[idx];
+      dashDailyPair = { src, tgt, srcText: item[src], tgtText: item[tgt] };
+      tgtEl.dir = LANG_META[tgt]?.dir || "ltr";
+      tgtEl.textContent = item[tgt];
+      srcEl.dir = LANG_META[src]?.dir || "ltr";
+      srcEl.textContent = item[src];
+    }
+
+    function renderSprintQuestion() {
+      const src = AppState.sourceLang;
+      const tgt = AppState.defaultTargetLang;
+      const qEl = document.getElementById("dashSprintQuestion");
+      const optBox = document.getElementById("dashSprintOptions");
+      const scoreEl = document.getElementById("dashSprintScore");
+      if (!qEl || !optBox) return;
+
+      sprintLocked = false;
+      if (scoreEl) scoreEl.textContent = `Serie: ${sprintStreak} · Best: ${sprintBest}`;
+
+      const pool = getAllPhrases().filter((p) => p[src] && p[tgt]);
+      if (pool.length < 3) {
+        qEl.textContent = "Zu wenig Offline-Sätze für dieses Sprachpaar.";
+        optBox.innerHTML = "";
+        return;
+      }
+
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      const correct = shuffled[0];
+      const choices = [correct, shuffled[1], shuffled[2]].sort(() => Math.random() - 0.5);
+
+      qEl.dir = LANG_META[tgt]?.dir || "ltr";
+      qEl.textContent = correct[tgt];
+      optBox.innerHTML = "";
+
+      choices.forEach((choice) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dash-sprint-opt";
+        btn.dir = LANG_META[src]?.dir || "ltr";
+        btn.textContent = choice[src];
+        btn.addEventListener("click", () => {
+          if (sprintLocked) return;
+          sprintLocked = true;
+          recordDailyActivity();
+          const isOk = choice.id === correct.id;
+          if (isOk) {
+            btn.classList.add("correct");
+            sprintStreak++;
+            if (sprintStreak > sprintBest) {
+              sprintBest = sprintStreak;
+              try { localStorage.setItem(SPRINT_BEST_KEY, String(sprintBest)); } catch (_) {}
+            }
+          } else {
+            btn.classList.add("wrong");
+            sprintStreak = 0;
+            Array.from(optBox.children).forEach((b, i) => {
+              if (choices[i].id === correct.id) b.classList.add("correct");
+            });
+          }
+          if (scoreEl) scoreEl.textContent = `Serie: ${sprintStreak} · Best: ${sprintBest}`;
+          setTimeout(() => renderSprintQuestion(), isOk ? 650 : 1200);
+        });
+        optBox.appendChild(btn);
+      });
+    }
+
     function renderDashboard() {
-      const history = getTranslationHistory();
+      syncDashQuickLangSelect();
+
+      // Freundliche Begrüßung mit Kompliment
+      renderDashCompliment();
+
+      // Personalisierte Schnellstart-Karten (farbig + leicht überstehendes Hintergrund-Icon)
+      const qsGrid = document.getElementById("dashQuickStartGrid");
+      if (qsGrid) {
+        const chosenIds = Array.isArray(settings.useCases) && settings.useCases.length
+          ? settings.useCases
+          : ["everyday", "tandem"];
+        const cards = ONB_USE_CASES.filter((u) => chosenIds.includes(u.id));
+        qsGrid.innerHTML = "";
+        cards.forEach((uc, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "dash-qs-card";
+          btn.style.setProperty("--qs-c", uc.color || "#2dd4bf");
+          btn.innerHTML = `<strong>${escapeHtml(uc.title)}</strong><span class="qs-sub">${escapeHtml(uc.shortDesc || uc.desc)}</span><span class="dash-qs-bg-ico" aria-hidden="true" style="animation-delay:${-idx * 1.6}s;"><svg viewBox="0 0 24 24">${uc.svg || ""}</svg></span>`;
+          btn.addEventListener("click", () => {
+            if (uc.action === "quick") {
+              resetToDialogCategories();
+              openDialogGraphOverlay();
+            } else {
+              switchTab(uc.action);
+            }
+          });
+          qsGrid.appendChild(btn);
+        });
+      }
+
+      // Fortschritts-Ring & Mobile 1-Zeilen-Balken
+      const tgt = AppState.defaultTargetLang;
+      const ui = AppState.appLang;
       const learnSt = getLearnStatus();
-      const knownCount = Object.values(learnSt).filter((v) => v === "known").length;
-      const favs = getQuickOwnPhrases();
-      const freq = getPhraseFrequency();
-      const quickUses = Object.values(freq).reduce((sum, n) => sum + (Number(n) || 0), 0);
+      const allDeck = getAllPhrases().filter((p) => p[tgt] && p[ui]);
+      const knownInLang = allDeck.filter((p) => learnSt[p.id] === "known").length;
+      const totalInLang = allDeck.length;
+      const pct = totalInLang ? Math.round((knownInLang / totalInLang) * 100) : 0;
 
-      const elHist = document.getElementById("dashStatHistory");
-      const elKnown = document.getElementById("dashStatKnown");
-      const elFavs = document.getElementById("dashStatFavs");
-      const elQuick = document.getElementById("dashStatQuickUses");
-      if (elHist) elHist.textContent = String(history.length);
-      if (elKnown) elKnown.textContent = String(knownCount);
-      if (elFavs) elFavs.textContent = String(favs.length);
-      if (elQuick) elQuick.textContent = String(quickUses);
+      const mTxt = document.getElementById("dashMobileProgressText");
+      const mFill = document.getElementById("dashMobileProgressFill");
+      if (mTxt) mTxt.textContent = `${knownInLang} / ${totalInLang} sitzen`;
+      if (mFill) mFill.style.width = `${pct}%`;
 
+      const ringEl = document.getElementById("dashRingCircle");
+      const ringPctEl = document.getElementById("dashRingPct");
+      const knownHead = document.getElementById("dashKnownHeadline");
+      const langTag = document.getElementById("dashProgressLangTag");
+      if (ringEl) {
+        const circ = 201.06;
+        ringEl.style.strokeDashoffset = String((circ * (1 - pct / 100)).toFixed(2));
+      }
+      if (ringPctEl) ringPctEl.textContent = `${pct}%`;
+      if (knownHead) knownHead.textContent = `${knownInLang} von ${totalInLang} Karten sitzen`;
+      if (langTag) langTag.textContent = LANG_META[tgt]?.name || tgt;
+
+      // 7-Tage-Aktivitätsbalken (SVG/CSS, ohne Straf-Streak)
+      const sparkEl = document.getElementById("dashSparkBars");
+      const weekTotalEl = document.getElementById("dashWeekTotal");
+      if (sparkEl) {
+        const act = getDailyActivity();
+        const dayNames = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+        const days = [];
+        let maxVal = 1;
+        let sumWeek = 0;
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date(Date.now() - i * 86400000);
+          const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+          const val = Number(act[key]) || 0;
+          if (val > maxVal) maxVal = val;
+          sumWeek += val;
+          days.push({ label: dayNames[d.getDay()], val });
+        }
+        sparkEl.innerHTML = "";
+        days.forEach((day) => {
+          const col = document.createElement("div");
+          col.className = "dash-spark-col";
+          const hPct = day.val ? Math.max(16, Math.round((day.val / maxVal) * 100)) : 10;
+          col.innerHTML = `<div class="dash-spark-bar ${day.val ? "" : "empty"}" style="height:${hPct}%;" title="${day.label}: ${day.val}"></div><span class="dash-spark-lbl">${day.label}</span>`;
+          sparkEl.appendChild(col);
+        });
+        if (weekTotalEl) weekTotalEl.textContent = `${sumWeek} Aktionen`;
+      }
+
+      // Sprachen-Mix aus lokalem Verlauf
+      const history = getTranslationHistory();
+      const mixWrap = document.getElementById("dashLangMixWrap");
+      const mixList = document.getElementById("dashLangMixList");
+      if (mixWrap && mixList) {
+        const counts = {};
+        history.forEach((h) => {
+          if (h.tgtLang) counts[h.tgtLang] = (counts[h.tgtLang] || 0) + 1;
+        });
+        const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 3);
+        if (top.length) {
+          mixWrap.classList.remove("hidden");
+          mixList.innerHTML = "";
+          const topMax = top[0][1];
+          top.forEach(([code, cnt]) => {
+            const w = Math.max(14, Math.round((cnt / topMax) * 100));
+            const row = document.createElement("div");
+            row.className = "dash-mix-row";
+            row.innerHTML = `<span class="dash-mix-code">${code.toUpperCase()}</span><div class="dash-mix-bar-wrap"><div class="dash-mix-bar" style="width:${w}%;"></div></div><span class="small">${cnt}</span>`;
+            mixList.appendChild(row);
+          });
+        } else {
+          mixWrap.classList.add("hidden");
+        }
+      }
+
+      // Satz des Tages
+      renderDailyPhrase();
+
+      // Letzte Übersetzungen (Mobile: 3, Desktop: 6, mit Copy-Button)
       const clearBtn = document.getElementById("dashClearHistoryBtn");
       if (clearBtn) clearBtn.classList.toggle("hidden", history.length === 0);
 
@@ -7135,12 +9379,13 @@ ${clean}`;
       if (!history.length) {
         const empty = document.createElement("p");
         empty.className = "small";
-        empty.textContent = "Noch keine Übersetzungen im Verlauf. Starte im Übersetzer oder Tandem Talk – deine letzten Einträge erscheinen automatisch hier.";
+        empty.textContent = "Noch keine Einträge. Übersetze oben direkt los – deine letzten Sätze erscheinen hier.";
         listEl.appendChild(empty);
         return;
       }
 
-      history.slice(0, 6).forEach((item) => {
+      const maxItems = window.innerWidth >= 860 ? 6 : 3;
+      history.slice(0, maxItems).forEach((item) => {
         const row = document.createElement("div");
         row.className = "dash-history-row";
         row.setAttribute("role", "button");
@@ -7151,11 +9396,31 @@ ${clean}`;
         txt.innerHTML = `<strong>${escapeHtml(item.srcText)}</strong><span dir="${LANG_META[item.tgtLang]?.dir || "ltr"}">${escapeHtml(item.tgtText)}</span>`;
         row.appendChild(txt);
 
+        const rightWrap = document.createElement("div");
+        rightWrap.className = "row";
+        rightWrap.style.gap = "6px";
+        rightWrap.style.flexWrap = "nowrap";
+
         const badge = document.createElement("span");
         badge.className = "badge";
         badge.style.flexShrink = "0";
         badge.textContent = `${(item.srcLang || "").toUpperCase()}→${(item.tgtLang || "").toUpperCase()}`;
-        row.appendChild(badge);
+        rightWrap.appendChild(badge);
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "icon-only-btn sm";
+        copyBtn.setAttribute("aria-label", "Kopieren");
+        copyBtn.title = "Kopieren";
+        copyBtn.innerHTML = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+        copyBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          navigator.clipboard?.writeText(item.tgtText);
+          showAppToast(t("statusCopied"));
+        });
+        rightWrap.appendChild(copyBtn);
+
+        row.appendChild(rightWrap);
 
         const openFn = () => openInTranslatorFromDashboard(item.srcText, item.tgtText, item.srcLang, item.tgtLang);
         row.addEventListener("click", openFn);
@@ -7264,6 +9529,49 @@ ${clean}`;
     }
 
     function initDashboard() {
+      try { sprintBest = Number(localStorage.getItem(SPRINT_BEST_KEY) || "0") || 0; } catch (_) {}
+
+      // Begrüßungs-Kompliment per Klick ausblenden
+      document.getElementById("dashComplimentBanner")?.addEventListener("click", () => {
+        dashComplimentDismissed = true;
+        document.getElementById("dashComplimentBanner")?.classList.add("hidden");
+      });
+
+      // Kombi-Schnellübersetzer Events (Enter = Übersetzen, Shift+Enter = Neue Zeile)
+      const qtInp = document.getElementById("dashQuickInput");
+      qtInp?.addEventListener("keydown", (e) => {
+        if (e.isComposing) return;
+        if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); runDashQuickTranslate(); }
+      });
+      document.getElementById("dashQuickGoBtn")?.addEventListener("click", runDashQuickTranslate);
+      document.getElementById("dashQuickTgtSelect")?.addEventListener("change", (e) => {
+        AppState.set({ defaultTargetLang: e.target.value }, { origin: "dashQuickTgt" });
+        if (qtInp?.value.trim()) runDashQuickTranslate();
+      });
+      document.getElementById("dashQuickCopyBtn")?.addEventListener("click", () => {
+        if (!dashLastQuickPair?.tgtText) return;
+        navigator.clipboard?.writeText(dashLastQuickPair.tgtText);
+        showAppToast(t("statusCopied"));
+      });
+      document.getElementById("dashQuickFavBtn")?.addEventListener("click", () => {
+        if (!dashLastQuickPair) return;
+        const { src, tgt, srcText, tgtText } = dashLastQuickPair;
+        try {
+          const list = getQuickOwnPhrases();
+          list.unshift({ id: "q_" + Date.now(), [src]: srcText, [tgt]: tgtText });
+          localStorage.setItem(QUICK_OWN_KEY, JSON.stringify(list.slice(0, 60)));
+          showAppToast(t("statusAddedQuick"));
+        } catch (_) {}
+      });
+      document.getElementById("dashQuickLearnBtn")?.addEventListener("click", () => {
+        if (!dashLastQuickPair) return;
+        const { src, tgt, srcText, tgtText } = dashLastQuickPair;
+        addPairToDoomLearning({ [src]: srcText, [tgt]: tgtText });
+        showAppToast(t("statusAddedLearn"));
+        renderDashboard();
+      });
+
+      // Suche & Verlauf
       const searchInp = document.getElementById("homeSearchInput");
       searchInp?.addEventListener("input", (e) => runDashboardSearch(e.target.value));
       document.getElementById("homeSearchClearBtn")?.addEventListener("click", () => {
@@ -7276,19 +9584,38 @@ ${clean}`;
         renderDashboard();
         showAppToast("Verlauf geleert.");
       });
-      document.getElementById("dashStatQuickBtn")?.addEventListener("click", () => {
-        resetToDialogCategories();
-        openDialogGraphOverlay();
+
+      // Satz des Tages Aktionen (inkl. Randomize)
+      document.getElementById("dashDailyRandomBtn")?.addEventListener("click", () => {
+        renderDailyPhrase(true);
       });
-      document.getElementById("dashStatFavBtn")?.addEventListener("click", () => {
-        openDialogGraphOverlay();
-        const pinned = getQuickOwnPhrases();
-        if (pinned.length) {
-          showOnlyPinnedInOverlay = true;
-          document.getElementById("dialogManageFavBtn")?.classList.add("active");
-          renderDialogOverlayView();
-        }
+      document.getElementById("dashDailyCopyBtn")?.addEventListener("click", () => {
+        if (!dashDailyPair?.tgtText) return;
+        navigator.clipboard?.writeText(dashDailyPair.tgtText);
+        showAppToast(t("statusCopied"));
       });
+      document.getElementById("dashDailyLearnBtn")?.addEventListener("click", () => {
+        if (!dashDailyPair) return;
+        addPairToDoomLearning({ [dashDailyPair.src]: dashDailyPair.srcText, [dashDailyPair.tgt]: dashDailyPair.tgtText });
+        showAppToast(t("statusAddedLearn"));
+        renderDashboard();
+      });
+
+      // Wort-Sprint (Desktop & Mobile-Toggle)
+      const startSprint = () => {
+        document.getElementById("dashSprintIdle")?.classList.add("hidden");
+        document.getElementById("dashSprintActive")?.classList.remove("hidden");
+        renderSprintQuestion();
+      };
+      document.getElementById("dashSprintStartBtn")?.addEventListener("click", startSprint);
+      document.getElementById("dashMobileSprintToggle")?.addEventListener("click", () => {
+        const blk = document.getElementById("dashSprintBlock");
+        if (!blk) return;
+        const isShown = blk.style.display === "flex";
+        blk.style.display = isShown ? "" : "flex";
+        if (!isShown) startSprint();
+      });
+
       renderDashboard();
     }
 
