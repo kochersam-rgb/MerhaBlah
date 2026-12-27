@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="512x512" href="./icons/android-chrome-512x512.jpg" />
   <link rel="manifest" href="./site.webmanifest" />
-  <title>MerhaBlah v14.4 — 16-Sprachen Übersetzer, Schnellwahl-Dialoggraph, Tandem Talk & Gruppengespräch</title>
+  <title>MerhaBlah v14.5 — 16-Sprachen Übersetzer, Dashboard, Schnellwahl & Tandem Talk</title>
   <style>
     :root, [data-theme="dark"] {
       --bg: #0c1017;
@@ -1468,6 +1468,7 @@
       flex: 1;
       margin: 0 auto 12px;
     }
+    /* HOW-WE-FEEL INSPIRED LARGE ORGANIC BUBBLE FIELD */
     .dialog-cloud-arena {
       position: relative;
       display: flex;
@@ -1475,69 +1476,164 @@
       justify-content: center;
       align-content: center;
       align-items: center;
-      gap: 12px 11px;
-      padding: 20px 10px 28px;
-      min-height: min(56dvh, 460px);
-      border-radius: 24px;
+      gap: 14px 14px;
+      padding: 24px 12px 32px;
+      min-height: min(68dvh, 560px);
+      border-radius: 28px;
       background:
-        radial-gradient(circle at 20% 20%, rgba(255, 107, 74, 0.11), transparent 46%),
-        radial-gradient(circle at 80% 75%, rgba(45, 212, 191, 0.12), transparent 50%),
+        radial-gradient(circle at 18% 18%, color-mix(in srgb, var(--arena-accent-1, #ff6b4a) 16%, transparent), transparent 48%),
+        radial-gradient(circle at 82% 78%, color-mix(in srgb, var(--arena-accent-2, #2dd4bf) 16%, transparent), transparent 52%),
         var(--surface);
       border: 1px solid var(--border);
       overflow: hidden;
       touch-action: pan-y;
+      transition: background 0.35s ease;
+    }
+    .dialog-cloud-arena.stage-orbs {
+      gap: 16px 14px;
+      padding: 26px 12px 36px;
+    }
+    @keyframes bubblePopIn {
+      0% { opacity: 0; scale: 0.72; }
+      70% { opacity: 1; scale: 1.03; }
+      100% { opacity: 1; scale: 1; }
     }
     .bubble-chip {
       position: relative;
-      border-radius: 999px;
-      padding: 11px 17px;
-      font-size: 0.88rem;
+      border-radius: 28px;
+      padding: 15px 20px;
+      font-size: 0.92rem;
       font-weight: 700;
-      line-height: 1.28;
-      background: var(--surface-2);
-      border: 1.5px solid var(--border);
+      line-height: 1.3;
+      background:
+        radial-gradient(circle at 26% 20%, rgba(255, 255, 255, 0.16), transparent 60%),
+        var(--surface-2);
+      border: 1.5px solid color-mix(in srgb, var(--b-c1, var(--border)) 48%, var(--border));
       color: var(--text);
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       will-change: transform;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
-      max-width: 100%;
+      transition: border-color 0.2s ease, box-shadow 0.22s ease, background 0.22s ease;
+      max-width: min(100%, 320px);
       text-align: center;
+      animation: bubblePopIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--b-idx, 0) * 24ms);
+    }
+    [data-theme="light"] .bubble-chip {
+      box-shadow: 0 10px 24px rgba(25, 20, 12, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.65);
     }
     .bubble-chip:hover,
     .bubble-chip:focus-visible {
-      border-color: var(--accent);
-      box-shadow: 0 12px 26px var(--accent-glow);
-      z-index: 3;
+      border-color: var(--b-c1, var(--accent));
+      box-shadow: 0 14px 32px color-mix(in srgb, var(--b-c1, var(--accent)) 42%, transparent);
+      z-index: 4;
+      outline: none;
     }
+
+    /* Stage 0: Large Circular How-We-Feel Orbs */
     .bubble-chip.cat-bubble {
-      padding: 13px 19px;
-      font-size: 0.91rem;
-      background: linear-gradient(145deg, rgba(255, 107, 74, 0.10), rgba(56, 189, 248, 0.08)), var(--surface-2);
+      width: clamp(114px, 28vw, 148px);
+      height: clamp(114px, 28vw, 148px);
+      border-radius: 50%;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: clamp(0.76rem, 2.2vw, 0.85rem);
+      font-weight: 800;
+      line-height: 1.22;
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+      border: 1.5px solid rgba(255, 255, 255, 0.26);
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.34), transparent 56%),
+        linear-gradient(145deg, var(--b-c1, #ff6b4a), var(--b-c2, #fb923c));
+      box-shadow:
+        0 14px 30px color-mix(in srgb, var(--b-c1, #ff6b4a) 36%, rgba(0, 0, 0, 0.28)),
+        inset 0 2px 6px rgba(255, 255, 255, 0.28);
+      overflow: hidden;
     }
-    .bubble-chip.cat-bubble:nth-child(3n+2) {
-      border-color: rgba(45, 212, 191, 0.45);
+    .bubble-chip.cat-bubble[data-size="lg"] {
+      width: clamp(124px, 30vw, 160px);
+      height: clamp(124px, 30vw, 160px);
     }
-    .bubble-chip.cat-bubble:nth-child(3n) {
-      border-color: rgba(56, 189, 248, 0.45);
+    .bubble-chip.cat-bubble:nth-child(2n) {
+      margin-top: 10px;
+    }
+    .bubble-chip.cat-bubble .orb-ico {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      opacity: 0.95;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+    }
+    .bubble-chip.cat-bubble .orb-ico svg {
+      width: 100%;
+      height: 100%;
+      stroke: #ffffff;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .bubble-chip.cat-bubble .orb-label {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    /* Stage 1: Category-Tinted Organic Phrase Bubbles */
+    .bubble-chip.phrase-bubble {
+      background:
+        radial-gradient(circle at 20% 18%, color-mix(in srgb, var(--b-c1, var(--accent)) 22%, transparent), transparent 64%),
+        var(--surface-2);
+      border-color: color-mix(in srgb, var(--b-c1, var(--accent)) 52%, var(--border));
+      padding: 15px 21px;
+      font-size: 0.93rem;
     }
     .bubble-chip.quick-bubble {
-      border-color: rgba(255, 107, 74, 0.58);
+      border-color: var(--b-c1, var(--accent));
+      box-shadow: 0 10px 24px color-mix(in srgb, var(--b-c1, var(--accent)) 22%, rgba(0, 0, 0, 0.18));
     }
     .bubble-chip.followup-bubble {
-      background: rgba(45, 212, 191, 0.13);
-      border-color: var(--teal);
+      background:
+        radial-gradient(circle at 22% 20%, color-mix(in srgb, var(--b-c2, var(--teal)) 24%, transparent), transparent 65%),
+        var(--surface-2);
+      border-color: var(--b-c2, var(--teal));
+      padding: 15px 21px;
     }
     .bubble-chip.tandem-jump-bubble {
-      background: linear-gradient(135deg, var(--accent), #ff8359);
-      border-color: transparent;
+      background: linear-gradient(135deg, var(--b-c1, var(--accent)), var(--b-c2, #ff8359));
+      border-color: rgba(255, 255, 255, 0.24);
       color: #fff;
-      box-shadow: 0 8px 20px var(--accent-glow);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+      padding: 15px 24px;
+      box-shadow: 0 12px 26px color-mix(in srgb, var(--b-c1, var(--accent)) 44%, transparent);
     }
     .bubble-chip.hub-mini {
-      padding: 8px 13px;
-      font-size: 0.84rem;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      padding: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
       font-weight: 800;
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.22), transparent 60%),
+        linear-gradient(145deg, color-mix(in srgb, var(--b-c1, var(--accent)) 28%, var(--surface-2)), var(--surface-2));
+    }
+    .bubble-chip.hub-mini.hub-wide {
+      width: auto;
+      min-width: 78px;
+      height: 52px;
+      border-radius: 999px;
+      padding: 8px 16px;
     }
     .dialog-active-card {
       padding: 12px 14px;
@@ -1679,6 +1775,322 @@
       border-color: var(--teal);
       color: var(--text);
     }
+
+    /* PUNKT 2: UNIFIED MINIMALIST SVG ICONS & CLEAN CONTROLS */
+    .btn-ico-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .ui-svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      vertical-align: -2px;
+    }
+    .launcher-tile .tile-ico {
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      color: var(--teal);
+    }
+    .launcher-tile.active .tile-ico {
+      color: #ffffff;
+    }
+    .launcher-tile .tile-ico svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .icon-only-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 10px;
+    }
+    .icon-only-btn.sm {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+    }
+    .icon-only-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* PUNKT 3: DANGER ZONE, STICKY SETTINGS FOOTER & UNSAVED-CHANGES GUARD */
+    .settings-modal-box {
+      padding-bottom: 0;
+    }
+    .settings-unsaved-banner {
+      position: sticky;
+      top: 0;
+      z-index: 6;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(255, 107, 74, 0.16)), var(--surface);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+    .settings-sticky-footer {
+      position: sticky;
+      bottom: 0;
+      z-index: 5;
+      margin: 8px -20px 0;
+      padding: 12px 20px 16px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .settings-dirty-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .settings-dirty-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .danger-zone-box {
+      background: linear-gradient(145deg, rgba(251, 113, 133, 0.08), transparent 70%), var(--surface-2);
+      border: 1px solid rgba(251, 113, 133, 0.42);
+      border-top: 3px solid var(--danger);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .danger-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .danger-btn {
+      border-color: var(--danger);
+      color: var(--danger);
+      background: rgba(251, 113, 133, 0.08);
+    }
+    .danger-btn:hover:not(:disabled) {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+    .danger-btn-solid {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+    .danger-btn-solid:disabled {
+      background: var(--surface-2);
+      color: var(--muted);
+      border-color: var(--border);
+      opacity: 0.55;
+    }
+
+    /* PUNKT 4: PERSONAL DASHBOARD (STATS, LIVE SEARCH, TRANSLATION HISTORY) */
+    .home-clean-stage {
+      justify-content: flex-start;
+      min-height: calc(100dvh - 126px);
+      gap: 14px;
+    }
+    .dash-search-box {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 4px 10px 4px 12px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .dash-search-box:focus-within {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.16);
+    }
+    .dash-search-box input {
+      border: none;
+      background: transparent;
+      padding: 8px 4px;
+      font-size: 0.92rem;
+      box-shadow: none !important;
+    }
+    .dash-search-results {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 260px;
+      overflow-y: auto;
+      padding: 10px;
+      border-radius: 16px;
+      background: var(--bg);
+      border: 1px solid var(--teal);
+    }
+    .dash-result-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      text-align: start;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+    .dash-result-item:hover {
+      border-color: var(--accent);
+    }
+    .dash-result-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+    .dash-result-main strong {
+      font-size: 0.88rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dash-result-main span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dash-stats-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+    }
+    @media (max-width: 600px) {
+      .dash-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .dash-stat-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 12px 13px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      text-align: start;
+      cursor: pointer;
+    }
+    .dash-stat-tile:hover {
+      border-color: var(--teal);
+    }
+    .dash-stat-num {
+      font-size: 1.32rem;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--text);
+    }
+    .dash-stat-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .dash-section-card {
+      position: relative;
+      z-index: 2;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .dash-history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .dash-history-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+    .dash-history-row:hover {
+      border-color: var(--teal);
+    }
+    .dash-history-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+      flex: 1;
+    }
+    .dash-history-text strong {
+      font-size: 0.88rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dash-history-text span {
+      font-size: 0.8rem;
+      color: var(--teal);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   </style>
 </head>
 <body>
@@ -1745,34 +2157,40 @@
 
       <nav class="launcher-grid" aria-label="Bereiche">
         <button type="button" class="launcher-tile drawer-nav-btn active" data-tab="home">
-          <span class="tile-ico">🏠</span>
+          <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg></span>
           <span data-i18n="navHome">Start</span>
         </button>
         <button type="button" class="launcher-tile drawer-nav-btn" data-tab="translate">
-          <span class="tile-ico">✨</span>
+          <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h7M7 3v2m3 2c-1 3-3 5-6 7m1-4c2 2 4 3 6 4"/><path d="M14 19l4-9 4 9m-6.5-2.5h5"/></svg></span>
           <span data-i18n="navTranslate">Übersetzer</span>
         </button>
         <button type="button" class="launcher-tile drawer-nav-btn" data-tab="tandem">
-          <span class="tile-ico">🔄</span>
+          <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span>
           <span data-i18n="navTandem">Tandem Talk</span>
         </button>
         <button type="button" class="launcher-tile drawer-nav-btn" data-tab="room">
-          <span class="tile-ico">👥</span>
+          <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
           <span data-i18n="navRoom">Gruppengespräch</span>
         </button>
         <button type="button" class="launcher-tile drawer-nav-btn" data-tab="learn">
-          <span class="tile-ico">🃏</span>
+          <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="12" height="16" rx="2"/><path d="M9 2h8a2 2 0 0 1 2 2v12"/><path d="M8.5 10h5"/><path d="M8.5 14h3.5"/></svg></span>
           <span data-i18n="navLearn">Doom-Learning</span>
         </button>
         <button type="button" class="launcher-tile drawer-nav-btn" data-tab="game">
-          <span class="tile-ico">🎲</span>
+          <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/></svg></span>
           <span data-i18n="navGame">Tandem-Spiel</span>
         </button>
       </nav>
 
       <div class="launcher-footer-row">
-        <button type="button" class="drawer-nav-btn" data-tab="guidelines" style="text-align:center;" data-i18n="navInfo">ℹ️ Info</button>
-        <button type="button" class="drawer-nav-btn" id="openSettingsBtn" style="text-align:center;" data-i18n="navSettings">⚙️ Einstellungen &amp; Schnittstellen</button>
+        <button type="button" class="drawer-nav-btn btn-ico-wrap" data-tab="guidelines">
+          <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span data-i18n="navInfo">Info</span>
+        </button>
+        <button type="button" class="drawer-nav-btn btn-ico-wrap" id="openSettingsBtn">
+          <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span data-i18n="navSettings">Einstellungen &amp; API</span>
+        </button>
       </div>
     </div>
   </div>
@@ -1780,7 +2198,7 @@
   <main>
     <div class="native-first-banner hidden" id="firstVisitNativeBanner">
       <div class="native-label">
-        <span>🗣️</span>
+        <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M2 12h20"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
         <span data-i18n="nativePrompt">Deine Muttersprache (App-Sprache):</span>
       </div>
       <div class="native-pills" id="nativePills">
@@ -1793,7 +2211,7 @@
       </div>
     </div>
 
-    <!-- VIEW 1: RUHIGER STARTSCREEN (OHNE DOPPELTE SCHNELLWAHL-WOLKE) -->
+    <!-- VIEW 1: PERSÖNLICHES DASHBOARD (STATISTIKEN, LIVE-SUCHE & VERLAUF) -->
     <section id="view-home" class="view active">
       <div class="home-clean-stage">
         <div class="home-clean-top">
@@ -1806,20 +2224,53 @@
             </div>
             <strong style="font-size:1.08rem;letter-spacing:-0.3px;">MerhaBlah</strong>
           </div>
-          <span class="badge" id="dashEngineBadge">⚡ Plug &amp; Play · Sofort bereit</span>
+          <div class="row">
+            <button type="button" class="home-lang-pill" id="homeLangPairBtn" data-jump="translate" style="padding:5px 12px;font-size:0.78rem;">
+              <span id="homeLangPairLabel">Deutsch ⇄ English</span>
+            </button>
+            <span class="badge" id="dashEngineBadge">Plug &amp; Play · Sofort bereit</span>
+          </div>
         </div>
 
-        <div class="home-focus-card">
-          <button type="button" class="home-lang-pill" id="homeLangPairBtn" data-jump="translate">
-            <span id="homeLangPairLabel">Deutsch ⇄ English</span>
+        <!-- LIVE-SUCHE ÜBER VERLAUF, FAVORITEN & 442 OFFLINE-SÄTZE -->
+        <div class="dash-search-box">
+          <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--muted);"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="homeSearchInput" placeholder="Verlauf, Favoriten &amp; 442 Offline-Sätze durchsuchen…" autocomplete="off" />
+          <button type="button" class="icon-only-btn sm hidden" id="homeSearchClearBtn" aria-label="Suche leeren">✕</button>
+        </div>
+        <div class="dash-search-results hidden" id="homeSearchResults"></div>
+
+        <!-- KOMPAKTE PERSÖNLICHE STATISTIKEN -->
+        <div class="dash-stats-grid" aria-label="Persönliche Übersicht">
+          <button type="button" class="dash-stat-tile" data-jump="translate">
+            <span class="dash-stat-num" id="dashStatHistory">0</span>
+            <span class="dash-stat-label">Übersetzungen</span>
           </button>
-          <p class="small" style="max-width:340px;" data-i18n="pullDownCue">
-            ↓ Nach unten ziehen für alle Schnellwahl-Kategorien &amp; Dialogpfade
-          </p>
+          <button type="button" class="dash-stat-tile" data-jump="learn">
+            <span class="dash-stat-num" id="dashStatKnown">0</span>
+            <span class="dash-stat-label">Karten sitzen</span>
+          </button>
+          <button type="button" class="dash-stat-tile" id="dashStatFavBtn">
+            <span class="dash-stat-num" id="dashStatFavs">0</span>
+            <span class="dash-stat-label">Favoriten</span>
+          </button>
+          <button type="button" class="dash-stat-tile" id="dashStatQuickBtn">
+            <span class="dash-stat-num" id="dashStatQuickUses">0</span>
+            <span class="dash-stat-label">Schnellwahl</span>
+          </button>
         </div>
 
-        <div class="home-pulldown-cue" style="opacity:0.75;" aria-hidden="true">
-          ↓ Pull-Down · 14 Kategorien
+        <!-- LETZTE ÜBERSETZUNGEN (LOKALER VERLAUF) -->
+        <div class="dash-section-card">
+          <div class="row between">
+            <strong style="font-size:0.9rem;">Letzte Übersetzungen</strong>
+            <button type="button" class="hidden" id="dashClearHistoryBtn" style="padding:3px 9px;font-size:0.74rem;">Verlauf leeren</button>
+          </div>
+          <div class="dash-history-list" id="dashHistoryList"></div>
+        </div>
+
+        <div class="home-pulldown-cue" style="opacity:0.78;margin-top:auto;" data-i18n="pullDownCue">
+          ↓ Nach unten ziehen für alle Schnellwahl-Kategorien &amp; Dialogpfade
         </div>
       </div>
     </section>
@@ -1848,9 +2299,18 @@
     <!-- VIEW 2: LIVE-ÜBERSETZER -->
     <section id="view-translate" class="view">
       <div class="quick-float-bar">
-        <button type="button" class="float-pill-btn" id="cloudStdBtn">☁️ <span data-i18n="btnCloudStd">Standardvorschläge</span></button>
-        <button type="button" class="float-pill-btn" id="cloudOwnBtn">⚡ <span data-i18n="btnCloudOwn">Eigene Schnellwahl</span></button>
-        <button type="button" class="float-pill-btn" id="cloudIceBtn"><span data-i18n="btnCloudIce">🎲 Icebreaker-Mix</span></button>
+        <button type="button" class="float-pill-btn" id="cloudStdBtn">
+          <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+          <span data-i18n="btnCloudStd">Standard</span>
+        </button>
+        <button type="button" class="float-pill-btn" id="cloudOwnBtn">
+          <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span data-i18n="btnCloudOwn">Eigene</span>
+        </button>
+        <button type="button" class="float-pill-btn" id="cloudIceBtn">
+          <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
+          <span data-i18n="btnCloudIce">Icebreaker</span>
+        </button>
       </div>
       <div class="quick-cloud hidden" id="quickCloudBox"></div>
 
@@ -1878,9 +2338,9 @@
             <button type="button" class="audio-icon-btn hidden" id="speakLiveBtn" aria-label="Vorlesen" title="Vorlesen">
               <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
             </button>
-            <button type="button" id="copyBtn" data-i18n="btnCopy">📋 Kopieren</button>
-            <button type="button" id="saveQuickBtn" data-i18n="btnAddQuick">⚡ Schnellwahl</button>
-            <button type="button" id="savePhraseBtn" data-i18n="btnSaveOffline">⭐ Doom-Learning</button>
+            <button type="button" class="btn-ico-wrap" id="copyBtn"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-i18n="btnCopy">Kopieren</span></button>
+            <button type="button" class="btn-ico-wrap" id="saveQuickBtn"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span data-i18n="btnAddQuick">Schnellwahl</span></button>
+            <button type="button" class="btn-ico-wrap" id="savePhraseBtn"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-i18n="btnSaveOffline">Merken</span></button>
           </div>
         </div>
         <div class="output-box" id="outputText">...</div>
@@ -1896,7 +2356,7 @@
             <div class="row">
               <button type="button" id="mode180Btn" class="active" data-i18n="mode180">180° Gegenüber</button>
               <button type="button" id="modeFlipBtn" data-i18n="modeFlip">0° Nebeneinander</button>
-              <button type="button" id="tandemIcebreakerBtn" class="teal" data-i18n="btnIcebreaker">🎲 Icebreaker</button>
+              <button type="button" id="tandemIcebreakerBtn" class="teal btn-ico-wrap"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/></svg><span data-i18n="btnIcebreaker">Icebreaker</span></button>
             </div>
             <span class="small" id="flipTurnHint"></span>
           </div>
@@ -1908,8 +2368,8 @@
         <div class="row between">
           <strong id="icebreakerDeText">🎲 Icebreaker</strong>
           <div class="row">
-            <button type="button" id="icebreakerSendMeBtn" style="padding:5px 10px;font-size:0.8rem;">⬇️</button>
-            <button type="button" id="icebreakerSendPartnerBtn" style="padding:5px 10px;font-size:0.8rem;">⬆️</button>
+            <button type="button" class="icon-only-btn sm" id="icebreakerSendMeBtn" aria-label="Unten senden"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></button>
+            <button type="button" class="icon-only-btn sm" id="icebreakerSendPartnerBtn" aria-label="Oben senden"><svg viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
           </div>
         </div>
         <div class="small" id="icebreakerTransText" style="margin-top:4px;"></div>
@@ -1918,7 +2378,7 @@
       <div class="info-popover-box hidden" id="tandemInfoBox">
         <div class="row between">
           <span data-i18n="tandemInfoDiscrete">ℹ️ Tandem Talk läuft sofort über MyMemory (ohne Schlüssel) oder optional über deinen eigenen LibreTranslate-Server bzw. einen Google Gemini API-Key in ⚙️ (für 3 kontextbezogene Antwortvorschläge).</span>
-          <button type="button" id="tandemKeyBtn" style="padding:5px 10px;font-size:0.8rem;">⚙️</button>
+          <button type="button" class="icon-only-btn sm" id="tandemKeyBtn" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
         </div>
       </div>
 
@@ -1931,7 +2391,7 @@
               <button type="button" class="audio-icon-btn compact hidden" id="speakPartnerBtn" aria-label="Vorlesen" title="Vorlesen">
                 <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
               </button>
-              <button type="button" class="icon-pill" id="starPartnerBtn" title="Zu Doom-Learning hinzufügen" style="padding:4px 9px;">⭐</button>
+              <button type="button" class="icon-only-btn sm" id="starPartnerBtn" title="Zu Doom-Learning hinzufügen" aria-label="Merken"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
               <span class="badge" id="partnerBadge" data-i18n="badgePartner">Gegenüber (180°)</span>
             </div>
           </div>
@@ -1957,7 +2417,7 @@
               <button type="button" class="audio-icon-btn compact hidden" id="speakMeBtn" aria-label="Vorlesen" title="Vorlesen">
                 <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
               </button>
-              <button type="button" class="icon-pill" id="starMeBtn" title="Zu Doom-Learning hinzufügen" style="padding:4px 9px;">⭐</button>
+              <button type="button" class="icon-only-btn sm" id="starMeBtn" title="Zu Doom-Learning hinzufügen" aria-label="Merken"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
               <span class="badge" id="meBadge" data-i18n="badgeMe">Deine Seite</span>
             </div>
           </div>
@@ -2088,7 +2548,7 @@
       <div class="game-shell">
         <div class="row between">
           <div>
-            <span class="badge" style="border-color:var(--gold);color:var(--gold);">🎲 Tandem-Spiel</span>
+            <span class="badge" style="border-color:var(--gold);color:var(--gold);" data-i18n="navGame">Tandem-Spiel</span>
             <h2 style="margin-top:4px;" data-i18n="gameTitle">Geführter Dialog-Trainer</h2>
           </div>
           <span class="badge" id="gameCounterBadge">1 / 1</span>
@@ -2171,7 +2631,7 @@
         <div class="game-actions">
           <div class="row">
             <button type="button" id="gameSwapRolesBtn" data-i18n="gameSwapRoles">⇄ Rollenwechsel</button>
-            <button type="button" id="gameStarBtn">⭐ Doom-Learning</button>
+            <button type="button" class="btn-ico-wrap" id="gameStarBtn"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-i18n="navLearn">Doom-Learning</span></button>
             <button type="button" id="gameToTandemBtn" aria-pressed="false" data-i18n="btnContinueTandem">🔄 Im 180°-Tandem</button>
           </div>
           <button type="button" class="game-next" id="gameNextBtn" data-i18n="gameNext">Weiter →</button>
@@ -2220,10 +2680,19 @@
 
   <!-- SETTINGS MODAL -->
   <div class="modal-backdrop hidden" id="settingsModal">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal settings-modal-box" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="row between">
-        <h2 id="settingsTitle" data-i18n="settingsTitle">⚙️ Einstellungen</h2>
-        <button type="button" id="closeSettingsBtn">✕</button>
+        <h2 id="settingsTitle" data-i18n="settingsTitle">Einstellungen</h2>
+        <button type="button" id="closeSettingsBtn" aria-label="Schließen">✕</button>
+      </div>
+
+      <div class="settings-unsaved-banner hidden" id="settingsUnsavedBanner" role="alert">
+        <strong style="font-size:0.88rem;">Ungespeicherte Änderungen</strong>
+        <p class="small">Du hast Einstellungen geändert, aber noch nicht gespeichert. Möchtest du sie jetzt speichern oder verwerfen?</p>
+        <div class="row" style="justify-content:flex-end;">
+          <button type="button" id="discardSettingsBannerBtn">Verwerfen</button>
+          <button type="button" class="primary" id="saveSettingsBannerBtn">Speichern</button>
+        </div>
       </div>
 
       <div class="settings-tabs"><button type="button" class="settings-tab-btn active" id="stabGeneral" data-i18n="stabGeneral">Allgemein</button><button type="button" class="settings-tab-btn" id="stabApi" data-i18n="stabApi">Schnittstellen &amp; Datenschutz</button></div>
@@ -2299,7 +2768,7 @@
 
       <div class="usecase-box" style="display:flex;flex-direction:column;gap:8px;">
         <div class="row between">
-          <strong style="font-size:0.9rem;">☁️ Supabase Live-Sync (Optional · Gruppengespräch)</strong>
+          <strong style="font-size:0.9rem;">Supabase Live-Sync (Optional · Gruppengespräch)</strong>
           <span class="badge" id="supabaseStatusPill">Lokal aktiv</span>
         </div>
         <p class="small">Optional für geräteübergreifende Echtzeit-Räume über mehrere Handys hinweg (nur <code>anon</code> Public Key eintragen, niemals den Service-Role-Key).</p>
@@ -2340,11 +2809,42 @@
         </ul>
       </section>
 
+      <!-- GEFAHRENZONE: KLARE TRENNUNG ZWISCHEN TEIL-LÖSCHUNG & WERKSEINSTELLUNGEN -->
+      <section class="danger-zone-box" aria-labelledby="dangerZoneHeading">
+        <strong id="dangerZoneHeading" style="font-size:0.94rem;color:var(--danger);">Daten löschen &amp; Zurücksetzen</strong>
+
+        <div class="danger-item">
+          <strong style="font-size:0.86rem;">1. Eigene Sätze &amp; Favoriten leeren</strong>
+          <p class="small">
+            Löscht <strong>nur</strong> deine selbst gespeicherten Lernkarten (Doom-Learning) und eigene Schnellwahl-Favoriten. Spracheinstellungen, API-Keys, Gruppenräume und alle eingebauten 16-Sprachen-Vorlagen bleiben erhalten.
+          </p>
+          <div class="row" style="justify-content:flex-end;">
+            <button type="button" class="danger-btn" id="resetPhrasesBtn">Eigene Sätze &amp; Favoriten löschen</button>
+          </div>
+        </div>
+
+        <div class="danger-item">
+          <strong style="font-size:0.86rem;">2. Auf Werkseinstellungen zurücksetzen</strong>
+          <p class="small">
+            Löscht <strong>alle</strong> lokalen MerhaBlah-Daten in diesem Browser unwiderruflich: Einstellungen, gewählte Sprachen, API-Keys (Gemini, LibreTranslate, Supabase), eigene Lernkarten, Lernstatus, Favoriten, Nutzungsstatistik und lokale Gruppenräume. Danach startet die App wie beim ersten Öffnen.
+          </p>
+          <label for="factoryResetInput" style="margin-bottom:0;">Zur Bestätigung <code>DELETE</code> eintippen:</label>
+          <div class="row">
+            <input type="text" id="factoryResetInput" autocomplete="off" spellcheck="false" placeholder="DELETE" style="flex:1;min-width:120px;font-family:monospace;letter-spacing:1px;" />
+            <button type="button" class="danger-btn-solid" id="factoryResetBtn" disabled>Werkseinstellungen</button>
+          </div>
+        </div>
+      </section>
+
       </div>
       <div id="spanel-api" class="hidden" style="display:flex;flex-direction:column;gap:8px;"><ul><li><strong>MyMemory:</strong> Standarddienst ohne Schlüssel (inkl. Kurdisch &amp; Arabisch/Darija).</li><li><strong>LibreTranslate:</strong> Freie Alternative über eigene Server-Adresse.</li><li><strong>Google Gemini:</strong> Optionale Ergänzung für Antwortvorschläge.</li><li><strong>Datenschutz:</strong> Texte gehen nur an den gewählten Dienst. Keine Passwörter eingeben.</li></ul></div>
-      <div class="row between" style="margin-top:6px;">
-        <button type="button" id="resetPhrasesBtn" style="border-color:var(--danger); color:var(--danger);" data-i18n="btnResetList">Merkliste leeren</button>
-        <button type="button" class="primary" id="saveSettingsBtn" data-i18n="btnSave">Speichern</button>
+
+      <div class="settings-sticky-footer" id="settingsFooterBar">
+        <span class="settings-dirty-dot hidden" id="settingsDirtyIndicator">Ungespeicherte Änderungen</span>
+        <div class="row" style="margin-inline-start:auto;">
+          <button type="button" id="discardSettingsBtn" class="hidden">Verwerfen</button>
+          <button type="button" class="primary" id="saveSettingsBtn" data-i18n="btnSave">Speichern</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2391,7 +2891,7 @@
   <div class="modal-backdrop hidden" id="onboardingModal">
     <div class="modal" id="onboardingCard" role="dialog" aria-modal="true" aria-label="Willkommen bei MerhaBlah" style="max-width:460px;">
       <div class="row between">
-        <span class="badge" style="border-color:var(--accent);color:var(--accent);">✨ MerhaBlah Schnellstart</span>
+        <span class="badge" style="border-color:var(--accent);color:var(--accent);">MerhaBlah</span>
         <button type="button" id="skipOnboardingBtn" style="padding:5px 11px;font-size:0.8rem;">Überspringen</button>
       </div>
       <div id="onboardingSlideBody" style="min-height:130px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:8px 2px;"></div>
@@ -3610,9 +4110,16 @@
     let activeRoomCode = "";
     let roomChannel = null;
 
+    const UI_EMOJI_RE = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu;
+    function cleanUiText(str) {
+      if (typeof str !== "string") return str;
+      return str.replace(UI_EMOJI_RE, "").replace(/\s{2,}/g, " ").trim();
+    }
+
     function t(key) {
       const pack = UI_I18N[AppState.appLang] || UI_I18N.de;
-      return pack[key] || UI_I18N.de[key] || key;
+      const val = pack[key] || UI_I18N.de[key] || key;
+      return typeof val === "string" ? cleanUiText(val) : val;
     }
 
     function toggleBookmarkMenu(forceOpen) {
@@ -3815,7 +4322,7 @@
         const btn = document.getElementById("roomMeetingToggleBtn");
         const ctrls = document.getElementById("roomMeetingControls");
         btn.classList.toggle("active", roomMeetingMode);
-        btn.textContent = roomMeetingMode ? "🎙️ Meeting-Modus: An" : "🎙️ Meeting-Modus: Aus";
+        btn.textContent = roomMeetingMode ? t("roomMeetingOn") : t("roomMeetingOff");
         if (ctrls) ctrls.style.display = roomMeetingMode ? "flex" : "none";
         renderRoomFeed();
       });
@@ -3904,7 +4411,7 @@
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           closeDialogGraphOverlay();
-          closeSettings();
+          closeSettings(false);
           closeCardEditModal();
           toggleBookmarkMenu(false);
           return;
@@ -3956,13 +4463,30 @@
         openSettings();
       });
       document.getElementById("tandemKeyBtn").addEventListener("click", openSettings);
-      document.getElementById("closeSettingsBtn").addEventListener("click", closeSettings);
+      document.getElementById("closeSettingsBtn").addEventListener("click", () => closeSettings(false));
       document.getElementById("settingsModal").addEventListener("click", (e) => {
-        if (e.target.id === "settingsModal") closeSettings();
+        if (e.target.id === "settingsModal") closeSettings(false);
       });
-      document.getElementById("providerSelect").addEventListener("change", toggleProviderFields);
+      document.getElementById("providerSelect").addEventListener("change", () => {
+        toggleProviderFields();
+        updateSettingsDirtyUI();
+      });
+      ["modalNativeLang", "modalDefaultTargetLang", "mmEmail", "gmKey", "ltUrl", "ltKey", "sbUrlInput", "sbAnonInput"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("input", updateSettingsDirtyUI);
+        el.addEventListener("change", updateSettingsDirtyUI);
+      });
       document.getElementById("saveSettingsBtn").addEventListener("click", saveSettings);
+      document.getElementById("saveSettingsBannerBtn")?.addEventListener("click", saveSettings);
+      document.getElementById("discardSettingsBtn")?.addEventListener("click", () => closeSettings(true));
+      document.getElementById("discardSettingsBannerBtn")?.addEventListener("click", () => closeSettings(true));
       document.getElementById("resetPhrasesBtn").addEventListener("click", resetCustomPhrases);
+      document.getElementById("factoryResetInput")?.addEventListener("input", (e) => {
+        const btn = document.getElementById("factoryResetBtn");
+        if (btn) btn.disabled = e.target.value.trim() !== "DELETE";
+      });
+      document.getElementById("factoryResetBtn")?.addEventListener("click", performFactoryReset);
     }
 
     function persistSettings() {
@@ -4037,7 +4561,7 @@
         (UI_I18N[code].scenarios || UI_I18N.de.scenarios).forEach((sc) => {
           const card = document.createElement("div");
           card.className = "scenario-card";
-          card.innerHTML = `<strong>${sc.title}</strong><p class="small" style="margin-top:6px;">${sc.text}</p>`;
+          card.innerHTML = `<strong>${cleanUiText(sc.title)}</strong><p class="small" style="margin-top:6px;">${cleanUiText(sc.text)}</p>`;
           scenGrid.appendChild(card);
         });
       }
@@ -4086,10 +4610,12 @@
     function applyTheme(theme) {
       const activeTheme = theme === "light" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", activeTheme);
-      const icon = activeTheme === "dark" ? "🌙" : "☀️";
+      const svg = activeTheme === "dark"
+        ? '<svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+        : '<svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
       ["themeToggleBtn", "menuThemeToggleBtn"].forEach((id) => {
         const btn = document.getElementById(id);
-        if (btn) btn.textContent = icon;
+        if (btn) btn.innerHTML = svg;
       });
     }
 
@@ -4477,6 +5003,7 @@
       const showLangBar = tabName === "translate" || tabName === "tandem";
       document.getElementById("globalLangBar").classList.toggle("hidden", !showLangBar);
       syncAllLanguageControls();
+      if (tabName === "home") renderDashboard();
       if (tabName === "tandem") updateTandemLabels();
       if (tabName === "learn") renderFlashcard();
       if (tabName === "room") renderRoomFeed();
@@ -4770,6 +5297,7 @@ ${clean}`;
         badge.textContent = result.source;
         badge.className = "badge" + (result.source.includes("Offline") ? " ok" : "");
         statusEl.textContent = t("statusDone");
+        recordTranslationHistory(input.trim(), result.text, src, tgt, "translate");
       } catch (err) {
         statusEl.textContent = `⚠️ ${err.message}`;
       } finally {
@@ -4813,6 +5341,7 @@ ${clean}`;
           document.getElementById("partnerDisplay").textContent = res.text;
           document.getElementById("partnerSub").textContent = res.phon || res.source;
           lastMePair = { [src]: txt, [tgt]: res.text };
+          recordTranslationHistory(txt, res.text, src, tgt, "tandem");
           renderReplyChips("partnerReplies", res.replies, "partnerInput", "partner", tgt);
         } catch (e) {
           document.getElementById("partnerSub").textContent = `⚠️ ${e.message}`;
@@ -4830,6 +5359,7 @@ ${clean}`;
           document.getElementById("meDisplay").textContent = res.text;
           document.getElementById("meSub").textContent = res.source;
           lastPartnerPair = { [src]: res.text, [tgt]: txt };
+          recordTranslationHistory(txt, res.text, tgt, src, "tandem");
           renderReplyChips("meReplies", res.replies, "meInput", "me", src);
         } catch (e) {
           document.getElementById("meSub").textContent = `⚠️ ${e.message}`;
@@ -4877,11 +5407,60 @@ ${clean}`;
       } catch (_) {}
     }
 
+    let settingsSnapshot = null;
+
+    function readSettingsFormSnapshot() {
+      return JSON.stringify({
+        uiLang: document.getElementById("modalNativeLang")?.value || "",
+        defaultTarget: document.getElementById("modalDefaultTargetLang")?.value || "",
+        provider: document.getElementById("providerSelect")?.value || "",
+        mmEmail: (document.getElementById("mmEmail")?.value || "").trim(),
+        gmKey: (document.getElementById("gmKey")?.value || "").trim(),
+        ltUrl: (document.getElementById("ltUrl")?.value || "").trim(),
+        ltKey: (document.getElementById("ltKey")?.value || "").trim(),
+        sbUrl: (document.getElementById("sbUrlInput")?.value || "").trim().replace(/\/+$/, ""),
+        sbAnonKey: (document.getElementById("sbAnonInput")?.value || "").trim(),
+        quickCardLangs: Array.isArray(draftQuickCardLangs) ? [...draftQuickCardLangs].sort() : [...getQuickCardLangs()].sort()
+      });
+    }
+
+    function isSettingsDirty() {
+      if (settingsSnapshot === null) return false;
+      return readSettingsFormSnapshot() !== settingsSnapshot;
+    }
+
+    function updateSettingsDirtyUI() {
+      const dirty = isSettingsDirty();
+      document.getElementById("settingsDirtyIndicator")?.classList.toggle("hidden", !dirty);
+      document.getElementById("discardSettingsBtn")?.classList.toggle("hidden", !dirty);
+      if (!dirty) {
+        document.getElementById("settingsUnsavedBanner")?.classList.add("hidden");
+      }
+    }
+
     function resetCustomPhrases() {
+      if (!confirm("Möchtest du deine selbst gespeicherten Lernkarten und eigenen Schnellwahl-Favoriten wirklich löschen?")) return;
       localStorage.removeItem(CUSTOM_PHRASES_KEY);
       localStorage.removeItem(QUICK_OWN_KEY);
       if (activeCloudMode) renderQuickCloud();
-      alert(t("alertCleared"));
+      if (document.getElementById("view-learn")?.classList.contains("active")) renderFlashcard();
+      showAppToast(t("alertCleared"));
+    }
+
+    function performFactoryReset() {
+      const inp = document.getElementById("factoryResetInput");
+      if (!inp || inp.value.trim() !== "DELETE") return;
+      try {
+        const toRemove = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && (k.startsWith("merhablah_") || k === ONBOARDING_KEY)) {
+            toRemove.push(k);
+          }
+        }
+        toRemove.forEach((k) => localStorage.removeItem(k));
+      } catch (_) {}
+      location.reload();
     }
 
     function copyTranslation() {
@@ -4914,16 +5493,38 @@ ${clean}`;
       if (sbK) sbK.value = settings.sbAnonKey || "";
       if (sbPill) {
         const active = !!(settings.sbUrl && settings.sbAnonKey);
-        sbPill.textContent = active ? "☁️ Supabase verbunden" : "Lokal aktiv";
+        sbPill.textContent = active ? "Supabase verbunden" : "Lokal aktiv";
         sbPill.className = active ? "badge ok" : "badge";
       }
+      const frInput = document.getElementById("factoryResetInput");
+      const frBtn = document.getElementById("factoryResetBtn");
+      if (frInput) frInput.value = "";
+      if (frBtn) frBtn.disabled = true;
+
+      draftQuickCardLangs = [...getQuickCardLangs()];
       renderQuickCardLangChips();
       toggleProviderFields();
+      document.getElementById("settingsUnsavedBanner")?.classList.add("hidden");
+      settingsSnapshot = readSettingsFormSnapshot();
+      updateSettingsDirtyUI();
       document.getElementById("settingsModal").classList.remove("hidden");
     }
 
-    function closeSettings() {
-      document.getElementById("settingsModal").classList.add("hidden");
+    function closeSettings(force = false) {
+      const modal = document.getElementById("settingsModal");
+      if (!modal || modal.classList.contains("hidden")) return;
+      if (!force && isSettingsDirty()) {
+        const banner = document.getElementById("settingsUnsavedBanner");
+        if (banner) {
+          banner.classList.remove("hidden");
+          banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+        return;
+      }
+      draftQuickCardLangs = null;
+      settingsSnapshot = null;
+      document.getElementById("settingsUnsavedBanner")?.classList.add("hidden");
+      modal.classList.add("hidden");
     }
 
     function toggleProviderFields() {
@@ -4947,7 +5548,8 @@ ${clean}`;
         ltUrl: document.getElementById("ltUrl").value.trim(),
         ltKey: document.getElementById("ltKey").value.trim(),
         sbUrl: (document.getElementById("sbUrlInput")?.value || "").trim().replace(/\/+$/, ""),
-        sbAnonKey: (document.getElementById("sbAnonInput")?.value || "").trim()
+        sbAnonKey: (document.getElementById("sbAnonInput")?.value || "").trim(),
+        quickCardLangs: Array.isArray(draftQuickCardLangs) && draftQuickCardLangs.length ? [...draftQuickCardLangs] : getQuickCardLangs()
       };
       persistSettings();
       AppState.set({
@@ -4959,7 +5561,8 @@ ${clean}`;
         force: true
       });
       updateEngineUI();
-      closeSettings();
+      closeSettings(true);
+      showAppToast(t("btnSave") + " ✓");
     }
 
 
@@ -5297,6 +5900,7 @@ ${clean}`;
           customPhrases: JSON.parse(localStorage.getItem(CUSTOM_PHRASES_KEY) || "[]"),
           learnStatus: getLearnStatus(),
           quickOwn: getQuickOwnPhrases(),
+          history: getTranslationHistory(),
           rooms
         }
       };
@@ -5340,6 +5944,9 @@ ${clean}`;
           }
           if (Array.isArray(d.quickOwn)) {
             localStorage.setItem(QUICK_OWN_KEY, JSON.stringify(d.quickOwn.slice(0, 100)));
+          }
+          if (Array.isArray(d.history)) {
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(d.history.slice(0, 80)));
           }
           if (d.rooms && typeof d.rooms === "object") {
             Object.entries(d.rooms).forEach(([k, val]) => {
@@ -5432,26 +6039,29 @@ ${clean}`;
       return Array.from(new Set([AppState.defaultTargetLang, AppState.sourceLang]));
     }
 
+    let draftQuickCardLangs = null;
+
     function renderQuickCardLangChips() {
       const box = document.getElementById("quickCardLangChips");
       if (!box) return;
       box.innerHTML = "";
-      const activeSet = new Set(getQuickCardLangs());
+      const sourceList = Array.isArray(draftQuickCardLangs) ? draftQuickCardLangs : getQuickCardLangs();
+      const activeSet = new Set(sourceList);
       VALID_LANGS.forEach((code) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "quick-lang-chip" + (activeSet.has(code) ? " selected" : "");
         btn.textContent = LANG_META[code]?.name || code;
         btn.addEventListener("click", () => {
-          const cur = new Set(getQuickCardLangs());
+          const cur = new Set(Array.isArray(draftQuickCardLangs) ? draftQuickCardLangs : getQuickCardLangs());
           if (cur.has(code)) {
             if (cur.size > 1) cur.delete(code);
           } else {
             cur.add(code);
           }
-          settings.quickCardLangs = Array.from(cur);
-          persistSettings();
+          draftQuickCardLangs = Array.from(cur);
           renderQuickCardLangChips();
+          updateSettingsDirtyUI();
         });
         box.appendChild(btn);
       });
@@ -5616,11 +6226,11 @@ ${clean}`;
     function getOnboardingSlides() {
       return [
         {
-          html: `<h2 style="font-size:1.32rem;line-height:1.28;">🌍 ${t("heroTitle")}</h2>
+          html: `<h2 style="font-size:1.32rem;line-height:1.28;">${t("heroTitle")}</h2>
                  <p style="color:var(--muted);font-size:0.92rem;line-height:1.52;">${escapeHtml(t("heroSub"))}</p>`
         },
         {
-          html: `<h2 style="font-size:1.18rem;">✨ MerhaBlah</h2>
+          html: `<h2 style="font-size:1.18rem;">MerhaBlah</h2>
                  <div class="onb-feature-list">
                    <div class="onb-feature-card accent">
                      <strong style="font-size:0.9rem;">${escapeHtml(t("card1Title"))}</strong>
@@ -5682,8 +6292,10 @@ ${clean}`;
 
       document.getElementById("skipOnboardingBtn")?.addEventListener("click", finishOnboarding);
       document.getElementById("replayOnboardingBtn")?.addEventListener("click", () => {
-        closeSettings();
-        openOnboardingModal();
+        closeSettings(false);
+        if (document.getElementById("settingsModal")?.classList.contains("hidden")) {
+          openOnboardingModal();
+        }
       });
       document.getElementById("onbPrevBtn")?.addEventListener("click", () => {
         if (onbSlideIdx > 0) { onbSlideIdx--; renderOnboardingSlide(); }
@@ -5734,6 +6346,40 @@ ${clean}`;
       cloudBubbles = [];
     }
 
+    const CAT_THEMES = {
+      cat1:  { c1: "#f97316", c2: "#fb923c", size: "lg", svg: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>' },
+      cat2:  { c1: "#0284c7", c2: "#38bdf8", size: "md", svg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' },
+      cat3:  { c1: "#d97706", c2: "#fbbf24", size: "lg", svg: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>' },
+      cat4:  { c1: "#0d9488", c2: "#2dd4bf", size: "md", svg: '<polygon points="3 11 22 2 13 21 11 13 3 11"/>' },
+      cat5:  { c1: "#059669", c2: "#34d399", size: "md", svg: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>' },
+      cat6:  { c1: "#e11d48", c2: "#fb7185", size: "lg", svg: '<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>' },
+      cat7:  { c1: "#4f46e5", c2: "#818cf8", size: "md", svg: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>' },
+      cat8:  { c1: "#0891b2", c2: "#22d3ee", size: "md", svg: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>' },
+      cat9:  { c1: "#7c3aed", c2: "#a78bfa", size: "md", svg: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/>' },
+      cat10: { c1: "#2563eb", c2: "#60a5fa", size: "md", svg: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>' },
+      cat11: { c1: "#db2777", c2: "#f472b6", size: "md", svg: '<circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 0 0 18"/><path d="M3 12h18"/>' },
+      cat12: { c1: "#9333ea", c2: "#c084fc", size: "lg", svg: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>' },
+      cat13: { c1: "#0369a1", c2: "#38bdf8", size: "md", svg: '<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>' },
+      cat14: { c1: "#dc2626", c2: "#f97316", size: "lg", svg: '<path d="M12 2v20M2 12h20"/>' }
+    };
+
+    function getCatTheme(catId) {
+      return CAT_THEMES[catId] || { c1: "#ff6b4a", c2: "#2dd4bf", size: "md", svg: '<circle cx="12" cy="12" r="6"/>' };
+    }
+
+    function applyArenaTheme(catId) {
+      const arena = document.getElementById("dialogCloudArena");
+      const card = document.getElementById("dialogActiveCard");
+      const th = catId ? getCatTheme(catId) : { c1: "#ff6b4a", c2: "#2dd4bf" };
+      if (arena) {
+        arena.style.setProperty("--arena-accent-1", th.c1);
+        arena.style.setProperty("--arena-accent-2", th.c2);
+      }
+      if (card) {
+        card.style.borderColor = th.c1;
+      }
+    }
+
     function startCloudAnimation() {
       stopCloudAnimation();
       const arena = document.getElementById("dialogCloudArena");
@@ -5741,12 +6387,14 @@ ${clean}`;
       const els = Array.from(arena.querySelectorAll(".bubble-chip"));
       cloudBubbles = els.map((el, i) => ({
         el,
-        phaseX: (i * 1.37) % (Math.PI * 2),
-        phaseY: (i * 2.13) % (Math.PI * 2),
-        speedX: 0.0007 + (i % 5) * 0.00014,
-        speedY: 0.0009 + (i % 4) * 0.00016,
-        ampX: 3.5 + (i % 3) * 1.8,
-        ampY: 4.0 + (i % 4) * 1.6,
+        isOrb: el.classList.contains("cat-bubble"),
+        phaseX: (i * 1.41) % (Math.PI * 2),
+        phaseY: (i * 2.19) % (Math.PI * 2),
+        phaseS: (i * 0.93) % (Math.PI * 2),
+        speedX: 0.00055 + (i % 5) * 0.00011,
+        speedY: 0.00068 + (i % 4) * 0.00013,
+        ampX: el.classList.contains("cat-bubble") ? 4.2 + (i % 3) * 1.6 : 3.0 + (i % 3) * 1.2,
+        ampY: el.classList.contains("cat-bubble") ? 5.0 + (i % 4) * 1.5 : 3.4 + (i % 4) * 1.2,
         curX: 0,
         curY: 0,
         curScale: 1
@@ -5762,7 +6410,7 @@ ${clean}`;
         cloudBubbles.forEach((b) => {
           let targetX = Math.sin(ts * b.speedX + b.phaseX) * b.ampX;
           let targetY = Math.cos(ts * b.speedY + b.phaseY) * b.ampY;
-          let targetScale = 1;
+          let targetScale = 1 + Math.sin(ts * 0.0011 + b.phaseS) * (b.isOrb ? 0.018 : 0.008);
 
           if (cloudPointer.active) {
             const r = b.el.getBoundingClientRect();
@@ -5771,22 +6419,26 @@ ${clean}`;
             const dx = cx - cloudPointer.x;
             const dy = cy - cloudPointer.y;
             const dist = Math.hypot(dx, dy);
-            const radius = 135;
+            const radius = b.isOrb ? 185 : 145;
+            const focusDist = b.isOrb ? 68 : 52;
             if (dist < radius && dist > 0.1) {
-              const force = (1 - dist / radius);
-              if (dist < 48) {
-                targetScale = 1 + force * 0.11;
+              const force = 1 - dist / radius;
+              if (dist < focusDist) {
+                targetScale = 1 + force * (b.isOrb ? 0.13 : 0.09);
+                targetX *= 0.35;
+                targetY *= 0.35;
               } else {
-                targetX += (dx / dist) * force * 14;
-                targetY += (dy / dist) * force * 14;
-                targetScale = 1 + force * 0.04;
+                const push = b.isOrb ? 18 : 13;
+                targetX += (dx / dist) * force * push;
+                targetY += (dy / dist) * force * push;
+                targetScale = 1 - force * 0.03;
               }
             }
           }
 
-          b.curX += (targetX - b.curX) * 0.12;
-          b.curY += (targetY - b.curY) * 0.12;
-          b.curScale += (targetScale - b.curScale) * 0.16;
+          b.curX += (targetX - b.curX) * 0.11;
+          b.curY += (targetY - b.curY) * 0.11;
+          b.curScale += (targetScale - b.curScale) * 0.15;
           b.el.style.transform = `translate3d(${b.curX.toFixed(2)}px, ${b.curY.toFixed(2)}px, 0) scale(${b.curScale.toFixed(3)})`;
         });
         cloudRafId = requestAnimationFrame(tick);
@@ -5961,20 +6613,30 @@ ${clean}`;
       const tree = window.MERHABLAH_DIALOG_TREE || [];
       const uiLang = AppState.appLang;
       arena.innerHTML = "";
+      arena.classList.remove("stage-orbs");
+
+      const styleBubble = (btn, catId, idx) => {
+        const th = getCatTheme(catId);
+        btn.style.setProperty("--b-c1", th.c1);
+        btn.style.setProperty("--b-c2", th.c2);
+        btn.style.setProperty("--b-idx", String(idx));
+      };
 
       if (showOnlyPinnedInOverlay) {
+        applyArenaTheme("cat1");
         toCatsBtn?.classList.remove("hidden");
         if (heading) heading.textContent = t("dialogFavBtn");
         renderActiveDialogCard();
         const pinned = getQuickOwnPhrases();
-        pinned.forEach((p) => {
+        pinned.forEach((p, idx) => {
           const txt = p.phraseId
             ? getDialogText(p.phraseId, uiLang)
             : (p[uiLang] || p.de || Object.values(p).find((v) => typeof v === "string" && !v.startsWith("q_")) || "");
           if (!txt) return;
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "bubble-chip quick-bubble";
+          btn.className = "bubble-chip phrase-bubble quick-bubble";
+          styleBubble(btn, "cat1", idx);
           btn.dir = LANG_META[uiLang]?.dir || "ltr";
           btn.textContent = txt;
           btn.addEventListener("click", () => {
@@ -5991,18 +6653,23 @@ ${clean}`;
         return;
       }
 
-      // STUFE 0: 14 Kategorien als Floating-Bubble-Cloud
+      // STUFE 0: 14 Kategorien als großflächige How-We-Feel Orbs
       if (cloudLevel === 0 || !activeCategoryObj) {
+        applyArenaTheme(null);
+        arena.classList.add("stage-orbs");
         toCatsBtn?.classList.add("hidden");
         document.getElementById("dialogActiveCard")?.classList.add("hidden");
         if (heading) heading.textContent = t("dialogOverlayTitle");
 
-        tree.forEach((cat) => {
+        tree.forEach((cat, idx) => {
+          const th = getCatTheme(cat.id);
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "bubble-chip cat-bubble";
+          btn.dataset.size = th.size;
+          styleBubble(btn, cat.id, idx);
           btn.dir = LANG_META[uiLang]?.dir || "ltr";
-          btn.textContent = getDialogText(cat.id, uiLang);
+          btn.innerHTML = `<span class="orb-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${th.svg}</svg></span><span class="orb-label">${escapeHtml(getDialogText(cat.id, uiLang))}</span>`;
           btn.addEventListener("click", () => {
             activeCategoryObj = cat;
             activeRootNode = null;
@@ -6019,19 +6686,22 @@ ${clean}`;
         return;
       }
 
+      applyArenaTheme(activeCategoryObj.id);
       toCatsBtn?.classList.remove("hidden");
       if (heading) heading.textContent = getDialogText(activeCategoryObj.id, uiLang);
 
-      // STUFE 1: Einstiegssätze der gewählten Kategorie als Floating-Bubble-Cloud
+      // STUFE 1: Einstiegssätze der gewählten Kategorie im Farbschema der Kategorie
       if (cloudLevel === 1) {
         document.getElementById("dialogActiveCard")?.classList.add("hidden");
+        let bIdx = 0;
         activeCategoryObj.nodes.forEach((node) => {
           if (node.isQuantityHub && Array.isArray(node.quantities)) {
             node.quantities.forEach((qItem) => {
               const isKey = qItem.startsWith("q_");
               const btn = document.createElement("button");
               btn.type = "button";
-              btn.className = "bubble-chip hub-mini quick-bubble";
+              btn.className = "bubble-chip hub-mini quick-bubble" + (isKey ? " hub-wide" : "");
+              styleBubble(btn, activeCategoryObj.id, bIdx++);
               btn.dir = LANG_META[uiLang]?.dir || "ltr";
               btn.textContent = isKey ? getDialogText(qItem, uiLang) : qItem;
               btn.addEventListener("click", () => {
@@ -6052,7 +6722,8 @@ ${clean}`;
             node.persons.forEach((pCount) => {
               const btn = document.createElement("button");
               btn.type = "button";
-              btn.className = "bubble-chip hub-mini";
+              btn.className = "bubble-chip hub-mini hub-wide";
+              styleBubble(btn, activeCategoryObj.id, bIdx++);
               btn.dir = LANG_META[uiLang]?.dir || "ltr";
               btn.textContent = getDialogText("p34_tpl", uiLang, pCount);
               btn.addEventListener("click", () => {
@@ -6071,7 +6742,8 @@ ${clean}`;
 
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "bubble-chip" + (node.isQuickChip ? " quick-bubble" : "");
+          btn.className = "bubble-chip phrase-bubble" + (node.isQuickChip ? " quick-bubble" : "");
+          styleBubble(btn, activeCategoryObj.id, bIdx++);
           btn.dir = LANG_META[uiLang]?.dir || "ltr";
           btn.textContent = getDialogText(node.id, uiLang);
           btn.addEventListener("click", () => {
@@ -6093,38 +6765,43 @@ ${clean}`;
 
       const stages = activeRootNode?.stages || [];
       const nextStage = currentStageIdx >= 0 && currentStageIdx < stages.length ? stages[currentStageIdx] : null;
+      const activeCatId = activeCategoryObj?.id || "cat1";
 
       if (!nextStage || !nextStage.options?.length) {
         const endMsg = document.createElement("p");
         endMsg.className = "small";
         endMsg.style.textAlign = "center";
-        endMsg.style.maxWidth = "340px";
+        endMsg.style.width = "100%";
         endMsg.textContent = t("dialogEndHint");
         arena.appendChild(endMsg);
 
         const tandemBtn = document.createElement("button");
         tandemBtn.type = "button";
         tandemBtn.className = "bubble-chip tandem-jump-bubble";
+        styleBubble(tandemBtn, activeCatId, 0);
         tandemBtn.textContent = t("dialogTandemJump");
         tandemBtn.addEventListener("click", jumpToTandemWithCurrentPhrase);
         arena.appendChild(tandemBtn);
 
         const backCatBtn = document.createElement("button");
         backCatBtn.type = "button";
-        backCatBtn.className = "bubble-chip";
+        backCatBtn.className = "bubble-chip phrase-bubble";
+        styleBubble(backCatBtn, activeCatId, 1);
         backCatBtn.textContent = t("dialogBackCats");
         backCatBtn.addEventListener("click", resetToDialogCategories);
         arena.appendChild(backCatBtn);
       } else {
-        nextStage.options.forEach((opt) => {
+        nextStage.options.forEach((opt, idx) => {
           const btn = document.createElement("button");
           btn.type = "button";
           if (opt.tandemJump) {
             btn.className = "bubble-chip tandem-jump-bubble";
+            styleBubble(btn, activeCatId, idx);
             btn.textContent = t("dialogTandemJump");
             btn.addEventListener("click", jumpToTandemWithCurrentPhrase);
           } else {
             btn.className = "bubble-chip followup-bubble";
+            styleBubble(btn, activeCatId, idx);
             btn.dir = LANG_META[uiLang]?.dir || "ltr";
             btn.textContent = getDialogText(opt.id, uiLang);
             btn.addEventListener("click", () => {
@@ -6384,11 +7061,243 @@ ${clean}`;
       }, { passive: true });
     }
 
+    // =========================================================================
+    // V14.5 MODUL E: PERSÖNLICHES DASHBOARD, VERLAUF & LIVE-SUCHE
+    // =========================================================================
+    const HISTORY_KEY = "merhablah_v14_history";
+
+    function getTranslationHistory() {
+      try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch (_) { return []; }
+    }
+
+    function recordTranslationHistory(srcText, tgtText, srcLang, tgtLang, mode = "translate") {
+      if (!srcText || !tgtText) return;
+      const list = getTranslationHistory().filter(
+        (h) => !(h.srcText === srcText && h.srcLang === srcLang && h.tgtLang === tgtLang)
+      );
+      list.unshift({
+        id: "h_" + Date.now(),
+        srcText: srcText.slice(0, 260),
+        tgtText: tgtText.slice(0, 260),
+        srcLang,
+        tgtLang,
+        mode,
+        ts: Date.now()
+      });
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 80))); } catch (_) {}
+      if (document.getElementById("view-home")?.classList.contains("active")) {
+        renderDashboard();
+      }
+    }
+
+    function openInTranslatorFromDashboard(srcText, tgtText, srcLang, tgtLang) {
+      if (srcLang && tgtLang && AppState.isValidLang(srcLang) && AppState.isValidLang(tgtLang) && srcLang !== tgtLang) {
+        AppState.set({ sourceLang: srcLang, defaultTargetLang: tgtLang }, { origin: "dashboard" });
+      }
+      switchTab("translate");
+      const inp = document.getElementById("inputText");
+      const out = document.getElementById("outputText");
+      if (inp) inp.value = srcText || "";
+      if (out && tgtText) {
+        lastTranslation = tgtText;
+        out.dir = LANG_META[AppState.defaultTargetLang]?.dir || "ltr";
+        out.textContent = tgtText;
+        document.getElementById("sourceBadge").textContent = "Dashboard";
+      } else if (srcText) {
+        handleTranslate();
+      }
+    }
+
+    function renderDashboard() {
+      const history = getTranslationHistory();
+      const learnSt = getLearnStatus();
+      const knownCount = Object.values(learnSt).filter((v) => v === "known").length;
+      const favs = getQuickOwnPhrases();
+      const freq = getPhraseFrequency();
+      const quickUses = Object.values(freq).reduce((sum, n) => sum + (Number(n) || 0), 0);
+
+      const elHist = document.getElementById("dashStatHistory");
+      const elKnown = document.getElementById("dashStatKnown");
+      const elFavs = document.getElementById("dashStatFavs");
+      const elQuick = document.getElementById("dashStatQuickUses");
+      if (elHist) elHist.textContent = String(history.length);
+      if (elKnown) elKnown.textContent = String(knownCount);
+      if (elFavs) elFavs.textContent = String(favs.length);
+      if (elQuick) elQuick.textContent = String(quickUses);
+
+      const clearBtn = document.getElementById("dashClearHistoryBtn");
+      if (clearBtn) clearBtn.classList.toggle("hidden", history.length === 0);
+
+      const listEl = document.getElementById("dashHistoryList");
+      if (!listEl) return;
+      listEl.innerHTML = "";
+
+      if (!history.length) {
+        const empty = document.createElement("p");
+        empty.className = "small";
+        empty.textContent = "Noch keine Übersetzungen im Verlauf. Starte im Übersetzer oder Tandem Talk – deine letzten Einträge erscheinen automatisch hier.";
+        listEl.appendChild(empty);
+        return;
+      }
+
+      history.slice(0, 6).forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "dash-history-row";
+        row.setAttribute("role", "button");
+        row.tabIndex = 0;
+
+        const txt = document.createElement("div");
+        txt.className = "dash-history-text";
+        txt.innerHTML = `<strong>${escapeHtml(item.srcText)}</strong><span dir="${LANG_META[item.tgtLang]?.dir || "ltr"}">${escapeHtml(item.tgtText)}</span>`;
+        row.appendChild(txt);
+
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.style.flexShrink = "0";
+        badge.textContent = `${(item.srcLang || "").toUpperCase()}→${(item.tgtLang || "").toUpperCase()}`;
+        row.appendChild(badge);
+
+        const openFn = () => openInTranslatorFromDashboard(item.srcText, item.tgtText, item.srcLang, item.tgtLang);
+        row.addEventListener("click", openFn);
+        row.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFn(); } });
+        listEl.appendChild(row);
+      });
+    }
+
+    function runDashboardSearch(rawQuery) {
+      const q = String(rawQuery || "").trim().toLowerCase();
+      const box = document.getElementById("homeSearchResults");
+      const clearBtn = document.getElementById("homeSearchClearBtn");
+      if (clearBtn) clearBtn.classList.toggle("hidden", !q);
+      if (!box) return;
+
+      if (!q) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+
+      const results = [];
+      const seen = new Set();
+      const uiLang = AppState.appLang;
+      const tgtLang = AppState.defaultTargetLang;
+
+      // 1. Verlauf durchsuchen
+      getTranslationHistory().forEach((h) => {
+        if (h.srcText.toLowerCase().includes(q) || h.tgtText.toLowerCase().includes(q)) {
+          const key = `h:${h.srcText}|${h.tgtText}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            results.push({
+              tag: "Verlauf",
+              main: h.srcText,
+              sub: h.tgtText,
+              onSelect: () => openInTranslatorFromDashboard(h.srcText, h.tgtText, h.srcLang, h.tgtLang)
+            });
+          }
+        }
+      });
+
+      // 2. Eigene Favoriten durchsuchen
+      getQuickOwnPhrases().forEach((p) => {
+        const main = p.phraseId ? getDialogText(p.phraseId, uiLang) : (p[uiLang] || p.de || "");
+        const sub = p.phraseId ? getDialogText(p.phraseId, tgtLang) : (p[tgtLang] || "");
+        if (main.toLowerCase().includes(q) || sub.toLowerCase().includes(q)) {
+          const key = `f:${main}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            results.push({
+              tag: "Favorit",
+              main,
+              sub: sub || "Favorit",
+              onSelect: () => openInTranslatorFromDashboard(main, sub, uiLang, tgtLang)
+            });
+          }
+        }
+      });
+
+      // 3. Alle 442 Offline-Schnellwahl-Sätze (eigene Sprache + Zielsprache)
+      const uiPhrases = window.MERHABLAH_LANGS?.[uiLang]?.phrases || {};
+      const tgtPhrases = window.MERHABLAH_LANGS?.[tgtLang]?.phrases || {};
+      Object.keys(uiPhrases).forEach((pid) => {
+        if (pid.startsWith("cat") || pid === "p8" || pid === "p34" || pid === "p34_tpl" || pid.startsWith("q_")) return;
+        const a = uiPhrases[pid] || "";
+        const b = tgtPhrases[pid] || "";
+        if (a.toLowerCase().includes(q) || b.toLowerCase().includes(q)) {
+          const key = `p:${pid}`;
+          if (!seen.has(key) && results.length < 18) {
+            seen.add(key);
+            results.push({
+              tag: "Offline",
+              main: a,
+              sub: b,
+              onSelect: () => openInTranslatorFromDashboard(a, b, uiLang, tgtLang)
+            });
+          }
+        }
+      });
+
+      box.innerHTML = "";
+      box.classList.remove("hidden");
+
+      if (!results.length) {
+        const empty = document.createElement("span");
+        empty.className = "small";
+        empty.textContent = "Keine lokalen Treffer gefunden.";
+        box.appendChild(empty);
+        return;
+      }
+
+      results.slice(0, 12).forEach((r) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dash-result-item";
+        btn.innerHTML = `<div class="dash-result-main"><strong>${escapeHtml(r.main)}</strong><span>${escapeHtml(r.sub)}</span></div><span class="badge">${escapeHtml(r.tag)}</span>`;
+        btn.addEventListener("click", () => {
+          const inp = document.getElementById("homeSearchInput");
+          if (inp) inp.value = "";
+          runDashboardSearch("");
+          r.onSelect();
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function initDashboard() {
+      const searchInp = document.getElementById("homeSearchInput");
+      searchInp?.addEventListener("input", (e) => runDashboardSearch(e.target.value));
+      document.getElementById("homeSearchClearBtn")?.addEventListener("click", () => {
+        if (searchInp) searchInp.value = "";
+        runDashboardSearch("");
+        searchInp?.focus();
+      });
+      document.getElementById("dashClearHistoryBtn")?.addEventListener("click", () => {
+        localStorage.removeItem(HISTORY_KEY);
+        renderDashboard();
+        showAppToast("Verlauf geleert.");
+      });
+      document.getElementById("dashStatQuickBtn")?.addEventListener("click", () => {
+        resetToDialogCategories();
+        openDialogGraphOverlay();
+      });
+      document.getElementById("dashStatFavBtn")?.addEventListener("click", () => {
+        openDialogGraphOverlay();
+        const pinned = getQuickOwnPhrases();
+        if (pinned.length) {
+          showOnlyPinnedInOverlay = true;
+          document.getElementById("dialogManageFavBtn")?.classList.add("active");
+          renderDialogOverlayView();
+        }
+      });
+      renderDashboard();
+    }
+
     init();
     bindGameEvents();
     bindBackupEvents();
     initAudioControls();
     updateHomeLangPairLabel();
+    initDashboard();
     initOnboarding();
     initDialogOverlayAndPullDown();
   </script>
