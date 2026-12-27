@@ -8600,8 +8600,7 @@ ${clean}`;
         const mainVal = document.getElementById("customDialogMainInput").value.trim();
         if (!mainVal) return;
         const followRaw = document.getElementById("customDialogFollowupsInput").value || "";
-        const followups = followRaw.split(/
-+/).map((s) => s.trim()).filter(Boolean).slice(0, 5);
+        const followups = followRaw.split(/\r?\n+/).map((s) => s.trim()).filter(Boolean).slice(0, 5);
         const map = getCustomDialogNodes();
         if (!Array.isArray(map[activeCategoryObj.id])) map[activeCategoryObj.id] = [];
         map[activeCategoryObj.id].unshift({ id: "cd_" + Date.now(), text: mainVal, followups });
