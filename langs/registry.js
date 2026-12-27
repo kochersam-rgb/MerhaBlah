@@ -1,7 +1,7 @@
 // MerhaBlah Language Registry (16 aktive Sprachen)
 // Läuft sowohl auf GitHub Pages als auch lokal per Doppelklick (file://)
 window.MERHABLAH_REGISTRY = {
-  version: "14.4",
+  version: "14.5",
   languages: [
     // --- 6 Kernsprachen ---
     { code: "de",  label: "Deutsch",                  native: "Deutsch",                      dir: "ltr", mm: "de", lt: "de", speech: "de-DE", status: "ready", geminiName: "Deutsch" },
