@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./site.webmanifest" />
-  <title>MerhaBlah v14.7 — 16-Sprachen Übersetzer, Dashboard, Schnellwahl & Tandem Talk</title>
+  <title>MerhaBlah v14.9 — 16-Sprachen Übersetzer, Dashboard, Schnellwahl & Tandem Talk</title>
   <style>
     :root, [data-theme="dark"] {
       --bg: #0c1017;
@@ -1823,10 +1823,228 @@
       padding: 12px 14px;
       gap: 9px;
     }
-    .dialog-source-hero {
-      font-size: 1.08rem;
+    .dialog-source-edit-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 4px 8px 4px 12px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .dialog-source-edit-wrap:focus-within {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.16);
+    }
+    .dialog-source-input {
+      flex: 1;
+      min-width: 0;
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 6px 2px;
+      font-size: 1.06rem;
       font-weight: 800;
       line-height: 1.32;
+      color: var(--text);
+    }
+    .dialog-source-input::placeholder {
+      color: var(--muted);
+      font-weight: 500;
+    }
+    /* Runder Taschenrechner-Zahlencluster für Mengen & Zahlen */
+    .bubble-chip.hub-calc-cluster {
+      width: 196px;
+      height: 196px;
+      max-width: none;
+      border-radius: 50%;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background:
+        radial-gradient(circle at 28% 22%, color-mix(in srgb, var(--b-c1, var(--accent)) 24%, transparent), transparent 62%),
+        var(--surface-2);
+      border: 1.5px solid color-mix(in srgb, var(--b-c1, var(--accent)) 55%, var(--border));
+      cursor: grab;
+    }
+    .calc-cluster-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 38px);
+      gap: 6px;
+      justify-content: center;
+    }
+    .calc-key-btn {
+      width: 38px;
+      height: 32px;
+      padding: 0;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--b-c1, var(--accent)) 45%, var(--border));
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+    }
+    .calc-key-btn:hover {
+      background: var(--b-c1, var(--accent));
+      color: #fff;
+      border-color: transparent;
+      transform: scale(1.06);
+    }
+    .calc-key-btn.wide {
+      grid-column: span 2;
+      width: auto;
+    }
+    .calc-key-btn.fn-key {
+      background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+      color: var(--accent);
+    }
+    .calc-key-btn.fn-key:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+    /* Minimierte 123-Mini-Bubble (wandert durch alle Ebenen mit) */
+    .cloud-numpad-mini-btn {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 32;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #fff;
+      background: linear-gradient(145deg, var(--teal), var(--sky));
+      border: 1.5px solid rgba(255, 255, 255, 0.34);
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.34);
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+    .cloud-numpad-mini-btn:hover {
+      transform: scale(1.09);
+      box-shadow: 0 10px 24px rgba(45, 212, 191, 0.45);
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+    .cloud-numpad-mini-btn.active {
+      background: linear-gradient(145deg, var(--accent), var(--pink));
+      box-shadow: 0 8px 22px var(--accent-glow);
+    }
+    /* Herausgeploppter Zahlen- & Mengen-Cluster im Arena-Overlay */
+    @keyframes numpadPopIn {
+      0%   { opacity: 0; transform: scale(0.72) translateY(18px); }
+      70%  { opacity: 1; transform: scale(1.03) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .numpad-popout-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 35;
+      background: rgba(8, 12, 20, 0.74);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 10px 64px;
+      touch-action: manipulation;
+    }
+    [data-theme="light"] .numpad-popout-backdrop {
+      background: rgba(246, 243, 238, 0.86);
+    }
+    .numpad-popout-shell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      max-width: 100%;
+      animation: numpadPopIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .numpad-unit-ring {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      max-width: 350px;
+    }
+    .numpad-unit-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1.5px solid rgba(251, 191, 36, 0.58);
+      color: var(--gold);
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease, color 0.14s ease;
+    }
+    [data-theme="light"] .numpad-unit-pill {
+      background: rgba(217, 119, 6, 0.12);
+      border-color: rgba(217, 119, 6, 0.55);
+      color: #b45309;
+    }
+    .numpad-unit-pill:hover {
+      transform: scale(1.07);
+      background: rgba(251, 191, 36, 0.32);
+    }
+    .numpad-unit-pill.selected {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0c1017;
+      box-shadow: 0 4px 12px rgba(251, 191, 36, 0.38);
+    }
+    .numpad-circle-core {
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background:
+        radial-gradient(circle at 28% 22%, rgba(45, 212, 191, 0.24), transparent 62%),
+        var(--surface-2);
+      border: 2px solid var(--teal);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.38);
+    }
+    .numpad-popout-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--teal);
+    }
+    .numpad-done-btn {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--teal), var(--sky));
+      color: #062229;
+      border: none;
     }
     .dialog-ml-grid {
       display: grid;
@@ -3900,7 +4118,12 @@
             <button type="button" id="dialogPinBtn" style="padding:5px 10px;font-size:0.8rem;" data-i18n="dialogPinBtn">Anpinnen</button>
           </div>
         </div>
-        <div class="dialog-source-hero" id="dialogActiveSourceText">–</div>
+        <div class="dialog-source-edit-wrap" title="Satz direkt anpassen oder ergänzen">
+          <input type="text" class="dialog-source-input" id="dialogActiveSourceText" aria-label="Eigener Satz (anpassbar)" placeholder="Satz ergänzen…" />
+          <button type="button" class="icon-only-btn sm" id="dialogRetranslateBtn" title="Übersetzung aktualisieren" aria-label="Übersetzung aktualisieren">
+            <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+        </div>
         <div class="dialog-ml-grid" id="dialogMultiLangGrid"></div>
       </div>
 
@@ -3915,6 +4138,20 @@
           <span class="cloud-q-label br">Termine &amp; Ämter</span>
         </div>
         <div class="cloud-canvas" id="cloudCanvas"></div>
+        <button type="button" class="cloud-numpad-mini-btn" id="cloudNumpadMiniBtn" title="Zahlen &amp; Mengen anhängen" aria-label="Zahlen und Mengen öffnen">123</button>
+        <div class="numpad-popout-backdrop hidden" id="cloudNumpadPopout" role="dialog" aria-label="Zahlen und Mengenangaben">
+          <div class="numpad-popout-shell" id="cloudNumpadShell">
+            <div class="numpad-popout-status">
+              <span id="numpadPreviewText">Zahlen &amp; Mengen</span>
+              <button type="button" class="numpad-done-btn" id="numpadDoneBtn">✓ Fertig</button>
+            </div>
+            <div class="numpad-unit-ring" id="numpadUnitsTop"></div>
+            <div class="numpad-circle-core">
+              <div class="calc-cluster-grid" id="numpadPopoutGrid"></div>
+            </div>
+            <div class="numpad-unit-ring" id="numpadUnitsBottom"></div>
+          </div>
+        </div>
         <div class="cloud-semi-nav" id="cloudSemiNav" role="navigation" aria-label="Schnellnavigation">
           <button type="button" class="semi-nav-btn" id="semiNavBackBtn" title="Eine Ebene zurück" aria-label="Eine Ebene zurück" disabled>
             <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
@@ -5536,6 +5773,11 @@
             document.getElementById("customDialogPhraseModal")?.classList.add("hidden");
             return;
           }
+          if (!document.getElementById("cloudNumpadPopout")?.classList.contains("hidden")) {
+            document.getElementById("cloudNumpadPopout")?.classList.add("hidden");
+            document.getElementById("cloudNumpadMiniBtn")?.classList.remove("active");
+            return;
+          }
           closeDialogGraphOverlay();
           closeSettings(false);
           closeCardEditModal();
@@ -6233,11 +6475,20 @@
         return;
       }
 
-      const list = activeCloudMode === "own"
-        ? getQuickOwnPhrases()
-        : JSON.parse(document.getElementById("phrasebook-data").textContent || "[]");
-
-      const items = list.filter((item) => item[src]);
+      let items = [];
+      if (activeCloudMode === "own") {
+        items = getQuickOwnPhrases().filter((item) => item[src]);
+      } else {
+        const stdIds = ["p15", "p1", "p2", "p7", "p9", "p10", "p22", "p23", "p29", "p30", "p38", "p64", "p65"];
+        const langPack = window.MERHABLAH_LANGS?.[src]?.phrases || {};
+        items = stdIds
+          .map((pid) => langPack[pid] ? { id: pid, [src]: langPack[pid] } : null)
+          .filter(Boolean);
+        if (!items.length) {
+          const fallback = JSON.parse(document.getElementById("phrasebook-data").textContent || "[]");
+          items = fallback.filter((item) => item[src]);
+        }
+      }
       if (!items.length) {
         const empty = document.createElement("span");
         empty.className = "small";
@@ -6304,34 +6555,111 @@
       document.getElementById("sendPartnerBtn").textContent = SEND_WORD_BY_LANG[tCode] || t("btnSend");
     }
 
-    // --- Zentrale Übersetzungslogik ---
+    // --- Zentrale Übersetzungslogik (mit 16-Sprachen Offline-Abgleich, Timeout & Auto-Fallback) ---
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 7500) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } catch (err) {
+        if (err && err.name === "AbortError") throw new Error("Zeitüberschreitung (Timeout)");
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function normalizeForMatch(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/[.,!?;:؟…„“"‚‘'()\[\]]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function findOfflineDialogMatch(cleanText, src, tgt, allowFuzzy = false) {
+      const norm = normalizeForMatch(cleanText);
+      if (!norm) return null;
+
+      // 1. Exakter Treffer in Phrasebook / eigenen Sätzen
+      const exactCustom = getAllPhrases().find(
+        (p) => p[src] && p[tgt] && normalizeForMatch(p[src]) === norm
+      );
+      if (exactCustom) {
+        let phon = "";
+        if (tgt === "ku" && exactCustom.phon_ku) phon = `${t("pronunciation")}: ${exactCustom.phon_ku}`;
+        if (tgt === "ary" && exactCustom.phon_ary) phon = `${t("pronunciation")}: ${exactCustom.phon_ary}`;
+        return { text: exactCustom[tgt], source: "Offline-Wörterbuch", phon, replies: [] };
+      }
+
+      // 2. Exakter Treffer in allen 563 Sätzen der 16 Sprachpakete
+      const srcPack = window.MERHABLAH_LANGS?.[src]?.phrases || {};
+      const tgtPack = window.MERHABLAH_LANGS?.[tgt]?.phrases || {};
+      const keys = Object.keys(srcPack);
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        if (k.startsWith("cat") || k.endsWith("_tpl") || !tgtPack[k]) continue;
+        if (normalizeForMatch(srcPack[k]) === norm) {
+          return { text: tgtPack[k], source: "Offline-Satzdatenbank", phon: "", replies: [] };
+        }
+      }
+
+      if (!allowFuzzy) return null;
+
+      // 3. Ähnlichkeits-Fallback (Wort-Überlappung), wenn offline oder Online-Dienst nicht erreichbar
+      const tokens = norm.split(" ").filter((w) => w.length >= 2);
+      if (!tokens.length) return null;
+      let bestScore = 0;
+      let bestText = "";
+
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        if (k.startsWith("cat") || k.endsWith("_tpl") || !tgtPack[k]) continue;
+        const candNorm = normalizeForMatch(srcPack[k]);
+        if (!candNorm) continue;
+        let score = 0;
+        if (candNorm.includes(norm) || norm.includes(candNorm)) {
+          score = 0.72;
+        } else {
+          const candTokens = new Set(candNorm.split(" ").filter((w) => w.length >= 2));
+          if (!candTokens.size) continue;
+          let hits = 0;
+          tokens.forEach((tk) => { if (candTokens.has(tk)) hits++; });
+          score = hits / Math.max(tokens.length, candTokens.size);
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          bestText = tgtPack[k];
+        }
+      }
+      if (bestScore >= 0.45 && bestText) {
+        return { text: bestText, source: "Offline-Fallback (ähnlicher Satz)", phon: "", replies: [] };
+      }
+      return null;
+    }
+
     async function translateCore(text, src, tgt, withReplies = false) {
       const clean = text.trim();
       if (!clean) return { text: "", source: "–", phon: "", replies: [] };
       if (src === tgt) return { text: clean, source: "Identisch", phon: "", replies: [] };
 
-      const norm = clean.toLowerCase().replace(/[.!?؟]+$/g, "");
-      const hit = getAllPhrases().find(
-        (p) => p[src] && p[tgt] && p[src].toLowerCase().replace(/[.!?؟]+$/g, "") === norm
-      );
-      if (hit && !withReplies) {
-        let phon = "";
-        if (tgt === "ku" && hit.phon_ku) phon = `${t("pronunciation")}: ${hit.phon_ku}`;
-        if (tgt === "ary" && hit.phon_ary) phon = `${t("pronunciation")}: ${hit.phon_ary}`;
-        return { text: hit[tgt], source: "Offline-Phrasebook", phon, replies: [] };
+      if (!withReplies) {
+        const exactOffline = findOfflineDialogMatch(clean, src, tgt, false);
+        if (exactOffline) return exactOffline;
       }
 
-      if (settings.provider === "gemini") {
-        if (!settings.gmKey) throw new Error("Kein Gemini API-Key hinterlegt (⚙️).");
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(settings.gmKey)}`;
-        const srcName = LANG_META[src].geminiName;
-        const tgtName = LANG_META[tgt].geminiName;
-        const darijaNote = (src === "ary" || tgt === "ary")
-          ? " Verwende bei Marokkanischem Arabisch (Darija) natürliches gesprochenes marokkanisches Darija in arabischer Schrift (kein steifes Hocharabisch)."
-          : "";
+      const tryOnline = async () => {
+        if (settings.provider === "gemini") {
+          if (!settings.gmKey) throw new Error("Kein Gemini API-Key hinterlegt (Einstellungen).");
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(settings.gmKey)}`;
+          const srcName = LANG_META[src].geminiName;
+          const tgtName = LANG_META[tgt].geminiName;
+          const darijaNote = (src === "ary" || tgt === "ary")
+            ? " Verwende bei Marokkanischem Arabisch (Darija) natürliches gesprochenes marokkanisches Darija in arabischer Schrift (kein steifes Hocharabisch)."
+            : "";
 
-        if (withReplies) {
-          const prompt = `Du bist ein präziser Gesprächs-Dolmetscher.${darijaNote}
+          if (withReplies) {
+            const prompt = `Du bist ein präziser Gesprächs-Dolmetscher.${darijaNote}
 1. Übersetze den Text natürlich von ${srcName} nach ${tgtName}.
 2. Gib 3 kurze, natürliche Antwortvorschläge für den Gesprächspartner auf ${tgtName}, die zum Kontext passen.
 Antworte ausschließlich als valides JSON:
@@ -6339,68 +6667,78 @@ Antworte ausschließlich als valides JSON:
 
 Text: ${clean}`;
 
-          const res = await fetch(url, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }],
-              generationConfig: { responseMimeType: "application/json" }
-            })
-          });
-          if (!res.ok) throw new Error(`Gemini (${res.status})`);
-          const data = await res.json();
-          const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-          const parsed = JSON.parse(raw);
-          return {
-            text: parsed.translation || "",
-            source: "Gemini Smart-Tandem",
-            phon: "",
-            replies: Array.isArray(parsed.replies) ? parsed.replies.slice(0, 3) : []
-          };
-        }
+            const res = await fetchWithTimeout(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: { responseMimeType: "application/json" }
+              })
+            }, 9000);
+            if (!res.ok) throw new Error(`Gemini (${res.status})`);
+            const data = await res.json();
+            const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+            const parsed = JSON.parse(raw);
+            return {
+              text: parsed.translation || "",
+              source: "Gemini Smart-Tandem",
+              phon: "",
+              replies: Array.isArray(parsed.replies) ? parsed.replies.slice(0, 3) : []
+            };
+          }
 
-        const prompt = `Übersetze den folgenden Text präzise und natürlich von ${srcName} nach ${tgtName}.${darijaNote} Gib NUR die reine Übersetzung ohne Erklärung zurück:
+          const prompt = `Übersetze den folgenden Text präzise und natürlich von ${srcName} nach ${tgtName}.${darijaNote} Gib NUR die reine Übersetzung ohne Erklärung zurück:
 
 ${clean}`;
-        const res = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-        });
-        if (!res.ok) throw new Error(`Gemini (${res.status})`);
-        const data = await res.json();
-        const out = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
-        return { text: out, source: "Gemini API", phon: "", replies: [] };
-      }
-
-      if (settings.provider === "libretranslate") {
-        const ltUnsupported = new Set(["ku", "ta", "ti"]);
-        if (ltUnsupported.has(src) || ltUnsupported.has(tgt)) {
-          throw new Error("LibreTranslate unterstützt diese Sprache nicht (bitte MyMemory oder Gemini wählen).");
+          const res = await fetchWithTimeout(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+          }, 9000);
+          if (!res.ok) throw new Error(`Gemini (${res.status})`);
+          const data = await res.json();
+          const out = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
+          return { text: out, source: "Gemini API", phon: "", replies: [] };
         }
-        if (!settings.ltUrl) throw new Error("LibreTranslate URL fehlt (⚙️).");
-        const payload = { q: clean, source: LANG_META[src].lt, target: LANG_META[tgt].lt, format: "text" };
-        if (settings.ltKey) payload.api_key = settings.ltKey;
-        const res = await fetch(settings.ltUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error(`LibreTranslate (${res.status})`);
-        const data = await res.json();
-        return { text: data.translatedText || "", source: "LibreTranslate", phon: "", replies: [] };
-      }
 
-      const mmSrc = LANG_META[src].mm;
-      const mmTgt = LANG_META[tgt].mm;
-      let url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=${mmSrc}|${mmTgt}`;
-      if (settings.mmEmail) url += `&de=${encodeURIComponent(settings.mmEmail)}`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`Netzwerk (${res.status})`);
-      const data = await res.json();
-      if (data.responseStatus !== 200) throw new Error(data.responseDetails || "MyMemory Limit");
-      const srcLabel = (src === "ary" || tgt === "ary") ? "MyMemory (AR/Darija)" : "MyMemory Online";
-      return { text: data.responseData.translatedText, source: srcLabel, phon: "", replies: [] };
+        if (settings.provider === "libretranslate") {
+          const ltUnsupported = new Set(["ku", "ta", "ti"]);
+          if (ltUnsupported.has(src) || ltUnsupported.has(tgt)) {
+            throw new Error("LibreTranslate unterstützt diese Sprache nicht (bitte MyMemory oder Gemini wählen).");
+          }
+          if (!settings.ltUrl) throw new Error("LibreTranslate URL fehlt (Einstellungen).");
+          const payload = { q: clean, source: LANG_META[src].lt, target: LANG_META[tgt].lt, format: "text" };
+          if (settings.ltKey) payload.api_key = settings.ltKey;
+          const res = await fetchWithTimeout(settings.ltUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          }, 7500);
+          if (!res.ok) throw new Error(`LibreTranslate (${res.status})`);
+          const data = await res.json();
+          return { text: data.translatedText || "", source: "LibreTranslate", phon: "", replies: [] };
+        }
+
+        const mmSrc = LANG_META[src].mm;
+        const mmTgt = LANG_META[tgt].mm;
+        let url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=${mmSrc}|${mmTgt}`;
+        if (settings.mmEmail) url += `&de=${encodeURIComponent(settings.mmEmail)}`;
+        const res = await fetchWithTimeout(url, {}, 7500);
+        if (!res.ok) throw new Error(`Netzwerk (${res.status})`);
+        const data = await res.json();
+        if (data.responseStatus !== 200) throw new Error(data.responseDetails || "MyMemory Limit");
+        const srcLabel = (src === "ary" || tgt === "ary") ? "MyMemory (AR/Darija)" : "MyMemory Online";
+        return { text: data.responseData.translatedText, source: srcLabel, phon: "", replies: [] };
+      };
+
+      try {
+        return await tryOnline();
+      } catch (onlineErr) {
+        // Automatischer Offline-Fallback über alle eingebauten Alltagssätze
+        const fuzzy = findOfflineDialogMatch(clean, src, tgt, true);
+        if (fuzzy) return fuzzy;
+        throw onlineErr;
+      }
     }
 
     async function handleTranslate() {
@@ -6696,35 +7034,35 @@ ${clean}`;
 
     const TANDEM_GAMES = [
       // 1. Begegnung & Gegenwart (A1-B2+)
-      { id:"g1", cat:"meet", lvl:"A1", topic:"Begrüßung", phon_ku:"Si-law! Na-we te tschi je?", phon_ary:"Ah-lan! Schnu smi-tek?", a:{ de:"Hallo! Wie heißt du?", tr:"Merhaba! Adın ne?", fr:"Salut ! Tu t'appelles comment ?", en:"Hi! What's your name?", ku:"Silav! Navê te çi ye?", ary:"أهلا! شنو سميتك؟" }, b:{ de:"Ich heiße Samir. Und du?", tr:"Benim adım Samir. Ya sen?", fr:"Je m'appelle Samir. Et toi ?", en:"I'm Samir. And you?", ku:"Navê min Samîr e. Tu?", ary:"سميتي سمير. وأنت؟" } },
-      { id:"g2", cat:"meet", lvl:"A2", topic:"Herkunft & Wohnort", phon_ku:"Tu ji ku ji?", phon_ary:"Mnin nta?", a:{ de:"Woher kommst du?", tr:"Nerelisin?", fr:"Tu viens d'où ?", en:"Where are you from?", ku:"Tu ji ku yî?", ary:"منين نتا؟" }, b:{ de:"Aus Biel. Und wo wohnst du?", tr:"Biel'liyim. Sen nerede yaşıyorsun?", fr:"De Bienne. Et tu habites où ?", en:"From Biel. Where do you live?", ku:"Ji Bîêlê. Tu li ku dijî?", ary:"من بيل. وفين ساكن؟" } },
-      { id:"g3", cat:"meet", lvl:"B1", topic:"Mehrsprachigkeit", phon_ku:"Li ma-le bi ki-schan si-ma-nan di-a-chi-wi?", phon_ary:"Schnu el-lu-ghat li kat-hdar bi-hum?", a:{ de:"Welche Sprachen sprichst du zu Hause?", tr:"Evde hangi dilleri konuşuyorsun?", fr:"Quelles langues parles-tu à la maison ?", en:"Which languages do you speak at home?", ku:"Li malê bi kîjan zimanan diaxivî?", ary:"شنو اللغات اللي كتهضر بيهم فالدار؟" }, b:{ de:"Meistens Deutsch und Darija.", tr:"Çoğunlukla Almanca ve Darija.", fr:"Surtout allemand et darija.", en:"Mostly German and Darija.", ku:"Piraniya caran Almanî û Darija.", ary:"غالباً الألمانية والدارجة." } },
-      { id:"g4", cat:"meet", lvl:"B2+", topic:"Alltagstempo", phon_ku:"We hef-te-je tschi ba-la te ki-schand?", phon_ary:"Schnu li fa-ja-ek had es-si-ma-na?", a:{ de:"Was hat dich diese Woche überrascht?", tr:"Bu hafta seni en çok ne şaşırttı?", fr:"Qu'est-ce qui t'a surpris cette semaine ?", en:"What surprised you this week?", ku:"Vê hefteyê çi bala te kişand?", ary:"شنو اللي فاجأك هاد السيمانة؟" }, b:{ de:"Wie schnell alle freundlich waren.", tr:"Herkesin ne kadar içten olduğu.", fr:"La gentillesse des gens dès le début.", en:"How welcoming everyone was.", ku:"Çiqas zû herkes bû dost.", ary:"كيفاش الناس كانو ضراف دغيا." } },
+      { id:"g1", cat:"meet", lvl:"A1", topic:"Begrüßung", phon_ku:"Si-law! Na-we te tschi je?", phon_ary:"Ah-lan! Schnu smi-tek?", a:{ de:"Hallo! Wie heißt du?", tr:"Merhaba! Adın ne?", fr:"Salut ! Tu t'appelles comment ?", en:"Hi! What's your name?", ku:"Silav! Navê te çi ye?", ary:"أهلا! شنو سميتك؟", it:"Ciao! Come ti chiami?", es:"¡Hola! ¿Cómo te llamas?", pt:"Olá! Como te chamas?", sq:"Përshëndetje! Si quhesh?", bks:"Zdravo! Kako se zoveš?", pl:"Cześć! Jak masz na imię?", ta:"வணக்கம்! உங்கள் பெயர் என்ன?", ti:"ሰላም! ስምካ/ኪ መን እዩ?", uk:"Привіт! Як тебе звати?", ru:"Привет! Как тебя зовут?" }, b:{ de:"Ich heiße Samir. Und du?", tr:"Benim adım Samir. Ya sen?", fr:"Je m'appelle Samir. Et toi ?", en:"I'm Samir. And you?", ku:"Navê min Samîr e. Tu?", ary:"سميتي سمير. وأنت؟", it:"Mi chiamo Samir. E tu?", es:"Me llamo Samir. ¿Y tú?", pt:"Chamo-me Samir. E tu?", sq:"Unë quhem Samir. Po ti?", bks:"Zovem se Samir. A ti?", pl:"Mam na imię Samir. A ty?", ta:"என் பெயர் சமீர். நீங்கள்?", ti:"ስመይ ሳሚር እዩ። ንስኻ/ኺ ከ?", uk:"Мене звати Самір. А тебе?", ru:"Меня зовут Самир. А тебя?" } },
+      { id:"g2", cat:"meet", lvl:"A2", topic:"Herkunft & Wohnort", phon_ku:"Tu ji ku ji?", phon_ary:"Mnin nta?", a:{ de:"Woher kommst du?", tr:"Nerelisin?", fr:"Tu viens d'où ?", en:"Where are you from?", ku:"Tu ji ku yî?", ary:"منين نتا؟", it:"Di dove sei?", es:"¿De dónde eres?", pt:"De onde és?", sq:"Nga je?", bks:"Odakle si?", pl:"Skąd jesteś?", ta:"நீங்கள் எங்கிருந்து வருகிறீர்கள்?", ti:"ካበይ ኢኻ/ኺ?", uk:"Звідки ти?", ru:"Откуда ты?" }, b:{ de:"Aus Biel. Und wo wohnst du?", tr:"Biel'liyim. Sen nerede yaşıyorsun?", fr:"De Bienne. Et tu habites où ?", en:"From Biel. Where do you live?", ku:"Ji Bîêlê. Tu li ku dijî?", ary:"من بيل. وفين ساكن؟", it:"Di Bienne. E tu dove abiti?", es:"De Biel. ¿Y dónde vives?", pt:"De Biel. E onde moras?", sq:"Nga Bieli. Po ti ku banon?", bks:"Iz Biela. A gdje ti živiš?", pl:"Z Biel. A gdzie ty mieszkasz?", ta:"பீல் நகரிலிருந்து. நீங்கள் எங்கே வசிக்கிறீர்கள்?", ti:"ካብ ቢል እየ። ንስኻ/ኺ ከ ኣበይ ትነብር/ትነብሪ?", uk:"З Біля. А де ти живеш?", ru:"Из Биля. А где ты живёшь?" } },
+      { id:"g3", cat:"meet", lvl:"B1", topic:"Mehrsprachigkeit", phon_ku:"Li ma-le bi ki-schan si-ma-nan di-a-chi-wi?", phon_ary:"Schnu el-lu-ghat li kat-hdar bi-hum?", a:{ de:"Welche Sprachen sprichst du zu Hause?", tr:"Evde hangi dilleri konuşuyorsun?", fr:"Quelles langues parles-tu à la maison ?", en:"Which languages do you speak at home?", ku:"Li malê bi kîjan zimanan diaxivî?", ary:"شنو اللغات اللي كتهضر بيهم فالدار؟", it:"Che lingue parli a casa?", es:"¿Qué idiomas hablas en casa?", pt:"Que línguas falas em casa?", sq:"Cilat gjuhë i flet në shtëpi?", bks:"Koje jezike govoriš kod kuće?", pl:"W jakich językach rozmawiasz w domu?", ta:"வீட்டில் நீங்கள் என்ன மொழிகள் பேசுகிறீர்கள்?", ti:"ኣብ ገዛ እንታይ ቋንቋታት ትዛረብ/ትዛረቢ?", uk:"Якими мовами ти розмовляєш удома?", ru:"На каких языках ты говоришь дома?" }, b:{ de:"Meistens Deutsch und Darija.", tr:"Çoğunlukla Almanca ve Darija.", fr:"Surtout allemand et darija.", en:"Mostly German and Darija.", ku:"Piraniya caran Almanî û Darija.", ary:"غالباً الألمانية والدارجة.", it:"Soprattutto tedesco e darija.", es:"Sobre todo alemán y darija.", pt:"Sobretudo alemão e darija.", sq:"Kryesisht gjermanisht dhe darija.", bks:"Uglavnom njemački i dariju.", pl:"Głównie po niemiecku i w darija.", ta:"பெரும்பாலும் ஜெர்மன் மற்றும் தாரிஜா.", ti:"መብዛሕትኡ ግዜ ጀርመንኛን ዳሪጃን።", uk:"Здебільшого німецькою та дарією.", ru:"В основном на немецком и дариже." } },
+      { id:"g4", cat:"meet", lvl:"B2+", topic:"Alltagstempo", phon_ku:"We hef-te-je tschi ba-la te ki-schand?", phon_ary:"Schnu li fa-ja-ek had es-si-ma-na?", a:{ de:"Was hat dich diese Woche überrascht?", tr:"Bu hafta seni en çok ne şaşırttı?", fr:"Qu'est-ce qui t'a surpris cette semaine ?", en:"What surprised you this week?", ku:"Vê hefteyê çi bala te kişand?", ary:"شنو اللي فاجأك هاد السيمانة؟", it:"Cosa ti ha sorpreso questa settimana?", es:"¿Qué te ha sorprendido esta semana?", pt:"O que te surpreendeu esta semana?", sq:"Çfarë të ka befasuar këtë javë?", bks:"Šta te je ove sedmice iznenadilo?", pl:"Co cię zaskoczyło w tym tygodniu?", ta:"இந்த வாரம் உங்களை ஆச்சரியப்படுத்திய விஷயம் என்ன?", ti:"ኣብዚ ሰሙን እዚ እንታይ ኣገሪሙካ/ኪ?", uk:"Що тебе здивувало цього тижня?", ru:"Что тебя удивило на этой неделе?" }, b:{ de:"Wie schnell alle freundlich waren.", tr:"Herkesin ne kadar içten olduğu.", fr:"La gentillesse des gens dès le début.", en:"How welcoming everyone was.", ku:"Çiqas zû herkes bû dost.", ary:"كيفاش الناس كانو ضراف دغيا.", it:"Quanto sono stati tutti gentili fin da subito.", es:"Lo rápido que todo el mundo fue amable.", pt:"A rapidez com que toda a gente foi simpática.", sq:"Sa shpejt u treguan të gjithë miqësorë.", bks:"Koliko su svi brzo bili ljubazni.", pl:"Jak szybko wszyscy okazali się życzliwi.", ta:"எல்லோரும் எவ்வளவு சீக்கிரம் அன்பாகப் பழகினார்கள் என்பது.", ti:"ኩሎም ክሳብ ክንደይ ቀልጢፎም ምቕሉላት ከም ዝነበሩ።", uk:"Те, як швидко всі виявилися привітними.", ru:"То, как быстро все оказались дружелюбными." } },
       // 2. Orientierung & Alltag (A1-B2+)
-      { id:"g5", cat:"daily", lvl:"A1", topic:"Bäckerei", phon_ku:"Na-nek u du qeh-we, ji ke-re-ma chwe.", phon_ary:"Khob-za u juj qha-wi aa-fak.", a:{ de:"Ein Brot und zwei Kaffee, bitte.", tr:"Bir ekmek ve iki kahve lütfen.", fr:"Un pain et deux cafés, s'il vous plaît.", en:"One bread and two coffees, please.", ku:"Nanek û du qehwe, ji kerema xwe.", ary:"خبزة وجوج قهاوي عافاك." }, b:{ de:"Gerne. Zum Hieressen oder Mitnehmen?", tr:"Tabii. Burada mı, paket mi?", fr:"Sur place ou à emporter ?", en:"For here or to go?", ku:"Li vir an ji bo birinê?", ary:"هنا ولا غادي تديها؟" } },
-      { id:"g6", cat:"daily", lvl:"A2", topic:"Wegbeschreibung", phon_ku:"Bi-bo-re, ra-west-geh li ku je?", phon_ary:"Smah li-ja, fin kay-na el-ma-hat-ta?", a:{ de:"Entschuldigung, wo ist die Haltestelle?", tr:"Affedersiniz, durak nerede?", fr:"Excusez-moi, où est l'arrêt ?", en:"Excuse me, where is the stop?", ku:"Bibore, rawestgeh li ku ye?", ary:"سمح ليا، فين كاينة المحطة؟" }, b:{ de:"Geradeaus und dann links.", tr:"Dümdüz git, sonra sola dön.", fr:"Tout droit puis à gauche.", en:"Straight ahead, then left.", ku:"Rast here, paşê çepê.", ary:"نيشان ومن بعد دور على ليسر." } },
-      { id:"g7", cat:"daily", lvl:"B1", topic:"Einkauf & Markt", phon_ku:"Ew bi tschi-qa-si je, he-wa-le min?", phon_ary:"B-schhal ha-da, khou-ja?", a:{ de:"Wie viel kostet das pro Kilo?", tr:"Kilosu ne kadar?", fr:"C'est combien le kilo ?", en:"How much is it per kilo?", ku:"Kîloya wê bi çiqasî ye?", ary:"بشحال الكيلو ديال هادا؟" }, b:{ de:"Drei Franken – alles frisch von heute.", tr:"Üç frank – hepsi bugünden taze.", fr:"Trois francs – tout est frais du jour.", en:"Three francs – all fresh today.", ku:"Sê frank – hemû îro teze ne.", ary:"تلاتة فرنك – كلشي طري داليوم." } },
-      { id:"g8", cat:"daily", lvl:"B2+", topic:"Nachbarschaft", phon_ku:"Li ta-cha we tschi-ja ta-ybet he-je?", phon_ary:"Schnu li zwin f-houm-tek?", a:{ de:"Was macht deine Nachbarschaft besonders?", tr:"Mahalleni özel kılan nedir?", fr:"Qu'est-ce qui rend ton quartier spécial ?", en:"What makes your neighborhood special?", ku:"Çi taxa te taybet dike?", ary:"شنو اللي كيخلي حومتك مميزة؟" }, b:{ de:"Dass sich Jung und Alt auf dem Platz grüßen.", tr:"Genç yaşlı herkesin meydanda selamlaşması.", fr:"Tout le monde se salue sur la place.", en:"Everyone greets each other in the square.", ku:"Li meydanê ciwan û kal silavê didin hev.", ary:"الصغير والكبير كيسلمو على بعضياتهم فالساحة." } },
+      { id:"g5", cat:"daily", lvl:"A1", topic:"Bäckerei", phon_ku:"Na-nek u du qeh-we, ji ke-re-ma chwe.", phon_ary:"Khob-za u juj qha-wi aa-fak.", a:{ de:"Ein Brot und zwei Kaffee, bitte.", tr:"Bir ekmek ve iki kahve lütfen.", fr:"Un pain et deux cafés, s'il vous plaît.", en:"One bread and two coffees, please.", ku:"Nanek û du qehwe, ji kerema xwe.", ary:"خبزة وجوج قهاوي عافاك.", it:"Un pane e due caffè, per favore.", es:"Un pan y dos cafés, por favor.", pt:"Um pão e dois cafés, por favor.", sq:"Një bukë dhe dy kafe, ju lutem.", bks:"Jedan hljeb i dvije kafe, molim.", pl:"Jeden chleb i dwie kawy, poproszę.", ta:"ஒரு ரொட்டியும் இரண்டு காபியும் கொடுங்கள், தயவுசெய்து.", ti:"ሓደ ባኒን ክልተ ቡንን፣ በጃኹም።", uk:"Один хліб і дві кави, будь ласка.", ru:"Один хлеб и два кофе, пожалуйста." }, b:{ de:"Gerne. Zum Hieressen oder Mitnehmen?", tr:"Tabii. Burada mı, paket mi?", fr:"Sur place ou à emporter ?", en:"For here or to go?", ku:"Li vir an ji bo birinê?", ary:"هنا ولا غادي تديها؟", it:"Volentieri. Da consumare qui o da portare via?", es:"Claro. ¿Para tomar aquí o para llevar?", pt:"Com certeza. É para comer aqui ou para levar?", sq:"Me kënaqësi. Për këtu apo me vete?", bks:"Naravno. Za ovdje ili za ponijeti?", pl:"Oczywiście. Na miejscu czy na wynos?", ta:"கண்டிப்பாக. இங்கேயே சாப்பிடவா அல்லது எடுத்துச் செல்லவா?", ti:"ብሓጎስ። ኣብዚ ዲኹም ትበልዑ ወይስ ሒዝኩምዎ ትኸዱ?", uk:"Залюбки. Тут чи з собою?", ru:"С удовольствием. Здесь или с собой?" } },
+      { id:"g6", cat:"daily", lvl:"A2", topic:"Wegbeschreibung", phon_ku:"Bi-bo-re, ra-west-geh li ku je?", phon_ary:"Smah li-ja, fin kay-na el-ma-hat-ta?", a:{ de:"Entschuldigung, wo ist die Haltestelle?", tr:"Affedersiniz, durak nerede?", fr:"Excusez-moi, où est l'arrêt ?", en:"Excuse me, where is the stop?", ku:"Bibore, rawestgeh li ku ye?", ary:"سمح ليا، فين كاينة المحطة؟", it:"Scusi, dov'è la fermata?", es:"Disculpe, ¿dónde está la parada?", pt:"Desculpe, onde fica a paragem?", sq:"Më falni, ku është stacioni?", bks:"Izvinite, gdje je stanica?", pl:"Przepraszam, gdzie jest przystanek?", ta:"மன்னிக்கவும், பேருந்து நிறுத்தம் எங்கே இருக்கிறது?", ti:"ይቕሬታ፣ ፌርማታ ኣበይ እዩ?", uk:"Перепрошую, де зупинка?", ru:"Извините, где остановка?" }, b:{ de:"Geradeaus und dann links.", tr:"Dümdüz git, sonra sola dön.", fr:"Tout droit puis à gauche.", en:"Straight ahead, then left.", ku:"Rast here, paşê çepê.", ary:"نيشان ومن بعد دور على ليسر.", it:"Sempre dritto e poi a sinistra.", es:"Todo recto y luego a la izquierda.", pt:"Sempre em frente e depois à esquerda.", sq:"Drejt dhe pastaj majtas.", bks:"Pravo pa onda lijevo.", pl:"Prosto, a potem w lewo.", ta:"நேராகச் சென்று பிறகு இடதுபுறம் திரும்புங்கள்.", ti:"ቀጥ ኢልኩም ድሕሪኡ ንጸጋም።", uk:"Прямо, а потім ліворуч.", ru:"Прямо, а потом налево." } },
+      { id:"g7", cat:"daily", lvl:"B1", topic:"Einkauf & Markt", phon_ku:"Ew bi tschi-qa-si je, he-wa-le min?", phon_ary:"B-schhal ha-da, khou-ja?", a:{ de:"Wie viel kostet das pro Kilo?", tr:"Kilosu ne kadar?", fr:"C'est combien le kilo ?", en:"How much is it per kilo?", ku:"Kîloya wê bi çiqasî ye?", ary:"بشحال الكيلو ديال هادا؟", it:"Quanto costa al chilo?", es:"¿Cuánto cuesta el kilo?", pt:"Quanto custa o quilo?", sq:"Sa kushton kilogrami?", bks:"Koliko košta kilogram?", pl:"Ile to kosztuje za kilogram?", ta:"இது ஒரு கிலோ எவ்வளவு?", ti:"ብኪሎ ክንደይ እዩ ዋጋኡ?", uk:"Скільки це коштує за кілограм?", ru:"Сколько это стоит за килограмм?" }, b:{ de:"Drei Franken – alles frisch von heute.", tr:"Üç frank – hepsi bugünden taze.", fr:"Trois francs – tout est frais du jour.", en:"Three francs – all fresh today.", ku:"Sê frank – hemû îro teze ne.", ary:"تلاتة فرنك – كلشي طري داليوم.", it:"Tre franchi – tutto fresco di giornata.", es:"Tres francos, todo fresco de hoy.", pt:"Três francos – tudo fresco de hoje.", sq:"Tre franga – gjithçka e freskët e sotme.", bks:"Tri franka – sve je svježe od danas.", pl:"Trzy franki – wszystko świeże, z dzisiaj.", ta:"மூன்று பிராங்க் – எல்லாம் இன்று வந்த புத்தம் புதியது.", ti:"ሰለስተ ፍራንክ – ኩሉ ናይ ሎሚ ሓድሽ እዩ።", uk:"Три франки — усе свіже, сьогоднішнє.", ru:"Три франка — всё свежее, сегодняшнее." } },
+      { id:"g8", cat:"daily", lvl:"B2+", topic:"Nachbarschaft", phon_ku:"Li ta-cha we tschi-ja ta-ybet he-je?", phon_ary:"Schnu li zwin f-houm-tek?", a:{ de:"Was macht deine Nachbarschaft besonders?", tr:"Mahalleni özel kılan nedir?", fr:"Qu'est-ce qui rend ton quartier spécial ?", en:"What makes your neighborhood special?", ku:"Çi taxa te taybet dike?", ary:"شنو اللي كيخلي حومتك مميزة؟", it:"Cosa rende speciale il tuo quartiere?", es:"¿Qué hace especial a tu barrio?", pt:"O que torna o teu bairro especial?", sq:"Çfarë e bën të veçantë lagjen tënde?", bks:"Šta čini tvoj komšiluk posebnim?", pl:"Co sprawia, że twoja okolica jest wyjątkowa?", ta:"உங்கள் சுற்றுப்புறத்தைச் சிறப்பாக்குவது எது?", ti:"ንጎረቤትካ/ኪ ፍሉይ ዝገብሮ እንታይ እዩ?", uk:"Що робить твій район особливим?", ru:"Что делает твой район особенным?" }, b:{ de:"Dass sich Jung und Alt auf dem Platz grüßen.", tr:"Genç yaşlı herkesin meydanda selamlaşması.", fr:"Tout le monde se salue sur la place.", en:"Everyone greets each other in the square.", ku:"Li meydanê ciwan û kal silavê didin hev.", ary:"الصغير والكبير كيسلمو على بعضياتهم فالساحة.", it:"Il fatto che giovani e anziani si salutino in piazza.", es:"Que jóvenes y mayores se saluden en la plaza.", pt:"O facto de jovens e idosos se cumprimentarem na praça.", sq:"Fakti që të rinj e të moshuar përshëndeten në shesh.", bks:"To što se mladi i stari pozdravljaju na trgu.", pl:"To, że młodzi i starsi witają się na placu.", ta:"சதுக்கத்தில் இளையவர்களும் பெரியவர்களும் ஒருவரையொருவர் நலம் விசாரிப்பது.", ti:"መንእሰያትን ዓበይትን ኣብቲ ኣደባባይ ሰላምታ ምልውዋጦም።", uk:"Те, що на площі вітаються і молоді, і старші.", ru:"То, что на площади здороваются и молодые, и пожилые." } },
       // 3. Behörden & Arbeit (A1-B2+)
-      { id:"g9", cat:"work", lvl:"A1", topic:"Anmeldung", phon_ku:"Es ji bo to-mar-ki-ri-ne ha-tim.", phon_ary:"Jit bach n-tsaj-jal.", a:{ de:"Ich bin hier für die Anmeldung.", tr:"Kayıt için geldim.", fr:"Je viens pour l'inscription.", en:"I'm here for registration.", ku:"Ez ji bo tomarkirinê hatim.", ary:"جيت باش نتسجل." }, b:{ de:"Haben Sie Ihren Ausweis dabei?", tr:"Kimliğiniz yanınızda mı?", fr:"Avez-vous votre pièce d'identité ?", en:"Do you have your ID with you?", ku:"Nasnameya te bi te re ye?", ary:"واش معاك لاكارط ديالك؟" } },
-      { id:"g10", cat:"work", lvl:"A2", topic:"Termin", phon_ku:"Sa-et de-han ran-de-wu-ja min he-je.", phon_ary:"Aan-di maw-id f-el-aasch-ra.", a:{ de:"Ich habe um 10 Uhr einen Termin.", tr:"Saat 10'da randevum var.", fr:"J'ai rendez-vous à 10 heures.", en:"I have an appointment at 10.", ku:"Saet 10an randevûya min heye.", ary:"عندي موعد فـ 10." }, b:{ de:"Bitte nehmen Sie kurz Platz.", tr:"Lütfen biraz bekleyin.", fr:"Veuillez patienter un instant.", en:"Please have a seat for a moment.", ku:"Ji kerema xwe hinekî rûnin.", ary:"جلس شوية عافاك." } },
-      { id:"g11", cat:"work", lvl:"B1", topic:"Nachfrage", phon_ku:"Ma hun di-ka-rin he-san-tir schi-ro-we bi-kin?", phon_ary:"Wasch teq-dar tsch-rah-ha b-ba-sa-ta?", a:{ de:"Können Sie das bitte einfacher erklären?", tr:"Bunu daha basit anlatabilir misiniz?", fr:"Pouvez-vous expliquer plus simplement ?", en:"Could you explain that more simply?", ku:"Ma hûn dikarin hêsantir şîrove bikin?", ary:"واش تقدر تشرحها ببساطة؟" }, b:{ de:"Klar, ich schreibe es kurz auf.", tr:"Tabii, kısaca not alayım.", fr:"Bien sûr, je le note brièvement.", en:"Sure, I'll jot it down.", ku:"Belê, ez ê kurt binivîsim.", ary:"واخا، نكتبها ليك دغيا." } },
-      { id:"g12", cat:"work", lvl:"B2+", topic:"Zusammenarbeit", phon_ku:"Em tschi-wa di-ka-rin kar par-we bi-kin?", phon_ary:"Ki-fasch n-qad-ru n-qass-mu el-khad-ma?", a:{ de:"Wie teilen wir die Aufgaben am besten auf?", tr:"Görevleri en iyi nasıl paylaşalım?", fr:"Comment répartir au mieux les tâches ?", en:"How should we best split the tasks?", ku:"Em çawa dikarin karan parve bikin?", ary:"كيفاش نقسمو الخدمة بيناتنا مزيان؟" }, b:{ de:"Jeder übernimmt das, was er am liebsten macht.", tr:"Herkes en sevdiği kısmı alsın.", fr:"Chacun prend ce qu'il préfère faire.", en:"Everyone takes what they enjoy most.", ku:"Her kes tiştê ku jê hez dike bigire.", ary:"كل واحد ياخد الحاجة اللي كيرتاح فيها." } },
+      { id:"g9", cat:"work", lvl:"A1", topic:"Anmeldung", phon_ku:"Es ji bo to-mar-ki-ri-ne ha-tim.", phon_ary:"Jit bach n-tsaj-jal.", a:{ de:"Ich bin hier für die Anmeldung.", tr:"Kayıt için geldim.", fr:"Je viens pour l'inscription.", en:"I'm here for registration.", ku:"Ez ji bo tomarkirinê hatim.", ary:"جيت باش نتسجل.", it:"Sono qui per la registrazione.", es:"Estoy aquí para la inscripción.", pt:"Estou aqui para fazer a inscrição.", sq:"Jam këtu për regjistrim.", bks:"Ovdje sam radi prijave.", pl:"Jestem tu w sprawie rejestracji.", ta:"நான் பதிவு செய்வதற்காக வந்துள்ளேன்.", ti:"ንምዝገባ እየ መጺአ።", uk:"Я тут щодо реєстрації.", ru:"Я здесь по поводу регистрации." }, b:{ de:"Haben Sie Ihren Ausweis dabei?", tr:"Kimliğiniz yanınızda mı?", fr:"Avez-vous votre pièce d'identité ?", en:"Do you have your ID with you?", ku:"Nasnameya te bi te re ye?", ary:"واش معاك لاكارط ديالك؟", it:"Ha con sé il documento d'identità?", es:"¿Trae su documento de identidad?", pt:"Traz o seu documento de identificação?", sq:"A e keni me vete dokumentin e identifikimit?", bks:"Imate li lični dokument sa sobom?", pl:"Czy ma pan/pani przy sobie dokument tożsamości?", ta:"உங்கள் அடையாள அட்டையைக் கொண்டு வந்துள்ளீர்களா?", ti:"መንነት ወረቐትኩም ሒዝኩም ዲኹም?", uk:"У вас із собою є посвідчення особи?", ru:"У вас с собой есть удостоверение личности?" } },
+      { id:"g10", cat:"work", lvl:"A2", topic:"Termin", phon_ku:"Sa-et de-han ran-de-wu-ja min he-je.", phon_ary:"Aan-di maw-id f-el-aasch-ra.", a:{ de:"Ich habe um 10 Uhr einen Termin.", tr:"Saat 10'da randevum var.", fr:"J'ai rendez-vous à 10 heures.", en:"I have an appointment at 10.", ku:"Saet 10an randevûya min heye.", ary:"عندي موعد فـ 10.", it:"Ho un appuntamento alle 10.", es:"Tengo una cita a las 10.", pt:"Tenho uma marcação às 10 horas.", sq:"Kam një takim në orën 10.", bks:"Imam termin u 10 sati.", pl:"Mam wizytę na godzinę 10.", ta:"எனக்கு 10 மணிக்குச் சந்திப்பு உள்ளது.", ti:"ሰዓት 10 ቆጸራ ኣለኒ።", uk:"У мене запис на 10-ту годину.", ru:"У меня запись на 10 часов." }, b:{ de:"Bitte nehmen Sie kurz Platz.", tr:"Lütfen biraz bekleyin.", fr:"Veuillez patienter un instant.", en:"Please have a seat for a moment.", ku:"Ji kerema xwe hinekî rûnin.", ary:"جلس شوية عافاك.", it:"Si accomodi pure un attimo.", es:"Por favor, tome asiento un momento.", pt:"Por favor, sente-se um momento.", sq:"Ju lutem uluni për pak.", bks:"Molim vas, sjedite nakratko.", pl:"Proszę na chwilę usiąść.", ta:"தயவுசெய்து சிறிது நேரம் அமருங்கள்.", ti:"በጃኹም ንሓጺር ግዜ ኮፍ በሉ።", uk:"Будь ласка, присядьте на хвилинку.", ru:"Пожалуйста, присядьте на минутку." } },
+      { id:"g11", cat:"work", lvl:"B1", topic:"Nachfrage", phon_ku:"Ma hun di-ka-rin he-san-tir schi-ro-we bi-kin?", phon_ary:"Wasch teq-dar tsch-rah-ha b-ba-sa-ta?", a:{ de:"Können Sie das bitte einfacher erklären?", tr:"Bunu daha basit anlatabilir misiniz?", fr:"Pouvez-vous expliquer plus simplement ?", en:"Could you explain that more simply?", ku:"Ma hûn dikarin hêsantir şîrove bikin?", ary:"واش تقدر تشرحها ببساطة؟", it:"Può spiegarlo in modo più semplice, per favore?", es:"¿Puede explicarlo de forma más sencilla, por favor?", pt:"Pode explicar isso de forma mais simples, por favor?", sq:"A mund ta shpjegoni më thjesht, ju lutem?", bks:"Možete li to, molim vas, jednostavnije objasniti?", pl:"Czy może pan/pani wyjaśnić to prościej?", ta:"இதை இன்னும் எளிமையாக விளக்க முடியுமா?", ti:"በጃኹም ብዝቐለለ መገዲ ክትገልጹለይ ትኽእሉ ዶ?", uk:"Не могли б ви пояснити це простіше, будь ласка?", ru:"Не могли бы вы объяснить это попроще, пожалуйста?" }, b:{ de:"Klar, ich schreibe es kurz auf.", tr:"Tabii, kısaca not alayım.", fr:"Bien sûr, je le note brièvement.", en:"Sure, I'll jot it down.", ku:"Belê, ez ê kurt binivîsim.", ary:"واخا، نكتبها ليك دغيا.", it:"Certo, glielo scrivo subito.", es:"Claro, lo anoto en un momento.", pt:"Claro, vou apontar rapidamente.", sq:"Sigurisht, po e shkruaj shkurt.", bks:"Naravno, zapisaću vam ukratko.", pl:"Jasne, zaraz to krótko zapiszę.", ta:"நிச்சயமாக, சுருக்கமாக எழுதித் தருகிறேன்.", ti:"ሕራይ፣ ብሓጺሩ ክጽሕፈልኩም እየ።", uk:"Звісно, я зараз коротко запишу.", ru:"Конечно, я сейчас коротко запишу." } },
+      { id:"g12", cat:"work", lvl:"B2+", topic:"Zusammenarbeit", phon_ku:"Em tschi-wa di-ka-rin kar par-we bi-kin?", phon_ary:"Ki-fasch n-qad-ru n-qass-mu el-khad-ma?", a:{ de:"Wie teilen wir die Aufgaben am besten auf?", tr:"Görevleri en iyi nasıl paylaşalım?", fr:"Comment répartir au mieux les tâches ?", en:"How should we best split the tasks?", ku:"Em çawa dikarin karan parve bikin?", ary:"كيفاش نقسمو الخدمة بيناتنا مزيان؟", it:"Qual è il modo migliore per dividerci i compiti?", es:"¿Cómo nos repartimos mejor las tareas?", pt:"Qual é a melhor forma de dividirmos as tarefas?", sq:"Si t'i ndajmë më së miri detyrat?", bks:"Kako da najbolje podijelimo zadatke?", pl:"Jak najlepiej podzielimy się zadaniami?", ta:"வேலைகளை நாம் எப்படிப் பிரித்துக் கொள்வது சிறந்தது?", ti:"ነቶም ዕማማት ብኸመይ እንተመቐልናዮም ይሓይሽ?", uk:"Як нам найкраще розподілити завдання?", ru:"Как нам лучше всего распределить задачи?" }, b:{ de:"Jeder übernimmt das, was er am liebsten macht.", tr:"Herkes en sevdiği kısmı alsın.", fr:"Chacun prend ce qu'il préfère faire.", en:"Everyone takes what they enjoy most.", ku:"Her kes tiştê ku jê hez dike bigire.", ary:"كل واحد ياخد الحاجة اللي كيرتاح فيها.", it:"Ognuno fa quello che preferisce.", es:"Cada cual se encarga de lo que más le gusta.", pt:"Cada pessoa fica com o que mais gosta de fazer.", sq:"Secili merr përsipër atë që bën me më shumë qejf.", bks:"Svako preuzima ono što najviše voli raditi.", pl:"Każdy bierze to, co lubi robić najbardziej.", ta:"அவரவருக்கு மிகவும் பிடித்த வேலையை அவரவர் எடுத்துக் கொள்ளலாம்.", ti:"ነፍሲ ወከፍ ሰብ ዝያዳ ዝፈትዎ ስራሕ ይውሰድ።", uk:"Кожен бере на себе те, що любить робити найбільше.", ru:"Каждый берёт на себя то, что больше всего любит делать." } },
       // 4. Gesundheit & Wohlbefinden (A1-B2+)
-      { id:"g13", cat:"health", lvl:"A1", topic:"Apotheke", phon_ku:"Se-re min di-e-sche.", phon_ary:"Ra-si kay-dar-ni.", a:{ de:"Mir tut der Kopf weh.", tr:"Başım ağrıyor.", fr:"J'ai mal à la tête.", en:"I have a headache.", ku:"Serê min diêşe.", ary:"راسي كيضرني." }, b:{ de:"Hier ist ein Mittel, bitte fragen Sie den Arzt.", tr:"İşte bir seçenek, doktora da danışın.", fr:"Voici une option, demandez au médecin.", en:"Here's an option, check with a doctor.", ku:"Ev heye, ji bijîşk jî bipirse.", ary:"هادا كاين، وسول الطبيب." } },
-      { id:"g14", cat:"health", lvl:"A2", topic:"Befinden", phon_ku:"I-ro ez hi-ne-ki wes-ti-ja-ji me.", phon_ary:"El-youm aa-jan schwi-ja.", a:{ de:"Heute bin ich etwas müde.", tr:"Bugün biraz yorgunum.", fr:"Aujourd'hui je suis un peu fatigué.", en:"I'm a bit tired today.", ku:"Îro ez hinekî westiyayî me.", ary:"اليوم عيان شوية." }, b:{ de:"Trink erst mal ein Glas Wasser.", tr:"Önce bir bardak su iç.", fr:"Bois d'abord un verre d'eau.", en:"Have a glass of water first.", ku:"Pêşî qedehek av vexwe.", ary:"شرب بعدا كاس دالما." } },
-      { id:"g15", cat:"health", lvl:"B1", topic:"Ruhe & Pause", phon_ku:"I-schew hew-ce-da-re behn-we-da-ne me.", phon_ary:"Khass-ni schwi-ja d-ra-ha had el-li-la.", a:{ de:"Ich brauche heute Abend etwas Ruhe.", tr:"Bu akşam biraz dinlenmem lazım.", fr:"J'ai besoin de calme ce soir.", en:"I need some rest tonight.", ku:"Îşev hewcedarê bêhnvedanê me.", ary:"خاصني شوية دالراحة هاد الليلة." }, b:{ de:"Gute Idee, wir verschieben das auf morgen.", tr:"İyi fikir, yarına erteleyelim.", fr:"Bonne idée, on reporte à demain.", en:"Good idea, let's move it to tomorrow.", ku:"Fikrek baş e, em bihêlin sibê.", ary:"فكرة زوينة، نخليوها لغدا." } },
-      { id:"g16", cat:"health", lvl:"B2+", topic:"Ausgleich", phon_ku:"Tschi al-i-ka-ri-ja te di-ke ku tu a-ram bi-bi?", phon_ary:"Schnu li kay-ri-hak mnin kat-kun ma-dagh-out?", a:{ de:"Was hilft dir, nach Stress abzuschalten?", tr:"Stresten sonra kafanı ne dağıtır?", fr:"Qu'est-ce qui t'aide à décompresser ?", en:"What helps you unwind after stress?", ku:"Çi alîkariya te dike ku tu aram bibî?", ary:"شنو اللي كيريحك منين كتكون مضغوط؟" }, b:{ de:"Ein langer Spaziergang ohne Handy.", tr:"Telefonsuz uzun bir yürüyüş.", fr:"Une longue marche sans téléphone.", en:"A long walk without my phone.", ku:"Meşek dirêj bêyî telefon.", ary:"مشية طويلة بلا تليفون." } },
+      { id:"g13", cat:"health", lvl:"A1", topic:"Apotheke", phon_ku:"Se-re min di-e-sche.", phon_ary:"Ra-si kay-dar-ni.", a:{ de:"Mir tut der Kopf weh.", tr:"Başım ağrıyor.", fr:"J'ai mal à la tête.", en:"I have a headache.", ku:"Serê min diêşe.", ary:"راسي كيضرني.", it:"Ho mal di testa.", es:"Me duele la cabeza.", pt:"Dói-me a cabeça.", sq:"Më dhemb koka.", bks:"Boli me glava.", pl:"Boli mnie głowa.", ta:"எனக்குத் தலை வலிக்கிறது.", ti:"ርእሰይ የሕመኒ ኣሎ።", uk:"У мене болить голова.", ru:"У меня болит голова." }, b:{ de:"Hier ist ein Mittel, bitte fragen Sie den Arzt.", tr:"İşte bir seçenek, doktora da danışın.", fr:"Voici une option, demandez au médecin.", en:"Here's an option, check with a doctor.", ku:"Ev heye, ji bijîşk jî bipirse.", ary:"هادا كاين، وسول الطبيب.", it:"Ecco un rimedio, chieda comunque al medico.", es:"Aquí tiene un remedio, por favor consulte con el médico.", pt:"Aqui está um medicamento, por favor fale com o médico.", sq:"Ja një ilaç, ju lutem pyetni mjekun.", bks:"Evo jednog lijeka, molim vas pitajte ljekara.", pl:"Proszę, oto środek, ale proszę skonsultować się z lekarzem.", ta:"இதோ மருந்து, தயவுசெய்து மருத்துவரிடம் கேளுங்கள்.", ti:"እንሆ መድሃኒት፣ በጃኹም ንሓኪም ሕተቱ።", uk:"Ось засіб, будь ласка, проконсультуйтеся з лікарем.", ru:"Вот средство, пожалуйста, проконсультируйтесь с врачом." } },
+      { id:"g14", cat:"health", lvl:"A2", topic:"Befinden", phon_ku:"I-ro ez hi-ne-ki wes-ti-ja-ji me.", phon_ary:"El-youm aa-jan schwi-ja.", a:{ de:"Heute bin ich etwas müde.", tr:"Bugün biraz yorgunum.", fr:"Aujourd'hui je suis un peu fatigué.", en:"I'm a bit tired today.", ku:"Îro ez hinekî westiyayî me.", ary:"اليوم عيان شوية.", it:"Oggi sento un po' di stanchezza.", es:"Hoy tengo un poco de cansancio.", pt:"Hoje sinto um pouco de cansaço.", sq:"Sot jam pak i/e lodhur.", bks:"Danas osjećam malo umora.", pl:"Dzisiaj czuję lekkie zmęczenie.", ta:"இன்று எனக்குச் சற்று சோர்வாக இருக்கிறது.", ti:"ሎሚ ቁሩብ ደኺመ ኣለኹ።", uk:"Сьогодні я відчуваю легку втому.", ru:"Сегодня чувствую лёгкую усталость." }, b:{ de:"Trink erst mal ein Glas Wasser.", tr:"Önce bir bardak su iç.", fr:"Bois d'abord un verre d'eau.", en:"Have a glass of water first.", ku:"Pêşî qedehek av vexwe.", ary:"شرب بعدا كاس دالما.", it:"Bevi prima un bicchiere d'acqua.", es:"Tómate primero un vaso de agua.", pt:"Bebe primeiro um copo de água.", sq:"Pi fillimisht një gotë ujë.", bks:"Popij prvo čašu vode.", pl:"Napij się najpierw szklanki wody.", ta:"முதலில் ஒரு டம்ளர் தண்ணீர் குடியுங்கள்.", ti:"ቅድም ሓንቲ ኩባያ ማይ ስተ/ስተዪ።", uk:"Випий спершу склянку води.", ru:"Выпей сначала стакан воды." } },
+      { id:"g15", cat:"health", lvl:"B1", topic:"Ruhe & Pause", phon_ku:"I-schew hew-ce-da-re behn-we-da-ne me.", phon_ary:"Khass-ni schwi-ja d-ra-ha had el-li-la.", a:{ de:"Ich brauche heute Abend etwas Ruhe.", tr:"Bu akşam biraz dinlenmem lazım.", fr:"J'ai besoin de calme ce soir.", en:"I need some rest tonight.", ku:"Îşev hewcedarê bêhnvedanê me.", ary:"خاصني شوية دالراحة هاد الليلة.", it:"Stasera ho bisogno di un po' di tranquillità.", es:"Esta noche necesito un poco de tranquilidad.", pt:"Hoje à noite preciso de um pouco de sossego.", sq:"Sonte kam nevojë për pak qetësi.", bks:"Večeras mi treba malo mira.", pl:"Potrzebuję dziś wieczorem trochę spokoju.", ta:"இன்று மாலை எனக்குச் சற்று அமைதி தேவை.", ti:"ሎሚ ምሸት ቁሩብ ዕረፍቲ የድልየኒ ኣሎ።", uk:"Сьогодні ввечері мені потрібно трохи спокою.", ru:"Сегодня вечером мне нужно немного покоя." }, b:{ de:"Gute Idee, wir verschieben das auf morgen.", tr:"İyi fikir, yarına erteleyelim.", fr:"Bonne idée, on reporte à demain.", en:"Good idea, let's move it to tomorrow.", ku:"Fikrek baş e, em bihêlin sibê.", ary:"فكرة زوينة، نخليوها لغدا.", it:"Buona idea, rimandiamo a domani.", es:"Buena idea, lo dejamos para mañana.", pt:"Boa ideia, adiamos isso para amanhã.", sq:"Ide e mirë, e shtyjmë për nesër.", bks:"Dobra ideja, odgodit ćemo to za sutra.", pl:"Dobry pomysł, przełożymy to na jutro.", ta:"நல்ல யோசனை, அதை நாளைக்குத் தள்ளிப் போடலாம்.", ti:"ጽቡቕ ሓሳብ፣ ንጽባሕ ነሰጋግሮ።", uk:"Гарна ідея, перенесемо це на завтра.", ru:"Хорошая идея, перенесём это на завтра." } },
+      { id:"g16", cat:"health", lvl:"B2+", topic:"Ausgleich", phon_ku:"Tschi al-i-ka-ri-ja te di-ke ku tu a-ram bi-bi?", phon_ary:"Schnu li kay-ri-hak mnin kat-kun ma-dagh-out?", a:{ de:"Was hilft dir, nach Stress abzuschalten?", tr:"Stresten sonra kafanı ne dağıtır?", fr:"Qu'est-ce qui t'aide à décompresser ?", en:"What helps you unwind after stress?", ku:"Çi alîkariya te dike ku tu aram bibî?", ary:"شنو اللي كيريحك منين كتكون مضغوط؟", it:"Cosa ti aiuta a staccare la spina dopo lo stress?", es:"¿Qué te ayuda a desconectar después del estrés?", pt:"O que te ajuda a desligar depois do stress?", sq:"Çfarë të ndihmon të qetësohesh pas stresit?", bks:"Šta ti pomaže da se opustiš nakon stresa?", pl:"Co pomaga ci się wyłączyć po stresie?", ta:"மன அழுத்தத்திற்குப் பிறகு ஓய்வெடுக்க உங்களுக்கு எது உதவுகிறது?", ti:"ድሕሪ ጭንቀት ንኽትዘናጋዕ/ንኽትዘናግዒ እንታይ ይሕግዘካ/ኪ?", uk:"Що допомагає тобі розслабитися після стресу?", ru:"Что помогает тебе отдохнуть после стресса?" }, b:{ de:"Ein langer Spaziergang ohne Handy.", tr:"Telefonsuz uzun bir yürüyüş.", fr:"Une longue marche sans téléphone.", en:"A long walk without my phone.", ku:"Meşek dirêj bêyî telefon.", ary:"مشية طويلة بلا تليفون.", it:"Una lunga passeggiata senza cellulare.", es:"Un largo paseo sin el móvil.", pt:"Uma longa caminhada sem telemóvel.", sq:"Një shëtitje e gjatë pa telefon.", bks:"Duga šetnja bez mobitela.", pl:"Długi spacer bez telefonu.", ta:"கைபேசி இல்லாமல் நீண்ட நடைப்பயிற்சி.", ti:"ብዘይ ሞባይል ነዊሕ ብእግሪ ምዝዋር።", uk:"Довга прогулянка без телефона.", ru:"Долгая прогулка без телефона." } },
       // 5. Freude & Genuss (A1-B2+)
-      { id:"g17", cat:"joy", lvl:"A1", topic:"Tee & Gastfreundschaft", phon_ku:"Tu ji tscha-ja pu-scha-ne hes di-ki?", phon_ary:"Wasch kay-aaj-bek a-tay b-naa-naa?", a:{ de:"Magst du Minztee?", tr:"Nane çayı sever misin?", fr:"Tu aimes le thé à la menthe ?", en:"Do you like mint tea?", ku:"Tu ji çaya pûjanê hez dikî?", ary:"واش كيعجبك أتاي بالنعناع؟" }, b:{ de:"Sehr gern – besonders nach dem Essen.", tr:"Çok severim, özellikle yemekten sonra.", fr:"Oui, surtout après le repas.", en:"Love it, especially after dinner.", ku:"Gelek, nemaze piştî xwarinê.", ary:"بزاف، خصوصاً من بعد الماكلة." } },
-      { id:"g18", cat:"joy", lvl:"A2", topic:"Lieblingsessen", phon_ku:"Chwa-ri-na te ja bi-jan-de ki-schan e?", phon_ary:"Schnu hi-ja el-mak-la el-mu-fad-da-la aan-dek?", a:{ de:"Was ist dein Lieblingsgericht?", tr:"En sevdiğin yemek hangisi?", fr:"Quel est ton plat préféré ?", en:"What's your favorite dish?", ku:"Xwarina te ya bijarte kîjan e?", ary:"شنو هي الماكلة المفضلة عندك؟" }, b:{ de:"Alles, was man zusammen teilt.", tr:"Birlikte paylaşılan her şey.", fr:"Tout ce qu'on partage ensemble.", en:"Anything shared together.", ku:"Her tiştê ku bi hev re tê parvekirin.", ary:"أي حاجة كنتقاسموها مجموعين." } },
-      { id:"g19", cat:"joy", lvl:"B1", topic:"Musik & Stimmung", phon_ku:"Tu li ki-schan mu-si-ke guh-da-ri di-ki?", phon_ary:"Schnu el-mu-si-qa li kat-sma3 li-ha?", a:{ de:"Welche Musik hörst du gerne?", tr:"Ne tür müzik dinlersin?", fr:"Quel genre de musique écoutes-tu ?", en:"What music do you enjoy?", ku:"Tu li kîjan muzîkê guhdarî dikî?", ary:"شنو الموسيقى اللي كتسمع ليها؟" }, b:{ de:"Mischung aus alten Klassikern und neuen Beats.", tr:"Eski klasikler ve yeni ritimlerin karışımı.", fr:"Un mélange de classiques et de sons actuels.", en:"A mix of classics and fresh beats.", ku:"Tevliheviya klasîk û rîtmên nû.", ary:"خليط بين القديم والجديد." } },
-      { id:"g20", cat:"joy", lvl:"B2+", topic:"Gemeinsam kochen", phon_ku:"Ge-rek em i-ro bi hew re tschi bi-pe-schin?", phon_ary:"I-la tay-jab-na el-youm, schnu n-di-ru?", a:{ de:"Wenn wir heute zusammen kochen – was machen wir?", tr:"Bugün birlikte yemek yapsak ne pişirelim?", fr:"Si on cuisine ensemble aujourd'hui, on fait quoi ?", en:"If we cook together today, what should we make?", ku:"Ger em îro bi hev re xwarinê çêkin, em çi bikin?", ary:"إلا طيبنا اليوم مجموعين، شنو نديرو؟" }, b:{ de:"Du machst den Salat, ich kümmere mich um die Gewürze.", tr:"Salatayı sen yap, baharatlar bende.", fr:"Tu fais la salade, je gère les épices.", en:"You make the salad, I'll handle the spices.", ku:"Tu salatayê çêke, baharat li ser min in.", ary:"نتا صاوب الشلاضة وأنا عليا العطرية." } },
+      { id:"g17", cat:"joy", lvl:"A1", topic:"Tee & Gastfreundschaft", phon_ku:"Tu ji tscha-ja pu-scha-ne hes di-ki?", phon_ary:"Wasch kay-aaj-bek a-tay b-naa-naa?", a:{ de:"Magst du Minztee?", tr:"Nane çayı sever misin?", fr:"Tu aimes le thé à la menthe ?", en:"Do you like mint tea?", ku:"Tu ji çaya pûjanê hez dikî?", ary:"واش كيعجبك أتاي بالنعناع؟", it:"Ti piace il tè alla menta?", es:"¿Te gusta el té de menta?", pt:"Gostas de chá de hortelã?", sq:"A të pëlqen çaji i mentes?", bks:"Voliš li čaj od mente?", pl:"Lubisz herbatę miętową?", ta:"உங்களுக்குப் புதினா தேநீர் பிடிக்குமா?", ti:"ናይ ናዕናዕ ሻሂ ትፈቱ/ትፈትዊ ዶ?", uk:"Ти любиш м'ятний чай?", ru:"Ты любишь мятный чай?" }, b:{ de:"Sehr gern – besonders nach dem Essen.", tr:"Çok severim, özellikle yemekten sonra.", fr:"Oui, surtout après le repas.", en:"Love it, especially after dinner.", ku:"Gelek, nemaze piştî xwarinê.", ary:"بزاف، خصوصاً من بعد الماكلة.", it:"Moltissimo, soprattutto dopo mangiato.", es:"Me encanta, sobre todo después de comer.", pt:"Muito, sobretudo depois das refeições.", sq:"Shumë – sidomos pas buke.", bks:"Jako – posebno poslije jela.", pl:"Bardzo – zwłaszcza po jedzeniu.", ta:"மிகவும் பிடிக்கும் – குறிப்பாகச் சாப்பிட்ட பிறகு.", ti:"ብጣዕሚ – ብፍላይ ድሕሪ መግቢ።", uk:"Дуже — особливо після їжі.", ru:"Очень — особенно после еды." } },
+      { id:"g18", cat:"joy", lvl:"A2", topic:"Lieblingsessen", phon_ku:"Chwa-ri-na te ja bi-jan-de ki-schan e?", phon_ary:"Schnu hi-ja el-mak-la el-mu-fad-da-la aan-dek?", a:{ de:"Was ist dein Lieblingsgericht?", tr:"En sevdiğin yemek hangisi?", fr:"Quel est ton plat préféré ?", en:"What's your favorite dish?", ku:"Xwarina te ya bijarte kîjan e?", ary:"شنو هي الماكلة المفضلة عندك؟", it:"Qual è il tuo piatto preferito?", es:"¿Cuál es tu plato favorito?", pt:"Qual é o teu prato favorito?", sq:"Cili është ushqimi yt i preferuar?", bks:"Koje ti je omiljeno jelo?", pl:"Jakie jest twoje ulubione danie?", ta:"உங்களுக்கு மிகவும் பிடித்த உணவு எது?", ti:"ዝያዳ እትፈትዎ/እትፈትውዮ መግቢ እንታይ እዩ?", uk:"Яка твоя улюблена страва?", ru:"Какое твоё любимое блюдо?" }, b:{ de:"Alles, was man zusammen teilt.", tr:"Birlikte paylaşılan her şey.", fr:"Tout ce qu'on partage ensemble.", en:"Anything shared together.", ku:"Her tiştê ku bi hev re tê parvekirin.", ary:"أي حاجة كنتقاسموها مجموعين.", it:"Tutto ciò che si condivide insieme.", es:"Todo lo que se comparte en compañía.", pt:"Tudo o que se partilha em conjunto.", sq:"Gjithçka që ndahet së bashku.", bks:"Sve što se dijeli zajedno.", pl:"Wszystko, czym można się wspólnie podzielić.", ta:"சேர்ந்து பகிர்ந்து உண்ணும் எதுவுமே.", ti:"ብሓባር ዝምቀል ኩሉ መግቢ።", uk:"Усе, чим діляться разом.", ru:"Всё, чем делятся вместе." } },
+      { id:"g19", cat:"joy", lvl:"B1", topic:"Musik & Stimmung", phon_ku:"Tu li ki-schan mu-si-ke guh-da-ri di-ki?", phon_ary:"Schnu el-mu-si-qa li kat-sma3 li-ha?", a:{ de:"Welche Musik hörst du gerne?", tr:"Ne tür müzik dinlersin?", fr:"Quel genre de musique écoutes-tu ?", en:"What music do you enjoy?", ku:"Tu li kîjan muzîkê guhdarî dikî?", ary:"شنو الموسيقى اللي كتسمع ليها؟", it:"Che musica ti piace ascoltare?", es:"¿Qué música te gusta escuchar?", pt:"Que música gostas de ouvir?", sq:"Çfarë muzike të pëlqen të dëgjosh?", bks:"Kakvu muziku voliš slušati?", pl:"Jakiej muzyki lubisz słuchać?", ta:"நீங்கள் எந்த வகையான இசையைக் கேட்க விரும்புகிறீர்கள்?", ti:"እንታይ ዓይነት ሙዚቃ ምስማዕ ትፈቱ/ትፈትዊ?", uk:"Яку музику ти любиш слухати?", ru:"Какую музыку ты любишь слушать?" }, b:{ de:"Mischung aus alten Klassikern und neuen Beats.", tr:"Eski klasikler ve yeni ritimlerin karışımı.", fr:"Un mélange de classiques et de sons actuels.", en:"A mix of classics and fresh beats.", ku:"Tevliheviya klasîk û rîtmên nû.", ary:"خليط بين القديم والجديد.", it:"Un mix di vecchi classici e nuovi beat.", es:"Una mezcla de viejos clásicos y ritmos nuevos.", pt:"Uma mistura de clássicos antigos e batidas novas.", sq:"Një përzierje mes klasikëve të vjetër dhe ritmeve të reja.", bks:"Mješavina starih klasika i novih ritmova.", pl:"Mieszankę starych klasyków i nowych bitów.", ta:"பழைய கிளாசிக் பாடல்களும் புதிய இசைத் தாளங்களும் கலந்தது.", ti:"ሕውስዋስ ናይ ቀደም ክላሲካትን ሓደስቲ ሪትማትን።", uk:"Суміш старої класики та нових бітів.", ru:"Смесь старой классики и новых битов." } },
+      { id:"g20", cat:"joy", lvl:"B2+", topic:"Gemeinsam kochen", phon_ku:"Ge-rek em i-ro bi hew re tschi bi-pe-schin?", phon_ary:"I-la tay-jab-na el-youm, schnu n-di-ru?", a:{ de:"Wenn wir heute zusammen kochen – was machen wir?", tr:"Bugün birlikte yemek yapsak ne pişirelim?", fr:"Si on cuisine ensemble aujourd'hui, on fait quoi ?", en:"If we cook together today, what should we make?", ku:"Ger em îro bi hev re xwarinê çêkin, em çi bikin?", ary:"إلا طيبنا اليوم مجموعين، شنو نديرو؟", it:"Se cuciniamo insieme oggi, cosa prepariamo?", es:"Si cocinamos juntos hoy, ¿qué preparamos?", pt:"Se cozinharmos em conjunto hoje, o que fazemos?", sq:"Nëse gatuajmë bashkë sot – çfarë të bëjmë?", bks:"Ako danas kuhamo zajedno – šta ćemo praviti?", pl:"Jeśli dzisiaj gotujemy razem – co robimy?", ta:"இன்று நாம் சேர்ந்து சமைத்தால் – என்ன செய்யலாம்?", ti:"ሎሚ ብሓባር እንተሰሪሕና – እንታይ ክንክሽን?", uk:"Якщо ми сьогодні готуємо разом — що приготуємо?", ru:"Если мы сегодня готовим вместе — что приготовим?" }, b:{ de:"Du machst den Salat, ich kümmere mich um die Gewürze.", tr:"Salatayı sen yap, baharatlar bende.", fr:"Tu fais la salade, je gère les épices.", en:"You make the salad, I'll handle the spices.", ku:"Tu salatayê çêke, baharat li ser min in.", ary:"نتا صاوب الشلاضة وأنا عليا العطرية.", it:"Tu fai l'insalata, io penso alle spezie.", es:"Tú haces la ensalada y yo me encargo de las especias.", pt:"Tu fazes a salada e eu trato das especiarias.", sq:"Ti bëj sallatën, unë merrem me erëzat.", bks:"Ti napravi salatu, ja ću se pobrinuti za začine.", pl:"Ty robisz sałatkę, a ja zajmę się przyprawami.", ta:"நீங்கள் சாலட் செய்யுங்கள், மசாலாக்களை நான் பார்த்துக் கொள்கிறேன்.", ti:"ንስኻ/ኺ ሰላጣ ግበር/ግበሪ፣ ኣነ ድማ ቀመማት ክሕዝ እየ።", uk:"Ти робиш салат, а я займуся спеціями.", ru:"Ты делаешь салат, а я займусь специями." } },
       // 6. Miteinander & Kultur-Codes (A1-B2+)
-      { id:"g21", cat:"culture", lvl:"A1", topic:"Geste & Lächeln", phon_ku:"Bi-ke-nin di he-mu si-ma-nan de je-k e.", phon_ary:"Ed-dah-ka maf-hou-ma f-kull el-lu-ghat.", a:{ de:"Ein Lächeln versteht man in jeder Sprache.", tr:"Gülümseme her dilde anlaşılır.", fr:"Un sourire se comprend dans toutes les langues.", en:"A smile is understood in every language.", ku:"Bikenîn di hemû zimanan de yek e.", ary:"الضحكة مفهومة فكل اللغات." }, b:{ de:"Stimmt – das bricht sofort das Eis.", tr:"Doğru – hemen buzları eritiyor.", fr:"C'est vrai – ça brise tout de suite la glace.", en:"True – it breaks the ice right away.", ku:"Rast e – yekser qeşayê dişkîne.", ary:"بصح – كتذوب الثلج دغيا." } },
-      { id:"g22", cat:"culture", lvl:"A2", topic:"Begrüßungsritual", phon_ku:"Hun li ma-le tschi-wa si-la-we di-din hew?", phon_ary:"Ki-fasch kat-sal-mu a-la baad-kom?", a:{ de:"Wie begrüßt ihr euch in der Familie?", tr:"Ailede birbirinizi nasıl selamlarsınız?", fr:"Comment vous saluez-vous en famille ?", en:"How do you greet each other in your family?", ku:"Hûn li malê çawa silavê didin hev?", ary:"كيفاش كتسلمو على بعضياتكم فالعائلة؟" }, b:{ de:"Mit Umarmung und drei Fragen nach dem Befinden.", tr:"Sarılarak ve üç kez hal hatır sorarak.", fr:"Avec une accolade et plein de nouvelles.", en:"With a hug and asking how everyone's doing.", ku:"Bi hembêzkirin û pirskirina hal û ehwal.", ary:"بالتعناق والسؤال على الصحة والدار." } },
-      { id:"g23", cat:"culture", lvl:"B1", topic:"Missverständnisse", phon_ku:"Scha-schi-ti-jen si-ma-ni ge-lek ca-ran ke-ni-ne ne.", phon_ary:"El-agh-lat f-el-lu-gha mar-rat kat-dah-hak.", a:{ de:"Sprachfehler führen oft zu lustigen Momenten.", tr:"Dil hataları bazen çok komik anlar yaratır.", fr:"Les erreurs de langue créent souvent des fous rires.", en:"Language slip-ups often lead to funny moments.", ku:"Şaşitiyên zimanî gelek caran kenîne ne.", ary:"الأغلاط فاللغة مرات كتضحك بزاف." }, b:{ de:"Ja, dadurch merkt man sich das Wort für immer.", tr:"Evet, o kelimeyi bir daha asla unutmuyorsun.", fr:"Oui, on retient le mot pour toujours.", en:"Yes, you remember the word forever after that.", ku:"Belê, bi vî awayî peyv her dem tê bîra meriv.", ary:"إيه، هكاك كتبقى عاقل على الكلمة ديما." } },
-      { id:"g24", cat:"culture", lvl:"B2+", topic:"Direktheit & Höflichkeit", phon_ku:"Di tschan-da te de ken-gi na ras-te-rast e?", phon_ary:"Fou-qasch kay-kun la wa-dah f-ta-qaf-tek?", a:{ de:"Wann ist ein Nein in deiner Kultur direkt?", tr:"Senin kültüründe hayır ne zaman nettir?", fr:"Quand un non est-il direct chez toi ?", en:"When is a no direct in your culture?", ku:"Di çanda te de kengî 'na' rasterast e?", ary:"فوقاش كيكون 'لا' واضح فثقافتك؟" }, b:{ de:"Wenn man klar ablehnt, statt auszuweichen.", tr:"Geçiştirmeden doğrudan reddedince.", fr:"Quand on refuse sans détour.", en:"When declining instead of hedging.", ku:"Dema bêyî xapandinê tê redkirin.", ary:"ملي كيتقال الرفض نيشان." } }
+      { id:"g21", cat:"culture", lvl:"A1", topic:"Geste & Lächeln", phon_ku:"Bi-ke-nin di he-mu si-ma-nan de je-k e.", phon_ary:"Ed-dah-ka maf-hou-ma f-kull el-lu-ghat.", a:{ de:"Ein Lächeln versteht man in jeder Sprache.", tr:"Gülümseme her dilde anlaşılır.", fr:"Un sourire se comprend dans toutes les langues.", en:"A smile is understood in every language.", ku:"Bikenîn di hemû zimanan de yek e.", ary:"الضحكة مفهومة فكل اللغات.", it:"Un sorriso si capisce in tutte le lingue.", es:"Una sonrisa se entiende en cualquier idioma.", pt:"Um sorriso entende-se em qualquer língua.", sq:"Një buzëqeshje kuptohet në çdo gjuhë.", bks:"Osmijeh se razumije na svakom jeziku.", pl:"Uśmiech jest zrozumiały w każdym języku.", ta:"புன்னகை எல்லா மொழிகளிலும் புரியும்.", ti:"ፍሽኽታ ብዝኾነ ቋንቋ ይርዳእ እዩ።", uk:"Усмішку розуміють будь-якою мовою.", ru:"Улыбку понимают на любом языке." }, b:{ de:"Stimmt – das bricht sofort das Eis.", tr:"Doğru – hemen buzları eritiyor.", fr:"C'est vrai – ça brise tout de suite la glace.", en:"True – it breaks the ice right away.", ku:"Rast e – yekser qeşayê dişkîne.", ary:"بصح – كتذوب الثلج دغيا.", it:"Vero – rompe subito il ghiaccio.", es:"Es verdad, rompe el hielo al instante.", pt:"É verdade – quebra logo o gelo.", sq:"Vërtet – e thyen menjëherë akullin.", bks:"Tačno – to odmah probija led.", pl:"Racja – to od razu przełamuje lody.", ta:"சரிதான் – அது உடனடியாகத் தயக்கத்தை உடைத்துவிடும்.", ti:"ሓቂ እዩ – ብኡንብኡ ነቲ ዝሕታለ ይሰብሮ።", uk:"Точно — це одразу розтоплює лід.", ru:"Точно — это сразу растапливает лёд." } },
+      { id:"g22", cat:"culture", lvl:"A2", topic:"Begrüßungsritual", phon_ku:"Hun li ma-le tschi-wa si-la-we di-din hew?", phon_ary:"Ki-fasch kat-sal-mu a-la baad-kom?", a:{ de:"Wie begrüßt ihr euch in der Familie?", tr:"Ailede birbirinizi nasıl selamlarsınız?", fr:"Comment vous saluez-vous en famille ?", en:"How do you greet each other in your family?", ku:"Hûn li malê çawa silavê didin hev?", ary:"كيفاش كتسلمو على بعضياتكم فالعائلة؟", it:"Come vi salutate in famiglia?", es:"¿Cómo os saludáis en vuestra familia?", pt:"Como se cumprimentam na vossa família?", sq:"Si përshëndeteni në familje?", bks:"Kako se pozdravljate u porodici?", pl:"Jak witacie się w rodzinie?", ta:"உங்கள் குடும்பத்தில் ஒருவரையொருவர் எப்படி வரவேற்றுக் கொள்வீர்கள்?", ti:"ኣብ ስድራቤትኩም ብኸመይ ሰላምታ ትለዋወጡ?", uk:"Як ви вітаєтеся в родині?", ru:"Как вы здороваетесь в семье?" }, b:{ de:"Mit Umarmung und drei Fragen nach dem Befinden.", tr:"Sarılarak ve üç kez hal hatır sorarak.", fr:"Avec une accolade et plein de nouvelles.", en:"With a hug and asking how everyone's doing.", ku:"Bi hembêzkirin û pirskirina hal û ehwal.", ary:"بالتعناق والسؤال على الصحة والدار.", it:"Con un abbraccio e tre domande su come stiamo.", es:"Con un abrazo y tres preguntas sobre cómo estamos.", pt:"Com um abraço e três perguntas sobre como estamos.", sq:"Me përqafim dhe tre pyetje se si jemi.", bks:"Zagrljajem i sa tri pitanja o tome kako smo.", pl:"Uściskiem i trzema pytaniami o samopoczucie.", ta:"அணைப்பும், நலம் விசாரிக்கும் மூன்று கேள்விகளும்.", ti:"ብሕቑፎን ብሰለስተ ናይ ጥዕና ሕቶታትን።", uk:"Обіймами та трьома запитаннями про те, як справи.", ru:"Объятиями и тремя вопросами о том, как дела." } },
+      { id:"g23", cat:"culture", lvl:"B1", topic:"Missverständnisse", phon_ku:"Scha-schi-ti-jen si-ma-ni ge-lek ca-ran ke-ni-ne ne.", phon_ary:"El-agh-lat f-el-lu-gha mar-rat kat-dah-hak.", a:{ de:"Sprachfehler führen oft zu lustigen Momenten.", tr:"Dil hataları bazen çok komik anlar yaratır.", fr:"Les erreurs de langue créent souvent des fous rires.", en:"Language slip-ups often lead to funny moments.", ku:"Şaşitiyên zimanî gelek caran kenîne ne.", ary:"الأغلاط فاللغة مرات كتضحك بزاف.", it:"Gli errori di lingua portano spesso a momenti divertenti.", es:"Los errores de idioma suelen dar lugar a momentos divertidos.", pt:"Os erros de língua levam muitas vezes a momentos divertidos.", sq:"Gabimet gjuhësore shpesh sjellin momente qesharake.", bks:"Jezičke greške često dovode do smiješnih trenutaka.", pl:"Błędy językowe często prowadzą do zabawnych sytuacji.", ta:"மொழிப் பிழைகள் பெரும்பாலும் வேடிக்கையான தருணங்களுக்கு வழிவகுக்கும்.", ti:"ናይ ቋንቋ ጌጋታት መብዛሕትኡ ግዜ ናብ ዘስሕቑ ኣጋጣሚታት ይመርሑ።", uk:"Мовні помилки часто призводять до кумедних моментів.", ru:"Языковые ошибки часто приводят к забавным моментам." }, b:{ de:"Ja, dadurch merkt man sich das Wort für immer.", tr:"Evet, o kelimeyi bir daha asla unutmuyorsun.", fr:"Oui, on retient le mot pour toujours.", en:"Yes, you remember the word forever after that.", ku:"Belê, bi vî awayî peyv her dem tê bîra meriv.", ary:"إيه، هكاك كتبقى عاقل على الكلمة ديما.", it:"Sì, così la parola ti resta impressa per sempre.", es:"Sí, así te acuerdas de la palabra para siempre.", pt:"Sim, assim nunca mais te esqueces da palavra.", sq:"Po, kështu e mban mend fjalën përgjithmonë.", bks:"Da, tako se ta riječ zapamti zauvijek.", pl:"Tak, dzięki temu zapamiętuje się to słowo na zawsze.", ta:"ஆமாம், அதனால் அந்த வார்த்தை எப்போதும் நினைவில் நிற்கும்.", ti:"እወ፣ በዚ ምኽንያት ነታ ቃል ንሓዋሩ ትዝክራ/ትዝክርያ።", uk:"Так, завдяки цьому слово запам'ятовується назавжди.", ru:"Да, благодаря этому слово запоминается навсегда." } },
+      { id:"g24", cat:"culture", lvl:"B2+", topic:"Direktheit & Höflichkeit", phon_ku:"Di tschan-da te de ken-gi na ras-te-rast e?", phon_ary:"Fou-qasch kay-kun la wa-dah f-ta-qaf-tek?", a:{ de:"Wann ist ein Nein in deiner Kultur direkt?", tr:"Senin kültüründe hayır ne zaman nettir?", fr:"Quand un non est-il direct chez toi ?", en:"When is a no direct in your culture?", ku:"Di çanda te de kengî 'na' rasterast e?", ary:"فوقاش كيكون 'لا' واضح فثقافتك؟", it:"Quando un no è diretto nella tua cultura?", es:"¿Cuándo es directo un «no» en tu cultura?", pt:"Quando é que um «não» é direto na tua cultura?", sq:"Kur është një «jo» e drejtpërdrejtë në kulturën tënde?", bks:"Kada je «ne» direktno u tvojoj kulturi?", pl:"Kiedy słowo «nie» jest w twojej kulturze bezpośrednie?", ta:"உங்கள் கலாச்சாரத்தில் 'இல்லை' என்பது எப்போது நேரடியாகச் சொல்லப்படும்?", ti:"ኣብ ባህልኻ/ኪ 'ኣይፋል' መዓስ እዩ ብቐጥታ ዝበሃል?", uk:"Коли «ні» у твоїй культурі звучить прямо?", ru:"Когда «нет» в твоей культуре звучит прямо?" }, b:{ de:"Wenn man klar ablehnt, statt auszuweichen.", tr:"Geçiştirmeden doğrudan reddedince.", fr:"Quand on refuse sans détour.", en:"When declining instead of hedging.", ku:"Dema bêyî xapandinê tê redkirin.", ary:"ملي كيتقال الرفض نيشان.", it:"Quando si rifiuta chiaramente invece di girarci intorno.", es:"Cuando se rechaza con claridad en lugar de dar rodeos.", pt:"Quando se recusa claramente em vez de fugir ao assunto.", sq:"Kur refuzon qartë në vend që të shmangesh.", bks:"Kada se jasno odbije umjesto da se izbjegava odgovor.", pl:"Kiedy wyraźnie się odmawia, zamiast unikać odpowiedzi.", ta:"தட்டிக்கழிப்பதற்குப் பதிலாகத் தெளிவாக மறுக்கும்போது.", ti:"ካብ ምህዳም ብንጹር ክትነጽግ ከለኻ/ከለኺ።", uk:"Коли чітко відмовляють, замість того щоб ухилятися.", ru:"Когда чётко отказывают, вместо того чтобы уклоняться." } }
     ];
 
     let gameIndex = 0;
@@ -7819,24 +8157,24 @@ ${clean}`;
     // 4-Quadranten-Zuordnung & Startgewichtung (häufigste Alltagskategorien etwas größer)
     const CAT_THEMES = {
       // OBEN LINKS: Sofort & Verständigung
-      cat1:  { c1: "#f97316", c2: "#fb923c", q: "TL", gx: -120, gy: -100, w: 1.06, svg: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>' },
-      cat2:  { c1: "#ea580c", c2: "#fbbf24", q: "TL", gx: -295, gy: -125, w: 1.02, svg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' },
-      cat14: { c1: "#dc2626", c2: "#f97316", q: "TL", gx: -175, gy: -270, w: 1.05, svg: '<path d="M12 2v20M2 12h20"/>' },
-      cat15: { c1: "#f59e0b", c2: "#f97316", q: "TL", gx: -355, gy: -295, w: 1.04, svg: '<circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>' },
+      cat1:  { c1: "#f97316", c2: "#fb923c", q: "TL", gx: -96,  gy: -82,  w: 1.05, svg: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>' },
+      cat2:  { c1: "#ea580c", c2: "#fbbf24", q: "TL", gx: -242, gy: -108, w: 1.02, svg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' },
+      cat14: { c1: "#dc2626", c2: "#f97316", q: "TL", gx: -148, gy: -222, w: 1.04, svg: '<path d="M12 2v20M2 12h20"/>' },
+      cat15: { c1: "#f59e0b", c2: "#f97316", q: "TL", gx: -292, gy: -242, w: 1.03, svg: '<circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>' },
       // OBEN RECHTS: Unterwegs & Draußen
-      cat4:  { c1: "#0d9488", c2: "#2dd4bf", q: "TR", gx: 120,  gy: -100, w: 1.05, svg: '<polygon points="3 11 22 2 13 21 11 13 3 11"/>' },
-      cat5:  { c1: "#059669", c2: "#34d399", q: "TR", gx: 295,  gy: -125, w: 1.03, svg: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>' },
-      cat6:  { c1: "#e11d48", c2: "#fb7185", q: "TR", gx: 175,  gy: -270, w: 1.03, svg: '<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>' },
-      cat11: { c1: "#db2777", c2: "#f472b6", q: "TR", gx: 355,  gy: -295, w: 0.97, svg: '<circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 0 0 18"/><path d="M3 12h18"/>' },
+      cat4:  { c1: "#0d9488", c2: "#2dd4bf", q: "TR", gx: 102,  gy: -78,  w: 1.04, svg: '<polygon points="3 11 22 2 13 21 11 13 3 11"/>' },
+      cat5:  { c1: "#059669", c2: "#34d399", q: "TR", gx: 248,  gy: -102, w: 1.02, svg: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>' },
+      cat6:  { c1: "#e11d48", c2: "#fb7185", q: "TR", gx: 142,  gy: -218, w: 1.03, svg: '<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>' },
+      cat11: { c1: "#db2777", c2: "#f472b6", q: "TR", gx: 294,  gy: -236, w: 0.97, svg: '<circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 0 0 18"/><path d="M3 12h18"/>' },
       // UNTEN LINKS: Zuhause & Miteinander
-      cat3:  { c1: "#d97706", c2: "#fbbf24", q: "BL", gx: -120, gy: 100,  w: 1.04, svg: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>' },
-      cat8:  { c1: "#0891b2", c2: "#22d3ee", q: "BL", gx: -295, gy: 125,  w: 1.02, svg: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>' },
-      cat12: { c1: "#9333ea", c2: "#c084fc", q: "BL", gx: -175, gy: 270,  w: 1.0,  svg: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>' },
-      cat9:  { c1: "#7c3aed", c2: "#a78bfa", q: "BL", gx: -355, gy: 295,  w: 0.97, svg: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/>' },
+      cat3:  { c1: "#d97706", c2: "#fbbf24", q: "BL", gx: -100, gy: 86,   w: 1.03, svg: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>' },
+      cat8:  { c1: "#0891b2", c2: "#22d3ee", q: "BL", gx: -246, gy: 106,  w: 1.02, svg: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>' },
+      cat12: { c1: "#9333ea", c2: "#c084fc", q: "BL", gx: -142, gy: 224,  w: 1.0,  svg: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>' },
+      cat9:  { c1: "#7c3aed", c2: "#a78bfa", q: "BL", gx: -288, gy: 242,  w: 0.97, svg: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/>' },
       // UNTEN RECHTS: Termine & Ämter
-      cat7:  { c1: "#4f46e5", c2: "#818cf8", q: "BR", gx: 120,  gy: 100,  w: 1.01, svg: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>' },
-      cat10: { c1: "#2563eb", c2: "#60a5fa", q: "BR", gx: 295,  gy: 125,  w: 0.99, svg: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>' },
-      cat13: { c1: "#0369a1", c2: "#38bdf8", q: "BR", gx: 175,  gy: 270,  w: 0.98, svg: '<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>' }
+      cat7:  { c1: "#4f46e5", c2: "#818cf8", q: "BR", gx: 98,   gy: 84,   w: 1.01, svg: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>' },
+      cat10: { c1: "#2563eb", c2: "#60a5fa", q: "BR", gx: 244,  gy: 108,  w: 0.99, svg: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>' },
+      cat13: { c1: "#0369a1", c2: "#38bdf8", q: "BR", gx: 148,  gy: 222,  w: 0.98, svg: '<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>' }
     };
 
     function getCatTheme(catId) {
@@ -7870,53 +8208,63 @@ ${clean}`;
       const n = els.length;
       if (!n) return [];
       const positions = [];
+      const randJitter = (i, amp) => (Math.sin(i * 12.9898 + 4.1414) * 43758.5453 % 1) * amp;
 
       if (isOrbStage && Array.isArray(catsList) && catsList.length === n) {
         catsList.forEach((cat, i) => {
           const th = getCatTheme(cat.id);
+          const jx = randJitter(i + 1, 14);
+          const jy = randJitter(i + 19, 14);
           if (typeof th.gx === "number" && typeof th.gy === "number" && (th.gx !== 0 || th.gy !== 0)) {
-            positions.push({ x: th.gx, y: th.gy, w: 162, h: 162, weight: (th.w || 1) * getCategoryUsageBoost(cat) });
+            positions.push({ x: th.gx + jx, y: th.gy + jy, w: 154, h: 154, weight: (th.w || 1) * getCategoryUsageBoost(cat) });
           } else {
             const ang = i * 2.39996;
-            const rad = 140 + Math.sqrt(i) * 86;
-            positions.push({ x: Math.cos(ang) * rad, y: Math.sin(ang) * rad, w: 162, h: 162, weight: 1 });
+            const rad = 122 + Math.sqrt(i) * 74;
+            positions.push({ x: Math.cos(ang) * rad + jx, y: Math.sin(ang) * rad + jy, w: 154, h: 154, weight: 1 });
           }
         });
       } else {
-        // Echte Abmessungen jeder Satz-Bubble messen + garantierter Sicherheitsabstand
+        // Kompakte, organische Spirale statt starrem Raster – orientiert an der echten Größe jeder Bubble
         const dims = els.map((el) => ({
-          w: Math.max(el.offsetWidth || 170, 74),
-          h: Math.max(el.offsetHeight || 58, 52)
+          w: Math.max(el.offsetWidth || 150, 68),
+          h: Math.max(el.offsetHeight || 52, 46)
         }));
-        const maxW = Math.max(...dims.map((d) => d.w));
-        const maxH = Math.max(...dims.map((d) => d.h));
-        const cols = n <= 2 ? n : (n <= 6 ? 2 : (n <= 12 ? 3 : 4));
-        const rows = Math.ceil(n / cols);
-        // Großzügige Zellabstände inkl. Puffer für die 1.22x-Mittenlupe
-        const stepX = Math.round(maxW * 1.18 + 30);
-        const stepY = Math.round(maxH * 1.20 + 26);
+        const avgW = dims.reduce((a, d) => a + d.w, 0) / n;
+        const avgH = dims.reduce((a, d) => a + d.h, 0) / n;
+        const aspect = Math.max(1.15, Math.min(2.3, avgW / Math.max(46, avgH)));
 
         for (let i = 0; i < n; i++) {
-          const r = Math.floor(i / cols);
-          const c = i % cols;
-          const rowCount = Math.min(cols, n - r * cols);
-          const stagger = (r % 2 === 1 && rows > 1) ? Math.round(stepX * 0.16) : 0;
-          const x = (c - (rowCount - 1) / 2) * stepX + stagger;
-          const y = (r - (rows - 1) / 2) * stepY;
-          positions.push({ x, y, w: dims[i].w, h: dims[i].h, weight: 1 });
+          if (i === 0) {
+            positions.push({ x: randJitter(1, 10), y: randJitter(2, 8), w: dims[0].w, h: dims[0].h, weight: 1 });
+          } else {
+            const ang = i * 2.39996 + randJitter(i + 7, 0.22);
+            const r = Math.sqrt(i) * (avgH * 1.18 + 14);
+            const x = Math.cos(ang) * r * aspect + randJitter(i + 3, 18);
+            const y = Math.sin(ang) * r + randJitter(i + 11, 14);
+            positions.push({ x, y, w: dims[i].w, h: dims[i].h, weight: 1 });
+          }
         }
       }
 
-      // 2D-Kollisions-Auflösung mit Sicherheitsabstand (verhindert jegliche Überlappung)
-      const padX = isOrbStage ? 26 : 30;
-      const padY = isOrbStage ? 26 : 24;
-      for (let iter = 0; iter < 16; iter++) {
+      // Enge, aber garantierte Kollisionsauflösung + sanfte Schwerkraft zur Mitte (nah beieinander, nie überlappend)
+      const padX = isOrbStage ? 12 : 12;
+      const padY = isOrbStage ? 12 : 10;
+      const zoomFactor = isOrbStage ? 0.54 : 0.53;
+
+      for (let iter = 0; iter < 28; iter++) {
         let moved = false;
+        // Bei Satzwolken sanft Richtung Zentrum ziehen, damit keine unnötigen Lücken bleiben
+        if (!isOrbStage && iter < 14) {
+          for (let i = 0; i < positions.length; i++) {
+            positions[i].x *= 0.965;
+            positions[i].y *= 0.965;
+          }
+        }
         for (let i = 0; i < positions.length; i++) {
           for (let j = i + 1; j < positions.length; j++) {
             const a = positions[i], b = positions[j];
-            const minDX = (a.w + b.w) * 0.56 + padX;
-            const minDY = (a.h + b.h) * 0.56 + padY;
+            const minDX = (a.w + b.w) * zoomFactor + padX;
+            const minDY = (a.h + b.h) * zoomFactor + padY;
             const dx = b.x - a.x;
             const dy = b.y - a.y;
             const overlapX = minDX - Math.abs(dx);
@@ -7933,7 +8281,14 @@ ${clean}`;
             }
           }
         }
-        if (!moved) break;
+        if (!moved && iter >= 14) break;
+      }
+
+      // Schwerpunkt zentrieren
+      if (positions.length) {
+        const cx = positions.reduce((s, p) => s + p.x, 0) / positions.length;
+        const cy = positions.reduce((s, p) => s + p.y, 0) / positions.length;
+        positions.forEach((p) => { p.x -= cx; p.y -= cy; });
       }
 
       return positions;
@@ -7953,11 +8308,11 @@ ${clean}`;
       velX = 0;
       velY = 0;
 
-      let boundX = 120;
-      let boundY = 120;
+      let boundX = 95;
+      let boundY = 95;
 
       cloudBubbles = els.map((el, i) => {
-        const pos = positions[i] || { x: 0, y: 0, weight: 1 };
+        const pos = positions[i] || { x: 0, y: 0, w: 120, h: 52, weight: 1 };
         boundX = Math.max(boundX, Math.abs(pos.x));
         boundY = Math.max(boundY, Math.abs(pos.y));
         return {
@@ -7965,19 +8320,25 @@ ${clean}`;
           isOrb: el.classList.contains("cat-bubble"),
           baseX: pos.x,
           baseY: pos.y,
+          w: pos.w || 120,
+          h: pos.h || 52,
           weight: pos.weight || 1,
+          // Feder-Physik für lebendiges Nachschwingen & sanftes Anschubsen
+          ox: 0, oy: 0, vx: 0, vy: 0,
+          mass: 0.85 + (i % 5) * 0.11,
           phaseX: (i * 1.37) % (Math.PI * 2),
           phaseY: (i * 2.11) % (Math.PI * 2),
-          speedX: 0.00045 + (i % 5) * 0.00008,
-          speedY: 0.00055 + (i % 4) * 0.00009
+          speedX: 0.00055 + (i % 5) * 0.00009,
+          speedY: 0.00062 + (i % 4) * 0.0001
         };
       });
 
-      maxPanX = Math.max(90, boundX + 45);
-      maxPanY = Math.max(90, boundY + 55);
+      maxPanX = Math.max(70, boundX + 26);
+      maxPanY = Math.max(70, boundY + 38);
 
       const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const quadBg = document.getElementById("cloudQuadrantBg");
+      let prevPanX = panX, prevPanY = panY;
 
       const tick = (ts) => {
         const ov = document.getElementById("dialogGraphOverlay");
@@ -7989,8 +8350,8 @@ ${clean}`;
         if (!isPanDragging) {
           panX += velX;
           panY += velY;
-          velX *= 0.91;
-          velY *= 0.91;
+          velX *= 0.90;
+          velY *= 0.90;
           if (Math.abs(velX) < 0.05) velX = 0;
           if (Math.abs(velY) < 0.05) velY = 0;
 
@@ -8000,8 +8361,13 @@ ${clean}`;
           if (panY < -maxPanY) panY += (-maxPanY - panY) * 0.16;
         }
 
-        const arenaW = Math.max(280, arena.clientWidth);
-        const arenaH = Math.max(280, arena.clientHeight);
+        const dPanX = panX - prevPanX;
+        const dPanY = panY - prevPanY;
+        prevPanX = panX;
+        prevPanY = panY;
+
+        const arenaW = Math.max(260, arena.clientWidth);
+        const arenaH = Math.max(260, arena.clientHeight);
         const rx = arenaW * 0.44;
         const ry = arenaH * 0.44;
 
@@ -8009,30 +8375,73 @@ ${clean}`;
           quadBg.style.transform = `translate3d(${(panX * 0.18).toFixed(1)}px, ${(panY * 0.18).toFixed(1)}px, 0)`;
         }
 
-        cloudBubbles.forEach((b) => {
-          const driftX = reduceMotion ? 0 : Math.sin(ts * b.speedX + b.phaseX) * (b.isOrb ? 2.6 : 1.6);
-          const driftY = reduceMotion ? 0 : Math.cos(ts * b.speedY + b.phaseY) * (b.isOrb ? 3.0 : 1.8);
+        // 1. Trägheit & Feder-Wobble aktualisieren
+        if (!reduceMotion) {
+          cloudBubbles.forEach((b) => {
+            b.vx += (-dPanX * 0.14 * b.mass - b.ox * 0.14);
+            b.vy += (-dPanY * 0.14 * b.mass - b.oy * 0.14);
+            b.vx *= 0.78;
+            b.vy *= 0.78;
+            b.ox = Math.max(-22, Math.min(22, b.ox + b.vx));
+            b.oy = Math.max(-22, Math.min(22, b.oy + b.vy));
+          });
+        }
 
-          const rawX = b.baseX + panX + driftX;
-          const rawY = b.baseY + panY + driftY;
+        // 2. Zielpositionen & Fisheye-Zoom berechnen
+        const framePos = cloudBubbles.map((b) => {
+          const driftX = reduceMotion ? 0 : Math.sin(ts * b.speedX + b.phaseX) * (b.isOrb ? 2.4 : 1.7);
+          const driftY = reduceMotion ? 0 : Math.cos(ts * b.speedY + b.phaseY) * (b.isOrb ? 2.8 : 1.9);
+          const rawX = b.baseX + panX + driftX + b.ox;
+          const rawY = b.baseY + panY + driftY + b.oy;
 
-          // Deutlicher Gaußscher Fisheye- / Lupeneffekt zur Mitte hin (wie Apple Watch / How We Feel)
           const distNorm = Math.hypot(rawX / rx, rawY / ry);
           const lens = Math.exp(-(distNorm * distNorm) * 1.75);
           const fisheye = b.isOrb
-            ? (0.56 + lens * 0.72)   // Orbs: 1.28x im Zentrum -> 0.56x am Rand
-            : (0.62 + lens * 0.58);  // Satz-Bubbles: 1.20x im Zentrum -> 0.62x am Rand
+            ? (0.58 + lens * 0.66)   // Orbs: 1.24x im Zentrum -> 0.58x am Rand
+            : (0.64 + lens * 0.54);  // Satz-Bubbles: 1.18x im Zentrum -> 0.64x am Rand
           const finalScale = fisheye * b.weight;
 
-          // Sanfte radiale Verdrängung um die vergrößerte Mitte, damit Nachbarn Platz machen
-          const spread = 1 + lens * (b.isOrb ? 0.13 : 0.10);
-          const edgePull = distNorm > 1.05 ? 1 - Math.min(0.16, (distNorm - 1.05) * 0.11) : 1;
-          const sx = rawX * spread * edgePull;
-          const sy = rawY * spread * edgePull;
+          const spread = 1 + lens * (b.isOrb ? 0.11 : 0.08);
+          const edgePull = distNorm > 1.08 ? 1 - Math.min(0.14, (distNorm - 1.08) * 0.10) : 1;
+          return {
+            b,
+            sx: rawX * spread * edgePull,
+            sy: rawY * spread * edgePull,
+            scale: finalScale,
+            lens,
+            distNorm
+          };
+        });
 
-          const opacity = Math.max(0.28, Math.min(1, 0.38 + lens * 0.68 + (distNorm < 0.9 ? 0.15 : 0)));
+        // 3. Echtzeit-Anschubsen (verhindert jede Überlappung auch bei schnellem Wischen & auf kleinen Screens)
+        for (let i = 0; i < framePos.length; i++) {
+          for (let j = i + 1; j < framePos.length; j++) {
+            const A = framePos[i], B = framePos[j];
+            const minDX = (A.b.w * A.scale + B.b.w * B.scale) * 0.5 + 7;
+            const minDY = (A.b.h * A.scale + B.b.h * B.scale) * 0.5 + 7;
+            const dx = B.sx - A.sx;
+            const dy = B.sy - A.sy;
+            const ovX = minDX - Math.abs(dx);
+            const ovY = minDY - Math.abs(dy);
+            if (ovX > 0 && ovY > 0) {
+              if (ovX < ovY) {
+                const p = (ovX * 0.52) * (dx >= 0 ? 1 : -1);
+                A.sx -= p; B.sx += p;
+                if (!reduceMotion) { A.b.vx -= p * 0.06; B.b.vx += p * 0.06; }
+              } else {
+                const p = (ovY * 0.52) * (dy >= 0 ? 1 : -1);
+                A.sy -= p; B.sy += p;
+                if (!reduceMotion) { A.b.vy -= p * 0.06; B.b.vy += p * 0.06; }
+              }
+            }
+          }
+        }
 
-          b.el.style.transform = `translate3d(calc(-50% + ${sx.toFixed(1)}px), calc(-50% + ${sy.toFixed(1)}px), 0) scale(${finalScale.toFixed(3)})`;
+        // 4. Anwenden inkl. dezenter Wobble-Neigung bei schneller Bewegung
+        framePos.forEach(({ b, sx, sy, scale, lens, distNorm }) => {
+          const opacity = Math.max(0.32, Math.min(1, 0.42 + lens * 0.64 + (distNorm < 0.9 ? 0.14 : 0)));
+          const wobbleDeg = reduceMotion ? 0 : Math.max(-3.5, Math.min(3.5, b.vx * 0.35));
+          b.el.style.transform = `translate3d(calc(-50% + ${sx.toFixed(1)}px), calc(-50% + ${sy.toFixed(1)}px), 0) scale(${scale.toFixed(3)}) rotate(${wobbleDeg.toFixed(2)}deg)`;
           b.el.style.opacity = opacity.toFixed(2);
           b.el.style.zIndex = String(Math.max(1, Math.round(1 + lens * 22)));
         });
@@ -8069,6 +8478,8 @@ ${clean}`;
     }
 
     function closeDialogGraphOverlay() {
+      document.getElementById("cloudNumpadPopout")?.classList.add("hidden");
+      document.getElementById("cloudNumpadMiniBtn")?.classList.remove("active");
       const ov = document.getElementById("dialogGraphOverlay");
       if (!ov || ov.classList.contains("hidden")) return;
       ov.classList.remove("is-open");
@@ -8284,7 +8695,9 @@ ${clean}`;
       const heroTxt = getCurrentActiveText(uiLang);
       card.classList.remove("hidden");
       srcTextEl.dir = LANG_META[uiLang]?.dir || "ltr";
-      srcTextEl.textContent = heroTxt;
+      if (document.activeElement !== srcTextEl) {
+        srcTextEl.value = heroTxt;
+      }
       backBtn?.classList.toggle("hidden", dialogHistoryStack.length === 0);
       updateDialogPinButtonState();
 
@@ -8358,6 +8771,7 @@ ${clean}`;
       currentTemplateVal = templateVal;
       currentCustomText = customText || null;
       currentCustomFollowups = Array.isArray(customFollowups) ? customFollowups : [];
+      if (typeof resetDialogNumpadState === "function") resetDialogNumpadState(false);
 
       trackPhraseUsage(phraseId || "custom", getCurrentActiveText("de"));
 
@@ -8591,18 +9005,40 @@ ${clean}`;
 
         activeCategoryObj.nodes.forEach((node) => {
           if (node.isQuantityHub && Array.isArray(node.quantities)) {
-            node.quantities.forEach((qItem) => {
-              const isKey = qItem.startsWith("q_");
+            // 1. Alle Zahlen kompakt in einem runden Taschenrechner-Cluster (mehrstellig kombinierbar + Einheiten)
+            const cluster = document.createElement("div");
+            cluster.className = "bubble-chip hub-calc-cluster quick-bubble";
+            styleBubble(cluster, activeCategoryObj.id);
+            const grid = document.createElement("div");
+            grid.className = "calc-cluster-grid";
+            const calcKeys = ["7", "8", "9", "4", "5", "6", "1", "2", "3", "0", ".", "⌫"];
+            calcKeys.forEach((kStr) => {
+              const kBtn = document.createElement("button");
+              kBtn.type = "button";
+              kBtn.className = "calc-key-btn" + (kStr === "⌫" ? " fn-key" : "");
+              kBtn.textContent = kStr;
+              attachSafeBubbleClick(kBtn, (ev) => {
+                ev.stopPropagation();
+                if (!activeRootNode) activeRootNode = node;
+                handleNumpadKey(kStr);
+              });
+              grid.appendChild(kBtn);
+            });
+            cluster.appendChild(grid);
+            canvas.appendChild(cluster);
+
+            // 2. Mengen-Wörter (Viel, Wenig, Alles, Nichts) als kompakte eigene Bubbles
+            node.quantities.filter((qItem) => qItem.startsWith("q_")).forEach((qKey) => {
               const btn = document.createElement("button");
               btn.type = "button";
-              btn.className = "bubble-chip hub-mini quick-bubble" + (isKey ? " hub-wide" : "");
+              btn.className = "bubble-chip hub-mini hub-wide quick-bubble";
               styleBubble(btn, activeCategoryObj.id);
               btn.dir = LANG_META[uiLang]?.dir || "ltr";
-              btn.textContent = isKey ? getDialogText(qItem, uiLang) : qItem;
+              btn.textContent = getDialogText(qKey, uiLang);
               attachSafeBubbleClick(btn, () => {
                 selectPhraseStep({
-                  phraseId: isKey ? qItem : null,
-                  customText: isKey ? null : qItem,
+                  phraseId: qKey,
+                  customText: null,
                   rootNode: node,
                   stageIdx: 0,
                   pushHistory: false
@@ -8861,6 +9297,244 @@ ${clean}`;
       });
 
       document.getElementById("dialogBackBtn")?.addEventListener("click", navigateDialogStepBack);
+
+      // Inline-Ergänzung / Präzisierung direkt im Satzfeld oben (z. B. "Bin ich hier richtig für …?")
+      let activeEditTimer = null;
+      const applyInlineSourceEdit = () => {
+        const inp = document.getElementById("dialogActiveSourceText");
+        if (!inp) return;
+        const val = inp.value.trim();
+        if (!val) return;
+        currentCustomText = val;
+        currentPhraseId = null;
+        currentTemplateVal = undefined;
+        renderActiveDialogCard();
+      };
+      const activeSrcInp = document.getElementById("dialogActiveSourceText");
+      activeSrcInp?.addEventListener("focus", () => {
+        // Falls Platzhalter "…" im Satz steht, automatisch markieren zum sofortigen Überschreiben
+        const v = activeSrcInp.value || "";
+        const dotsIdx = v.indexOf("…");
+        if (dotsIdx >= 0) {
+          setTimeout(() => activeSrcInp.setSelectionRange(dotsIdx, dotsIdx + 1), 10);
+        } else {
+          const tripleIdx = v.indexOf("...");
+          if (tripleIdx >= 0) {
+            setTimeout(() => activeSrcInp.setSelectionRange(tripleIdx, tripleIdx + 3), 10);
+          }
+        }
+      });
+      activeSrcInp?.addEventListener("input", () => {
+        clearTimeout(activeEditTimer);
+        activeEditTimer = setTimeout(applyInlineSourceEdit, 550);
+      });
+      activeSrcInp?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          clearTimeout(activeEditTimer);
+          applyInlineSourceEdit();
+          activeSrcInp.blur();
+        }
+      });
+      document.getElementById("dialogRetranslateBtn")?.addEventListener("click", () => {
+        clearTimeout(activeEditTimer);
+        applyInlineSourceEdit();
+      });
+
+      // === ZAHLEN- & MENGEN-CLUSTER (MEHRSTELLIG, EINHEITEN-RING, MINI-BUBBLE AUF ALLEN EBENEN) ===
+      const NUMPAD_UNITS_TOP = ["g", "kg", "ml", "dl", "L", "cm", "m", "km"];
+      const NUMPAD_UNITS_BOTTOM = ["stk", "CHF", "€", "min", "std", "uhr", "%"];
+      const NUMPAD_UNIT_I18N = {
+        de:  { stk: ["Stk.", "Stück"],  min: ["Min.", "Minuten"], std: ["Std.", "Stunden"], uhr: ["Uhr", "Uhr"] },
+        tr:  { stk: ["adet", "adet"],   min: ["dk", "dakika"],    std: ["saat", "saat"],    uhr: ["saat", "saat"] },
+        fr:  { stk: ["pcs", "pièces"],  min: ["min", "minutes"],  std: ["h", "heures"],     uhr: ["h", "heures"] },
+        en:  { stk: ["pcs", "pieces"],  min: ["min", "minutes"],  std: ["h", "hours"],      uhr: ["o'clock", "o'clock"] },
+        ku:  { stk: ["heb", "heb"],     min: ["dq", "deqe"],      std: ["saet", "saet"],    uhr: ["saet", "saet"] },
+        ary: { stk: ["حبة", "حبات"],    min: ["دق", "دقائق"],     std: ["س", "ساعات"],      uhr: ["ساعة", "ساعة"] },
+        it:  { stk: ["pz", "pezzi"],    min: ["min", "minuti"],   std: ["h", "ore"],        uhr: ["ore", "ore"] },
+        es:  { stk: ["uds", "unidades"],min: ["min", "minutos"],  std: ["h", "horas"],      uhr: ["h", "horas"] },
+        pt:  { stk: ["un", "unidades"], min: ["min", "minutos"],  std: ["h", "horas"],      uhr: ["h", "horas"] },
+        sq:  { stk: ["copë", "copë"],   min: ["min", "minuta"],   std: ["orë", "orë"],      uhr: ["ora", "ora"] },
+        bks: { stk: ["kom", "komada"],  min: ["min", "minuta"],   std: ["h", "sati"],       uhr: ["h", "sati"] },
+        pl:  { stk: ["szt.", "sztuk"],  min: ["min", "minut"],    std: ["godz.", "godzin"], uhr: ["godz.", "godz."] },
+        ta:  { stk: ["எண்", "எண்ணிக்கை"],min: ["நிமி", "நிமிடம்"],  std: ["மணி", "மணி"],      uhr: ["மணி", "மணி"] },
+        ti:  { stk: ["ፍረ", "ፍረ"],       min: ["ደቒ", "ደቂቕ"],       std: ["ሰዓ", "ሰዓት"],      uhr: ["ሰዓት", "ሰዓት"] },
+        uk:  { stk: ["шт.", "штук"],    min: ["хв", "хвилин"],    std: ["год", "годин"],    uhr: ["год", "год"] },
+        ru:  { stk: ["шт.", "штук"],    min: ["мин", "минут"],    std: ["ч", "часов"],      uhr: ["ч", "часов"] }
+      };
+      let numpadDigits = "";
+      let numpadUnit = "";
+      let numpadBaseText = "";
+      let numpadTranslateTimer = null;
+
+      function getLocalizedUnitLabel(unitKey, forText = false) {
+        if (!unitKey) return "";
+        const map = NUMPAD_UNIT_I18N[AppState.appLang] || NUMPAD_UNIT_I18N.de;
+        if (map[unitKey]) return map[unitKey][forText ? 1 : 0];
+        return unitKey;
+      }
+
+      window.resetDialogNumpadState = function(closePopout = true) {
+        numpadDigits = "";
+        numpadUnit = "";
+        numpadBaseText = "";
+        if (closePopout) toggleNumpadPopout(false);
+        updateNumpadPreviewUI();
+      };
+
+      function updateNumpadPreviewUI() {
+        const prev = document.getElementById("numpadPreviewText");
+        const unitDisplay = getLocalizedUnitLabel(numpadUnit, false);
+        const qtyStr = [numpadDigits, unitDisplay].filter(Boolean).join(" ").trim();
+        if (prev) prev.textContent = qtyStr ? `(${qtyStr})` : "Zahlen & Mengen";
+        document.querySelectorAll(".numpad-unit-pill").forEach((pill) => {
+          pill.textContent = getLocalizedUnitLabel(pill.dataset.unit, false);
+          pill.classList.toggle("selected", pill.dataset.unit === numpadUnit);
+        });
+      }
+
+      function applyNumpadToActiveSentence(immediate = false) {
+        const uiLang = AppState.appLang;
+        const srcInp = document.getElementById("dialogActiveSourceText");
+        const unitForText = getLocalizedUnitLabel(numpadUnit, true);
+        const qtyStr = [numpadDigits, unitForText].filter(Boolean).join(" ").trim();
+        const combined = numpadBaseText
+          ? (qtyStr ? `${numpadBaseText} (${qtyStr})` : numpadBaseText)
+          : qtyStr;
+
+        if (!combined) return;
+
+        currentCustomText = combined;
+        currentPhraseId = null;
+        currentTemplateVal = undefined;
+
+        const card = document.getElementById("dialogActiveCard");
+        if (card) card.classList.remove("hidden");
+        if (srcInp) {
+          srcInp.dir = LANG_META[uiLang]?.dir || "ltr";
+          srcInp.value = combined;
+        }
+        updateNumpadPreviewUI();
+
+        clearTimeout(numpadTranslateTimer);
+        if (immediate) {
+          renderActiveDialogCard();
+        } else {
+          numpadTranslateTimer = setTimeout(() => renderActiveDialogCard(), 360);
+        }
+      }
+
+      window.handleNumpadKey = function(keyStr) {
+        const uiLang = AppState.appLang;
+        const srcInp = document.getElementById("dialogActiveSourceText");
+
+        // Basis-Satz beim ersten Tastendruck einfrieren (ohne alte Mengen-Klammer am Ende)
+        if (!numpadDigits && !numpadUnit) {
+          const existing = (srcInp && !document.getElementById("dialogActiveCard")?.classList.contains("hidden"))
+            ? srcInp.value.trim()
+            : (currentPhraseId || currentCustomText ? getCurrentActiveText(uiLang).trim() : "");
+          numpadBaseText = existing.replace(/\s*\([^()]*\)\s*$/, "").trim();
+        }
+
+        if (keyStr === "⌫") {
+          if (numpadUnit) {
+            numpadUnit = "";
+          } else if (numpadDigits.length) {
+            numpadDigits = numpadDigits.slice(0, -1);
+          }
+        } else if (keyStr === ".") {
+          if (!numpadDigits.includes(".")) {
+            numpadDigits = numpadDigits ? numpadDigits + "." : "0.";
+          }
+        } else {
+          if (numpadDigits.length < 10) {
+            numpadDigits = (numpadDigits === "0") ? keyStr : (numpadDigits + keyStr);
+          }
+        }
+
+        applyNumpadToActiveSentence(false);
+      };
+
+      function handleNumpadUnit(unitStr) {
+        const uiLang = AppState.appLang;
+        const srcInp = document.getElementById("dialogActiveSourceText");
+        if (!numpadDigits && !numpadUnit) {
+          const existing = (srcInp && !document.getElementById("dialogActiveCard")?.classList.contains("hidden"))
+            ? srcInp.value.trim()
+            : (currentPhraseId || currentCustomText ? getCurrentActiveText(uiLang).trim() : "");
+          numpadBaseText = existing.replace(/\s*\([^()]*\)\s*$/, "").trim();
+        }
+        numpadUnit = (numpadUnit === unitStr) ? "" : unitStr;
+        applyNumpadToActiveSentence(false);
+      }
+
+      function toggleNumpadPopout(forceOpen) {
+        const pop = document.getElementById("cloudNumpadPopout");
+        const mini = document.getElementById("cloudNumpadMiniBtn");
+        if (!pop) return;
+        const open = typeof forceOpen === "boolean" ? forceOpen : pop.classList.contains("hidden");
+        pop.classList.toggle("hidden", !open);
+        mini?.classList.toggle("active", open);
+        if (!open && (numpadDigits || numpadUnit)) {
+          applyNumpadToActiveSentence(true);
+        }
+        updateNumpadPreviewUI();
+      }
+
+      (() => {
+        const popGrid = document.getElementById("numpadPopoutGrid");
+        if (popGrid && !popGrid.childElementCount) {
+          ["7", "8", "9", "4", "5", "6", "1", "2", "3", "0", ".", "⌫"].forEach((kStr) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "calc-key-btn" + (kStr === "⌫" ? " fn-key" : "");
+            btn.textContent = kStr;
+            btn.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              handleNumpadKey(kStr);
+            });
+            popGrid.appendChild(btn);
+          });
+        }
+        const buildUnits = (containerId, units) => {
+          const box = document.getElementById(containerId);
+          if (!box || box.childElementCount) return;
+          units.forEach((u) => {
+            const pill = document.createElement("button");
+            pill.type = "button";
+            pill.className = "numpad-unit-pill";
+            pill.dataset.unit = u;
+            pill.textContent = getLocalizedUnitLabel(u, false);
+            pill.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              handleNumpadUnit(u);
+            });
+            box.appendChild(pill);
+          });
+        };
+        buildUnits("numpadUnitsTop", NUMPAD_UNITS_TOP);
+        buildUnits("numpadUnitsBottom", NUMPAD_UNITS_BOTTOM);
+
+        document.getElementById("cloudNumpadMiniBtn")?.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          toggleNumpadPopout();
+        });
+        document.getElementById("numpadDoneBtn")?.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          toggleNumpadPopout(false);
+        });
+        document.getElementById("cloudNumpadPopout")?.addEventListener("click", (ev) => {
+          if (ev.target.id === "cloudNumpadPopout") {
+            toggleNumpadPopout(false);
+          }
+        });
+        document.getElementById("cloudNumpadPopout")?.addEventListener("pointerdown", (ev) => {
+          ev.stopPropagation();
+        });
+        document.getElementById("cloudNumpadMiniBtn")?.addEventListener("pointerdown", (ev) => {
+          ev.stopPropagation();
+        });
+      })();
 
       document.getElementById("dialogCopyAgainBtn")?.addEventListener("click", async () => {
         const txt = getCurrentActiveText(AppState.defaultTargetLang) || getCurrentActiveText(AppState.appLang);
