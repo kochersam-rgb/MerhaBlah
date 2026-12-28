@@ -4,10 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <link rel="icon" type="image/x-icon" href="./favicon.ico" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32x32.png" />
-  <link rel="apple-touch-icon" sizes="512x512" href="./icons/android-chrome-512x512.jpg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./site.webmanifest" />
-  <title>MerhaBlah v14.5 — 16-Sprachen Übersetzer, Dashboard, Schnellwahl & Tandem Talk</title>
+  <title>MerhaBlah v14.7 — 16-Sprachen Übersetzer, Dashboard, Schnellwahl & Tandem Talk</title>
   <style>
     :root, [data-theme="dark"] {
       --bg: #0c1017;
@@ -1577,21 +1578,84 @@
       height: 0;
       z-index: 2;
     }
-    .cloud-pan-hint {
+    /* Halbkreis-Schnellnavigation am unteren Arena-Rand (Links: Zurück | Mitte: Kategorien | Rechts: Tiefer) */
+    .cloud-semi-nav {
       position: absolute;
-      bottom: 10px;
+      bottom: 0;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 6;
-      pointer-events: none;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--muted);
-      background: color-mix(in srgb, var(--surface) 78%, transparent);
-      padding: 3px 10px;
+      z-index: 30;
+      width: 216px;
+      height: 56px;
+      border-radius: 999px 999px 0 0;
+      background: color-mix(in srgb, var(--surface) 74%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+      border-bottom: none;
+      box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.22);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+    .semi-nav-btn {
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: var(--text);
+      padding: 8px 0 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+    }
+    .semi-nav-btn:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--teal) 18%, transparent);
+      color: var(--teal);
+      transform: none;
+    }
+    .semi-nav-btn:disabled {
+      opacity: 0.28;
+      cursor: default;
+    }
+    .semi-nav-btn + .semi-nav-btn {
+      border-inline-start: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+    }
+    .semi-nav-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #customDialogPhraseModal {
+      z-index: 105;
+    }
+    .dialog-plus-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
       border-radius: 999px;
-      opacity: 0.72;
-      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      background: rgba(251, 191, 36, 0.12);
+    }
+    .dialog-plus-btn:hover {
+      background: var(--gold);
+      color: #0c1017;
+      border-color: var(--gold);
     }
 
     .bubble-chip {
@@ -1628,17 +1692,17 @@
 
     /* Stage 0: Circular How-We-Feel Orbs mit semitransparentem Hintergrund-Icon */
     .bubble-chip.cat-bubble {
-      width: 136px;
-      height: 136px;
+      width: 154px;
+      height: 154px;
       max-width: none;
       border-radius: 50%;
-      padding: 14px 12px;
+      padding: 16px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 4px;
-      font-size: 0.82rem;
+      font-size: 0.95rem;
       font-weight: 800;
       line-height: 1.2;
       color: #ffffff;
@@ -3815,7 +3879,7 @@
         <strong style="font-size:1.02rem;" id="dialogOverlayHeading">Gesprächshilfe für den Alltag</strong>
         <div class="row" style="gap:6px;">
           <button type="button" class="hidden" id="dialogToCatsBtn" style="padding:6px 11px;font-size:0.82rem;" data-i18n="dialogBackCats">← Kategorien</button>
-          <button type="button" class="hidden" id="dialogAddCustomBtn" style="padding:6px 11px;font-size:0.82rem;border-color:var(--gold);color:var(--gold);" title="Eigenen Satz hinzufügen">+ Satz</button>
+          <button type="button" class="dialog-plus-btn hidden" id="dialogAddCustomBtn" title="Eigenen Satz hinzufügen" aria-label="Eigenen Satz hinzufügen">+</button>
           <button type="button" id="dialogManageFavBtn" style="padding:6px 11px;font-size:0.82rem;" data-i18n="dialogFavBtn">Favoriten</button>
         </div>
       </div>
@@ -3851,7 +3915,17 @@
           <span class="cloud-q-label br">Termine &amp; Ämter</span>
         </div>
         <div class="cloud-canvas" id="cloudCanvas"></div>
-        <div class="cloud-pan-hint" id="cloudPanHint">↔ ↕ Frei verschieben</div>
+        <div class="cloud-semi-nav" id="cloudSemiNav" role="navigation" aria-label="Schnellnavigation">
+          <button type="button" class="semi-nav-btn" id="semiNavBackBtn" title="Eine Ebene zurück" aria-label="Eine Ebene zurück" disabled>
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" class="semi-nav-btn" id="semiNavCatsBtn" title="Alle Kategorien" aria-label="Alle Kategorien" disabled>
+            <svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>
+          </button>
+          <button type="button" class="semi-nav-btn" id="semiNavFwdBtn" title="Eine Ebene tiefer" aria-label="Eine Ebene tiefer" disabled>
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -3892,8 +3966,12 @@
         <input type="text" id="customDialogMainInput" placeholder="z. B. Wo finde ich hier den Teekocher?" />
       </div>
       <div>
+        <label for="customDialogTagsInput">Optionale Such-Tags (mit Komma trennen)</label>
+        <input type="text" id="customDialogTagsInput" placeholder="z. B. küche, tee, wasserkocher, besuch" />
+      </div>
+      <div>
         <label for="customDialogFollowupsInput">Optionale Folgesätze (jeweils eine neue Zeile)</label>
-        <textarea id="customDialogFollowupsInput" rows="3" placeholder="z. B. Danke, ich habe ihn gefunden!&#10;Brauchst du auch heißes Wasser?" style="min-height:76px;"></textarea>
+        <textarea id="customDialogFollowupsInput" rows="2" placeholder="z. B. Danke, ich habe ihn gefunden!&#10;Brauchst du auch heißes Wasser?" style="min-height:62px;"></textarea>
       </div>
       <div class="row" style="justify-content:flex-end;">
         <button type="button" id="cancelCustomDialogPhraseBtn">Abbrechen</button>
@@ -7710,6 +7788,7 @@ ${clean}`;
     let currentCustomText = null;
     let currentCustomFollowups = [];
     let dialogHistoryStack = [];
+    let dialogForwardStack = [];
     let showOnlyPinnedInOverlay = false;
     let dialogFilterQuery = "";
     let dialogCloseTimer = null;
@@ -7740,24 +7819,24 @@ ${clean}`;
     // 4-Quadranten-Zuordnung & Startgewichtung (häufigste Alltagskategorien etwas größer)
     const CAT_THEMES = {
       // OBEN LINKS: Sofort & Verständigung
-      cat1:  { c1: "#f97316", c2: "#fb923c", q: "TL", gx: -105, gy: -85,  w: 1.09, svg: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>' },
-      cat2:  { c1: "#ea580c", c2: "#fbbf24", q: "TL", gx: -245, gy: -115, w: 1.04, svg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' },
-      cat14: { c1: "#dc2626", c2: "#f97316", q: "TL", gx: -155, gy: -220, w: 1.08, svg: '<path d="M12 2v20M2 12h20"/>' },
-      cat15: { c1: "#f59e0b", c2: "#f97316", q: "TL", gx: -295, gy: -245, w: 1.07, svg: '<circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>' },
+      cat1:  { c1: "#f97316", c2: "#fb923c", q: "TL", gx: -120, gy: -100, w: 1.06, svg: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>' },
+      cat2:  { c1: "#ea580c", c2: "#fbbf24", q: "TL", gx: -295, gy: -125, w: 1.02, svg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' },
+      cat14: { c1: "#dc2626", c2: "#f97316", q: "TL", gx: -175, gy: -270, w: 1.05, svg: '<path d="M12 2v20M2 12h20"/>' },
+      cat15: { c1: "#f59e0b", c2: "#f97316", q: "TL", gx: -355, gy: -295, w: 1.04, svg: '<circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>' },
       // OBEN RECHTS: Unterwegs & Draußen
-      cat4:  { c1: "#0d9488", c2: "#2dd4bf", q: "TR", gx: 105,  gy: -85,  w: 1.07, svg: '<polygon points="3 11 22 2 13 21 11 13 3 11"/>' },
-      cat5:  { c1: "#059669", c2: "#34d399", q: "TR", gx: 245,  gy: -115, w: 1.05, svg: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>' },
-      cat6:  { c1: "#e11d48", c2: "#fb7185", q: "TR", gx: 145,  gy: -225, w: 1.05, svg: '<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>' },
-      cat11: { c1: "#db2777", c2: "#f472b6", q: "TR", gx: 295,  gy: -245, w: 0.96, svg: '<circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 0 0 18"/><path d="M3 12h18"/>' },
+      cat4:  { c1: "#0d9488", c2: "#2dd4bf", q: "TR", gx: 120,  gy: -100, w: 1.05, svg: '<polygon points="3 11 22 2 13 21 11 13 3 11"/>' },
+      cat5:  { c1: "#059669", c2: "#34d399", q: "TR", gx: 295,  gy: -125, w: 1.03, svg: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>' },
+      cat6:  { c1: "#e11d48", c2: "#fb7185", q: "TR", gx: 175,  gy: -270, w: 1.03, svg: '<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>' },
+      cat11: { c1: "#db2777", c2: "#f472b6", q: "TR", gx: 355,  gy: -295, w: 0.97, svg: '<circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 0 0 18"/><path d="M3 12h18"/>' },
       // UNTEN LINKS: Zuhause & Miteinander
-      cat3:  { c1: "#d97706", c2: "#fbbf24", q: "BL", gx: -105, gy: 85,   w: 1.06, svg: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>' },
-      cat8:  { c1: "#0891b2", c2: "#22d3ee", q: "BL", gx: -245, gy: 115,  w: 1.03, svg: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>' },
-      cat12: { c1: "#9333ea", c2: "#c084fc", q: "BL", gx: -145, gy: 225,  w: 1.0,  svg: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>' },
-      cat9:  { c1: "#7c3aed", c2: "#a78bfa", q: "BL", gx: -295, gy: 245,  w: 0.96, svg: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/>' },
+      cat3:  { c1: "#d97706", c2: "#fbbf24", q: "BL", gx: -120, gy: 100,  w: 1.04, svg: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>' },
+      cat8:  { c1: "#0891b2", c2: "#22d3ee", q: "BL", gx: -295, gy: 125,  w: 1.02, svg: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>' },
+      cat12: { c1: "#9333ea", c2: "#c084fc", q: "BL", gx: -175, gy: 270,  w: 1.0,  svg: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>' },
+      cat9:  { c1: "#7c3aed", c2: "#a78bfa", q: "BL", gx: -355, gy: 295,  w: 0.97, svg: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/>' },
       // UNTEN RECHTS: Termine & Ämter
-      cat7:  { c1: "#4f46e5", c2: "#818cf8", q: "BR", gx: 105,  gy: 85,   w: 1.02, svg: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>' },
-      cat10: { c1: "#2563eb", c2: "#60a5fa", q: "BR", gx: 245,  gy: 115,  w: 0.99, svg: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>' },
-      cat13: { c1: "#0369a1", c2: "#38bdf8", q: "BR", gx: 155,  gy: 225,  w: 0.98, svg: '<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>' }
+      cat7:  { c1: "#4f46e5", c2: "#818cf8", q: "BR", gx: 120,  gy: 100,  w: 1.01, svg: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>' },
+      cat10: { c1: "#2563eb", c2: "#60a5fa", q: "BR", gx: 295,  gy: 125,  w: 0.99, svg: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>' },
+      cat13: { c1: "#0369a1", c2: "#38bdf8", q: "BR", gx: 175,  gy: 270,  w: 0.98, svg: '<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>' }
     };
 
     function getCatTheme(catId) {
@@ -7795,33 +7874,68 @@ ${clean}`;
       if (isOrbStage && Array.isArray(catsList) && catsList.length === n) {
         catsList.forEach((cat, i) => {
           const th = getCatTheme(cat.id);
-          // Fallback spiral for any future extra categories without explicit gx/gy
           if (typeof th.gx === "number" && typeof th.gy === "number" && (th.gx !== 0 || th.gy !== 0)) {
-            positions.push({ x: th.gx, y: th.gy, weight: (th.w || 1) * getCategoryUsageBoost(cat) });
+            positions.push({ x: th.gx, y: th.gy, w: 162, h: 162, weight: (th.w || 1) * getCategoryUsageBoost(cat) });
           } else {
             const ang = i * 2.39996;
-            const rad = 115 + Math.sqrt(i) * 74;
-            positions.push({ x: Math.cos(ang) * rad, y: Math.sin(ang) * rad, weight: 1 });
+            const rad = 140 + Math.sqrt(i) * 86;
+            positions.push({ x: Math.cos(ang) * rad, y: Math.sin(ang) * rad, w: 162, h: 162, weight: 1 });
           }
         });
-        return positions;
+      } else {
+        // Echte Abmessungen jeder Satz-Bubble messen + garantierter Sicherheitsabstand
+        const dims = els.map((el) => ({
+          w: Math.max(el.offsetWidth || 170, 74),
+          h: Math.max(el.offsetHeight || 58, 52)
+        }));
+        const maxW = Math.max(...dims.map((d) => d.w));
+        const maxH = Math.max(...dims.map((d) => d.h));
+        const cols = n <= 2 ? n : (n <= 6 ? 2 : (n <= 12 ? 3 : 4));
+        const rows = Math.ceil(n / cols);
+        // Großzügige Zellabstände inkl. Puffer für die 1.22x-Mittenlupe
+        const stepX = Math.round(maxW * 1.18 + 30);
+        const stepY = Math.round(maxH * 1.20 + 26);
+
+        for (let i = 0; i < n; i++) {
+          const r = Math.floor(i / cols);
+          const c = i % cols;
+          const rowCount = Math.min(cols, n - r * cols);
+          const stagger = (r % 2 === 1 && rows > 1) ? Math.round(stepX * 0.16) : 0;
+          const x = (c - (rowCount - 1) / 2) * stepX + stagger;
+          const y = (r - (rows - 1) / 2) * stepY;
+          positions.push({ x, y, w: dims[i].w, h: dims[i].h, weight: 1 });
+        }
       }
 
-      // Staggered organic honeycomb grid for phrase bubbles (prevents overlaps & supports X/Y panning)
-      const cols = n <= 3 ? n : (n <= 6 ? 2 : (n <= 12 ? 3 : 4));
-      const rows = Math.ceil(n / cols);
-      const stepX = 215;
-      const stepY = 82;
-
-      for (let i = 0; i < n; i++) {
-        const r = Math.floor(i / cols);
-        const c = i % cols;
-        const rowCount = Math.min(cols, n - r * cols);
-        const stagger = (r % 2 === 1) ? 34 : -18;
-        const x = (c - (rowCount - 1) / 2) * stepX + (rows > 1 ? stagger : 0);
-        const y = (r - (rows - 1) / 2) * stepY;
-        positions.push({ x, y, weight: 1 });
+      // 2D-Kollisions-Auflösung mit Sicherheitsabstand (verhindert jegliche Überlappung)
+      const padX = isOrbStage ? 26 : 30;
+      const padY = isOrbStage ? 26 : 24;
+      for (let iter = 0; iter < 16; iter++) {
+        let moved = false;
+        for (let i = 0; i < positions.length; i++) {
+          for (let j = i + 1; j < positions.length; j++) {
+            const a = positions[i], b = positions[j];
+            const minDX = (a.w + b.w) * 0.56 + padX;
+            const minDY = (a.h + b.h) * 0.56 + padY;
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const overlapX = minDX - Math.abs(dx);
+            const overlapY = minDY - Math.abs(dy);
+            if (overlapX > 0 && overlapY > 0) {
+              moved = true;
+              if (overlapX < overlapY) {
+                const push = (overlapX * 0.52) * (dx >= 0 ? 1 : -1);
+                a.x -= push; b.x += push;
+              } else {
+                const push = (overlapY * 0.52) * (dy >= 0 ? 1 : -1);
+                a.y -= push; b.y += push;
+              }
+            }
+          }
+        }
+        if (!moved) break;
       }
+
       return positions;
     }
 
@@ -7854,13 +7968,13 @@ ${clean}`;
           weight: pos.weight || 1,
           phaseX: (i * 1.37) % (Math.PI * 2),
           phaseY: (i * 2.11) % (Math.PI * 2),
-          speedX: 0.0005 + (i % 5) * 0.00009,
-          speedY: 0.0006 + (i % 4) * 0.0001
+          speedX: 0.00045 + (i % 5) * 0.00008,
+          speedY: 0.00055 + (i % 4) * 0.00009
         };
       });
 
-      maxPanX = Math.max(80, boundX + 40);
-      maxPanY = Math.max(80, boundY + 40);
+      maxPanX = Math.max(90, boundX + 45);
+      maxPanY = Math.max(90, boundY + 55);
 
       const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const quadBg = document.getElementById("cloudQuadrantBg");
@@ -7880,7 +7994,6 @@ ${clean}`;
           if (Math.abs(velX) < 0.05) velX = 0;
           if (Math.abs(velY) < 0.05) velY = 0;
 
-          // Soft elastic spring-back at edges
           if (panX > maxPanX) panX += (maxPanX - panX) * 0.16;
           if (panX < -maxPanX) panX += (-maxPanX - panX) * 0.16;
           if (panY > maxPanY) panY += (maxPanY - panY) * 0.16;
@@ -7889,32 +8002,39 @@ ${clean}`;
 
         const arenaW = Math.max(280, arena.clientWidth);
         const arenaH = Math.max(280, arena.clientHeight);
-        const rx = arenaW * 0.56;
-        const ry = arenaH * 0.56;
+        const rx = arenaW * 0.44;
+        const ry = arenaH * 0.44;
 
         if (quadBg && !quadBg.classList.contains("hidden")) {
           quadBg.style.transform = `translate3d(${(panX * 0.18).toFixed(1)}px, ${(panY * 0.18).toFixed(1)}px, 0)`;
         }
 
         cloudBubbles.forEach((b) => {
-          const driftX = reduceMotion ? 0 : Math.sin(ts * b.speedX + b.phaseX) * (b.isOrb ? 3.2 : 2.0);
-          const driftY = reduceMotion ? 0 : Math.cos(ts * b.speedY + b.phaseY) * (b.isOrb ? 3.8 : 2.2);
+          const driftX = reduceMotion ? 0 : Math.sin(ts * b.speedX + b.phaseX) * (b.isOrb ? 2.6 : 1.6);
+          const driftY = reduceMotion ? 0 : Math.cos(ts * b.speedY + b.phaseY) * (b.isOrb ? 3.0 : 1.8);
 
           const rawX = b.baseX + panX + driftX;
           const rawY = b.baseY + panY + driftY;
 
-          // Apple-Watch / How-We-Feel Fisheye Distortion
+          // Deutlicher Gaußscher Fisheye- / Lupeneffekt zur Mitte hin (wie Apple Watch / How We Feel)
           const distNorm = Math.hypot(rawX / rx, rawY / ry);
-          const fisheye = Math.max(0.54, Math.min(1.13, 1.12 - distNorm * 0.42));
+          const lens = Math.exp(-(distNorm * distNorm) * 1.75);
+          const fisheye = b.isOrb
+            ? (0.56 + lens * 0.72)   // Orbs: 1.28x im Zentrum -> 0.56x am Rand
+            : (0.62 + lens * 0.58);  // Satz-Bubbles: 1.20x im Zentrum -> 0.62x am Rand
           const finalScale = fisheye * b.weight;
-          const pull = distNorm > 0.72 ? 1 - Math.min(0.14, (distNorm - 0.72) * 0.12) : 1;
-          const sx = rawX * pull;
-          const sy = rawY * pull;
-          const opacity = Math.max(0.24, Math.min(1, 1.08 - Math.max(0, distNorm - 0.65) * 0.8));
+
+          // Sanfte radiale Verdrängung um die vergrößerte Mitte, damit Nachbarn Platz machen
+          const spread = 1 + lens * (b.isOrb ? 0.13 : 0.10);
+          const edgePull = distNorm > 1.05 ? 1 - Math.min(0.16, (distNorm - 1.05) * 0.11) : 1;
+          const sx = rawX * spread * edgePull;
+          const sy = rawY * spread * edgePull;
+
+          const opacity = Math.max(0.28, Math.min(1, 0.38 + lens * 0.68 + (distNorm < 0.9 ? 0.15 : 0)));
 
           b.el.style.transform = `translate3d(calc(-50% + ${sx.toFixed(1)}px), calc(-50% + ${sy.toFixed(1)}px), 0) scale(${finalScale.toFixed(3)})`;
           b.el.style.opacity = opacity.toFixed(2);
-          b.el.style.zIndex = String(Math.max(1, Math.round(20 - distNorm * 10)));
+          b.el.style.zIndex = String(Math.max(1, Math.round(1 + lens * 22)));
         });
 
         cloudRafId = requestAnimationFrame(tick);
@@ -7962,7 +8082,101 @@ ${clean}`;
       }, 340);
     }
 
-    function resetToDialogCategories() {
+    function captureDialogSnapshot() {
+      return {
+        cloudLevel,
+        activeCategoryObj,
+        activeRootNode,
+        currentStageIdx,
+        currentPhraseId,
+        currentTemplateVal,
+        currentCustomText,
+        currentCustomFollowups: [...currentCustomFollowups],
+        showOnlyPinnedInOverlay
+      };
+    }
+
+    function restoreDialogSnapshot(snap) {
+      if (!snap) return;
+      cloudLevel = snap.cloudLevel;
+      activeCategoryObj = snap.activeCategoryObj;
+      activeRootNode = snap.activeRootNode;
+      currentStageIdx = snap.currentStageIdx;
+      currentPhraseId = snap.currentPhraseId;
+      currentTemplateVal = snap.currentTemplateVal;
+      currentCustomText = snap.currentCustomText;
+      currentCustomFollowups = Array.isArray(snap.currentCustomFollowups) ? [...snap.currentCustomFollowups] : [];
+      showOnlyPinnedInOverlay = !!snap.showOnlyPinnedInOverlay;
+      document.getElementById("dialogManageFavBtn")?.classList.toggle("active", showOnlyPinnedInOverlay);
+    }
+
+    function updateSemiNavButtons() {
+      const backBtn = document.getElementById("semiNavBackBtn");
+      const catsBtn = document.getElementById("semiNavCatsBtn");
+      const fwdBtn = document.getElementById("semiNavFwdBtn");
+      const atRoot = cloudLevel === 0 && !showOnlyPinnedInOverlay && !dialogFilterQuery.trim();
+      if (backBtn) backBtn.disabled = atRoot && dialogHistoryStack.length === 0;
+      if (catsBtn) catsBtn.disabled = atRoot;
+      if (fwdBtn) fwdBtn.disabled = dialogForwardStack.length === 0;
+    }
+
+    function navigateDialogStepBack() {
+      if (dialogFilterQuery.trim()) {
+        dialogFilterQuery = "";
+        const fInp = document.getElementById("dialogFilterInput");
+        if (fInp) fInp.value = "";
+        document.getElementById("dialogFilterClearBtn")?.classList.add("hidden");
+        renderDialogOverlayView();
+        return;
+      }
+      if (showOnlyPinnedInOverlay) {
+        dialogForwardStack.push(captureDialogSnapshot());
+        showOnlyPinnedInOverlay = false;
+        document.getElementById("dialogManageFavBtn")?.classList.remove("active");
+        renderDialogOverlayView();
+        return;
+      }
+      if (dialogHistoryStack.length) {
+        dialogForwardStack.push(captureDialogSnapshot());
+        restoreDialogSnapshot(dialogHistoryStack.pop());
+        renderDialogOverlayView();
+        return;
+      }
+      if (cloudLevel === 2) {
+        dialogForwardStack.push(captureDialogSnapshot());
+        cloudLevel = 1;
+        activeRootNode = null;
+        currentStageIdx = -1;
+        currentPhraseId = null;
+        currentTemplateVal = undefined;
+        currentCustomText = null;
+        currentCustomFollowups = [];
+        document.getElementById("dialogActiveCard")?.classList.add("hidden");
+        renderDialogOverlayView();
+        return;
+      }
+      if (cloudLevel === 1) {
+        dialogForwardStack.push(captureDialogSnapshot());
+        cloudLevel = 0;
+        activeCategoryObj = null;
+        document.getElementById("dialogActiveCard")?.classList.add("hidden");
+        renderDialogOverlayView();
+      }
+    }
+
+    function navigateDialogStepForward() {
+      if (!dialogForwardStack.length) return;
+      dialogHistoryStack.push(captureDialogSnapshot());
+      restoreDialogSnapshot(dialogForwardStack.pop());
+      renderDialogOverlayView();
+    }
+
+    function resetToDialogCategories(saveForForward = false) {
+      if (saveForForward && (cloudLevel > 0 || showOnlyPinnedInOverlay)) {
+        dialogForwardStack.push(captureDialogSnapshot());
+      } else if (!saveForForward) {
+        dialogForwardStack = [];
+      }
       cloudLevel = 0;
       activeCategoryObj = null;
       activeRootNode = null;
@@ -8123,6 +8337,7 @@ ${clean}`;
     }
 
     async function selectPhraseStep({ phraseId, templateVal, customText, customFollowups = [], rootNode, stageIdx, pushHistory = true }) {
+      dialogForwardStack = [];
       if (pushHistory && (currentPhraseId || currentCustomText)) {
         dialogHistoryStack.push({
           cloudLevel,
@@ -8177,6 +8392,7 @@ ${clean}`;
       const q = dialogFilterQuery.trim().toLowerCase();
       canvas.innerHTML = "";
       quadBg?.classList.add("hidden");
+      updateSemiNavButtons();
 
       const styleBubble = (btn, catId) => {
         const th = getCatTheme(catId);
@@ -8208,7 +8424,8 @@ ${clean}`;
           // Auch eigene Sätze dieser Kategorie durchsuchen
           const customList = getCustomDialogNodes()[cat.id] || [];
           customList.forEach((cn) => {
-            if (cn.text.toLowerCase().includes(q) && matches.length < 18) {
+            const tagsStr = Array.isArray(cn.tags) ? cn.tags.join(" ").toLowerCase() : "";
+            if ((cn.text.toLowerCase().includes(q) || tagsStr.includes(q)) && matches.length < 18) {
               matches.push({ type: "custom", cat, cn, label: cn.text });
             }
           });
@@ -8315,6 +8532,7 @@ ${clean}`;
           btn.dir = LANG_META[uiLang]?.dir || "ltr";
           btn.innerHTML = `<span class="orb-bg-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${th.svg}</svg></span><span class="orb-label">${escapeHtml(getDialogText(cat.id, uiLang))}</span>`;
           attachSafeBubbleClick(btn, () => {
+            dialogForwardStack = [];
             activeCategoryObj = cat;
             activeRootNode = null;
             currentStageIdx = -1;
@@ -8579,13 +8797,15 @@ ${clean}`;
       // Vollbild-Vorzeigekarte schließen per Klick
       document.getElementById("fullscreenShowCard")?.addEventListener("click", closeFullscreenShowCard);
 
-      // Eigener Satz (+ Modal)
+      // Eigener Satz (+ Modal inkl. optionaler Such-Tags)
       const customModal = document.getElementById("customDialogPhraseModal");
       const openCustomModal = () => {
         if (!activeCategoryObj) return;
         const note = document.getElementById("customDialogCatNote");
         if (note) note.textContent = `Wird mit goldener Umrandung in „${getDialogText(activeCategoryObj.id, AppState.appLang)}“ ergänzt.`;
         document.getElementById("customDialogMainInput").value = "";
+        const tagsEl = document.getElementById("customDialogTagsInput");
+        if (tagsEl) tagsEl.value = "";
         document.getElementById("customDialogFollowupsInput").value = "";
         customModal?.classList.remove("hidden");
         setTimeout(() => document.getElementById("customDialogMainInput")?.focus(), 40);
@@ -8599,11 +8819,13 @@ ${clean}`;
         if (!activeCategoryObj) return;
         const mainVal = document.getElementById("customDialogMainInput").value.trim();
         if (!mainVal) return;
+        const tagsRaw = document.getElementById("customDialogTagsInput")?.value || "";
+        const tags = tagsRaw.split(/[,;\s]+/).map((s) => s.trim()).filter(Boolean).slice(0, 10);
         const followRaw = document.getElementById("customDialogFollowupsInput").value || "";
         const followups = followRaw.split(/\r?\n+/).map((s) => s.trim()).filter(Boolean).slice(0, 5);
         const map = getCustomDialogNodes();
         if (!Array.isArray(map[activeCategoryObj.id])) map[activeCategoryObj.id] = [];
-        map[activeCategoryObj.id].unshift({ id: "cd_" + Date.now(), text: mainVal, followups });
+        map[activeCategoryObj.id].unshift({ id: "cd_" + Date.now(), text: mainVal, tags, followups });
         saveCustomDialogNodes(map);
         closeCustomModal();
         cloudLevel = 1;
@@ -8611,7 +8833,25 @@ ${clean}`;
         renderDialogOverlayView();
       });
 
-      document.getElementById("dialogToCatsBtn")?.addEventListener("click", resetToDialogCategories);
+      // Halbkreis-Schnellnavigation unten (ohne Canvas-Panning auszulösen)
+      const semiNav = document.getElementById("cloudSemiNav");
+      ["pointerdown", "touchstart", "mousedown"].forEach((evName) => {
+        semiNav?.addEventListener(evName, (e) => e.stopPropagation(), { passive: true });
+      });
+      document.getElementById("semiNavBackBtn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        navigateDialogStepBack();
+      });
+      document.getElementById("semiNavCatsBtn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        resetToDialogCategories(true);
+      });
+      document.getElementById("semiNavFwdBtn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        navigateDialogStepForward();
+      });
+
+      document.getElementById("dialogToCatsBtn")?.addEventListener("click", () => resetToDialogCategories(true));
 
       // Klick auf freien Hintergrund schließt Overlay
       overlay?.addEventListener("click", (e) => {
@@ -8620,19 +8860,7 @@ ${clean}`;
         }
       });
 
-      document.getElementById("dialogBackBtn")?.addEventListener("click", () => {
-        if (!dialogHistoryStack.length) return;
-        const prev = dialogHistoryStack.pop();
-        cloudLevel = prev.cloudLevel;
-        activeCategoryObj = prev.activeCategoryObj;
-        activeRootNode = prev.activeRootNode;
-        currentStageIdx = prev.currentStageIdx;
-        currentPhraseId = prev.currentPhraseId;
-        currentTemplateVal = prev.currentTemplateVal;
-        currentCustomText = prev.currentCustomText;
-        currentCustomFollowups = prev.currentCustomFollowups || [];
-        renderDialogOverlayView();
-      });
+      document.getElementById("dialogBackBtn")?.addEventListener("click", navigateDialogStepBack);
 
       document.getElementById("dialogCopyAgainBtn")?.addEventListener("click", async () => {
         const txt = getCurrentActiveText(AppState.defaultTargetLang) || getCurrentActiveText(AppState.appLang);
