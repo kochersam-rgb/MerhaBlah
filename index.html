@@ -5167,6 +5167,289 @@
       accent-color: var(--teal);
       cursor: pointer;
     }
+
+    /* =========================================================================
+       V14.16: GLOBAL UI SCALE (2A), FAST BUBBLES 1A LIGHT STAGE, OPAQUE BIG
+               NUMPAD, BUTTON TAP FEEDBACK, WORDSPRINT REDESIGN & CONFETTI
+       ========================================================================= */
+    :root {
+      --ui-scale: 1;
+    }
+    html {
+      font-size: calc(16px * var(--ui-scale, 1));
+    }
+
+    /* Segmented Control für globale Schriftgröße in den Einstellungen */
+    .font-scale-segmented {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+    }
+    .font-scale-btn {
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+    }
+    .font-scale-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #06121a;
+    }
+
+    /* Dezente Klick-/Tap-Animation für alle Buttons (nicht fürs Tippen) */
+    button:not(:disabled) {
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+    button:not(:disabled):active {
+      transform: scale(0.955);
+      filter: brightness(1.06);
+    }
+
+    /* Dashboard: asymmetrische Raster-Atmungsfläche + ruhiges Hintergrund-B */
+    .home-clean-stage {
+      position: relative;
+      overflow: hidden;
+    }
+    .dash-ambient-mark {
+      position: fixed;
+      right: -3vw;
+      bottom: 6vh;
+      width: min(38vw, 380px);
+      height: min(38vw, 380px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.055;
+      color: var(--teal);
+      animation: dashMarkFloat 12s ease-in-out infinite;
+    }
+    [data-theme="light"] .dash-ambient-mark {
+      opacity: 0.065;
+      color: #0f172a;
+    }
+    @keyframes dashMarkFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+      50%      { transform: translate3d(-10px, -12px, 0) rotate(2deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dash-ambient-mark { animation: none !important; }
+    }
+
+    /* WordSprint: Eigenständige, dunklere Spiel-Kachel mit Fortschritt & Maskottchen */
+    .dash-sprint-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      padding: 16px;
+      background:
+        radial-gradient(circle at 86% 16%, rgba(45, 212, 191, 0.18), transparent 46%),
+        radial-gradient(circle at 12% 88%, rgba(168, 85, 247, 0.18), transparent 50%),
+        #0b111b;
+      border: 1.5px solid rgba(45, 212, 191, 0.38);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    [data-theme="light"] .dash-sprint-card {
+      background:
+        radial-gradient(circle at 86% 16%, rgba(45, 212, 191, 0.22), transparent 48%),
+        radial-gradient(circle at 12% 88%, rgba(168, 85, 247, 0.20), transparent 52%),
+        #162032;
+      border-color: rgba(45, 212, 191, 0.45);
+      color: #f8fafc;
+    }
+    .dash-sprint-card .small {
+      color: rgba(226, 232, 240, 0.78);
+    }
+    .dash-sprint-card .dash-section-label {
+      color: #2dd4bf;
+    }
+    .sprint-bg-rings {
+      position: absolute;
+      right: -24px;
+      bottom: -24px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(45, 212, 191, 0.20);
+      pointer-events: none;
+      animation: sprintSlowSpin 28s linear infinite;
+    }
+    @keyframes sprintSlowSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sprint-bg-rings { animation: none !important; }
+    }
+    .sprint-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+    .sprint-progress-track {
+      position: relative;
+      flex: 1;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: visible;
+    }
+    .sprint-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2dd4bf, #38bdf8, #a855f7);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sprint-milestone-flag {
+      position: absolute;
+      top: -15px;
+      transform: translateX(-50%) scale(0);
+      font-size: 0.78rem;
+      line-height: 1;
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+    .sprint-milestone-flag.is-reached {
+      transform: translateX(-50%) scale(1);
+    }
+    .sprint-mascot {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      transform-origin: 50% 80%;
+      animation: sprintMascotBob 3.6s ease-in-out infinite;
+    }
+    .sprint-mascot.is-cheering {
+      animation: sprintMascotCheer 0.55s ease 2;
+    }
+    @keyframes sprintMascotBob {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-2px) rotate(4deg); }
+    }
+    @keyframes sprintMascotCheer {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      35%      { transform: scale(1.18) rotate(-10deg); }
+      70%      { transform: scale(1.14) rotate(10deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sprint-mascot, .sprint-mascot.is-cheering { animation: none !important; }
+    }
+    .dash-sprint-opt {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+      color: #f8fafc !important;
+      text-align: start;
+    }
+    .dash-sprint-opt:hover {
+      border-color: #2dd4bf !important;
+      background: rgba(45, 212, 191, 0.16) !important;
+    }
+    .dash-sprint-opt.correct {
+      background: rgba(16, 185, 129, 0.30) !important;
+      border-color: #34d399 !important;
+      color: #ecfdf5 !important;
+    }
+    .dash-sprint-opt.wrong {
+      background: rgba(244, 63, 94, 0.28) !important;
+      border-color: #fb7185 !important;
+      color: #fff1f2 !important;
+    }
+    .confetti-particle {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 9999;
+      will-change: transform, opacity;
+    }
+
+    /* Fast Bubbles (1A): Sattes Anthrazit-Schiefer im Light Mode + klares Parallax-Kreuz */
+    [data-theme="light"] .dialog-cloud-arena {
+      background:
+        radial-gradient(circle at 22% 20%, rgba(255, 107, 74, 0.22), transparent 52%),
+        radial-gradient(circle at 78% 80%, rgba(45, 212, 191, 0.22), transparent 54%),
+        #2b3441 !important;
+      border-color: rgba(15, 23, 42, 0.35) !important;
+      box-shadow: inset 0 4px 24px rgba(0, 0, 0, 0.28);
+    }
+    [data-theme="light"] .cloud-axis-h,
+    [data-theme="light"] .cloud-axis-v {
+      background: rgba(226, 232, 240, 0.34) !important;
+    }
+    .cloud-axis-h {
+      height: 1.5px !important;
+      background: linear-gradient(90deg, transparent, rgba(226, 232, 240, 0.28) 18%, rgba(226, 232, 240, 0.28) 82%, transparent) !important;
+    }
+    .cloud-axis-v {
+      width: 1.5px !important;
+      background: linear-gradient(180deg, transparent, rgba(226, 232, 240, 0.28) 18%, rgba(226, 232, 240, 0.28) 82%, transparent) !important;
+    }
+
+    /* Fast Bubbles: noch weichere Öffnungs-/Schließanimation */
+    .dialog-overlay {
+      transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease !important;
+    }
+
+    /* Numpad & Mengenangaben: 100% DECKEND & daumenfreundlich VERGRÖSSERT */
+    .numpad-radial-stage.is-open .numpad-core-anchor {
+      transform: translate3d(calc(-50% - 118px), calc(-50% - 124px), 0) scale(1) !important;
+    }
+    .numpad-circle-core {
+      width: 224px !important;
+      height: 224px !important;
+      padding: 16px !important;
+      background: #1a2332 !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: 2.5px solid #2dd4bf !important;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52) !important;
+    }
+    .numpad-circle-core .calc-cluster-grid {
+      grid-template-columns: repeat(3, 46px) !important;
+      gap: 7px !important;
+    }
+    .numpad-circle-core .calc-key-btn {
+      width: 44px !important;
+      height: 44px !important;
+      font-size: 1.06rem !important;
+      font-weight: 800 !important;
+      background: #263244 !important;
+      color: #f8fafc !important;
+      border: 1.5px solid #3c4d66 !important;
+    }
+    .numpad-circle-core .calc-key-btn:active {
+      background: #2dd4bf !important;
+      color: #06121a !important;
+    }
+    .numpad-unit-pill {
+      min-width: 44px !important;
+      height: 38px !important;
+      padding: 0 13px !important;
+      font-size: 0.86rem !important;
+      font-weight: 800 !important;
+      background: #f59e0b !important;
+      border: 2px solid #fef3c7 !important;
+      color: #111827 !important;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.36) !important;
+    }
+    .numpad-unit-pill.selected {
+      background: #2dd4bf !important;
+      border-color: #ecfeff !important;
+      color: #06121a !important;
+    }
   </style>
 </head>
 <body>
@@ -5294,6 +5577,12 @@
     <!-- VIEW 1: PERSÖNLICHES DASHBOARD (FARBIG, VERSPIELT, GUT LESBAR & RESPONSIV) -->
     <section id="view-home" class="view active">
       <div class="home-clean-stage">
+        <svg class="dash-ambient-mark" viewBox="0 0 200 200" aria-hidden="true">
+          <path d="M40 34h120a26 26 0 0 1 26 26v66a26 26 0 0 1-26 26H92l-40 30v-30H40a26 26 0 0 1-26-26V60a26 26 0 0 1 26-26z" fill="none" stroke="currentColor" stroke-width="6"/>
+          <circle cx="72" cy="94" r="7" fill="currentColor"/>
+          <circle cx="100" cy="94" r="7" fill="currentColor"/>
+          <circle cx="128" cy="94" r="7" fill="currentColor"/>
+        </svg>
         <div class="home-clean-top">
           <div class="row">
             <div class="brand-icon" aria-hidden="true" style="width:32px;height:32px;border-radius:10px;">
@@ -5438,17 +5727,37 @@
             </div>
 
             <!-- WORT-SPRINT MINI-BLITZQUIZ (OPTION A: DESKTOP SICHTBAR, MOBILE PER TOGGLE) -->
-            <div class="dash-soft-surface dash-desktop-only" id="dashSprintBlock">
-              <div class="row between">
-                <span class="dash-section-label">Wort-Sprint</span>
-                <span class="small" style="font-weight:700;" id="dashSprintScore">Serie: 0 · Best: 0</span>
+            <div class="dash-sprint-card dash-desktop-only" id="dashSprintBlock">
+              <div class="sprint-bg-rings" aria-hidden="true"></div>
+              <div class="row between" style="position:relative;z-index:1;">
+                <span class="dash-section-label">Wort-Sprint · 10 Karten</span>
+                <span class="small" style="font-weight:700;" id="dashSprintScore">Runde: 0/10 · Best: 0</span>
               </div>
-              <div id="dashSprintIdle" class="row between">
-                <span class="small" style="font-size:0.9rem;">3er-Blitzquiz aus deinen Sprachen</span>
-                <button type="button" class="teal" id="dashSprintStartBtn" style="padding:7px 14px;font-size:0.86rem;">Starten</button>
+
+              <div class="sprint-progress-wrap">
+                <div class="sprint-progress-track">
+                  <div class="sprint-progress-fill" id="dashSprintProgressFill"></div>
+                  <span class="sprint-milestone-flag" id="sprintFlag5" style="left:50%;">🚩</span>
+                  <span class="sprint-milestone-flag" id="sprintFlag10" style="left:100%;">🏁</span>
+                </div>
+                <svg class="sprint-mascot" id="dashSprintMascot" viewBox="0 0 36 36" aria-hidden="true">
+                  <circle cx="18" cy="20" r="11" fill="#2dd4bf"/>
+                  <polygon points="27,16 33,19 27,22" fill="#f59e0b"/>
+                  <circle cx="21" cy="17" r="2" fill="#06121a"/>
+                  <path d="M9 17c-3-4-1-8 2-5" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+                </svg>
               </div>
-              <div id="dashSprintActive" class="hidden" style="display:flex;flex-direction:column;gap:9px;">
-                <strong style="font-size:1.02rem;line-height:1.38;" id="dashSprintQuestion">–</strong>
+
+              <div id="dashSprintIdle" style="display:flex;flex-direction:column;gap:10px;position:relative;z-index:1;">
+                <p class="small" style="line-height:1.42;margin:0;">Kurze Auflockerung: 10 Alltagssätze erraten. Auch Fehler zählen als Fortschritt – alle 5 Karten winkt ein Meilenstein!</p>
+                <div class="row between" style="gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="teal" id="dashSprintStartBtn" style="padding:8px 16px;font-size:0.88rem;font-weight:800;">Sprint starten (10)</button>
+                  <button type="button" id="dashSprintToLearnBtn" style="padding:7px 12px;font-size:0.82rem;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2);color:#e2e8f0;">Zur Lernkartei</button>
+                </div>
+              </div>
+
+              <div id="dashSprintActive" class="hidden" style="display:flex;flex-direction:column;gap:9px;position:relative;z-index:1;">
+                <strong style="font-size:1.05rem;line-height:1.38;color:#f8fafc;" id="dashSprintQuestion">–</strong>
                 <div class="dash-sprint-options" id="dashSprintOptions"></div>
               </div>
             </div>
@@ -5937,6 +6246,17 @@
         <label style="margin:0;" data-i18n="quickCardLangsLabel">Angezeigte Sprachen auf der Schnellwahl-Vorzeigekarte</label>
         <p class="small" data-i18n="quickCardLangsHint">Wähle aus, welche Sprachen standardmäßig in der kompakten Schnellwahl-Karte erscheinen.</p>
         <div class="quick-lang-chips" id="quickCardLangChips"></div>
+      </div>
+
+      <div class="usecase-box" style="display:flex;flex-direction:column;gap:7px;">
+        <label style="margin:0;">Schriftgröße (global)</label>
+        <div class="font-scale-segmented" id="fontScaleSegmented">
+          <button type="button" class="font-scale-btn" data-scale="0.88">XS</button>
+          <button type="button" class="font-scale-btn" data-scale="0.94">S</button>
+          <button type="button" class="font-scale-btn active" data-scale="1">M</button>
+          <button type="button" class="font-scale-btn" data-scale="1.08">L</button>
+          <button type="button" class="font-scale-btn" data-scale="1.16">XL</button>
+        </div>
       </div>
 
       <label class="setting-toggle-row" for="pullDownEnabledToggle">
@@ -7325,7 +7645,8 @@
       quickCardLangs: [],
       userName: "",
       useCases: [],
-      pullDownEnabled: true
+      pullDownEnabled: true,
+      uiScale: 1
     };
 
     // Globaler reaktiver Sprach-State (Single Source of Truth -> behebt Darija-Reset-Bug)
@@ -7941,6 +8262,23 @@
       document.getElementById("providerSelect").addEventListener("change", () => {
         toggleProviderFields();
         updateSettingsDirtyUI();
+      });
+      const applyUiScale = (val) => {
+        const num = Number(val) || 1;
+        document.documentElement.style.setProperty("--ui-scale", String(num));
+        document.querySelectorAll(".font-scale-btn").forEach((b) => {
+          b.classList.toggle("active", Math.abs(Number(b.dataset.scale) - num) < 0.01);
+        });
+      };
+      applyUiScale(settings.uiScale || 1);
+      document.querySelectorAll(".font-scale-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sc = Number(btn.dataset.scale) || 1;
+          settings.uiScale = sc;
+          applyUiScale(sc);
+          persistSettings();
+          showAppToast(`Schriftgröße: ${btn.textContent}`);
+        });
       });
       document.getElementById("pullDownEnabledToggle")?.addEventListener("change", (e) => {
         settings.pullDownEnabled = !!e.target.checked;
@@ -11967,6 +12305,23 @@ ${clean}`;
           });
         });
 
+        // Expliziter Tap ins leere Bubble-Feld: links der Mitte = Zurück, rechts der Mitte = Vorwärts
+        document.getElementById("dialogCloudArena")?.addEventListener("click", (ev) => {
+          if (panMovedDist > 8) return; // Keine Navigation nach Pan-/Streichgeste
+          const pop = document.getElementById("cloudNumpadPopout");
+          if (pop && pop.classList.contains("is-open")) return;
+          if (ev.target.closest(".cloud-bubble, button, input, textarea, .cloud-semi-nav, #cloudNumpadPopout, #cloudNumpadMiniBtn")) return;
+          const arenaEl = document.getElementById("dialogCloudArena");
+          if (!arenaEl) return;
+          const rect = arenaEl.getBoundingClientRect();
+          const midX = rect.left + rect.width / 2;
+          if (ev.clientX < midX) {
+            if (typeof navigateDialogStepBack === "function") navigateDialogStepBack();
+          } else {
+            if (typeof navigateDialogStepForward === "function") navigateDialogStepForward();
+          }
+        });
+
         // Intuitives Schließen per Klick ins restliche Bubble-Feld (mit Sicherheitsabstand)
         document.getElementById("dialogCloudArena")?.addEventListener("pointerdown", (ev) => {
           const pop = document.getElementById("cloudNumpadPopout");
@@ -12499,7 +12854,18 @@ ${clean}`;
         }
       }
 
-      const baseDe = DASH_COMPLIMENTS[dashComplimentIdx % DASH_COMPLIMENTS.length];
+      const SHORT_DASH_COMPLIMENTS = [
+        "Hallo!",
+        "Schön, hier!",
+        "Los geht’s!",
+        "Stark heute.",
+        "Red drauf los!",
+        "Gut gemacht.",
+        "Brücken bauen."
+      ];
+      const baseDe = (window.innerWidth < 520)
+        ? SHORT_DASH_COMPLIMENTS[dashComplimentIdx % SHORT_DASH_COMPLIMENTS.length]
+        : DASH_COMPLIMENTS[dashComplimentIdx % DASH_COMPLIMENTS.length];
       const uiLang = AppState.appLang;
 
       if (uiLang === "de") {
@@ -12562,6 +12928,56 @@ ${clean}`;
       srcEl.textContent = item[src];
     }
 
+    const SPRINT_ROUND_LEN = 10;
+    let sprintStep = 0;
+    let sprintCorrectCount = 0;
+
+    function launchSprintConfetti() {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const originEl = document.getElementById("dashSprintBlock");
+      const rect = originEl ? originEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+      const ox = rect.left + rect.width / 2;
+      const oy = rect.top + rect.height / 2;
+      const colors = ["#2dd4bf", "#38bdf8", "#f59e0b", "#fb7185", "#a855f7", "#34d399"];
+      for (let i = 0; i < 48; i++) {
+        const p = document.createElement("span");
+        p.className = "confetti-particle";
+        p.style.left = ox + "px";
+        p.style.top = oy + "px";
+        p.style.background = colors[i % colors.length];
+        document.body.appendChild(p);
+        const angle = (Math.PI * 2 * i) / 48 + (Math.random() - 0.5) * 0.3;
+        const dist = 120 + Math.random() * 240;
+        const tx = Math.cos(angle) * dist;
+        const ty = Math.sin(angle) * dist - 60;
+        const rot = (Math.random() - 0.5) * 720;
+        const anim = p.animate([
+          { transform: "translate3d(0,0,0) rotate(0deg) scale(1)", opacity: 1 },
+          { transform: `translate3d(${tx}px, ${ty + 180}px, 0) rotate(${rot}deg) scale(0.4)`, opacity: 0 }
+        ], {
+          duration: 1100 + Math.random() * 450,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)"
+        });
+        anim.onfinish = () => p.remove();
+      }
+    }
+
+    function updateSprintProgressUI() {
+      const fill = document.getElementById("dashSprintProgressFill");
+      const f5 = document.getElementById("sprintFlag5");
+      const f10 = document.getElementById("sprintFlag10");
+      const mascot = document.getElementById("dashSprintMascot");
+      const pct = Math.min(100, Math.round((sprintStep / SPRINT_ROUND_LEN) * 100));
+      if (fill) fill.style.width = `${pct}%`;
+      if (f5) f5.classList.toggle("is-reached", sprintStep >= 5);
+      if (f10) f10.classList.toggle("is-reached", sprintStep >= 10);
+      if (mascot && (sprintStep === 5 || sprintStep === 10)) {
+        mascot.classList.remove("is-cheering");
+        void mascot.offsetWidth;
+        mascot.classList.add("is-cheering");
+      }
+    }
+
     function renderSprintQuestion() {
       const src = AppState.sourceLang;
       const tgt = AppState.defaultTargetLang;
@@ -12571,7 +12987,28 @@ ${clean}`;
       if (!qEl || !optBox) return;
 
       sprintLocked = false;
-      if (scoreEl) scoreEl.textContent = `Serie: ${sprintStreak} · Best: ${sprintBest}`;
+      updateSprintProgressUI();
+      if (scoreEl) scoreEl.textContent = `Runde: ${sprintStep}/${SPRINT_ROUND_LEN} · Best: ${sprintBest}`;
+
+      if (sprintStep >= SPRINT_ROUND_LEN) {
+        qEl.dir = "ltr";
+        qEl.textContent = `Geschafft! ${sprintCorrectCount} / ${SPRINT_ROUND_LEN} richtig.`;
+        optBox.innerHTML = "";
+        const againBtn = document.createElement("button");
+        againBtn.type = "button";
+        againBtn.className = "teal";
+        againBtn.style.cssText = "padding:8px 14px;font-weight:800;";
+        againBtn.textContent = "Nochmal sprinten";
+        againBtn.addEventListener("click", () => {
+          sprintStep = 0;
+          sprintCorrectCount = 0;
+          sprintStreak = 0;
+          renderSprintQuestion();
+        });
+        optBox.appendChild(againBtn);
+        launchSprintConfetti();
+        return;
+      }
 
       const pool = getAllPhrases().filter((p) => p[src] && p[tgt]);
       if (pool.length < 3) {
@@ -12598,9 +13035,11 @@ ${clean}`;
           if (sprintLocked) return;
           sprintLocked = true;
           recordDailyActivity();
+          sprintStep++; // Fortschritt läuft bei JEDER Karte weiter (auch bei Fehlern)
           const isOk = choice.id === correct.id;
           if (isOk) {
             btn.classList.add("correct");
+            sprintCorrectCount++;
             sprintStreak++;
             if (sprintStreak > sprintBest) {
               sprintBest = sprintStreak;
@@ -12613,8 +13052,9 @@ ${clean}`;
               if (choices[i].id === correct.id) b.classList.add("correct");
             });
           }
-          if (scoreEl) scoreEl.textContent = `Serie: ${sprintStreak} · Best: ${sprintBest}`;
-          setTimeout(() => renderSprintQuestion(), isOk ? 650 : 1200);
+          updateSprintProgressUI();
+          if (scoreEl) scoreEl.textContent = `Runde: ${sprintStep}/${SPRINT_ROUND_LEN} · Best: ${sprintBest}`;
+          setTimeout(() => renderSprintQuestion(), isOk ? 620 : 1050);
         });
         optBox.appendChild(btn);
       });
@@ -12971,11 +13411,15 @@ ${clean}`;
 
       // Wort-Sprint (Desktop & Mobile-Toggle)
       const startSprint = () => {
+        sprintStep = 0;
+        sprintCorrectCount = 0;
+        sprintStreak = 0;
         document.getElementById("dashSprintIdle")?.classList.add("hidden");
         document.getElementById("dashSprintActive")?.classList.remove("hidden");
         renderSprintQuestion();
       };
       document.getElementById("dashSprintStartBtn")?.addEventListener("click", startSprint);
+      document.getElementById("dashSprintToLearnBtn")?.addEventListener("click", () => switchTab("learn"));
       document.getElementById("dashMobileSprintToggle")?.addEventListener("click", () => {
         const blk = document.getElementById("dashSprintBlock");
         if (!blk) return;
