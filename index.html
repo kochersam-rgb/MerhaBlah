@@ -5450,6 +5450,71 @@
       border-color: #ecfeff !important;
       color: #06121a !important;
     }
+
+    /* =========================================================================
+       V14.17: SUBTLE FAST-BUBBLES TAP-NAVIGATION DIVIDER & HALF-FIELD FLASH
+       ========================================================================= */
+    .cloud-nav-divider {
+      position: absolute;
+      top: 10%;
+      bottom: 10%;
+      left: 50%;
+      width: 0;
+      border-left: 1.5px dashed rgba(226, 232, 240, 0.24);
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    #dialogGraphOverlay.is-open .cloud-nav-divider {
+      opacity: 1;
+    }
+    [data-theme="light"] .cloud-nav-divider {
+      border-left-color: rgba(248, 250, 252, 0.26);
+    }
+    .cloud-tap-zone-flash {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02));
+    }
+    .cloud-tap-zone-flash.left {
+      left: 0;
+    }
+    .cloud-tap-zone-flash.right {
+      right: 0;
+      background: linear-gradient(270deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02));
+    }
+    .cloud-tap-zone-flash svg {
+      width: 68px;
+      height: 68px;
+      stroke: rgba(248, 250, 252, 0.42);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .cloud-tap-zone-flash.is-flashing {
+      animation: cloudTapZonePulse 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes cloudTapZonePulse {
+      0%   { opacity: 0; }
+      28%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cloud-tap-zone-flash.is-flashing {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -6442,6 +6507,9 @@
           <span class="cloud-q-label bl">Zuhause &amp; Miteinander</span>
           <span class="cloud-q-label br">Termine &amp; Ämter</span>
         </div>
+        <div class="cloud-nav-divider" id="cloudNavDivider" aria-hidden="true"></div>
+        <div class="cloud-tap-zone-flash left" id="cloudTapFlashLeft" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></div>
+        <div class="cloud-tap-zone-flash right" id="cloudTapFlashRight" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
         <div class="cloud-canvas" id="cloudCanvas"></div>
         <div class="numpad-floating-status" id="numpadFloatingStatus" aria-live="polite">
           <span id="numpadPreviewText">Zahlen &amp; Mengen</span>
@@ -12315,9 +12383,18 @@ ${clean}`;
           if (!arenaEl) return;
           const rect = arenaEl.getBoundingClientRect();
           const midX = rect.left + rect.width / 2;
+          const triggerTapFlash = (id) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove("is-flashing");
+            void el.offsetWidth;
+            el.classList.add("is-flashing");
+          };
           if (ev.clientX < midX) {
+            triggerTapFlash("cloudTapFlashLeft");
             if (typeof navigateDialogStepBack === "function") navigateDialogStepBack();
           } else {
+            triggerTapFlash("cloudTapFlashRight");
             if (typeof navigateDialogStepForward === "function") navigateDialogStepForward();
           }
         });
