@@ -4979,28 +4979,40 @@
       height: 52px;
       margin: -18px auto 0;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--teal), var(--accent));
-      border: 2px solid color-mix(in srgb, var(--surface) 75%, transparent);
-      color: #06121a;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34), 0 0 0 3px color-mix(in srgb, var(--teal) 18%, transparent);
+      background: #f8fafc;
+      border: 1.5px solid rgba(15, 23, 42, 0.14);
+      color: #0f172a;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
       overflow: visible;
       z-index: 2;
     }
+    [data-theme="light"] .bn-btn.bn-menu-center {
+      background: #0f172a;
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24);
+    }
     .bn-btn.bn-menu-center:hover {
-      background: linear-gradient(135deg, var(--teal), var(--accent));
-      filter: brightness(1.07);
-      transform: translateY(-2px) scale(1.04);
-      border-color: rgba(255, 255, 255, 0.65);
+      background: #ffffff;
+      border-color: var(--teal);
+      transform: translateY(-2px) scale(1.05);
+    }
+    [data-theme="light"] .bn-btn.bn-menu-center:hover {
+      background: #1e293b;
+      border-color: var(--teal);
     }
     .bn-btn.bn-menu-center:active {
       transform: scale(0.95);
     }
     .bn-btn.bn-menu-center .bn-roll svg {
-      stroke: #06121a;
-      stroke-width: 2.3;
+      stroke: #0f172a;
+      stroke-width: 2.4;
+    }
+    [data-theme="light"] .bn-btn.bn-menu-center .bn-roll svg {
+      stroke: #f8fafc;
     }
     .bn-btn.bn-menu-center .bn-roll-layer.hover svg {
-      stroke: #ffffff;
+      stroke: var(--teal);
     }
 
     /* Fast Bubbles: 2D-Feld nutzt den gesamten verfügbaren Raum */
@@ -5020,6 +5032,140 @@
     #numpadRadialUnits {
       position: relative;
       z-index: 5;
+    }
+
+    /* =========================================================================
+       V14.14: MASSIVE EDITORIAL DASHBOARD TYPO + FAST BUBBLES LIGHT-MODE STAGE
+       ========================================================================= */
+    .dash-compliment-banner {
+      padding: 14px 2px 10px !important;
+      margin-bottom: 4px;
+    }
+    .dash-compliment-text {
+      max-width: 100% !important;
+      gap: 6px !important;
+    }
+    .dash-compliment-hello {
+      font-size: clamp(2.15rem, 6.2vw, 4.35rem) !important;
+      line-height: 1.04 !important;
+      letter-spacing: -0.03em !important;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 0.28s ease;
+    }
+    .dash-compliment-banner:hover .dash-compliment-hello {
+      letter-spacing: -0.018em !important;
+      transform: translateX(3px);
+    }
+    .dash-compliment-meta-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.72;
+      transition: opacity 0.22s ease, color 0.22s ease;
+    }
+    .dash-compliment-banner:hover .dash-compliment-meta-strip {
+      opacity: 1;
+      color: var(--teal);
+    }
+    .dash-compliment-banner.is-compact {
+      padding: 4px 2px !important;
+    }
+    .dash-compliment-banner.is-compact .dash-compliment-hello {
+      font-size: clamp(1.35rem, 3.2vw, 2.05rem) !important;
+    }
+
+    /* Fast Bubbles im Light Mode: ruhigere, leicht dunklere Bühne für starken Bubble-Kontrast */
+    [data-theme="light"] .dialog-cloud-arena {
+      background:
+        radial-gradient(circle at 22% 20%, color-mix(in srgb, var(--arena-accent-1, #ff6b4a) 18%, transparent), transparent 50%),
+        radial-gradient(circle at 78% 80%, color-mix(in srgb, var(--arena-accent-2, #0d9488) 18%, transparent), transparent 54%),
+        #dfe5ec !important;
+      border-color: rgba(15, 23, 42, 0.16) !important;
+      box-shadow: inset 0 2px 18px rgba(15, 23, 42, 0.08);
+    }
+    [data-theme="light"] .dialog-overlay {
+      background: rgba(226, 232, 240, 0.94) !important;
+    }
+
+    /* =========================================================================
+       V14.15: ANTI-BACK-SWIPE, SMOOTH 0.46s FAST-BUBBLES TRANSITION,
+               TRULY HUGE RESPONSIVE DASHBOARD TYPO & PULL-DOWN SETTING
+       ========================================================================= */
+    html, body, .dialog-overlay, #dialogGraphOverlay {
+      overscroll-behavior-x: none;
+    }
+
+    /* Sanfteres, organischeres Ausfahren für Fast Bubbles */
+    .dialog-overlay {
+      transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease !important;
+      will-change: transform, opacity;
+    }
+    .dialog-overlay:not(.is-open) {
+      transform: translate3d(0, -102%, 0) scale(0.97) !important;
+      opacity: 0 !important;
+    }
+    .dialog-overlay.is-open {
+      transform: translate3d(0, 0, 0) scale(1) !important;
+      opacity: 1 !important;
+    }
+
+    /* Großzügige, raumgreifende Editorial-Typo auf dem Dashboard */
+    .dash-compliment-banner {
+      cursor: default !important;
+      padding: 18px 2px 14px !important;
+      margin-bottom: 6px !important;
+    }
+    .dash-compliment-hello {
+      font-size: clamp(2.6rem, 8.8vw, 5.75rem) !important;
+      line-height: 0.98 !important;
+      letter-spacing: -0.036em !important;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    .dash-compliment-banner.is-compact .dash-compliment-hello {
+      font-size: clamp(1.5rem, 4vw, 2.5rem) !important;
+      line-height: 1.08 !important;
+    }
+    .dash-compliment-dismiss-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 6px 9px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      opacity: 0.42;
+      cursor: pointer;
+      transition: opacity 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .dash-compliment-dismiss-btn:hover {
+      opacity: 1;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    /* Dezente Toggle-Zeile in den Einstellungen */
+    .setting-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .setting-toggle-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      accent-color: var(--teal);
+      cursor: pointer;
     }
   </style>
 </head>
@@ -5164,13 +5310,14 @@
         </div>
 
         <!-- RAHMENLOSE TYPO-BEGRÜSSUNG MIT KOMPLIMENT & SCHREIBMASCHINEN-EFFEKT (KLICKBAR ZUM AUSBLENDEN) -->
-        <button type="button" class="dash-compliment-banner" id="dashComplimentBanner" title="Antippen zum Ausblenden">
+        <div class="dash-compliment-banner" id="dashComplimentBanner">
           <div class="dash-compliment-text">
             <span class="dash-compliment-kicker hidden" id="dashComplimentKicker"></span>
             <span class="dash-compliment-hello typo-editorial" id="dashComplimentText"><span id="dashComplimentTyped"></span><span class="dash-compliment-caret" id="dashComplimentCaret" aria-hidden="true"></span></span>
+            <span class="dash-compliment-meta-strip" id="dashComplimentMeta">16 Sprachen · Offline bereit</span>
           </div>
-          <span class="dash-compliment-dismiss" aria-hidden="true">✕</span>
-        </button>
+          <button type="button" class="dash-compliment-dismiss-btn" id="dashComplimentDismissBtn" aria-label="Begrüßung ausblenden" title="Begrüßung ausblenden">✕</button>
+        </div>
 
         <div class="dash-layout">
           <!-- LINKE SPALTE (MOBILE & DESKTOP): AKTION -->
@@ -5579,7 +5726,7 @@
         </div>
 
         <div class="row between">
-          <span class="small" data-i18n="kbdHint">Tasten: ← Wieder · → Sitzt · Space/↑ Drehen · ↓ Bearbeiten</span>
+          <span class="small" data-i18n="kbdHint">Tasten: ← Wieder · → Sitzt · Space/↑ Drehen · ↓ Bearbeiten · Alt+←/→ Tab</span>
         </div>
       </div>
 
@@ -5791,6 +5938,14 @@
         <p class="small" data-i18n="quickCardLangsHint">Wähle aus, welche Sprachen standardmäßig in der kompakten Schnellwahl-Karte erscheinen.</p>
         <div class="quick-lang-chips" id="quickCardLangChips"></div>
       </div>
+
+      <label class="setting-toggle-row" for="pullDownEnabledToggle">
+        <div>
+          <strong style="font-size:0.88rem;display:block;color:var(--text);">Fast Bubbles per Pull-Down öffnen</strong>
+          <span class="small">Wischen im sicheren Innenbereich öffnet die Gesprächshilfe (auch über das Menü erreichbar).</span>
+        </div>
+        <input type="checkbox" id="pullDownEnabledToggle" checked />
+      </label>
 
       <div>
         <label for="providerSelect" data-i18n="labelEngine">Übersetzungs-Engine</label>
@@ -7169,7 +7324,8 @@
       sbAnonKey: "",
       quickCardLangs: [],
       userName: "",
-      useCases: []
+      useCases: [],
+      pullDownEnabled: true
     };
 
     // Globaler reaktiver Sprach-State (Single Source of Truth -> behebt Darija-Reset-Bug)
@@ -7727,6 +7883,14 @@
           }
           return;
         }
+        if (learnActive && e.altKey && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+          const tabOrder = ["home", "translate", "tandem", "room", "learn", "game"];
+          const curIdx = tabOrder.indexOf("learn");
+          e.preventDefault();
+          const delta = e.key === "ArrowRight" ? 1 : -1;
+          switchTab(tabOrder[(curIdx + delta + tabOrder.length) % tabOrder.length]);
+          return;
+        }
         if (!learnActive) return;
 
         if (e.key === "ArrowLeft") {
@@ -7777,6 +7941,11 @@
       document.getElementById("providerSelect").addEventListener("change", () => {
         toggleProviderFields();
         updateSettingsDirtyUI();
+      });
+      document.getElementById("pullDownEnabledToggle")?.addEventListener("change", (e) => {
+        settings.pullDownEnabled = !!e.target.checked;
+        persistSettings();
+        showAppToast(settings.pullDownEnabled ? "Pull-Down-Geste aktiviert" : "Pull-Down-Geste deaktiviert");
       });
       ["modalNativeLang", "modalDefaultTargetLang", "mmEmail", "gmKey", "ltUrl", "ltKey", "sbUrlInput", "sbAnonInput"].forEach((id) => {
         const el = document.getElementById(id);
@@ -9126,6 +9295,8 @@ ${clean}`;
 
     function openSettings() {
       document.getElementById("modalNativeLang").value = AppState.appLang;
+      const pdEl = document.getElementById("pullDownEnabledToggle");
+      if (pdEl) pdEl.checked = settings.pullDownEnabled !== false;
       const defTgtEl = document.getElementById("modalDefaultTargetLang");
       if (defTgtEl) defTgtEl.value = AppState.defaultTargetLang;
       document.getElementById("providerSelect").value = settings.provider;
@@ -10691,7 +10862,7 @@ ${clean}`;
         ov.style.transform = "";
         ov.style.opacity = "";
         dialogCloseTimer = null;
-      }, 340);
+      }, 460);
     }
 
     function captureDialogSnapshot() {
@@ -11925,17 +12096,32 @@ ${clean}`;
         const modalOpen = !document.getElementById("onboardingModal")?.classList.contains("hidden") ||
                           !document.getElementById("settingsModal")?.classList.contains("hidden") ||
                           !document.getElementById("bookmarkPanel")?.classList.contains("hidden");
-        if (overlayOpen || modalOpen) return;
-        if (window.scrollY <= 2) {
-          pullStartY = e.touches[0]?.clientY ?? null;
-          pullStartX = e.touches[0]?.clientX ?? null;
+        // Edge-Guard: im geöffneten Fast-Bubbles-Overlay äußerste 28 px links/rechts blockieren (gegen Browser-Zurück/Vor)
+        if (overlayOpen && e.touches?.length) {
+          const tx = e.touches[0].clientX;
+          if ((tx <= 28 || tx >= window.innerWidth - 28) && e.cancelable) {
+            e.preventDefault();
+          }
+          return;
+        }
+        if (modalOpen || settings.pullDownEnabled === false) return;
+        const touch = e.touches?.[0];
+        if (!touch) return;
+        const startY = touch.clientY;
+        const startX = touch.clientX;
+        // Sichere Innenzone: nicht in OS-Rändern (oben >= 44px, links/rechts >= 32px) und nicht in Textfeldern
+        const inSafeZone = startY >= 44 && startX >= 32 && startX <= (window.innerWidth - 32);
+        const inEditable = !!e.target?.closest("input, textarea, select, [contenteditable]");
+        if (window.scrollY <= 2 && inSafeZone && !inEditable) {
+          pullStartY = startY;
+          pullStartX = startX;
           pullStartTime = performance.now();
           pullPeakDy = 0;
           pullArmed = false;
         } else {
           pullStartY = null;
         }
-      }, { passive: true });
+      }, { passive: false });
 
       window.addEventListener("touchmove", (e) => {
         if (pullStartY === null) return;
@@ -11988,7 +12174,7 @@ ${clean}`;
         const modalOpen = !document.getElementById("onboardingModal")?.classList.contains("hidden") ||
                           !document.getElementById("settingsModal")?.classList.contains("hidden") ||
                           !document.getElementById("bookmarkPanel")?.classList.contains("hidden");
-        if (overlayOpen || modalOpen) return;
+        if (overlayOpen || modalOpen || settings.pullDownEnabled === false) return;
         if (window.scrollY <= 2 && e.deltaY < -18) {
           wheelPullAccum += Math.abs(e.deltaY);
           const pct = Math.min(100, Math.round((wheelPullAccum / 240) * 100));
@@ -12713,7 +12899,8 @@ ${clean}`;
       try { sprintBest = Number(localStorage.getItem(SPRINT_BEST_KEY) || "0") || 0; } catch (_) {}
 
       // Begrüßungs-Kompliment per Klick ausblenden
-      document.getElementById("dashComplimentBanner")?.addEventListener("click", () => {
+      document.getElementById("dashComplimentDismissBtn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
         dashComplimentDismissed = true;
         document.getElementById("dashComplimentBanner")?.classList.add("hidden");
       });
