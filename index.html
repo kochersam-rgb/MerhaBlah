@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./site.webmanifest" />
-  <title>MerhaBlah v14.9 — 16-Sprachen Übersetzer, Dashboard, Schnellwahl & Tandem Talk</title>
+  <title>MerhaBlah v14.10 — 16-Sprachen Übersetzer, Dashboard, Schnellwahl & Tandem Talk</title>
   <style>
     :root, [data-theme="dark"] {
       --bg: #0c1017;
@@ -949,6 +949,1227 @@
       font-weight: 900;
       line-height: 1.35;
       color: var(--text);
+    }
+    .dialog-ml-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+    .ml-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .dialog-followup-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .followup-chip {
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid var(--teal);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .cat-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cat-chips, .qty-subbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .qty-subbar {
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .graph-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .graph-chip.quick {
+      border-color: rgba(255, 107, 74, 0.55);
+    }
+    .graph-chip:hover {
+      border-color: var(--accent);
+    }
+
+    /* Onboarding Dots */
+    .onb-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .onb-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+    .onb-dot.active {
+      width: 22px;
+      background: var(--accent);
+    }
+
+    /* 180° Tandem-Spiel Erweiterung (symmetrischer Split-Screen) */
+    .game-stage.split-180 {
+      gap: 14px;
+      border-color: var(--gold);
+      min-height: 420px;
+      justify-content: space-between;
+    }
+    .game-partner-half {
+      transform: rotate(180deg);
+      background: linear-gradient(180deg, rgba(45, 212, 191, 0.08), transparent 55%), var(--surface);
+      border: 2px solid var(--teal);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .game-half-me {
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.08), transparent 55%), var(--surface);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .game-split-divider {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 6px;
+    }
+    .game-stage.split-180 .game-split-divider {
+      display: flex;
+    }
+
+    /* Mobile 5er Bottom-Tab-Bar */
+    .mobile-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      gap: 4px;
+      padding: 7px 10px calc(7px + env(safe-area-inset-bottom, 0px));
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+    }
+    .mb-tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 5px 4px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mb-tab-btn .mb-ico {
+      font-size: 1.15rem;
+      line-height: 1.1;
+    }
+    .mb-tab-btn.active {
+      color: var(--text);
+      background: var(--surface-2);
+      border-color: var(--border);
+    }
+    .mb-blitz-btn {
+      width: 46px;
+      height: 46px;
+      margin: -14px auto 0;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      background: linear-gradient(135deg, var(--accent), var(--pink));
+      color: #fff;
+      font-size: 1.25rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px var(--accent-glow);
+      cursor: pointer;
+    }
+
+    /* V14 STEP 2: HEADERLESS BOTTOM-TAB-BAR (INSTAGRAM/WHATSAPP + AJZ ROLLOVER), CLEAN STARTSCREEN & ABOUT */
+    header#mainHeader {
+      display: none !important;
+    }
+    .bottom-nav-v14 {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.18);
+    }
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 680px;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      align-items: center;
+      gap: 4px;
+    }
+    .bn-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 0;
+      cursor: pointer;
+      overflow: hidden;
+      transition: background 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.22s ease,
+                  color 0.22s ease,
+                  transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bn-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(45, 212, 191, 0.32);
+      transform: translateY(-1px);
+    }
+    [data-theme="light"] .bn-btn:hover {
+      background: rgba(15, 23, 42, 0.05);
+    }
+    .bn-btn:active {
+      transform: scale(0.94);
+    }
+    /* ajz-style dual-layer icon rollover */
+    .bn-roll {
+      position: relative;
+      display: block;
+      width: 22px;
+      height: 22px;
+      overflow: hidden;
+    }
+    .bn-roll-layer {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+    .bn-roll-layer.primary {
+      transform: translateY(0%);
+      opacity: 1;
+    }
+    .bn-roll-layer.hover {
+      transform: translateY(115%);
+      opacity: 0;
+      color: var(--accent);
+    }
+    .bn-btn:hover .bn-roll-layer.primary,
+    .bn-btn:focus-visible .bn-roll-layer.primary {
+      transform: translateY(-115%);
+      opacity: 0;
+    }
+    .bn-btn:hover .bn-roll-layer.hover,
+    .bn-btn:focus-visible .bn-roll-layer.hover {
+      transform: translateY(0%);
+      opacity: 1;
+    }
+    .bn-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .bn-btn.active {
+      color: var(--text);
+      background: var(--surface-2);
+      border-color: var(--border);
+    }
+    .bn-btn.active .bn-roll-layer.primary {
+      color: var(--accent);
+    }
+    .bn-btn.active .bn-roll-layer.hover {
+      color: var(--teal);
+    }
+    .bn-btn::after {
+      content: "";
+      position: absolute;
+      bottom: 4px;
+      width: 16px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--teal));
+      transform: scaleX(0);
+      opacity: 0;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .bn-btn.active::after {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+
+    /* Clean Startscreen */
+    .home-clean-stage {
+      min-height: calc(100dvh - 126px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      padding: 18px 18px 24px;
+      border-radius: 26px;
+      background:
+        linear-gradient(145deg, rgba(255, 107, 74, 0.12), rgba(56, 189, 248, 0.09) 55%, rgba(45, 212, 191, 0.10)),
+        var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .home-clean-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+    .home-pulldown-cue {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .word-cloud-stage {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 8px;
+      min-height: 220px;
+    }
+    .cloud-float-chip {
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+      animation: cloudDrift 5.5s ease-in-out infinite;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .cloud-float-chip:hover {
+      border-color: var(--accent);
+      box-shadow: 0 10px 22px var(--accent-glow);
+    }
+    .cloud-float-chip:nth-child(2n) { animation-delay: -1.4s; }
+    .cloud-float-chip:nth-child(3n) { animation-delay: -2.8s; }
+    .cloud-float-chip.pinned {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.3);
+    }
+    @keyframes cloudDrift {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .menu-utility-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Onboarding Feature Cards & About-the-App Box */
+    .onb-feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 4px;
+    }
+    .onb-feature-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .onb-feature-card.accent { border-inline-start: 3px solid var(--accent); }
+    .onb-feature-card.teal { border-inline-start: 3px solid var(--teal); }
+    .onb-feature-card.sky { border-inline-start: 3px solid var(--sky); }
+    .about-app-box {
+      background: linear-gradient(145deg, rgba(45, 212, 191, 0.07), rgba(56, 189, 248, 0.06)), var(--surface-2);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--teal);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .about-app-box h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+    .about-app-slogan {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .about-app-list {
+      list-style: none;
+      padding-inline-start: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .about-app-list li {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.48;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .about-app-list li strong {
+      color: var(--text);
+    }
+
+    /* V14 STEP 3: CLEAN DASHBOARD-READY HOME, FLOATING BUBBLE CLOUD, SWIPE-UP HANDLE, COMPACT QUICK CARD & AUDIO SVG CONTROLS */
+    .home-focus-card {
+      position: relative;
+      z-index: 2;
+      margin: auto;
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+    .home-lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .home-lang-pill:hover {
+      border-color: var(--teal);
+    }
+    .pulldown-indicator {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      min-width: 220px;
+    }
+    .pulldown-progress-track {
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      overflow: hidden;
+    }
+    .pulldown-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: #fff;
+      border-radius: 999px;
+      transition: width 0.06s linear;
+    }
+    .pulldown-indicator.armed {
+      background: linear-gradient(135deg, var(--teal), var(--sky));
+      color: #062229;
+    }
+
+    /* Fullpage 2D Fisheye Dialog Overlay (Smooth 360ms Transition, Swipe-Up to Close) */
+    .dialog-overlay {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translateY(-26px) scale(0.985);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease;
+      padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      overscroll-behavior: none;
+    }
+    .dialog-overlay.is-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .dialog-overlay-inner {
+      width: 100%;
+      flex: 1;
+      margin: 0 auto 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Filtersuche oben im Overlay mit großzügigem Spacing */
+    .dialog-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 4px 0 6px;
+      padding: 4px 12px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .dialog-filter-bar:focus-within {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.16);
+    }
+    .dialog-filter-bar input {
+      border: none;
+      background: transparent;
+      padding: 8px 4px;
+      font-size: 0.94rem;
+      box-shadow: none !important;
+    }
+
+    /* APPLE-WATCH / HOW-WE-FEEL 2D FISHEYE PANNING ARENA (KEIN SCROLLEN) */
+    .dialog-cloud-arena {
+      position: relative;
+      height: min(64dvh, 540px);
+      min-height: 350px;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 22% 20%, color-mix(in srgb, var(--arena-accent-1, #ff6b4a) 16%, transparent), transparent 48%),
+        radial-gradient(circle at 78% 80%, color-mix(in srgb, var(--arena-accent-2, #2dd4bf) 16%, transparent), transparent 52%),
+        var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+      transition: background 0.35s ease;
+    }
+    .dialog-cloud-arena.is-dragging {
+      cursor: grabbing;
+    }
+    .cloud-quadrant-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.25s ease;
+    }
+    .cloud-quadrant-bg.hidden {
+      display: none;
+    }
+    .cloud-axis-h {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 50%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--border) 65%, transparent) 20%, color-mix(in srgb, var(--border) 65%, transparent) 80%, transparent);
+    }
+    .cloud-axis-v {
+      position: absolute;
+      top: 8%;
+      bottom: 8%;
+      left: 50%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--border) 65%, transparent) 20%, color-mix(in srgb, var(--border) 65%, transparent) 80%, transparent);
+    }
+    .cloud-q-label {
+      position: absolute;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.58;
+      padding: 4px 8px;
+    }
+    .cloud-q-label.tl { top: 10px; left: 12px; color: #fb923c; }
+    .cloud-q-label.tr { top: 10px; right: 12px; color: #2dd4bf; text-align: right; }
+    .cloud-q-label.bl { bottom: 10px; left: 12px; color: #c084fc; }
+    .cloud-q-label.br { bottom: 10px; right: 12px; color: #60a5fa; text-align: right; }
+
+    .cloud-canvas {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 0;
+      height: 0;
+      z-index: 2;
+    }
+    /* Halbkreis-Schnellnavigation am unteren Arena-Rand (Links: Zurück | Mitte: Kategorien | Rechts: Tiefer) */
+    .cloud-semi-nav {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      width: 216px;
+      height: 56px;
+      border-radius: 999px 999px 0 0;
+      background: color-mix(in srgb, var(--surface) 74%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+      border-bottom: none;
+      box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.22);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+    .semi-nav-btn {
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: var(--text);
+      padding: 8px 0 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+    }
+    .semi-nav-btn:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--teal) 18%, transparent);
+      color: var(--teal);
+      transform: none;
+    }
+    .semi-nav-btn:disabled {
+      opacity: 0.28;
+      cursor: default;
+    }
+    .semi-nav-btn + .semi-nav-btn {
+      border-inline-start: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+    }
+    .semi-nav-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #customDialogPhraseModal {
+      z-index: 105;
+    }
+    .dialog-plus-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      background: rgba(251, 191, 36, 0.12);
+    }
+    .dialog-plus-btn:hover {
+      background: var(--gold);
+      color: #0c1017;
+      border-color: var(--gold);
+    }
+
+    .bubble-chip {
+      position: absolute;
+      left: 0;
+      top: 0;
+      border-radius: 26px;
+      padding: 13px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.28;
+      background:
+        radial-gradient(circle at 26% 20%, rgba(255, 255, 255, 0.16), transparent 60%),
+        var(--surface-2);
+      border: 1.5px solid color-mix(in srgb, var(--b-c1, var(--border)) 48%, var(--border));
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      will-change: transform, opacity;
+      transition: border-color 0.2s ease, box-shadow 0.22s ease;
+      max-width: 240px;
+      width: max-content;
+      text-align: center;
+    }
+    [data-theme="light"] .bubble-chip {
+      box-shadow: 0 10px 22px rgba(25, 20, 12, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+    .bubble-chip:hover,
+    .bubble-chip:focus-visible {
+      border-color: var(--b-c1, var(--accent));
+      box-shadow: 0 14px 32px color-mix(in srgb, var(--b-c1, var(--accent)) 42%, transparent);
+      outline: none;
+    }
+
+    /* Stage 0: Circular How-We-Feel Orbs mit semitransparentem Hintergrund-Icon */
+    .bubble-chip.cat-bubble {
+      width: 154px;
+      height: 154px;
+      max-width: none;
+      border-radius: 50%;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.34), transparent 56%),
+        linear-gradient(145deg, var(--b-c1, #ff6b4a), var(--b-c2, #fb923c));
+      box-shadow:
+        0 14px 30px color-mix(in srgb, var(--b-c1, #ff6b4a) 36%, rgba(0, 0, 0, 0.28)),
+        inset 0 2px 6px rgba(255, 255, 255, 0.28);
+      overflow: hidden;
+    }
+    .bubble-chip.cat-bubble .orb-bg-ico {
+      position: absolute;
+      inset: 14px;
+      display: grid;
+      place-items: center;
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .bubble-chip.cat-bubble .orb-bg-ico svg {
+      width: 76px;
+      height: 76px;
+      stroke: #ffffff;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .bubble-chip.cat-bubble .orb-label {
+      position: relative;
+      z-index: 2;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    /* Stage 1 & 2+: Phrase Bubbles, Followups, Hubs & Eigene Sätze (andersfarbige Umrandung) */
+    .bubble-chip.phrase-bubble {
+      background:
+        radial-gradient(circle at 20% 18%, color-mix(in srgb, var(--b-c1, var(--accent)) 22%, transparent), transparent 64%),
+        var(--surface-2);
+      border-color: color-mix(in srgb, var(--b-c1, var(--accent)) 52%, var(--border));
+      padding: 13px 18px;
+    }
+    .bubble-chip.quick-bubble {
+      border-color: var(--b-c1, var(--accent));
+    }
+    .bubble-chip.custom-user-bubble {
+      border: 2px dashed var(--gold) !important;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(251, 191, 36, 0.16), transparent 65%),
+        var(--surface-2);
+      padding-inline-end: 34px;
+    }
+    .bubble-chip.followup-bubble {
+      background:
+        radial-gradient(circle at 22% 20%, color-mix(in srgb, var(--b-c2, var(--teal)) 24%, transparent), transparent 65%),
+        var(--surface-2);
+      border-color: var(--b-c2, var(--teal));
+    }
+    .bubble-chip.tandem-jump-bubble {
+      background: linear-gradient(135deg, var(--b-c1, var(--accent)), var(--b-c2, #ff8359));
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+      padding: 14px 22px;
+    }
+    .bubble-chip.hub-mini {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      padding: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.22), transparent 60%),
+        linear-gradient(145deg, color-mix(in srgb, var(--b-c1, var(--accent)) 28%, var(--surface-2)), var(--surface-2));
+    }
+    .bubble-chip.hub-mini.hub-wide {
+      width: max-content;
+      min-width: 82px;
+      height: 50px;
+      border-radius: 999px;
+      padding: 8px 16px;
+    }
+    .bubble-del-badge {
+      position: absolute;
+      top: 50%;
+      right: 8px;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(251, 113, 133, 0.2);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      font-size: 0.72rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .bubble-del-badge:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* Aktive Vorzeigekarte (klickbar für Vollbild-Vorzeige-Modus) */
+    .dialog-active-card {
+      padding: 12px 14px;
+      gap: 9px;
+    }
+    .dialog-source-edit-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 4px 8px 4px 12px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .dialog-source-edit-wrap:focus-within {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.16);
+    }
+    .dialog-source-input {
+      flex: 1;
+      min-width: 0;
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 6px 2px;
+      font-size: 1.06rem;
+      font-weight: 800;
+      line-height: 1.32;
+      color: var(--text);
+    }
+    .dialog-source-input::placeholder {
+      color: var(--muted);
+      font-weight: 500;
+    }
+    /* Runder organischer Bubble-Zahlencluster für Mengen & Zahlen */
+    @keyframes bubbleKeyFloatA {
+      0%, 100% { transform: translate3d(0px, 0px, 0); }
+      33%      { transform: translate3d(1.6px, -2.4px, 0); }
+      66%      { transform: translate3d(-1.4px, 1.8px, 0); }
+    }
+    @keyframes bubbleKeyFloatB {
+      0%, 100% { transform: translate3d(0px, 0px, 0); }
+      40%      { transform: translate3d(-1.8px, -2.1px, 0); }
+      75%      { transform: translate3d(1.5px, 2.0px, 0); }
+    }
+    @keyframes bubbleSquish {
+      0%   { transform: scale(1, 1); }
+      28%  { transform: scale(1.28, 0.72); }
+      60%  { transform: scale(0.89, 1.13); }
+      82%  { transform: scale(1.06, 0.95); }
+      100% { transform: scale(1, 1); }
+    }
+    .bubble-chip.hub-calc-cluster {
+      width: 204px;
+      height: 204px;
+      max-width: none;
+      border-radius: 50%;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 28% 22%, color-mix(in srgb, var(--b-c1, var(--accent)) 28%, transparent), transparent 62%),
+        var(--surface-2);
+      border: 1.5px solid color-mix(in srgb, var(--b-c1, var(--accent)) 55%, var(--border));
+      cursor: grab;
+    }
+    .calc-cluster-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 38px);
+      gap: 6px;
+      justify-content: center;
+      align-items: center;
+    }
+    .calc-key-slot {
+      display: grid;
+      place-items: center;
+      animation: bubbleKeyFloatA var(--f-dur, 4.4s) ease-in-out var(--f-del, 0s) infinite;
+      will-change: transform;
+    }
+    .calc-key-slot:nth-child(2n) {
+      animation-name: bubbleKeyFloatB;
+    }
+    .calc-key-btn {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.28), transparent 58%),
+        var(--surface);
+      border: 1.5px solid color-mix(in srgb, var(--b-c1, var(--teal)) 50%, var(--border));
+      color: var(--text);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.24);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.16s ease, box-shadow 0.16s ease;
+    }
+    [data-theme="light"] .calc-key-btn {
+      box-shadow: 0 4px 10px rgba(25, 20, 12, 0.12), inset 0 1px 3px rgba(255, 255, 255, 0.85);
+    }
+    .calc-key-btn:hover {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.34), transparent 58%),
+        var(--b-c1, var(--teal));
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.45);
+      transform: scale(1.1);
+    }
+    .calc-key-btn:active {
+      transform: scale(1.22, 0.78);
+    }
+    .calc-key-btn.is-squish,
+    .numpad-unit-pill.is-squish,
+    .cloud-numpad-mini-btn.is-squish {
+      animation: bubbleSquish 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    }
+    .calc-key-btn.fn-key {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.26), transparent 58%),
+        color-mix(in srgb, var(--accent) 24%, var(--surface));
+      border-color: color-mix(in srgb, var(--accent) 62%, var(--border));
+      color: var(--accent);
+      font-size: 0.84rem;
+    }
+    .calc-key-btn.fn-key:hover {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.34), transparent 58%),
+        var(--accent);
+      color: #fff;
+    }
+    /* Minimierte 123-Mini-Bubble (wandert unten rechts durch alle Ebenen mit) */
+    .cloud-numpad-mini-btn {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 38;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #fff;
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.36), transparent 56%),
+        linear-gradient(145deg, var(--teal), var(--sky));
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
+      box-shadow: 0 8px 22px rgba(14, 165, 233, 0.38), inset 0 2px 4px rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .cloud-numpad-mini-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 26px rgba(45, 212, 191, 0.48);
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+    .cloud-numpad-mini-btn.active {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.34), transparent 56%),
+        linear-gradient(145deg, var(--accent), var(--pink));
+      box-shadow: 0 8px 24px var(--accent-glow);
+      font-size: 1rem;
+    }
+    /* Organisch aus der Ecke unten rechts nach oben links aufploppender Radial-Cluster */
+    .numpad-radial-stage {
+      position: absolute;
+      right: 36px;
+      bottom: 36px;
+      width: 0;
+      height: 0;
+      z-index: 35;
+      pointer-events: none;
+      touch-action: manipulation;
+    }
+    .numpad-core-anchor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform: translate3d(-50%, -50%, 0) scale(0.16);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        transform 0.44s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.24s ease;
+      will-change: transform, opacity;
+    }
+    .numpad-radial-stage.is-open .numpad-core-anchor {
+      transform: translate3d(calc(-50% - 96px), calc(-50% - 102px), 0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .numpad-circle-core {
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 28% 22%, rgba(45, 212, 191, 0.32), transparent 60%),
+        color-mix(in srgb, var(--surface-2) 92%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid color-mix(in srgb, var(--teal) 72%, rgba(255, 255, 255, 0.3));
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.36),
+        inset 0 2px 8px rgba(255, 255, 255, 0.2);
+      animation: bubbleKeyFloatB 5.6s ease-in-out infinite;
+    }
+    .numpad-circle-core .calc-cluster-grid {
+      grid-template-columns: repeat(3, 36px);
+      gap: 5px;
+    }
+    .numpad-circle-core .calc-key-btn {
+      width: 34px;
+      height: 34px;
+      font-size: 0.88rem;
+      --b-c1: var(--teal);
+    }
+    /* Staggered Pop-Out für einzelne Ziffern-Bubbles */
+    .numpad-radial-stage .calc-key-slot {
+      opacity: 0;
+      transition: opacity 0.2s ease var(--pop-del, 0ms);
+    }
+    .numpad-radial-stage.is-open .calc-key-slot {
+      opacity: 1;
+    }
+    /* Kreisförmig um den Zahlencluster angeordnete, schwebende Mengenangaben-Bubbles */
+    .numpad-unit-anchor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform: translate3d(-50%, -50%, 0) scale(0.12);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) var(--pop-del, 0ms),
+        opacity 0.24s ease var(--pop-del, 0ms);
+      will-change: transform, opacity;
+    }
+    .numpad-radial-stage.is-open .numpad-unit-anchor {
+      transform: translate3d(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px)), 0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .numpad-unit-float {
+      animation: bubbleKeyFloatA var(--f-dur, 4.6s) ease-in-out var(--f-del, 0s) infinite;
+      will-change: transform;
+    }
+    .numpad-unit-anchor:nth-child(2n) .numpad-unit-float {
+      animation-name: bubbleKeyFloatB;
+    }
+    .numpad-unit-pill {
+      min-width: 36px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      background:
+        radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.3), transparent 60%),
+        color-mix(in srgb, var(--gold) 22%, var(--surface-2));
+      border: 1.5px solid color-mix(in srgb, var(--gold) 72%, rgba(255, 255, 255, 0.25));
+      color: var(--gold);
+      box-shadow: 0 7px 16px rgba(0, 0, 0, 0.24), inset 0 1px 2px rgba(255, 255, 255, 0.24);
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+    [data-theme="light"] .numpad-unit-pill {
+      background:
+        radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.8), transparent 60%),
+        rgba(251, 191, 36, 0.24);
+      border-color: rgba(217, 119, 6, 0.62);
+      color: #9a3412;
+      box-shadow: 0 5px 12px rgba(45, 35, 20, 0.12);
+    }
+    .numpad-unit-pill:hover {
+      transform: scale(1.12);
+      background:
+        radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.38), transparent 60%),
+        rgba(251, 191, 36, 0.42);
+    }
+    .numpad-unit-pill:active {
+      transform: scale(1.22, 0.78);
+    }
+    .numpad-unit-pill.selected {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.42), transparent 58%),
+        var(--gold);
+      border-color: #fff;
+      color: #0c1017;
+      box-shadow: 0 6px 18px rgba(251, 191, 36, 0.48);
+    }
+    /* Kompakter schwebender Status-Chip oben rechts in der Arena wenn Zahlenfeld offen */
+    .numpad-floating-status {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      z-index: 37;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px 5px 12px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid color-mix(in srgb, var(--teal) 55%, var(--border));
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.26);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--teal);
+      transform: translateY(-10px) scale(0.86);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+    }
+    .numpad-floating-status.is-open {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .numpad-done-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--teal), var(--sky));
+      color: #062229;
+      border: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .calc-key-slot, .numpad-circle-core, .numpad-unit-float {
+        animation: none !important;
+      }
     }
     .dialog-ml-grid {
       display: grid;
@@ -4138,18 +5359,17 @@
           <span class="cloud-q-label br">Termine &amp; Ämter</span>
         </div>
         <div class="cloud-canvas" id="cloudCanvas"></div>
+        <div class="numpad-floating-status" id="numpadFloatingStatus" aria-live="polite">
+          <span id="numpadPreviewText">Zahlen &amp; Mengen</span>
+          <button type="button" class="numpad-done-btn" id="numpadDoneBtn">✓</button>
+        </div>
         <button type="button" class="cloud-numpad-mini-btn" id="cloudNumpadMiniBtn" title="Zahlen &amp; Mengen anhängen" aria-label="Zahlen und Mengen öffnen">123</button>
-        <div class="numpad-popout-backdrop hidden" id="cloudNumpadPopout" role="dialog" aria-label="Zahlen und Mengenangaben">
-          <div class="numpad-popout-shell" id="cloudNumpadShell">
-            <div class="numpad-popout-status">
-              <span id="numpadPreviewText">Zahlen &amp; Mengen</span>
-              <button type="button" class="numpad-done-btn" id="numpadDoneBtn">✓ Fertig</button>
-            </div>
-            <div class="numpad-unit-ring" id="numpadUnitsTop"></div>
+        <div class="numpad-radial-stage" id="cloudNumpadPopout" role="dialog" aria-label="Zahlen und Mengenangaben" aria-hidden="true">
+          <div id="numpadRadialUnits"></div>
+          <div class="numpad-core-anchor" id="numpadCoreAnchor">
             <div class="numpad-circle-core">
               <div class="calc-cluster-grid" id="numpadPopoutGrid"></div>
             </div>
-            <div class="numpad-unit-ring" id="numpadUnitsBottom"></div>
           </div>
         </div>
         <div class="cloud-semi-nav" id="cloudSemiNav" role="navigation" aria-label="Schnellnavigation">
@@ -5773,9 +6993,8 @@
             document.getElementById("customDialogPhraseModal")?.classList.add("hidden");
             return;
           }
-          if (!document.getElementById("cloudNumpadPopout")?.classList.contains("hidden")) {
-            document.getElementById("cloudNumpadPopout")?.classList.add("hidden");
-            document.getElementById("cloudNumpadMiniBtn")?.classList.remove("active");
+          if (document.getElementById("cloudNumpadPopout")?.classList.contains("is-open")) {
+            if (typeof toggleNumpadPopout === "function") toggleNumpadPopout(false);
             return;
           }
           closeDialogGraphOverlay();
@@ -8413,6 +9632,30 @@ ${clean}`;
           };
         });
 
+        // 2b. Wenn Zahlen- & Mengen-Cluster unten rechts offen ist: reguläre Bubbles sanft nach oben links wegschieben
+        if (window.isNumpadPopoutOpen) {
+          const nCx = (arenaW * 0.5) - 132;
+          const nCy = (arenaH * 0.5) - 138;
+          const nRad = Math.min(186, Math.max(152, Math.min(arenaW, arenaH) * 0.46));
+          framePos.forEach((P) => {
+            const dx = P.sx - nCx;
+            const dy = P.sy - nCy;
+            const dist = Math.hypot(dx, dy);
+            const minD = nRad + Math.max(P.b.w, P.b.h) * P.scale * 0.38;
+            if (dist < minD) {
+              const nx = dist > 1 ? dx / dist : -0.72;
+              const ny = dist > 1 ? dy / dist : -0.69;
+              const push = (minD - dist) * 0.92;
+              P.sx += nx * push;
+              P.sy += ny * push;
+              if (!reduceMotion) {
+                P.b.vx += nx * Math.min(2.4, push * 0.045);
+                P.b.vy += ny * Math.min(2.4, push * 0.045);
+              }
+            }
+          });
+        }
+
         // 3. Echtzeit-Anschubsen (verhindert jede Überlappung auch bei schnellem Wischen & auf kleinen Screens)
         for (let i = 0; i < framePos.length; i++) {
           for (let j = i + 1; j < framePos.length; j++) {
@@ -8478,8 +9721,7 @@ ${clean}`;
     }
 
     function closeDialogGraphOverlay() {
-      document.getElementById("cloudNumpadPopout")?.classList.add("hidden");
-      document.getElementById("cloudNumpadMiniBtn")?.classList.remove("active");
+      if (typeof toggleNumpadPopout === "function") toggleNumpadPopout(false);
       const ov = document.getElementById("dialogGraphOverlay");
       if (!ov || ov.classList.contains("hidden")) return;
       ov.classList.remove("is-open");
@@ -9012,17 +10254,23 @@ ${clean}`;
             const grid = document.createElement("div");
             grid.className = "calc-cluster-grid";
             const calcKeys = ["7", "8", "9", "4", "5", "6", "1", "2", "3", "0", ".", "⌫"];
-            calcKeys.forEach((kStr) => {
+            calcKeys.forEach((kStr, kIdx) => {
+              const slot = document.createElement("div");
+              slot.className = "calc-key-slot";
+              slot.style.setProperty("--f-dur", `${(3.6 + (kIdx % 5) * 0.42).toFixed(2)}s`);
+              slot.style.setProperty("--f-del", `${-((kIdx * 0.53) % 3.4).toFixed(2)}s`);
               const kBtn = document.createElement("button");
               kBtn.type = "button";
               kBtn.className = "calc-key-btn" + (kStr === "⌫" ? " fn-key" : "");
               kBtn.textContent = kStr;
               attachSafeBubbleClick(kBtn, (ev) => {
                 ev.stopPropagation();
+                if (typeof triggerBubbleSquish === "function") triggerBubbleSquish(kBtn);
                 if (!activeRootNode) activeRootNode = node;
                 handleNumpadKey(kStr);
               });
-              grid.appendChild(kBtn);
+              slot.appendChild(kBtn);
+              grid.appendChild(slot);
             });
             cluster.appendChild(grid);
             canvas.appendChild(cluster);
@@ -9468,13 +10716,32 @@ ${clean}`;
         applyNumpadToActiveSentence(false);
       }
 
+      window.isNumpadPopoutOpen = false;
+
+      window.triggerBubbleSquish = function(el) {
+        if (!el) return;
+        el.classList.remove("is-squish");
+        void el.offsetWidth;
+        el.classList.add("is-squish");
+        clearTimeout(el._squishTimer);
+        el._squishTimer = setTimeout(() => el.classList.remove("is-squish"), 380);
+      };
+
       function toggleNumpadPopout(forceOpen) {
         const pop = document.getElementById("cloudNumpadPopout");
         const mini = document.getElementById("cloudNumpadMiniBtn");
+        const stat = document.getElementById("numpadFloatingStatus");
         if (!pop) return;
-        const open = typeof forceOpen === "boolean" ? forceOpen : pop.classList.contains("hidden");
-        pop.classList.toggle("hidden", !open);
-        mini?.classList.toggle("active", open);
+        const open = typeof forceOpen === "boolean" ? forceOpen : !pop.classList.contains("is-open");
+        window.isNumpadPopoutOpen = open;
+        pop.classList.toggle("is-open", open);
+        pop.setAttribute("aria-hidden", open ? "false" : "true");
+        stat?.classList.toggle("is-open", open);
+        if (mini) {
+          mini.classList.toggle("active", open);
+          mini.textContent = open ? "✕" : "123";
+          triggerBubbleSquish(mini);
+        }
         if (!open && (numpadDigits || numpadUnit)) {
           applyNumpadToActiveSentence(true);
         }
@@ -9482,24 +10749,54 @@ ${clean}`;
       }
 
       (() => {
+        // 1. Ziffern-Bubbles im runden Kern mit individuellem Schweben & Stagger-Pop-Out
         const popGrid = document.getElementById("numpadPopoutGrid");
         if (popGrid && !popGrid.childElementCount) {
-          ["7", "8", "9", "4", "5", "6", "1", "2", "3", "0", ".", "⌫"].forEach((kStr) => {
+          ["7", "8", "9", "4", "5", "6", "1", "2", "3", "0", ".", "⌫"].forEach((kStr, idx) => {
+            const slot = document.createElement("div");
+            slot.className = "calc-key-slot";
+            slot.style.setProperty("--f-dur", `${(3.5 + (idx % 5) * 0.44).toFixed(2)}s`);
+            slot.style.setProperty("--f-del", `${-((idx * 0.47) % 3.2).toFixed(2)}s`);
+            slot.style.setProperty("--pop-del", `${30 + idx * 14}ms`);
+
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "calc-key-btn" + (kStr === "⌫" ? " fn-key" : "");
             btn.textContent = kStr;
             btn.addEventListener("click", (ev) => {
               ev.stopPropagation();
+              triggerBubbleSquish(btn);
               handleNumpadKey(kStr);
             });
-            popGrid.appendChild(btn);
+            slot.appendChild(btn);
+            popGrid.appendChild(slot);
           });
         }
-        const buildUnits = (containerId, units) => {
-          const box = document.getElementById(containerId);
-          if (!box || box.childElementCount) return;
-          units.forEach((u) => {
+
+        // 2. Mengenangaben kreisförmig um das Zentrum (-96, -102) in 2 organischen Ringen anordnen
+        const radialBox = document.getElementById("numpadRadialUnits");
+        if (radialBox && !radialBox.childElementCount) {
+          const coreOffX = -96;
+          const coreOffY = -102;
+          const innerAngles = [-20, -54, -88, -122, -156, -190, -224, -258]; // 8 metrische Einheiten (R = 108px)
+          const outerAngles = [-72, -96, -120, -144, -168, -192, -216];       // 7 Alltags-Einheiten im oberen-linken Bogen (R = 148px)
+
+          const spawnUnitBubble = (u, deg, radius, orderIdx) => {
+            const rad = (deg * Math.PI) / 180;
+            const tx = Math.round(coreOffX + Math.cos(rad) * radius);
+            const ty = Math.round(coreOffY + Math.sin(rad) * radius);
+
+            const anchor = document.createElement("div");
+            anchor.className = "numpad-unit-anchor";
+            anchor.style.setProperty("--tx", `${tx}px`);
+            anchor.style.setProperty("--ty", `${ty}px`);
+            anchor.style.setProperty("--pop-del", `${45 + orderIdx * 16}ms`);
+
+            const floater = document.createElement("div");
+            floater.className = "numpad-unit-float";
+            floater.style.setProperty("--f-dur", `${(3.8 + (orderIdx % 6) * 0.42).toFixed(2)}s`);
+            floater.style.setProperty("--f-del", `${-((orderIdx * 0.61) % 3.8).toFixed(2)}s`);
+
             const pill = document.createElement("button");
             pill.type = "button";
             pill.className = "numpad-unit-pill";
@@ -9507,13 +10804,22 @@ ${clean}`;
             pill.textContent = getLocalizedUnitLabel(u, false);
             pill.addEventListener("click", (ev) => {
               ev.stopPropagation();
+              triggerBubbleSquish(pill);
               handleNumpadUnit(u);
             });
-            box.appendChild(pill);
+
+            floater.appendChild(pill);
+            anchor.appendChild(floater);
+            radialBox.appendChild(anchor);
+          };
+
+          NUMPAD_UNITS_TOP.forEach((u, i) => {
+            spawnUnitBubble(u, innerAngles[i] ?? (-20 - i * 34), 108, i);
           });
-        };
-        buildUnits("numpadUnitsTop", NUMPAD_UNITS_TOP);
-        buildUnits("numpadUnitsBottom", NUMPAD_UNITS_BOTTOM);
+          NUMPAD_UNITS_BOTTOM.forEach((u, i) => {
+            spawnUnitBubble(u, outerAngles[i] ?? (-72 - i * 24), 148, NUMPAD_UNITS_TOP.length + i);
+          });
+        }
 
         document.getElementById("cloudNumpadMiniBtn")?.addEventListener("click", (ev) => {
           ev.stopPropagation();
@@ -9523,16 +10829,10 @@ ${clean}`;
           ev.stopPropagation();
           toggleNumpadPopout(false);
         });
-        document.getElementById("cloudNumpadPopout")?.addEventListener("click", (ev) => {
-          if (ev.target.id === "cloudNumpadPopout") {
-            toggleNumpadPopout(false);
-          }
-        });
-        document.getElementById("cloudNumpadPopout")?.addEventListener("pointerdown", (ev) => {
-          ev.stopPropagation();
-        });
-        document.getElementById("cloudNumpadMiniBtn")?.addEventListener("pointerdown", (ev) => {
-          ev.stopPropagation();
+        ["cloudNumpadPopout", "cloudNumpadMiniBtn", "numpadFloatingStatus"].forEach((id) => {
+          document.getElementById(id)?.addEventListener("pointerdown", (ev) => {
+            ev.stopPropagation();
+          });
         });
       })();
 
