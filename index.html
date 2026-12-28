@@ -4442,6 +4442,585 @@
       stroke-linecap: round;
       stroke-linejoin: round;
     }
+
+    /* =========================================================================
+       V14.11: VIEWPORT-LOCKED TANDEM & LIVE-ÜBERSETZER, 1-ROW TOOLBARS,
+       SIDE-SWAP HANDLE, ICEBREAKER POP-UP & ONBOARDING PRIVACY CARD
+       ========================================================================= */
+    body.view-locked-split {
+      height: 100dvh;
+      overflow: hidden;
+    }
+    body.view-locked-split main {
+      height: 100dvh;
+      margin: 0 auto;
+      padding: 10px 12px calc(68px + env(safe-area-inset-bottom, 0px));
+      gap: 8px;
+      overflow: hidden;
+    }
+    body.view-locked-split #globalLangBar {
+      padding: 7px 10px;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    body.view-locked-split #globalLangBar select {
+      padding: 7px 10px;
+      font-size: 0.88rem;
+    }
+    body.view-locked-split #globalLangBar #swapLangBtn {
+      padding: 6px 10px;
+      font-size: 0.92rem;
+    }
+    body.view-locked-split #view-tandem.active,
+    body.view-locked-split #view-translate.active {
+      flex: 1;
+      min-height: 0;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    /* Kompakte 1-Zeilen-Toolbar im Tandem Talk */
+    .tandem-toolbar-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 6px 8px;
+      box-shadow: var(--shadow);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .tandem-toolbar-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 6px;
+      min-width: 0;
+    }
+    .tandem-toolbar-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      font-size: 0.84rem;
+      white-space: nowrap;
+      border-radius: 11px;
+      flex-shrink: 0;
+    }
+    .tandem-toolbar-btn.ice-grad {
+      background: linear-gradient(135deg, var(--teal), var(--sky));
+      border-color: transparent;
+      color: #06121a;
+      font-weight: 800;
+    }
+    .tandem-toolbar-btn.ice-grad:hover {
+      filter: brightness(1.06);
+    }
+    .tandem-turn-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-inline-start: 6px;
+      min-width: 0;
+    }
+    .tandem-toolbar-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--border);
+      margin-inline-start: auto;
+      margin-inline-end: 2px;
+      flex-shrink: 0;
+    }
+    #tandemInfoToggleBtn {
+      height: 34px;
+      min-width: 34px;
+      padding: 0 9px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #tandemInfoBox {
+      flex-shrink: 0;
+    }
+
+    /* Fixiertes Tandem Splitscreen-Layout (1A + 2A + Side-Swap) */
+    #view-tandem .tandem-wrap {
+      flex: 1;
+      min-height: 0 !important;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+    #view-tandem .tandem-half {
+      flex: 1 1 0%;
+      min-height: 0;
+      min-width: 0;
+      padding: 11px 13px;
+      gap: 8px;
+      overflow: hidden;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+    }
+    #view-tandem .tandem-card-header {
+      flex-shrink: 0;
+      user-select: none;
+    }
+    #view-tandem .tandem-wrap.mode-side .tandem-card-header {
+      cursor: grab;
+    }
+    #view-tandem .tandem-wrap.mode-side .tandem-card-header:active {
+      cursor: grabbing;
+    }
+    #view-tandem .tandem-half.is-dragging {
+      opacity: 0.85;
+      border-style: dashed;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+    }
+    .tandem-body-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-inline-end: 2px;
+    }
+    #view-tandem .tandem-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.38;
+      word-break: break-word;
+    }
+    #view-tandem .tandem-sub:empty {
+      display: none;
+    }
+    #view-tandem .input-with-mic {
+      flex-shrink: 0;
+      margin-top: auto;
+    }
+    #view-tandem .input-with-mic input {
+      padding: 9px 11px;
+      font-size: 0.92rem;
+    }
+    #view-tandem .input-with-mic button[id^="send"] {
+      padding: 9px 14px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Modus Nebeneinander (Standard): Desktop links/rechts, Handy 0° übereinander */
+    #view-tandem .tandem-wrap.mode-side #cardMe { order: 1; }
+    #view-tandem .tandem-wrap.mode-side #tandemSwapSidesBtn { order: 2; }
+    #view-tandem .tandem-wrap.mode-side #cardPartner { order: 3; }
+
+    #view-tandem .tandem-wrap.mode-side.is-swapped #cardPartner { order: 1; }
+    #view-tandem .tandem-wrap.mode-side.is-swapped #tandemSwapSidesBtn { order: 2; }
+    #view-tandem .tandem-wrap.mode-side.is-swapped #cardMe { order: 3; }
+
+    /* Modus 180°: Partner oben gedreht, Ich unten normal */
+    #view-tandem .tandem-wrap.mode-180 { flex-direction: column; }
+    #view-tandem .tandem-wrap.mode-180 #cardPartner { order: 1; }
+    #view-tandem .tandem-wrap.mode-180 #cardMe { order: 2; }
+    #view-tandem .tandem-wrap.mode-180 #tandemSwapSidesBtn { display: none; }
+
+    /* Dezenter Swap-Handle zwischen den Karten (Klick oder Ziehen) */
+    .tandem-swap-handle {
+      flex-shrink: 0;
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 24px;
+      min-width: 60px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+    }
+    .tandem-swap-handle:hover {
+      border-color: var(--sky);
+      color: var(--text);
+      background: var(--surface);
+    }
+    .tandem-swap-handle:active {
+      transform: scale(0.95);
+    }
+    .tandem-swap-handle svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    @media (min-width: 720px) {
+      #view-tandem .tandem-wrap.mode-side {
+        flex-direction: row;
+        align-items: stretch;
+      }
+      #view-tandem .tandem-wrap.mode-side .tandem-swap-handle {
+        width: 28px;
+        min-width: 28px;
+        height: 64px;
+        padding: 0;
+      }
+    }
+
+    /* Aktives Eingabefeld-Highlight (2A) */
+    #view-tandem .tandem-half.me.turn-active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(255, 107, 74, 0.25), var(--shadow);
+    }
+    #view-tandem .tandem-half.partner-card.turn-active {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.25), var(--shadow);
+    }
+    .icon-only-btn.star-saved {
+      border-color: var(--gold) !important;
+      color: var(--gold) !important;
+    }
+    .icon-only-btn.star-saved svg {
+      fill: var(--gold);
+    }
+
+    /* Icebreaker Pop-up Overlay */
+    .icebreaker-modal-card {
+      max-width: 460px;
+      gap: 14px;
+      border-top: 3px solid var(--teal);
+    }
+    .icebreaker-q-primary {
+      font-size: 1.14rem;
+      font-weight: 750;
+      line-height: 1.42;
+      color: var(--text);
+    }
+    .icebreaker-q-divider {
+      height: 1px;
+      background: var(--border);
+      width: 100%;
+    }
+    .icebreaker-q-secondary {
+      font-size: 0.98rem;
+      line-height: 1.44;
+      color: var(--teal);
+      font-weight: 600;
+    }
+    .icebreaker-lang-tag {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .icebreaker-modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+    .icebreaker-modal-actions button {
+      font-size: 0.84rem;
+      padding: 8px 13px;
+      border-radius: 12px;
+    }
+
+    /* Fixiertes Viewport-Layout im Solo Live-Übersetzer (#view-translate) */
+    #view-translate .quick-float-bar {
+      flex-wrap: nowrap;
+      gap: 6px;
+      flex-shrink: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    #view-translate .quick-float-bar::-webkit-scrollbar { display: none; }
+    #view-translate .quick-cloud {
+      max-height: 112px;
+      overflow-y: auto;
+      flex-shrink: 0;
+      padding: 10px 12px;
+    }
+    .translate-split-cards {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+    }
+    .translate-card {
+      flex: 1 1 0%;
+      min-height: 0;
+      padding: 11px 13px;
+      gap: 8px;
+      overflow: hidden;
+    }
+    .translate-card-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+    }
+    .translate-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+    }
+    .translate-card textarea#inputText {
+      flex: 1 1 auto;
+      min-height: 0;
+      height: 100%;
+      resize: none;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 10px 12px;
+    }
+    .translate-card .output-box {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 11px 13px;
+      font-size: 1.08rem;
+    }
+    .translate-card .phonetic:empty {
+      display: none;
+    }
+    .translate-card .phonetic {
+      flex-shrink: 0;
+    }
+
+    /* Mobile 1-Zeilen-Icon-Modus (<= 640px) für Tandem & Übersetzer */
+    @media (max-width: 640px) {
+      .tandem-mode-label,
+      .tandem-turn-hint,
+      .mobile-hide-label {
+        display: none !important;
+      }
+      .tandem-toolbar-bar {
+        padding: 5px 6px;
+        gap: 5px;
+      }
+      .tandem-toolbar-btn {
+        min-width: 40px;
+        height: 34px;
+        padding: 0 10px;
+      }
+      #view-translate .float-pill-btn {
+        height: 34px;
+        min-width: 42px;
+        padding: 0 12px;
+        justify-content: center;
+      }
+      #view-translate .translate-card-actions .btn-ico-wrap,
+      #view-translate #clearLiveBtn {
+        height: 34px;
+        min-width: 36px;
+        padding: 0 9px;
+        justify-content: center;
+      }
+      #view-translate .translate-input-hint {
+        display: none;
+      }
+      #view-tandem .tandem-half {
+        padding: 9px 11px;
+        gap: 6px;
+      }
+      #view-tandem .tandem-text {
+        font-size: 1.04rem;
+      }
+      body.view-locked-split main {
+        padding: 8px 9px calc(66px + env(safe-area-inset-bottom, 0px));
+        gap: 6px;
+      }
+    }
+
+    /* Onboarding Karte 6: Privacy-Hinweis & unsichtbar scrollbar auf kleinen Displays */
+    #onboardingSlideBody {
+      max-height: calc(90dvh - 155px);
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    #onboardingSlideBody::-webkit-scrollbar {
+      display: none;
+    }
+    .onb-feature-card.privacy-warn {
+      border-inline-start: 3px solid var(--gold);
+      background: rgba(245, 158, 11, 0.10);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    /* =========================================================================
+       V14.12: DOOM-LEARNING 15-KATEGORIEN-LERNSTAPEL-AUSWAHL
+       ========================================================================= */
+    .learn-deck-picker-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .learn-deck-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .learn-deck-toggle-btn.open {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .learn-deck-drawer {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      animation: fadeIn 0.16s ease;
+    }
+    .learn-deck-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .learn-deck-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 210px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .learn-deck-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .learn-deck-chip:hover {
+      border-color: var(--sky);
+      color: var(--text);
+    }
+    .learn-deck-chip.selected {
+      background: rgba(45, 212, 191, 0.14);
+      border-color: var(--teal);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .learn-deck-chip .chip-cnt {
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .learn-deck-chip.selected .chip-cnt {
+      background: rgba(45, 212, 191, 0.22);
+      color: var(--teal);
+    }
+    .flashcard-cat-tag {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-align: center;
+      min-height: 1rem;
+    }
+
+    /* =========================================================================
+       V14.13: CENTERED MENU CIRCLE (1A), DYNAMIC 2D FAST-BUBBLES ARENA,
+               NUMPAD UNIT LAYER ABOVE CORE
+       ========================================================================= */
+    .bottom-nav-inner {
+      align-items: center;
+    }
+    .bn-btn.bn-menu-center {
+      width: 52px;
+      height: 52px;
+      margin: -18px auto 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--teal), var(--accent));
+      border: 2px solid color-mix(in srgb, var(--surface) 75%, transparent);
+      color: #06121a;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34), 0 0 0 3px color-mix(in srgb, var(--teal) 18%, transparent);
+      overflow: visible;
+      z-index: 2;
+    }
+    .bn-btn.bn-menu-center:hover {
+      background: linear-gradient(135deg, var(--teal), var(--accent));
+      filter: brightness(1.07);
+      transform: translateY(-2px) scale(1.04);
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+    .bn-btn.bn-menu-center:active {
+      transform: scale(0.95);
+    }
+    .bn-btn.bn-menu-center .bn-roll svg {
+      stroke: #06121a;
+      stroke-width: 2.3;
+    }
+    .bn-btn.bn-menu-center .bn-roll-layer.hover svg {
+      stroke: #ffffff;
+    }
+
+    /* Fast Bubbles: 2D-Feld nutzt den gesamten verfügbaren Raum */
+    .dialog-cloud-arena {
+      flex: 1 1 auto !important;
+      height: auto !important;
+      min-height: 360px !important;
+    }
+
+    /* Mengenangaben-Bubbles visuell eine Ebene ÜBER dem Zahlen-Kern */
+    .numpad-core-anchor {
+      z-index: 2;
+    }
+    .numpad-unit-anchor {
+      z-index: 5;
+    }
+    #numpadRadialUnits {
+      position: relative;
+      z-index: 5;
+    }
   </style>
 </head>
 <body>
@@ -4510,6 +5089,10 @@
         <button type="button" class="launcher-tile drawer-nav-btn active" data-tab="home">
           <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg></span>
           <span data-i18n="navHome">Start</span>
+        </button>
+        <button type="button" class="launcher-tile" id="menuFastBubblesBtn">
+          <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="10" r="4"/><circle cx="16.5" cy="8.5" r="2.5"/><circle cx="14.5" cy="16.5" r="3.5"/></svg></span>
+          <span>Fast Bubbles</span>
         </button>
         <button type="button" class="launcher-tile drawer-nav-btn" data-tab="translate">
           <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h7M7 3v2m3 2c-1 3-3 5-6 7m1-4c2 2 4 3 6 4"/><path d="M14 19l4-9 4 9m-6.5-2.5h5"/></svg></span>
@@ -4755,129 +5338,102 @@
     <!-- VIEW 2: LIVE-ÜBERSETZER -->
     <section id="view-translate" class="view">
       <div class="quick-float-bar">
-        <button type="button" class="float-pill-btn" id="cloudStdBtn">
+        <button type="button" class="float-pill-btn" id="cloudStdBtn" title="Standard" aria-label="Standard">
           <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
-          <span data-i18n="btnCloudStd">Standard</span>
+          <span class="mobile-hide-label" data-i18n="btnCloudStd">Standard</span>
         </button>
-        <button type="button" class="float-pill-btn" id="cloudOwnBtn">
+        <button type="button" class="float-pill-btn" id="cloudOwnBtn" title="Eigene" aria-label="Eigene">
           <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          <span data-i18n="btnCloudOwn">Eigene</span>
+          <span class="mobile-hide-label" data-i18n="btnCloudOwn">Eigene</span>
         </button>
-        <button type="button" class="float-pill-btn" id="cloudIceBtn">
+        <button type="button" class="float-pill-btn" id="cloudIceBtn" title="Icebreaker" aria-label="Icebreaker">
           <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
-          <span data-i18n="btnCloudIce">Icebreaker</span>
+          <span class="mobile-hide-label" data-i18n="btnCloudIce">Icebreaker</span>
         </button>
       </div>
       <div class="quick-cloud hidden" id="quickCloudBox"></div>
 
-      <div class="card card-accent-top">
-        <div class="row between">
-          <span class="small" data-i18n="inputHint">Eingabe (Enter = Übersetzen, Shift+Enter = Neue Zeile)</span>
-          <button type="button" id="clearLiveBtn" data-i18n="btnClear">✕ Leeren</button>
-        </div>
-        <textarea id="inputText" placeholder="..."></textarea>
-        <div class="row between">
-          <span class="small" id="liveStatus">Bereit.</span>
-          <div class="row">
-            <button type="button" class="audio-icon-btn hidden" id="micLiveBtn" aria-label="Spracheingabe" title="Spracheingabe">
-              <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+      <div class="translate-split-cards">
+        <div class="card card-accent-top translate-card">
+          <div class="translate-card-bar">
+            <span class="small translate-input-hint" data-i18n="inputHint">Eingabe (Enter = Übersetzen, Shift+Enter = Neue Zeile)</span>
+            <span class="small" id="liveStatus" style="margin-inline-end:auto;">Bereit.</span>
+            <button type="button" class="btn-ico-wrap" id="clearLiveBtn" title="Leeren" aria-label="Leeren">
+              <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <span class="mobile-hide-label" data-i18n="btnClear">Leeren</span>
             </button>
-            <button type="button" class="primary" id="btnTranslate" data-i18n="btnTranslateNow">Übersetzen ✨</button>
+          </div>
+          <textarea id="inputText" placeholder="..."></textarea>
+          <div class="translate-card-bar" style="justify-content:flex-end;">
+            <div class="translate-card-actions">
+              <button type="button" class="audio-icon-btn hidden" id="micLiveBtn" aria-label="Spracheingabe" title="Spracheingabe">
+                <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+              </button>
+              <button type="button" class="primary" id="btnTranslate" data-i18n="btnTranslateNow">Übersetzen</button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="card card-teal-top">
-        <div class="row between">
-          <span class="badge" id="sourceBadge">–</span>
-          <div class="row">
-            <button type="button" class="audio-icon-btn hidden" id="speakLiveBtn" aria-label="Vorlesen" title="Vorlesen">
-              <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
-            </button>
-            <button type="button" class="btn-ico-wrap" id="copyBtn"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-i18n="btnCopy">Kopieren</span></button>
-            <button type="button" class="btn-ico-wrap" id="saveQuickBtn"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span data-i18n="btnAddQuick">Schnellwahl</span></button>
-            <button type="button" class="btn-ico-wrap" id="savePhraseBtn"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-i18n="btnSaveOffline">Merken</span></button>
+        <div class="card card-teal-top translate-card">
+          <div class="translate-card-bar">
+            <span class="badge" id="sourceBadge">–</span>
+            <div class="translate-card-actions">
+              <button type="button" class="audio-icon-btn hidden" id="speakLiveBtn" aria-label="Vorlesen" title="Vorlesen">
+                <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+              </button>
+              <button type="button" class="btn-ico-wrap" id="copyBtn" title="Kopieren" aria-label="Kopieren"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="mobile-hide-label" data-i18n="btnCopy">Kopieren</span></button>
+              <button type="button" class="btn-ico-wrap" id="saveQuickBtn" title="Schnellwahl" aria-label="Schnellwahl"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span class="mobile-hide-label" data-i18n="btnAddQuick">Schnellwahl</span></button>
+              <button type="button" class="btn-ico-wrap" id="savePhraseBtn" title="Merken" aria-label="Merken"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span class="mobile-hide-label" data-i18n="btnSaveOffline">Merken</span></button>
+            </div>
           </div>
+          <div class="output-box" id="outputText">...</div>
+          <div class="phonetic" id="phoneticText"></div>
         </div>
-        <div class="output-box" id="outputText">...</div>
-        <div class="phonetic" id="phoneticText"></div>
       </div>
     </section>
 
     <!-- VIEW 3: TANDEM TALK -->
     <section id="view-tandem" class="view">
-      <div class="tandem-toolbar">
-        <div class="card" style="padding:10px 12px;flex:1;">
-          <div class="row between">
-            <div class="row">
-              <button type="button" id="mode180Btn" class="active" data-i18n="mode180">180° Gegenüber</button>
-              <button type="button" id="modeFlipBtn" data-i18n="modeFlip">0° Nebeneinander</button>
-              <button type="button" id="tandemIcebreakerBtn" class="teal btn-ico-wrap"><svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/></svg><span data-i18n="btnIcebreaker">Icebreaker</span></button>
-            </div>
-            <span class="small" id="flipTurnHint"></span>
-          </div>
+      <div class="tandem-toolbar-bar">
+        <div class="tandem-toolbar-group">
+          <button type="button" id="modeFlipBtn" class="tandem-toolbar-btn active" title="Nebeneinander" aria-label="Nebeneinander">
+            <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7.5" height="16" rx="2"/><rect x="13.5" y="4" width="7.5" height="16" rx="2"/></svg>
+            <span class="tandem-mode-label" data-i18n="modeFlip">Nebeneinander</span>
+          </button>
+          <button type="button" id="mode180Btn" class="tandem-toolbar-btn" title="180° Gegenüber" aria-label="180° Gegenüber">
+            <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="7" rx="2"/><path d="M9 6.5h6M15 17.5H9"/></svg>
+            <span class="tandem-mode-label" data-i18n="mode180">180° Gegenüber</span>
+          </button>
+          <button type="button" id="tandemIcebreakerBtn" class="tandem-toolbar-btn ice-grad" title="Icebreaker" aria-label="Icebreaker">
+            <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>
+            <span class="tandem-mode-label" data-i18n="btnIcebreaker">Icebreaker</span>
+          </button>
         </div>
-        <button type="button" class="icon-pill" id="tandemInfoToggleBtn" title="Info" aria-label="Info" style="border-color:var(--sky);color:var(--sky);">ⓘ</button>
-      </div>
-
-      <div class="hint-box hidden" id="icebreakerBanner">
-        <div class="row between">
-          <strong id="icebreakerDeText">🎲 Icebreaker</strong>
-          <div class="row">
-            <button type="button" class="icon-only-btn sm" id="icebreakerSendMeBtn" aria-label="Unten senden"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></button>
-            <button type="button" class="icon-only-btn sm" id="icebreakerSendPartnerBtn" aria-label="Oben senden"><svg viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
-          </div>
-        </div>
-        <div class="small" id="icebreakerTransText" style="margin-top:4px;"></div>
+        <span class="tandem-turn-hint" id="flipTurnHint"></span>
+        <span class="tandem-toolbar-divider" aria-hidden="true"></span>
+        <button type="button" class="icon-pill" id="tandemInfoToggleBtn" title="API &amp; Info" aria-label="API &amp; Info" style="border-color:var(--sky);color:var(--sky);">ⓘ</button>
       </div>
 
       <div class="info-popover-box hidden" id="tandemInfoBox">
         <div class="row between">
-          <span data-i18n="tandemInfoDiscrete">ℹ️ Tandem Talk läuft sofort über MyMemory (ohne Schlüssel) oder optional über deinen eigenen LibreTranslate-Server bzw. einen Google Gemini API-Key in ⚙️ (für 3 kontextbezogene Antwortvorschläge).</span>
+          <span data-i18n="tandemInfoDiscrete">Tandem Talk läuft sofort über MyMemory (ohne Schlüssel) oder optional über deinen eigenen LibreTranslate-Server bzw. einen Google Gemini API-Key in ⚙️ (für 3 kontextbezogene Antwortvorschläge).</span>
           <button type="button" class="icon-only-btn sm" id="tandemKeyBtn" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
         </div>
       </div>
 
-      <div class="tandem-wrap" id="tandemWrap">
-        <!-- Partner oben (180° gedreht) -->
-        <div class="tandem-half partner" id="cardPartner">
-          <div class="row between">
-            <strong id="partnerLangLabel">Partner</strong>
-            <div class="row">
-              <button type="button" class="audio-icon-btn compact hidden" id="speakPartnerBtn" aria-label="Vorlesen" title="Vorlesen">
-                <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
-              </button>
-              <button type="button" class="icon-only-btn sm" id="starPartnerBtn" title="Zu Doom-Learning hinzufügen" aria-label="Merken"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
-              <span class="badge" id="partnerBadge" data-i18n="badgePartner">Gegenüber (180°)</span>
-            </div>
-          </div>
-          <div>
-            <div class="tandem-text" id="partnerDisplay">...</div>
-            <div class="tandem-sub" id="partnerSub"></div>
-            <div class="reply-chips" id="partnerReplies"></div>
-          </div>
-          <div class="input-with-mic">
-            <input type="text" id="partnerInput" />
-            <button type="button" class="audio-icon-btn hidden" id="micPartnerBtn" aria-label="Spracheingabe" title="Spracheingabe">
-              <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
-            </button>
-            <button type="button" class="teal" id="sendPartnerBtn">Senden</button>
-          </div>
-        </div>
-
-        <!-- Du unten (normal) -->
-        <div class="tandem-half me" id="cardMe">
-          <div class="row between">
+      <div class="tandem-wrap mode-side" id="tandemWrap">
+        <div class="tandem-half me turn-active" id="cardMe">
+          <div class="row between tandem-card-header" id="meCardHeader" title="Ziehen zum Seitenwechsel">
             <strong id="meLangLabel">Ich</strong>
-            <div class="row">
+            <div class="row" style="gap:6px;">
               <button type="button" class="audio-icon-btn compact hidden" id="speakMeBtn" aria-label="Vorlesen" title="Vorlesen">
                 <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
               </button>
-              <button type="button" class="icon-only-btn sm" id="starMeBtn" title="Zu Doom-Learning hinzufügen" aria-label="Merken"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+              <button type="button" class="icon-only-btn sm" id="starMeBtn" title="Aktuellen Satz zu Doom-Learning hinzufügen" aria-label="Merken"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
               <span class="badge" id="meBadge" data-i18n="badgeMe">Deine Seite</span>
             </div>
           </div>
-          <div>
+          <div class="tandem-body-scroll">
             <div class="tandem-text" id="meDisplay">...</div>
             <div class="tandem-sub" id="meSub"></div>
             <div class="reply-chips" id="meReplies"></div>
@@ -4888,6 +5444,35 @@
               <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
             </button>
             <button type="button" class="primary" id="sendMeBtn">Senden</button>
+          </div>
+        </div>
+
+        <button type="button" class="tandem-swap-handle" id="tandemSwapSidesBtn" title="Seiten tauschen (Klick oder Ziehen)" aria-label="Seiten tauschen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="7 8 3 12 7 16"/><polyline points="17 8 21 12 17 16"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+        </button>
+
+        <div class="tandem-half partner-card" id="cardPartner">
+          <div class="row between tandem-card-header" id="partnerCardHeader" title="Ziehen zum Seitenwechsel">
+            <strong id="partnerLangLabel">Partner</strong>
+            <div class="row" style="gap:6px;">
+              <button type="button" class="audio-icon-btn compact hidden" id="speakPartnerBtn" aria-label="Vorlesen" title="Vorlesen">
+                <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+              </button>
+              <button type="button" class="icon-only-btn sm" id="starPartnerBtn" title="Aktuellen Satz zu Doom-Learning hinzufügen" aria-label="Merken"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+              <span class="badge" id="partnerBadge" data-i18n="partnerLabel">Partner</span>
+            </div>
+          </div>
+          <div class="tandem-body-scroll">
+            <div class="tandem-text" id="partnerDisplay">...</div>
+            <div class="tandem-sub" id="partnerSub"></div>
+            <div class="reply-chips" id="partnerReplies"></div>
+          </div>
+          <div class="input-with-mic">
+            <input type="text" id="partnerInput" />
+            <button type="button" class="audio-icon-btn hidden" id="micPartnerBtn" aria-label="Spracheingabe" title="Spracheingabe">
+              <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            </button>
+            <button type="button" class="teal" id="sendPartnerBtn">Senden</button>
           </div>
         </div>
       </div>
@@ -4969,11 +5554,31 @@
             <button type="button" id="deckKnownBtn" data-i18n="btnDeckKnown">Sitzt / kann ich</button>
           </div>
         </div>
-        <div class="row between">
+
+        <div class="learn-deck-picker-bar">
+          <button type="button" class="learn-deck-toggle-btn" id="learnDeckPickerToggle" aria-expanded="false">
+            <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            <span id="learnDeckSummaryLabel">Lernstapel: Eigene &amp; Basis</span>
+            <span id="learnDeckChevron">▾</span>
+          </button>
           <div class="deck-stats">
             <span class="badge" id="deckCountBadge">0 Karten</span>
             <span class="badge ok" id="deckKnownBadge">0 sitzt</span>
           </div>
+        </div>
+
+        <div class="learn-deck-drawer hidden" id="learnDeckDrawer">
+          <div class="learn-deck-drawer-head">
+            <span class="small">Wähle Lernstapel (Eigene Karten + 15 Kategorien aus der Gesprächshilfe):</span>
+            <div class="row" style="gap:6px;">
+              <button type="button" id="learnDecksAllBtn" style="padding:4px 10px;font-size:0.78rem;">Alle 15 an</button>
+              <button type="button" id="learnDecksCoreOnlyBtn" style="padding:4px 10px;font-size:0.78rem;">Nur Eigene &amp; Basis</button>
+            </div>
+          </div>
+          <div class="learn-deck-chips" id="learnDeckChips"></div>
+        </div>
+
+        <div class="row between">
           <span class="small" data-i18n="kbdHint">Tasten: ← Wieder · → Sitzt · Space/↑ Drehen · ↓ Bearbeiten</span>
         </div>
       </div>
@@ -4982,13 +5587,17 @@
         <div class="flashcard" id="flashcard" role="button" tabindex="0">
           <div class="row between">
             <span class="badge" id="cardSideLang">Fremdsprache</span>
-            <div class="row">
-              <button type="button" id="btnEditCard" style="padding:4px 10px;font-size:0.8rem;" data-i18n="btnEditCard">✏️ Bearbeiten</button>
+            <div class="row" style="gap:6px;">
+              <button type="button" class="audio-icon-btn compact hidden" id="speakLearnBtn" aria-label="Vorlesen" title="Vorlesen">
+                <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+              </button>
+              <button type="button" id="btnEditCard" style="padding:4px 10px;font-size:0.8rem;" data-i18n="btnEditCard">Bearbeiten</button>
               <span class="small" id="cardSideTag">Vorderseite</span>
             </div>
           </div>
           <div class="card-word" id="cardMainText">–</div>
           <div class="phonetic" id="cardSubText" style="text-align:center;"></div>
+          <div class="flashcard-cat-tag" id="cardCategoryTag"></div>
         </div>
       </div>
 
@@ -5293,7 +5902,7 @@
       </section>
 
       </div>
-      <div id="spanel-api" class="hidden" style="display:flex;flex-direction:column;gap:8px;"><ul><li><strong>MyMemory:</strong> Standarddienst ohne Schlüssel (inkl. Kurdisch &amp; Arabisch/Darija).</li><li><strong>LibreTranslate:</strong> Freie Alternative über eigene Server-Adresse.</li><li><strong>Google Gemini:</strong> Optionale Ergänzung für Antwortvorschläge.</li><li><strong>Datenschutz:</strong> Texte gehen nur an den gewählten Dienst. Keine Passwörter eingeben.</li></ul></div>
+      <div id="spanel-api" class="hidden" style="display:flex;flex-direction:column;gap:8px;"><ul><li><strong>MyMemory (Translated S.r.l., Italien):</strong> Kostenloser Standarddienst ohne Schlüssel (inkl. Kurdisch &amp; Arabisch/Darija). Vielen Dank an MyMemory für die kostenfreie Basis-API!</li><li><strong>Datenschutz-Hinweis:</strong> Online-Übersetzungen laufen über die Server des gewählten Dienstes (standardmäßig MyMemory). Bitte gib dort <strong>keine sensiblen persönlichen Daten</strong> (z.&nbsp;B. Passwörter, Adressen, Ausweisnummern oder Gesundheitsdaten) ein. Eingebaute Alltagssätze &amp; Icebreaker laufen komplett offline auf deinem Gerät.</li><li><strong>LibreTranslate &amp; Google Gemini:</strong> Optional jederzeit in den Einstellungen als Alternative oder für eigene Antwortvorschläge wählbar.</li><li><strong>Spracheingabe &amp; Vorlesen:</strong> Das In-App-Mikrofon läuft am stabilsten in Chrome/Edge über HTTPS. Auf iPhones ist oft die integrierte Tastatur-Diktierfunktion noch zuverlässiger. Fehlende Vorlese-Stimmen lassen sich meist als Sprachpaket in den Geräte-Einstellungen nachladen.</li></ul></div>
 
       <div class="settings-sticky-footer" id="settingsFooterBar">
         <span class="settings-dirty-dot hidden" id="settingsDirtyIndicator">Ungespeicherte Änderungen</span>
@@ -5454,6 +6063,40 @@
     </div>
   </div>
 
+  <!-- TEMPORÄRES ICEBREAKER POP-UP OVERLAY (16 SPRACHEN OFFLINE) -->
+  <div class="modal-backdrop hidden" id="icebreakerModal">
+    <div class="modal icebreaker-modal-card" role="dialog" aria-modal="true" aria-labelledby="icebreakerModalTitle">
+      <div class="row between">
+        <strong id="icebreakerModalTitle" class="btn-ico-wrap" style="font-size:0.96rem;color:var(--teal);">
+          <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>
+          <span data-i18n="btnIcebreaker">Icebreaker</span>
+        </strong>
+        <button type="button" class="icon-only-btn sm" id="closeIcebreakerModalBtn" aria-label="Schließen" title="Schließen">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div>
+        <div class="icebreaker-lang-tag" id="icebreakerSrcLangTag"></div>
+        <div class="icebreaker-q-primary" id="icebreakerModalPrimary"></div>
+      </div>
+      <div class="icebreaker-q-divider"></div>
+      <div>
+        <div class="icebreaker-lang-tag" id="icebreakerTgtLangTag"></div>
+        <div class="icebreaker-q-secondary" id="icebreakerModalSecondary"></div>
+      </div>
+      <div class="icebreaker-modal-actions">
+        <button type="button" class="btn-ico-wrap" id="icebreakerRerollBtn">
+          <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span>Erneut würfeln</span>
+        </button>
+        <button type="button" class="btn-ico-wrap" id="icebreakerSaveLearnBtn" title="In Lernkartei speichern">
+          <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>In Lernkartei</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODERN BOTTOM-TAB-BAR (OHNE ⚡, MIT DOOM-LEARNING & TANDEM-SPIEL + AJZ ROLLOVER) -->
   <nav class="bottom-nav-v14" aria-label="Schnellnavigation">
     <div class="bottom-nav-inner">
@@ -5475,6 +6118,12 @@
           <span class="bn-roll-layer hover"><svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span>
         </span>
       </button>
+      <button type="button" class="bn-btn bn-menu-center" id="bottomMenuBtn" aria-label="Menü" title="Menü">
+        <span class="bn-roll" aria-hidden="true">
+          <span class="bn-roll-layer primary"><svg viewBox="0 0 24 24"><line x1="5" y1="7" x2="19" y2="7"/><line x1="5" y1="12" x2="19" y2="12"/><line x1="5" y1="17" x2="19" y2="17"/></svg></span>
+          <span class="bn-roll-layer hover"><svg viewBox="0 0 24 24"><line x1="5" y1="7" x2="19" y2="7"/><line x1="5" y1="12" x2="19" y2="12"/><line x1="5" y1="17" x2="19" y2="17"/></svg></span>
+        </span>
+      </button>
       <button type="button" class="bn-btn" data-tab="room" aria-label="Gruppengespräch" title="Gruppengespräch">
         <span class="bn-roll" aria-hidden="true">
           <span class="bn-roll-layer primary"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
@@ -5491,12 +6140,6 @@
         <span class="bn-roll" aria-hidden="true">
           <span class="bn-roll-layer primary"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/></svg></span>
           <span class="bn-roll-layer hover"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/></svg></span>
-        </span>
-      </button>
-      <button type="button" class="bn-btn" id="bottomMenuBtn" aria-label="Menü" title="Menü">
-        <span class="bn-roll" aria-hidden="true">
-          <span class="bn-roll-layer primary"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></span>
-          <span class="bn-roll-layer hover"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></span>
         </span>
       </button>
     </div>
@@ -5688,7 +6331,7 @@
         card3Text: "Wichtige Sätze und Aussprache-Hilfen lassen sich mit einem Klick speichern und bleiben auch ohne Netz griffbereit.",
         inputHint: "Eingabe (Enter = Übersetzen, Shift+Enter = Neue Zeile)",
         inputPlaceholder: "Schreib etwas auf Deutsch, Türkisch, Kurdisch oder Darija…",
-        btnClear: "✕ Leeren",
+        btnClear: "Leeren",
         statusReady: "Bereit.",
         statusTranslating: "Übersetze…",
         statusDone: "Fertig.",
@@ -5754,7 +6397,7 @@
         card3Text: "Önemli cümleleri ve okunuş ipuçlarını tek tıkla kaydet, internet olmadan da kullan.",
         inputHint: "Giriş (Enter = Çevir, Shift+Enter = Yeni satır)",
         inputPlaceholder: "Türkçe, Almanca, Kürtçe veya Darija bir şeyler yaz…",
-        btnClear: "✕ Temizle",
+        btnClear: "Temizle",
         statusReady: "Hazır.",
         statusTranslating: "Çevriliyor…",
         statusDone: "Tamamlandı.",
@@ -5820,7 +6463,7 @@
         card3Text: "Enregistre tes phrases clés et leur prononciation en un clic pour les garder accessibles même sans réseau.",
         inputHint: "Saisie (Entrée = Traduire, Maj+Entrée = Nouvelle ligne)",
         inputPlaceholder: "Écris en français, darija, turc, kurde…",
-        btnClear: "✕ Effacer",
+        btnClear: "Effacer",
         statusReady: "Prêt.",
         statusTranslating: "Traduction…",
         statusDone: "Terminé.",
@@ -5886,7 +6529,7 @@
         card3Text: "Save useful phrases and pronunciation guides in one tap so they stay available even offline.",
         inputHint: "Input (Enter = Translate, Shift+Enter = New line)",
         inputPlaceholder: "Type something in English, Darija, Turkish, Kurdish…",
-        btnClear: "✕ Clear",
+        btnClear: "Clear",
         statusReady: "Ready.",
         statusTranslating: "Translating…",
         statusDone: "Done.",
@@ -5952,7 +6595,7 @@
         card3Text: "Hevokên girîng û bilêvkirinê bi klîkekê tomar bike û bê înternet jî bi kar bîne.",
         inputHint: "Nivîsandin (Enter = Wergerîne, Shift+Enter = Rêza nû)",
         inputPlaceholder: "Bi Kurdî, Almanî, Tirkî an Darija binivîse…",
-        btnClear: "✕ Paqij bike",
+        btnClear: "Paqij bike",
         statusReady: "Amade ye.",
         statusTranslating: "Tê wergerandin…",
         statusDone: "Qediya.",
@@ -6018,7 +6661,7 @@
         card3Text: "سجّل الجمل المهمة وطريقة النطق بضغطة وحدة باش يبقاو عندك ديما واخا بلا كونيكسيون.",
         inputHint: "الكتابة (Enter = ترجم، Shift+Enter = سطر جديد)",
         inputPlaceholder: "كتب بالدارجة، الألمانية، الفرنسية، التركية…",
-        btnClear: "✕ مسح",
+        btnClear: "مسح",
         statusReady: "واجد.",
         statusTranslating: "كيترجم…",
         statusDone: "صافي.",
@@ -6090,7 +6733,7 @@
         statusAddedLearn: "⭐ Zu Doom-Learning hinzugefügt.",
         tandemInfoDiscrete: "ℹ️ Tandem Talk nutzt standardmäßig MyMemory (ohne Key) oder optional deinen eigenen LibreTranslate-Server bzw. einen Google Gemini API-Key in ⚙️ (für 3 kontextbezogene Antwortvorschläge).",
         mode180: "180° Gegenüber",
-        modeFlip: "0° Nebeneinander",
+        modeFlip: "Nebeneinander",
         btnIcebreaker: "🎲 Icebreaker",
         btnCloudIce: "🎲 Icebreaker-Mix",
         icebreakerPicked: "🎲 Icebreaker gezogen (übernommen ins Gespräch)",
@@ -6142,7 +6785,7 @@
         statusAddedLearn: "⭐ Doom-Learning'e eklendi.",
         tandemInfoDiscrete: "ℹ️ Tandem Talk varsayılan olarak MyMemory (anahtarsız) veya isteğe bağlı kendi LibreTranslate sunucun ya da ⚙️ içindeki Google Gemini API anahtarıyla (3 akıllı cevap önerisi) çalışır.",
         mode180: "180° Karşılıklı",
-        modeFlip: "0° Yan yana",
+        modeFlip: "Yan yana",
         btnIcebreaker: "🎲 Buzkıran",
         btnCloudIce: "🎲 Buzkıran karışımı",
         icebreakerPicked: "🎲 Buzkıran sorusu sohbete aktarıldı",
@@ -6194,7 +6837,7 @@
         statusAddedLearn: "⭐ Ajouté à Doom-Learning.",
         tandemInfoDiscrete: "ℹ️ Tandem Talk fonctionne avec MyMemory (sans clé) ou en option avec votre serveur LibreTranslate ou une clé Google Gemini dans ⚙️ (3 suggestions de réponses).",
         mode180: "Face à face 180°",
-        modeFlip: "0° Côte à côte",
+        modeFlip: "Côte à côte",
         btnIcebreaker: "🎲 Brise-glace",
         btnCloudIce: "🎲 Mix brise-glace",
         icebreakerPicked: "🎲 Question brise-glace ajoutée",
@@ -6246,7 +6889,7 @@
         statusAddedLearn: "⭐ Added to Doom-Learning.",
         tandemInfoDiscrete: "ℹ️ Tandem Talk works via MyMemory (no key needed) or optionally your own LibreTranslate server or a Google Gemini API key in ⚙️ (for 3 smart reply suggestions).",
         mode180: "180° Face-to-Face",
-        modeFlip: "0° Side-by-Side",
+        modeFlip: "Side-by-Side",
         btnIcebreaker: "🎲 Icebreaker",
         btnCloudIce: "🎲 Icebreaker mix",
         icebreakerPicked: "🎲 Icebreaker question loaded",
@@ -6298,7 +6941,7 @@
         statusAddedLearn: "⭐ Li Doom-Learning hat zêdekirin.",
         tandemInfoDiscrete: "ℹ️ Tandem Talk bi MyMemory (bê mifte) an jî vebijêrkî bi servera LibreTranslate an mifteya Google Gemini di ⚙️ de (ji bo 3 pêşniyarên bersivê) dixebite.",
         mode180: "180° Rû bi rû",
-        modeFlip: "0° Li kêleka hev",
+        modeFlip: "Li kêleka hev",
         btnIcebreaker: "🎲 Pirsa Nasînê",
         btnCloudIce: "🎲 Pirsên Nasînê",
         icebreakerPicked: "🎲 Pirsa nasînê hat hilbijartin",
@@ -6350,7 +6993,7 @@
         statusAddedLearn: "⭐ تزادت فـ Doom-Learning.",
         tandemInfoDiscrete: "ℹ️ Tandem Talk خدام بـ MyMemory (بلا مفتاح) ولا اختيارياً بسيرفر LibreTranslate ولا مفتاح Google Gemini فـ ⚙️ (باش يعطيك 3 اقتراحات للرد).",
         mode180: "180° وجه لوجه",
-        modeFlip: "0° جنباً لجنب",
+        modeFlip: "جنباً لجنب",
         btnIcebreaker: "🎲 سؤال تعارف",
         btnCloudIce: "🎲 أسئلة تعارف",
         icebreakerPicked: "🎲 تم اختيار سؤال تعارف",
@@ -6663,7 +7306,10 @@
 
     let lastTranslation = "";
     let activeCloudMode = null; // null | 'std' | 'own'
-    let tandemMode = "180";
+    let tandemMode = "flip";
+    let tandemSwapped = false;
+    let tandemActiveTurn = "me";
+    let lastActiveTandemPair = null;
     let lastMePair = null;
     let lastPartnerPair = null;
     let deckFilter = "again";
@@ -6689,10 +7335,17 @@
       const panel = document.getElementById("bookmarkPanel");
       const btn = document.getElementById("bookmarkToggleBtn");
       const arrow = document.getElementById("bookmarkArrow");
+      if (!panel) return;
       const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : panel.classList.contains("hidden");
       panel.classList.toggle("hidden", !shouldOpen);
-      btn.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+      if (btn) btn.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+      document.getElementById("bottomMenuBtn")?.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
       if (arrow) arrow.textContent = shouldOpen ? "▴" : "▾";
+      if (shouldOpen) {
+        setTimeout(() => {
+          document.getElementById("closeLauncherBtn")?.focus({ preventScroll: true });
+        }, 20);
+      }
     }
 
     function populateAllLanguageSelects() {
@@ -6778,6 +7431,11 @@
         toggleBookmarkMenu();
       });
       document.getElementById("closeLauncherBtn")?.addEventListener("click", () => toggleBookmarkMenu(false));
+      document.getElementById("menuFastBubblesBtn")?.addEventListener("click", () => {
+        toggleBookmarkMenu(false);
+        resetToDialogCategories();
+        openDialogGraphOverlay();
+      });
       document.getElementById("bookmarkPanel")?.addEventListener("click", (e) => {
         if (e.target.id === "bookmarkPanel") toggleBookmarkMenu(false);
       });
@@ -6882,8 +7540,15 @@
       });
       document.getElementById("cloudIceBtn")?.addEventListener("click", () => toggleQuickCloud("ice"));
       document.getElementById("tandemIcebreakerBtn")?.addEventListener("click", triggerTandemIcebreaker);
-      document.getElementById("icebreakerSendMeBtn")?.addEventListener("click", () => sendTandemText("me"));
-      document.getElementById("icebreakerSendPartnerBtn")?.addEventListener("click", () => sendTandemText("partner"));
+      document.getElementById("closeIcebreakerModalBtn")?.addEventListener("click", closeIcebreakerModal);
+      document.getElementById("icebreakerModal")?.addEventListener("click", (e) => {
+        if (e.target.id === "icebreakerModal") closeIcebreakerModal();
+      });
+      document.getElementById("icebreakerRerollBtn")?.addEventListener("click", () => triggerTandemIcebreaker());
+      document.getElementById("icebreakerSaveLearnBtn")?.addEventListener("click", saveCurrentIcebreakerToLearn);
+      document.getElementById("tandemSwapSidesBtn")?.addEventListener("click", () => toggleTandemSideSwap());
+      initTandemSideDragSwap();
+      setTandemMode("flip");
 
       document.getElementById("roomMeetingToggleBtn")?.addEventListener("click", () => {
         roomMeetingMode = !roomMeetingMode;
@@ -6949,9 +7614,41 @@
         renderFlashcard();
       });
 
+      document.getElementById("learnDeckPickerToggle")?.addEventListener("click", () => {
+        const drawer = document.getElementById("learnDeckDrawer");
+        const btn = document.getElementById("learnDeckPickerToggle");
+        const chev = document.getElementById("learnDeckChevron");
+        if (!drawer || !btn) return;
+        const open = drawer.classList.contains("hidden");
+        drawer.classList.toggle("hidden", !open);
+        btn.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (chev) chev.textContent = open ? "▴" : "▾";
+        if (open) renderLearnDeckChips();
+      });
+      document.getElementById("learnDecksAllBtn")?.addEventListener("click", () => {
+        const cats = (window.MERHABLAH_DIALOG_TREE || []).map((c) => c.id);
+        setSelectedLearnDecks(["core", ...cats]);
+        deckIndex = 0;
+        renderLearnDeckChips();
+        renderFlashcard();
+      });
+      document.getElementById("learnDecksCoreOnlyBtn")?.addEventListener("click", () => {
+        setSelectedLearnDecks(["core"]);
+        deckIndex = 0;
+        renderLearnDeckChips();
+        renderFlashcard();
+      });
+      document.getElementById("speakLearnBtn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const txt = document.getElementById("cardMainText")?.textContent || "";
+        const lang = cardShowingBack ? AppState.appLang : AppState.defaultTargetLang;
+        if (txt && txt !== "–") speakText(txt, lang);
+      });
+
       const cardEl = document.getElementById("flashcard");
       cardEl.addEventListener("click", (e) => {
-        if (e.target.closest("#btnEditCard")) return;
+        if (e.target.closest("#btnEditCard") || e.target.closest("#speakLearnBtn")) return;
         flipCurrentCard();
       });
       document.getElementById("btnFlipCard").addEventListener("click", flipCurrentCard);
@@ -6985,6 +7682,10 @@
           return;
         }
         if (e.key === "Escape") {
+          if (!document.getElementById("icebreakerModal")?.classList.contains("hidden")) {
+            closeIcebreakerModal();
+            return;
+          }
           if (!document.getElementById("fullscreenShowCard")?.classList.contains("hidden")) {
             closeFullscreenShowCard();
             return;
@@ -7005,9 +7706,28 @@
         }
         const learnActive = document.getElementById("view-learn").classList.contains("active");
         const modalOpen = !document.getElementById("cardEditModal").classList.contains("hidden") ||
-                          !document.getElementById("settingsModal").classList.contains("hidden");
+                          !document.getElementById("settingsModal").classList.contains("hidden") ||
+                          !document.getElementById("bookmarkPanel")?.classList.contains("hidden") ||
+                          !document.getElementById("dialogGraphOverlay")?.classList.contains("hidden") ||
+                          !document.getElementById("icebreakerModal")?.classList.contains("hidden") ||
+                          !document.getElementById("onboardingModal")?.classList.contains("hidden");
         const tag = document.activeElement?.tagName;
-        if (!learnActive || modalOpen || tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (modalOpen || tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+        if (!learnActive && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+          const tabOrder = ["home", "translate", "tandem", "room", "learn", "game"];
+          const currentSec = document.querySelector("section.view.active");
+          const curName = currentSec ? currentSec.id.replace("view-", "") : "home";
+          const curIdx = tabOrder.indexOf(curName);
+          if (curIdx >= 0) {
+            e.preventDefault();
+            const delta = e.key === "ArrowRight" ? 1 : -1;
+            const nextIdx = (curIdx + delta + tabOrder.length) % tabOrder.length;
+            switchTab(tabOrder[nextIdx]);
+          }
+          return;
+        }
+        if (!learnActive) return;
 
         if (e.key === "ArrowLeft") {
           e.preventDefault();
@@ -7206,24 +7926,89 @@
       });
     }
 
+    function setTandemActiveTurn(who, focusInput = false) {
+      tandemActiveTurn = who === "partner" ? "partner" : "me";
+      document.getElementById("cardMe")?.classList.toggle("turn-active", tandemActiveTurn === "me");
+      document.getElementById("cardPartner")?.classList.toggle("turn-active", tandemActiveTurn === "partner");
+      if (focusInput) {
+        const targetInp = document.getElementById(tandemActiveTurn === "me" ? "meInput" : "partnerInput");
+        if (targetInp) {
+          try { targetInp.focus({ preventScroll: true }); } catch (_) { targetInp.focus(); }
+        }
+      }
+    }
+
+    function toggleTandemSideSwap(forceState) {
+      if (tandemMode !== "flip") return;
+      tandemSwapped = typeof forceState === "boolean" ? forceState : !tandemSwapped;
+      const wrap = document.getElementById("tandemWrap");
+      if (wrap) wrap.classList.toggle("is-swapped", tandemSwapped);
+    }
+
+    function initTandemSideDragSwap() {
+      const headers = [
+        document.getElementById("meCardHeader"),
+        document.getElementById("partnerCardHeader"),
+        document.getElementById("tandemSwapSidesBtn")
+      ].filter(Boolean);
+
+      headers.forEach((el) => {
+        let startX = 0, startY = 0, dragging = false, swappedDuringDrag = false;
+        const cardEl = el.closest(".tandem-half");
+        el.addEventListener("pointerdown", (e) => {
+          if (tandemMode !== "flip") return;
+          if (el.id !== "tandemSwapSidesBtn" && e.target.closest("button")) return;
+          startX = e.clientX;
+          startY = e.clientY;
+          dragging = true;
+          swappedDuringDrag = false;
+        });
+        el.addEventListener("pointermove", (e) => {
+          if (!dragging || swappedDuringDrag || tandemMode !== "flip") return;
+          const dx = Math.abs(e.clientX - startX);
+          const dy = Math.abs(e.clientY - startY);
+          const isDesktopSide = window.innerWidth >= 720;
+          if (isDesktopSide ? dx > 42 : dy > 42) {
+            swappedDuringDrag = true;
+            if (cardEl) cardEl.classList.add("is-dragging");
+            toggleTandemSideSwap();
+            setTimeout(() => cardEl?.classList.remove("is-dragging"), 240);
+          }
+        });
+        const endDrag = () => {
+          dragging = false;
+          cardEl?.classList.remove("is-dragging");
+        };
+        el.addEventListener("pointerup", endDrag);
+        el.addEventListener("pointercancel", endDrag);
+      });
+    }
+
     function setTandemMode(mode) {
-      tandemMode = mode;
+      tandemMode = mode === "180" ? "180" : "flip";
       const partnerBadge = document.getElementById("partnerBadge");
-      if (partnerBadge) partnerBadge.textContent = mode === "180" ? t("badgePartner") : t("partnerLabel");
-      document.getElementById("mode180Btn").classList.toggle("active", mode === "180");
-      document.getElementById("modeFlipBtn").classList.toggle("active", mode === "flip");
+      if (partnerBadge) partnerBadge.textContent = tandemMode === "180" ? t("badgePartner") : t("partnerLabel");
+      document.getElementById("mode180Btn")?.classList.toggle("active", tandemMode === "180");
+      document.getElementById("modeFlipBtn")?.classList.toggle("active", tandemMode === "flip");
       const wrap = document.getElementById("tandemWrap");
       const partner = document.getElementById("cardPartner");
-      if (mode === "180") {
+      const hint = document.getElementById("flipTurnHint");
+      if (!wrap || !partner) return;
+      wrap.style.flexDirection = "";
+      wrap.style.flexWrap = "";
+      if (tandemMode === "180") {
         partner.classList.add("partner");
-        wrap.style.flexDirection = "column";
-        document.getElementById("flipTurnHint").textContent = "";
+        wrap.classList.add("mode-180");
+        wrap.classList.remove("mode-side", "is-swapped");
+        if (hint) hint.textContent = "";
       } else {
         partner.classList.remove("partner");
-        wrap.style.flexDirection = "row";
-        wrap.style.flexWrap = "wrap";
-        document.getElementById("flipTurnHint").textContent = "Karten wechseln nach jedem Senden";
+        wrap.classList.add("mode-side");
+        wrap.classList.remove("mode-180");
+        wrap.classList.toggle("is-swapped", tandemSwapped);
+        if (hint) hint.textContent = "Eingabefeld wechselt nach jedem Senden";
       }
+      setTandemActiveTurn(tandemActiveTurn, false);
     }
 
     // --- DOOM-LEARNING LOGIK ---
@@ -7236,11 +8021,150 @@
       try { localStorage.setItem(LEARN_STATUS_KEY, JSON.stringify(st)); } catch (_) {}
       recordDailyActivity();
     }
+    const LEARN_DECKS_KEY = "merhablah_learn_decks_v1";
+
+    function getSelectedLearnDecks() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(LEARN_DECKS_KEY) || "null");
+        if (Array.isArray(raw) && raw.length) return raw;
+      } catch (_) {}
+      return ["core"];
+    }
+
+    function setSelectedLearnDecks(list) {
+      const clean = Array.from(new Set(Array.isArray(list) ? list : []));
+      if (!clean.length) clean.push("core");
+      try { localStorage.setItem(LEARN_DECKS_KEY, JSON.stringify(clean)); } catch (_) {}
+      updateLearnDeckSummaryLabel();
+    }
+
+    function getDialogCategoryPhraseIds(catObj) {
+      const ids = [];
+      (catObj?.nodes || []).forEach((n) => {
+        if (n?.id) ids.push(n.id);
+        (n?.stages || []).forEach((st) => {
+          (st?.options || []).forEach((opt) => {
+            if (opt?.id && !opt.tandemJump) ids.push(opt.id);
+          });
+        });
+      });
+      return Array.from(new Set(ids));
+    }
+
+    function buildDialogCategoryCards(catId) {
+      const tree = window.MERHABLAH_DIALOG_TREE || [];
+      const cat = tree.find((c) => c.id === catId);
+      if (!cat) return [];
+      const langPacks = window.MERHABLAH_LANGS || {};
+      const langCodes = Object.keys(langPacks);
+      const phraseIds = getDialogCategoryPhraseIds(cat);
+      return phraseIds.map((pid) => {
+        const entry = { id: "dl_" + pid, _catId: catId };
+        langCodes.forEach((c) => {
+          const val = langPacks[c]?.phrases?.[pid];
+          if (val) entry[c] = val;
+        });
+        return entry;
+      }).filter((e) => Object.keys(e).length > 3);
+    }
+
+    function getLearnDeckLabel(deckId) {
+      if (deckId === "core") return "Eigene & Basis";
+      const ui = AppState.appLang;
+      return window.MERHABLAH_LANGS?.[ui]?.phrases?.[deckId]
+        || window.MERHABLAH_LANGS?.de?.phrases?.[deckId]
+        || deckId;
+    }
+
+    function updateLearnDeckSummaryLabel() {
+      const el = document.getElementById("learnDeckSummaryLabel");
+      if (!el) return;
+      const sel = getSelectedLearnDecks();
+      if (sel.length === 1) {
+        el.textContent = `Lernstapel: ${getLearnDeckLabel(sel[0])}`;
+      } else {
+        const catCount = sel.filter((id) => id !== "core").length;
+        const hasCore = sel.includes("core");
+        el.textContent = hasCore
+          ? `Lernstapel: Basis + ${catCount} Kategorien`
+          : `Lernstapel: ${catCount} Kategorien`;
+      }
+    }
+
+    function renderLearnDeckChips() {
+      const box = document.getElementById("learnDeckChips");
+      if (!box) return;
+      const sel = new Set(getSelectedLearnDecks());
+      const tgt = AppState.defaultTargetLang;
+      const ui = AppState.appLang;
+      const coreCount = getAllPhrases().filter((p) => p[tgt] && p[ui]).length;
+
+      const items = [{ id: "core", label: "Eigene & Basis", count: coreCount }];
+      (window.MERHABLAH_DIALOG_TREE || []).forEach((cat) => {
+        const cnt = getDialogCategoryPhraseIds(cat).filter((pid) =>
+          window.MERHABLAH_LANGS?.[tgt]?.phrases?.[pid] && window.MERHABLAH_LANGS?.[ui]?.phrases?.[pid]
+        ).length;
+        items.push({ id: cat.id, label: getLearnDeckLabel(cat.id), count: cnt });
+      });
+
+      box.innerHTML = "";
+      items.forEach((it) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "learn-deck-chip" + (sel.has(it.id) ? " selected" : "");
+        btn.innerHTML = `<span>${escapeHtml(it.label)}</span><span class="chip-cnt">${it.count}</span>`;
+        btn.addEventListener("click", () => {
+          const cur = new Set(getSelectedLearnDecks());
+          if (cur.has(it.id)) {
+            if (cur.size <= 1) {
+              showAppToast("Mindestens ein Lernstapel muss aktiv sein.");
+              return;
+            }
+            cur.delete(it.id);
+          } else {
+            cur.add(it.id);
+          }
+          setSelectedLearnDecks(Array.from(cur));
+          deckIndex = 0;
+          renderLearnDeckChips();
+          renderFlashcard();
+        });
+        box.appendChild(btn);
+      });
+      updateLearnDeckSummaryLabel();
+    }
+
+    function getLearnDeckPool() {
+      const sel = getSelectedLearnDecks();
+      const map = new Map();
+      // Eigene bearbeitete Karten haben immer Vorrang bei gleicher ID
+      let custom = [];
+      try { custom = JSON.parse(localStorage.getItem(CUSTOM_PHRASES_KEY) || "[]"); } catch (_) {}
+      const customById = new Map(custom.map((c) => [c.id, c]));
+
+      if (sel.includes("core")) {
+        getAllPhrases().forEach((item) => {
+          if (!map.has(item.id)) map.set(item.id, item);
+        });
+      }
+      sel.forEach((id) => {
+        if (id === "core") return;
+        buildDialogCategoryCards(id).forEach((card) => {
+          const override = customById.get(card.id);
+          if (!map.has(card.id)) {
+            map.set(card.id, override ? { ...card, ...override, _catId: id } : card);
+          }
+        });
+      });
+      return Array.from(map.values());
+    }
+
     function getDeckCards() {
       const tgt = AppState.defaultTargetLang;
       const ui = AppState.appLang;
       const st = getLearnStatus();
-      const all = getAllPhrases().filter((p) => p[tgt] && p[ui]);
+      updateLearnDeckSummaryLabel();
+      const all = getLearnDeckPool().filter((p) => p[tgt] && p[ui]);
       document.getElementById("deckKnownBadge").textContent = `${all.filter((p) => st[p.id] === "known").length} sitzt`;
       const filtered = all.filter((p) => (deckFilter === "known" ? st[p.id] === "known" : st[p.id] !== "known"));
       document.getElementById("deckCountBadge").textContent = `${filtered.length} Karten`;
@@ -7253,13 +8177,17 @@
       const cardEl = document.getElementById("flashcard");
       cardShowingBack = false;
       cardEl.classList.remove("showing-back", "slide-left", "slide-right");
+      const catTagEl = document.getElementById("cardCategoryTag");
+      const speakBtn = document.getElementById("speakLearnBtn");
 
       if (!cards.length) {
         editingCardId = null;
         document.getElementById("cardSideLang").textContent = LANG_META[tgt]?.name || tgt;
         document.getElementById("cardSideTag").textContent = "";
         document.getElementById("cardMainText").textContent = deckFilter === "known" ? "Noch keine Karten in „Sitzt“." : "Alles erledigt!";
-        document.getElementById("cardSubText").textContent = "Wechsle den Stapel oder speichere Sätze per ⭐.";
+        document.getElementById("cardSubText").textContent = "Wechsle den Stapel oder schalte oben weitere Kategorien dazu.";
+        if (catTagEl) catTagEl.textContent = "";
+        if (speakBtn) speakBtn.classList.add("hidden");
         return;
       }
       if (deckIndex >= cards.length) deckIndex = 0;
@@ -7270,6 +8198,12 @@
     function updateCardFaceDisplay(item, tgt, ui) {
       const cardEl = document.getElementById("flashcard");
       cardEl.classList.toggle("showing-back", cardShowingBack);
+      const activeLang = cardShowingBack ? ui : tgt;
+      const speakBtn = document.getElementById("speakLearnBtn");
+      if (speakBtn) speakBtn.classList.toggle("hidden", !canSpeakLang(activeLang));
+      const catTagEl = document.getElementById("cardCategoryTag");
+      if (catTagEl) catTagEl.textContent = item._catId ? getLearnDeckLabel(item._catId) : "";
+
       if (!cardShowingBack) {
         document.getElementById("cardSideLang").textContent = LANG_META[tgt]?.name || tgt;
         document.getElementById("cardSideTag").textContent = t("sideFront");
@@ -7343,7 +8277,7 @@
         if (phonVal) custom[idx]["phon_" + tgt] = phonVal;
         else delete custom[idx]["phon_" + tgt];
       } else {
-        const baseItem = getAllPhrases().find((p) => p.id === editingCardId) || {};
+        const baseItem = getLearnDeckPool().find((p) => p.id === editingCardId) || getAllPhrases().find((p) => p.id === editingCardId) || {};
         const updated = { ...baseItem, [tgt]: frontVal, [ui]: backVal };
         if (phonVal) updated["phon_" + tgt] = phonVal;
         custom.unshift(updated);
@@ -7590,10 +8524,15 @@
       });
       const showLangBar = tabName === "translate" || tabName === "tandem";
       document.getElementById("globalLangBar").classList.toggle("hidden", !showLangBar);
+      document.body.classList.toggle("view-locked-split", showLangBar);
+      if (showLangBar) window.scrollTo(0, 0);
       syncAllLanguageControls();
       if (tabName === "home") renderDashboard();
-      if (tabName === "tandem") updateTandemLabels();
-      if (tabName === "learn") renderFlashcard();
+      if (tabName === "tandem") {
+        updateTandemLabels();
+        setTandemMode(tandemMode);
+      }
+      if (tabName === "learn") { renderLearnDeckChips(); renderFlashcard(); }
       if (tabName === "room") renderRoomFeed();
       if (tabName === "game") renderGameTurn();
     }
@@ -7665,28 +8604,33 @@
       cloud.innerHTML = "";
 
       if (activeCloudMode === "ice") {
-        getRandomIcebreakerSample(5).forEach((qDe) => {
+        const tgt = document.getElementById("tgtLang").value;
+        getRandomIcebreakerIndices(5).forEach((idx) => {
+          const qSrc = getIcebreakerByIndex(idx, src);
+          const qTgt = getIcebreakerByIndex(idx, tgt);
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "cloud-chip";
-          btn.textContent = `🎲 ${qDe}`;
-          btn.addEventListener("click", async () => {
+          btn.dir = LANG_META[src]?.dir || "ltr";
+          btn.textContent = qSrc;
+          btn.addEventListener("click", () => {
             activeCloudMode = null;
             cloud.classList.add("hidden");
             document.getElementById("cloudIceBtn")?.classList.remove("active");
-            if (src === "de") {
-              document.getElementById("inputText").value = qDe;
-              handleTranslate();
+            document.getElementById("inputText").value = qSrc;
+            if (qTgt) {
+              lastTranslation = qTgt;
+              const outBox = document.getElementById("outputText");
+              outBox.dir = LANG_META[tgt]?.dir || "ltr";
+              outBox.textContent = qTgt;
+              document.getElementById("phoneticText").textContent = "";
+              const badge = document.getElementById("sourceBadge");
+              badge.textContent = `Offline · ${LANG_META[tgt]?.name || tgt}`;
+              badge.className = "badge ok";
+              document.getElementById("liveStatus").textContent = t("statusDone");
+              recordTranslationHistory(qSrc, qTgt, src, tgt, "translate");
             } else {
-              document.getElementById("liveStatus").textContent = t("statusTranslating");
-              try {
-                const res = await translateCore(qDe, "de", src, false);
-                document.getElementById("inputText").value = res.text;
-                handleTranslate();
-              } catch (_) {
-                document.getElementById("inputText").value = qDe;
-                handleTranslate();
-              }
+              handleTranslate();
             }
           });
           cloud.appendChild(btn);
@@ -7979,8 +8923,10 @@ ${clean}`;
         outBox.textContent = result.text;
         document.getElementById("phoneticText").textContent = result.phon;
         const badge = document.getElementById("sourceBadge");
-        badge.textContent = result.source;
-        badge.className = "badge" + (result.source.includes("Offline") ? " ok" : "");
+        const isOfflineSrc = String(result.source || "").includes("Offline");
+        const tgtLabel = LANG_META[tgt]?.name || tgt.toUpperCase();
+        badge.textContent = isOfflineSrc ? `Offline · ${tgtLabel}` : tgtLabel;
+        badge.className = "badge" + (isOfflineSrc ? " ok" : "");
         statusEl.textContent = t("statusDone");
         recordTranslationHistory(input.trim(), result.text, src, tgt, "translate");
       } catch (err) {
@@ -8012,20 +8958,25 @@ ${clean}`;
       const src = document.getElementById("srcLang").value;
       const tgt = document.getElementById("tgtLang").value;
       const useReplies = settings.provider === "gemini" && !!settings.gmKey;
+      const isDesktop = window.innerWidth >= 720;
 
       if (who === "me") {
         const inp = document.getElementById("meInput");
         const txt = inp.value.trim();
         if (!txt) return;
         inp.value = "";
+        if (tandemMode === "flip") setTandemActiveTurn("partner", true);
         document.getElementById("meDisplay").textContent = txt;
+        document.getElementById("meSub").textContent = "";
         document.getElementById("meReplies").innerHTML = "";
         document.getElementById("partnerSub").textContent = t("statusTranslating");
         try {
           const res = await translateCore(txt, src, tgt, useReplies);
           document.getElementById("partnerDisplay").textContent = res.text;
-          document.getElementById("partnerSub").textContent = res.phon || res.source;
-          lastMePair = { [src]: txt, [tgt]: res.text };
+          document.getElementById("partnerSub").textContent = res.phon || "";
+          const pair = { [src]: txt, [tgt]: res.text };
+          lastMePair = pair;
+          lastActiveTandemPair = pair;
           recordTranslationHistory(txt, res.text, src, tgt, "tandem");
           renderReplyChips("partnerReplies", res.replies, "partnerInput", "partner", tgt);
         } catch (e) {
@@ -8036,14 +8987,18 @@ ${clean}`;
         const txt = inp.value.trim();
         if (!txt) return;
         inp.value = "";
+        if (tandemMode === "flip") setTandemActiveTurn("me", true);
         document.getElementById("partnerDisplay").textContent = txt;
+        document.getElementById("partnerSub").textContent = "";
         document.getElementById("partnerReplies").innerHTML = "";
         document.getElementById("meSub").textContent = t("statusTranslating");
         try {
           const res = await translateCore(txt, tgt, src, useReplies);
           document.getElementById("meDisplay").textContent = res.text;
-          document.getElementById("meSub").textContent = res.source;
-          lastPartnerPair = { [src]: res.text, [tgt]: txt };
+          document.getElementById("meSub").textContent = res.phon || "";
+          const pair = { [src]: res.text, [tgt]: txt };
+          lastPartnerPair = pair;
+          lastActiveTandemPair = pair;
           recordTranslationHistory(txt, res.text, tgt, src, "tandem");
           renderReplyChips("meReplies", res.replies, "meInput", "me", src);
         } catch (e) {
@@ -8062,11 +9017,18 @@ ${clean}`;
     }
 
     function starTandemTurn(who) {
-      const pair = who === "me" ? lastMePair : lastPartnerPair;
-      if (!pair) return;
+      const pair = lastActiveTandemPair || (who === "me" ? lastMePair : lastPartnerPair);
+      if (!pair) {
+        showAppToast("Noch kein übersetzter Satz zum Merken vorhanden.");
+        return;
+      }
       addPairToDoomLearning(pair);
-      const subEl = document.getElementById(who === "me" ? "meSub" : "partnerSub");
-      if (subEl) subEl.textContent = t("statusAddedLearn");
+      const btn = document.getElementById(who === "me" ? "starMeBtn" : "starPartnerBtn");
+      if (btn) {
+        btn.classList.add("star-saved");
+        setTimeout(() => btn.classList.remove("star-saved"), 1100);
+      }
+      showAppToast(t("statusAddedLearn"));
     }
 
     function saveCurrentToLocal() {
@@ -8406,161 +9368,85 @@ ${clean}`;
 
 
 
-    const ICEBREAKER_QUESTIONS = [
-      // 1. Worte, Stimmen & Mehrsprachigkeit
-      "Welches Wort – egal aus welcher Sprache oder welchem Dialekt – magst du einfach wegen seines Klangs?",
-      "Welches Wort oder welchen Ausdruck benutzt du im Alltag ständig, obwohl er eigentlich aus einer anderen Sprache stammt?",
-      "Gibt es einen Zungenbrecher oder ein lustiges Wortspiel, das du mir jetzt beibringen kannst?",
-      "Welches Wort aus einer deiner Sprachen beschreibt ein Gefühl so gut, dass es eigentlich in allen Sprachen existieren müsste?",
-      "Welche Redewendung aus deiner Familie ergibt wörtlich übersetzt ein völlig absurdes Bild?",
-      "Welches kleine Missverständnis beim Sprachenlernen bringt dich heute noch zum Schmunzeln?",
-      "Fühlst du dich in manchen Sprachen mutiger, humorvoller oder ruhiger als in anderen?",
-      "Wie klingt für dich die Melodie einer Sprache, wenn du sie noch gar nicht verstehst – eher wie Musik oder wie ein Rätsel?",
-      "Welche Sprache oder Ausdrucksweise würdest du gerne lernen, um jemanden, der dir wichtig ist, noch besser zu verstehen?",
-      "Wann hat dir einmal ein einziges Wort oder ein kurzer Satz in einer anderen Sprache eine Tür geöffnet?",
-      // 2. Alltag, Gewohnheiten & Lebenswelten
-      "Was ist das erste Geräusch oder Ritual, mit dem dein Tag meistens beginnt?",
-      "Welche kleine Alltagsgewohnheit aus deinem Umfeld findest du selbst manchmal lustig, wenn du sie von außen betrachtest?",
-      "Wie begrüßt man sich in deinem Freundeskreis oder deiner Familie, wenn man sich lange nicht gesehen hat?",
-      "Was bedeutet „Entspannung“ an einem freien Sonntag für dich ganz konkret?",
-      "Welches ungeschriebene Gesetz gilt in der Nachbarschaft oder Stadt, in der du gerade lebst?",
-      "Gibt es eine Gewohnheit, die du dir von Menschen aus einem ganz anderen Umfeld abgeschaut hast?",
-      "Was macht einen Raum oder einen Ort für dich sofort gemütlich und einladend?",
-      "Wann hast du zuletzt gemerkt, dass zwei Menschen dieselbe Situation völlig unterschiedlich wahrnehmen – und beide recht haben?",
-      "Welcher Teil deiner eigenen Herkunft oder Lebensgeschichte wird von Außenstehenden oft übersehen?",
-      "Was bedeutet „Zuhause“ für dich heute – ist es ein Ort, eine Sprache, eine bestimmte Gruppe von Menschen oder ein Gefühl?",
-      // 3. Genuss, Küche & Gastfreundschaft
-      "Welches einfache Gericht kannst du immer essen, egal wie spät es ist?",
-      "Was ist dein liebstes Streetfood oder dein liebster schneller Snack für zwischendurch?",
-      "Welches Gewürz oder welche Zutat darf in deiner Küche auf keinen Fall fehlen?",
-      "Welches Gericht aus deiner Kindheit sieht vielleicht unspektakulär aus, schmeckt aber nach purer Geborgenheit?",
-      "Was war die überraschendste Geschmackskombination, die du jemals probiert hast?",
-      "Wie zeigt man in deinem Umfeld, dass ein Gast wirklich herzlich willkommen ist?",
-      "Gibt es ein Ritual rund ums Essen oder Trinken (wie Teetrinken, Anstoßen oder Teilen), das du besonders magst?",
-      "Welcher Geruch aus einer Küche oder einer Bäckerei weckt bei dir sofort schöne Erinnerungen?",
-      "Wenn wir heute zusammen kochen würden: Welches Rezept würdest du vorschlagen und was wäre meine Aufgabe dabei?",
-      "Warum glaubst du, fällt es uns beim gemeinsamen Essen oft so leicht, uns wirklich zu öffnen?",
-      // 4. Unterwegssein, Ankommen & Perspektivwechsel
-      "Bist du unterwegs lieber mit einem genauen Plan ausgestattet oder lässt du dich gerne treiben?",
-      "Welches Fortbewegungsmittel magst du am liebsten, um eine neue Gegend zu entdecken?",
-      "Welcher Ort hat dich einmal komplett überrascht, weil er ganz anders war, als du ihn dir vorgestellt hattest?",
-      "Welche Kleinigkeit hast du auf Reisen oder Ausflügen fast immer in deiner Tasche dabei?",
-      "Welcher Stadtteil oder welche Gegend – egal wo auf der Welt – hat für dich eine ganz besondere Energie?",
-      "Wann hast du dich an einem völlig fremden Ort zum ersten Mal richtig willkommen gefühlt?",
-      "Was war deine schönste Begegnung mit einem Menschen, mit dem du kaum eine gemeinsame Sprache hattest?",
-      "Welche Erfahrung unterwegs hat dir geholfen, im Alltag gelassener zu werden?",
-      "Was hast du über deinen eigenen Wohnort erst verstanden, als du einmal für eine Weile weg warst?",
-      "Wenn wir jetzt sofort gemeinsam losziehen könnten: Würdest du uns eher an einen belebten Marktplatz oder an einen ruhigen Ort in der Natur führen?",
-      // 5. Humor, Nonverbales & Sprachbarrieren
-      "Worüber kannst du fast immer lachen, selbst wenn dein Tag anstrengend war?",
-      "Welche Handbewegung oder Mimik nutzt du so oft, dass man dich auch ohne Ton verstehen würde?",
-      "Welches Wort hast du früher einmal völlig falsch ausgesprochen oder verwendet – und niemand hat es dir gesagt?",
-      "Welche Geste bedeutet in verschiedenen Regionen ganz unterschiedliche Dinge, sodass man leicht ins Fettnäpfchen tritt?",
-      "Was ist deine beste Strategie, wenn dir mitten im Satz plötzlich das passende Wort fehlt?",
-      "Welcher Film oder welche Comedy-Show funktioniert deiner Meinung nach auch dann, wenn man kaum ein Wort versteht?",
-      "Wann hast du zuletzt herzlich über dich selbst gelacht?",
-      "Welche Situation hat dir gezeigt, dass ein Lächeln oder ein Blick manchmal mehr klärt als zehn Sätze?",
-      "Was hilft dir am meisten, die Angst vor Fehlern beim Sprechen einer neuen Sprache loszulassen?",
-      "Wann hat ein gemeinsames Lachen einmal eine angespannte Situation komplett aufgelöst?",
-      // 6. Musik, Geschichten & Kreativität
-      "Welcher Song bringt dich sofort in Bewegung oder hebt deine Laune?",
-      "Welchen Film oder welche Serie schaust du am liebsten im Originalton – vielleicht sogar mit Untertiteln?",
-      "Gibt es ein Lied in einer Sprache, die du gar nicht sprichst, das dich trotzdem tief berührt?",
-      "Welche Kindergeschichte, Serie oder Figur aus deiner Jugend begleitet dich gedanklich bis heute?",
-      "Welchen Podcast, Kanal oder welche Musik würdest du mir empfehlen, um ein Gefühl für deine Lebenswelt zu bekommen?",
-      "Welches Buch oder welche Geschichte hat deinen Blick auf andere Menschen einmal nachhaltig erweitert?",
-      "Gibt es ein Fest, einen Tanz oder eine kreative Tradition aus deinem Umfeld, die man einmal miterlebt haben muss?",
-      "Welche Rolle spielt Musik oder Kunst in deinem Alltag – eher als Hintergrund oder als echtes Ventil?",
-      "Wenn du eine Playlist für unsere nächste gemeinsame Sprachsession zusammenstellen würdest: Welcher Track wäre als Erstes drauf?",
-      "Welche Ausdrucksform (Musik, Tanz, Kochen, Zeichnen, Sport) verbindet Menschen deiner Meinung nach am schnellsten ohne Worte?",
-      // 7. Prägungen, Kindheit & Weitergabe
-      "Welches Spiel draußen auf der Straße oder auf dem Schulhof hast du als Kind am liebsten gespielt?",
-      "Welchen Berufswunsch hattest du als Kind, über den du heute schmunzeln musst?",
-      "Welches Schulfach oder welche Aktivität hat dir als Kind das Gefühl gegeben, richtig gut in etwas zu sein?",
-      "Welche kleine Tradition aus deiner Familie oder deinem Umfeld möchtest du unbedingt weiterführen?",
-      "Welchen Satz haben Erwachsene in deiner Kindheit oft gesagt, den du heute selbst manchmal benutzt?",
-      "Gab es eine Person außerhalb deiner eigenen Familie, die dich beim Aufwachsen besonders inspiriert hat?",
-      "Welches Wissen oder welche Fähigkeit hast du von einer älteren Generation gelernt?",
-      "Wann hast du als Jugendlicher zum ersten Mal gemerkt, dass deine eigene Sicht auf die Welt anders ist als die deines Umfelds?",
-      "Was hättest du deinem jüngeren Ich gerne mit auf den Weg gegeben, als es einmal unsicher war?",
-      "Welche Werte aus deiner Erziehung sind dir heute noch wichtig – und welche hast du bewusst für dich neu definiert?",
-      // 8. Werte, Perspektiven & Voneinander lernen
-      "Wofür bist du in deinem Leben gerade besonders dankbar?",
-      "Welche Eigenschaft bewunderst du an anderen Menschen am meisten?",
-      "Wann hat dir zuletzt jemand etwas beigebracht, womit du überhaupt nicht gerechnet hast?",
-      "Welche Fähigkeit, die ich vielleicht habe, würdest du gerne einmal ausprobieren oder lernen?",
-      "Wann hast du deine Meinung zu einem Thema geändert, weil dir jemand seine Sichtweise ruhig und ehrlich erklärt hat?",
-      "Was gibt dir neue Kraft, wenn du das Gefühl hast, dass im Alltag alles zu schnell läuft?",
-      "Was bedeutet „Respekt“ im täglichen Miteinander für dich ganz konkret?",
-      "Welche Begegnung mit jemandem aus einem ganz anderen Lebensumfeld hat deinen Horizont erweitert?",
-      "Was braucht es deiner Meinung nach, damit sich Menschen mit unterschiedlichen Hintergründen wirklich auf Augenhöhe begegnen können?",
-      "Welchen Wunsch oder welche Hoffnung hast du für das Miteinander in unserer immer vielfältigeren Welt?",
-      // 9. Gedankenspiele & Gemeinsame Ideen
-      "Wenn wir heute eine Stunde Zeit hätten und ich dir etwas zeigen dürfte, was ich gut kann – was würdest du dir wünschen?",
-      "Welche völlig alltägliche Fähigkeit hättest du gerne sofort auf Profi-Niveau, ohne dafür üben zu müssen?",
-      "Wenn du ein kleines Nachbarschafts- oder Community-Projekt starten könntest: Worum würde es gehen?",
-      "Stell dir vor, wir planen einen gemeinsamen Themenabend für Freunde – welches Motto schlägst du vor?",
-      "Wenn du dir eine Sprache aussuchen dürftest, die du über Nacht fließend sprichst: Welche wäre es und wen würdest du zuerst anrufen?",
-      "Welche Erfindung wäre für Menschen, die sich über Sprach- und Kulturgrenzen hinweg begegnen, am nützlichsten?",
-      "Wenn dein aktueller Lebensabschnitt ein Buchkapitel wäre: Wie würde die Überschrift lauten?",
-      "Welches Talent schätzt du an Freunden so sehr, dass du sie dafür immer wieder um Rat fragst?",
-      "Wenn du für einen Tag in den Alltag einer anderen Person schlüpfen könntest – wessen Perspektive würde dich am meisten interessieren?",
-      "Was wäre eine kleine Sache, die wir uns nach diesem Gespräch vornehmen könnten, um das Gelernte direkt auszuprobieren?",
-      // 10. Zuhören, Vertrauen & Miteinander
-      "Hörst du in Gesprächen lieber erst einmal zu oder erzählst du gerne direkt drauflos?",
-      "Woran merkst du in einem Gespräch sofort, dass dein Gegenüber dir wirklich aufmerksam zuhört?",
-      "Was ist das schönste Kompliment, das dir jemand einmal für deine Art zu kommunizieren gemacht hat?",
-      "Magst du im digitalen Austausch lieber kurze Textnachrichten, Sprachnachrichten oder ein direktes Telefonat?",
-      "Bei welchem Thema leuchten deine Augen sofort auf, sodass du die Zeit um dich herum vergisst?",
-      "Wie gehst du damit um, wenn du merkst, dass ihr in einem Gespräch gerade aneinander vorbeiredet?",
-      "Was hilft dir, dich in einer neuen Gruppe oder bei einer neuen Bekanntschaft schnell wohlzufühlen?",
-      "Wann fällt es dir leichter, etwas in einer anderen Sprache auszudrücken als in deiner eigenen?",
-      "Welche Frage würdest du anderen Menschen gerne viel öfter stellen, weil sie immer zu spannenden Antworten führt?",
-      "Was macht ein Gespräch für dich so wertvoll, dass du noch Tage später gerne daran zurückdenkst?"
-    ];
-
-    let currentIcebreakerDe = "";
+    let currentIcebreakerIdx = -1;
     let lastIcebreakerIdx = -1;
 
-    function pickRandomIcebreaker() {
-      let idx = Math.floor(Math.random() * ICEBREAKER_QUESTIONS.length);
-      if (idx === lastIcebreakerIdx) idx = (idx + 1) % ICEBREAKER_QUESTIONS.length;
+    function getIcebreakerPool(langCode) {
+      const list = window.MERHABLAH_LANGS?.[langCode]?.icebreakers;
+      if (Array.isArray(list) && list.length) return list;
+      const fallback = window.MERHABLAH_LANGS?.de?.icebreakers;
+      return Array.isArray(fallback) ? fallback : [];
+    }
+
+    function getIcebreakerByIndex(idx, langCode) {
+      const pool = getIcebreakerPool(langCode);
+      if (pool[idx]) return pool[idx];
+      const dePool = getIcebreakerPool("de");
+      return dePool[idx] || "";
+    }
+
+    function pickRandomIcebreakerIndex() {
+      const len = getIcebreakerPool("de").length;
+      if (!len) return 0;
+      let idx = Math.floor(Math.random() * len);
+      if (idx === lastIcebreakerIdx && len > 1) idx = (idx + 1) % len;
       lastIcebreakerIdx = idx;
-      return ICEBREAKER_QUESTIONS[idx];
+      return idx;
     }
 
-    function getRandomIcebreakerSample(count = 5) {
-      const pool = [...ICEBREAKER_QUESTIONS];
-      for (let i = pool.length - 1; i > 0; i--) {
+    function getRandomIcebreakerIndices(count = 5) {
+      const len = getIcebreakerPool("de").length;
+      const indices = Array.from({ length: len }, (_, i) => i);
+      for (let i = indices.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [pool[i], pool[j]] = [pool[j], pool[i]];
+        [indices[i], indices[j]] = [indices[j], indices[i]];
       }
-      return pool.slice(0, count);
+      return indices.slice(0, count);
     }
 
-    async function triggerTandemIcebreaker() {
-      const qDe = pickRandomIcebreaker();
-      currentIcebreakerDe = qDe;
-      const src = document.getElementById("srcLang").value;
-      const tgt = document.getElementById("tgtLang").value;
-      const banner = document.getElementById("icebreakerBanner");
-      const deEl = document.getElementById("icebreakerDeText");
-      const trEl = document.getElementById("icebreakerTransText");
-      banner.classList.remove("hidden");
-      deEl.textContent = `🎲 ${qDe}`;
-      trEl.textContent = t("statusTranslating");
+    function renderIcebreakerModalContent(idx) {
+      const src = AppState.sourceLang;
+      const tgt = AppState.defaultTargetLang;
+      const qSrc = getIcebreakerByIndex(idx, src);
+      const qTgt = getIcebreakerByIndex(idx, tgt);
 
-      try {
-        const srcRes = src === "de" ? { text: qDe } : await translateCore(qDe, "de", src, false);
-        const tgtRes = tgt === "de" ? { text: qDe } : await translateCore(qDe, "de", tgt, false);
-        deEl.textContent = `🎲 ${srcRes.text}`;
-        trEl.textContent = `${LANG_META[tgt]?.name || tgt}: ${tgtRes.text}`;
-        document.getElementById("meInput").value = srcRes.text;
-        document.getElementById("partnerInput").value = tgtRes.text;
-      } catch (_) {
-        trEl.textContent = qDe;
-        document.getElementById("meInput").value = qDe;
+      const srcTag = document.getElementById("icebreakerSrcLangTag");
+      const tgtTag = document.getElementById("icebreakerTgtLangTag");
+      const primEl = document.getElementById("icebreakerModalPrimary");
+      const secEl = document.getElementById("icebreakerModalSecondary");
+
+      if (srcTag) srcTag.textContent = LANG_META[src]?.name || src.toUpperCase();
+      if (tgtTag) tgtTag.textContent = LANG_META[tgt]?.name || tgt.toUpperCase();
+      if (primEl) {
+        primEl.dir = LANG_META[src]?.dir || "ltr";
+        primEl.textContent = qSrc;
       }
+      if (secEl) {
+        secEl.dir = LANG_META[tgt]?.dir || "ltr";
+        secEl.textContent = qTgt;
+      }
+    }
+
+    function triggerTandemIcebreaker() {
+      const idx = pickRandomIcebreakerIndex();
+      currentIcebreakerIdx = idx;
+      renderIcebreakerModalContent(idx);
+      document.getElementById("icebreakerModal")?.classList.remove("hidden");
+    }
+
+    function closeIcebreakerModal() {
+      document.getElementById("icebreakerModal")?.classList.add("hidden");
+    }
+
+    function saveCurrentIcebreakerToLearn() {
+      if (currentIcebreakerIdx < 0) return;
+      const src = AppState.sourceLang;
+      const tgt = AppState.defaultTargetLang;
+      const qSrc = getIcebreakerByIndex(currentIcebreakerIdx, src);
+      const qTgt = getIcebreakerByIndex(currentIcebreakerIdx, tgt);
+      if (!qSrc || !qTgt) return;
+      addPairToDoomLearning({ [src]: qSrc, [tgt]: qTgt });
+      showAppToast(t("statusAddedLearn"));
     }
 
     function buildBackupPayload() {
@@ -8811,10 +9697,24 @@ ${clean}`;
       } catch (_) {}
     }
 
+    let micSilenceTimer = null;
+    let micLocalFileHintShown = false;
+    const MIC_UNSUPPORTED_HINT_LANGS = new Set(["ku", "ti"]);
+
+    function isIOSDevice() {
+      return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    }
+
     function stopVoiceInput() {
+      if (micSilenceTimer) {
+        clearTimeout(micSilenceTimer);
+        micSilenceTimer = null;
+      }
       if (activeRecognition) {
-        try { activeRecognition.stop(); } catch (_) {}
+        const r = activeRecognition;
         activeRecognition = null;
+        try { r.stop(); } catch (_) {}
       }
       if (activeMicBtn) {
         activeMicBtn.classList.remove("listening");
@@ -8823,40 +9723,95 @@ ${clean}`;
     }
 
     function startVoiceInput(btnEl, targetInputEl, langCode, onResultCallback) {
-      if (!SpeechRecCtor || !targetInputEl) return;
+      if (!SpeechRecCtor || !targetInputEl) {
+        showAppToast("Browser-Spracheingabe nicht verfügbar – Tipp: Nutze die Diktierfunktion deiner Tastatur oder Chrome/Edge über HTTPS.");
+        return;
+      }
       if (activeMicBtn === btnEl) {
         stopVoiceInput();
         return;
       }
       stopVoiceInput();
+
+      if (location.protocol === "file:" && !micLocalFileHintShown) {
+        micLocalFileHintShown = true;
+        showAppToast("Hinweis: Lokal (file://) fragt Chrome oft jedes Mal neu nach dem Mikrofon – über HTTPS (GitHub Pages) wird die Erlaubnis gespeichert.");
+      } else if (MIC_UNSUPPORTED_HINT_LANGS.has(langCode)) {
+        const ln = LANG_META[langCode]?.name || langCode;
+        showAppToast(`Hinweis: Browser-Spracherkennung unterstützt ${ln} oft noch nicht – alternativ Tastatur-Diktat nutzen.`);
+      }
+
       try {
         const rec = new SpeechRecCtor();
+        const ios = isIOSDevice();
         rec.lang = getSpeechCode(langCode);
-        rec.continuous = false;       // Stabiler Einzelsatz-Modus (v. a. für iOS Safari)
-        rec.interimResults = false;
+        rec.continuous = !ios;
+        rec.interimResults = true;
         rec.maxAlternatives = 1;
+
+        const basePrefix = targetInputEl.value.trim();
 
         activeRecognition = rec;
         activeMicBtn = btnEl;
         btnEl.classList.add("listening");
-        showAppToast(t("btnMicListening"));
+        showAppToast(ios
+          ? "Zuhören… (Tipp auf iPhone: Tastatur-Mikrofon ist oft noch stabiler)"
+          : "Zuhören… Sprich ruhig – zweiter Klick stoppt.");
 
-        rec.onresult = (ev) => {
-          const transcript = ev.results?.[0]?.[0]?.transcript?.trim() || "";
-          if (transcript) {
-            targetInputEl.value = transcript;
-            if (typeof onResultCallback === "function") onResultCallback(transcript);
+        const resetSilenceStop = () => {
+          if (micSilenceTimer) clearTimeout(micSilenceTimer);
+          if (!ios) {
+            micSilenceTimer = setTimeout(() => stopVoiceInput(), 5000);
           }
         };
-        rec.onerror = () => {
-          stopVoiceInput();
+
+        rec.onresult = (ev) => {
+          let interim = "";
+          let fin = "";
+          for (let i = 0; i < ev.results.length; i++) {
+            const chunk = ev.results[i][0]?.transcript || "";
+            if (ev.results[i].isFinal) fin += chunk;
+            else interim += chunk;
+          }
+          const combined = [basePrefix, (fin.trim() + " " + interim).trim()].filter(Boolean).join(" ").trim();
+          if (combined) {
+            targetInputEl.value = combined;
+            targetInputEl.scrollTop = targetInputEl.scrollHeight;
+          }
+          resetSilenceStop();
         };
+
+        rec.onerror = (ev) => {
+          const err = ev?.error || "";
+          stopVoiceInput();
+          if (err === "not-allowed" || err === "service-not-allowed") {
+            showAppToast(ios
+              ? "Mikrofon blockiert – Tipp: Auf iOS einfach das Mikrofon deiner Tastatur nutzen oder Mikrofon in Safari erlauben."
+              : "Mikrofon-Zugriff abgelehnt – bitte im Browser erlauben (dauerhaft gespeichert über HTTPS).");
+          } else if (err === "language-not-supported") {
+            showAppToast("Diese Sprache wird von der Browser-Spracherkennung nicht unterstützt – nutze ggf. die Tastatur-Diktierfunktion.");
+          } else if (err === "network") {
+            showAppToast("Keine Verbindung zur Browser-Spracherkennung – bitte Internet prüfen oder tippen.");
+          } else if (err === "no-speech") {
+            showAppToast("Keine Sprache erkannt – einfach erneut tippen oder Tastatur-Diktat nutzen.");
+          } else if (err && err !== "aborted") {
+            showAppToast("Spracheingabe beendet – Tipp: Am stabilsten in Chrome/Edge über HTTPS oder per Tastatur-Diktat.");
+          }
+        };
+
         rec.onend = () => {
           stopVoiceInput();
+          if (targetInputEl.value.trim()) {
+            try { targetInputEl.focus({ preventScroll: true }); } catch (_) { targetInputEl.focus(); }
+            if (typeof onResultCallback === "function") onResultCallback(targetInputEl.value.trim());
+          }
         };
+
         rec.start();
+        resetSilenceStop();
       } catch (_) {
         stopVoiceInput();
+        showAppToast("Spracheingabe konnte nicht gestartet werden – Tipp: Nutze das Tastatur-Mikrofon oder Chrome/Edge über HTTPS.");
       }
     }
 
@@ -8890,16 +9845,16 @@ ${clean}`;
 
     function initAudioControls() {
       document.getElementById("micLiveBtn")?.addEventListener("click", (e) => {
-        startVoiceInput(e.currentTarget, document.getElementById("inputText"), AppState.sourceLang, () => handleTranslate());
+        startVoiceInput(e.currentTarget, document.getElementById("inputText"), AppState.sourceLang, null);
       });
       document.getElementById("micDashBtn")?.addEventListener("click", (e) => {
-        startVoiceInput(e.currentTarget, document.getElementById("dashQuickInput"), AppState.sourceLang, () => runDashQuickTranslate());
+        startVoiceInput(e.currentTarget, document.getElementById("dashQuickInput"), AppState.sourceLang, null);
       });
       document.getElementById("micMeBtn")?.addEventListener("click", (e) => {
-        startVoiceInput(e.currentTarget, document.getElementById("meInput"), AppState.sourceLang, () => sendTandemText("me"));
+        startVoiceInput(e.currentTarget, document.getElementById("meInput"), AppState.sourceLang, null);
       });
       document.getElementById("micPartnerBtn")?.addEventListener("click", (e) => {
-        startVoiceInput(e.currentTarget, document.getElementById("partnerInput"), AppState.defaultTargetLang, () => sendTandemText("partner"));
+        startVoiceInput(e.currentTarget, document.getElementById("partnerInput"), AppState.defaultTargetLang, null);
       });
 
       document.getElementById("speakLiveBtn")?.addEventListener("click", () => {
@@ -9243,31 +10198,35 @@ ${clean}`;
         return;
       }
 
-      // SCHRITT 6: Kurze System- & Geräte-Hinweise
+      // SCHRITT 6: Kurze System-, Datenschutz- & Geräte-Hinweise
       const hasMic = !!SpeechRecCtor;
       const hasTts = canSpeakLang(AppState.defaultTargetLang);
       const tgtName = LANG_META[AppState.defaultTargetLang]?.name || AppState.defaultTargetLang;
       const micNote = hasMic
-        ? "Mikrofon-Spracheingabe ist bereit (Freigabe beim ersten Tipp)."
-        : "Keine Browser-Spracherkennung aktiv – nutze ggf. die Tastatur-Diktierfunktion.";
+        ? "In-App-Mikrofon ist bereit (am stabilsten in Chrome/Edge über HTTPS; auf dem iPhone ist oft die Tastatur-Diktierfunktion noch zuverlässiger)."
+        : "Browser-Spracherkennung nicht aktiv – Tipp: Nutze einfach das Mikrofon deiner Gerätetastatur.";
       const ttsNote = hasTts
         ? `Vorlese-Stimme für ${tgtName} ist verfügbar.`
-        : `Für ${tgtName} fehlt ggf. noch eine Systemstimme in den Geräte-Einstellungen.`;
+        : `Für ${tgtName} kannst du bei Bedarf ein Sprachpaket in den Geräte-Einstellungen nachladen.`;
 
       bodyEl.innerHTML = `
         <h2 style="font-size:1.22rem;">Alles bereit${settings.userName ? ", " + escapeHtml(settings.userName) : ""}!</h2>
         <div class="onb-feature-list">
+          <div class="onb-feature-card privacy-warn">
+            <strong style="font-size:0.89rem;">Datenschutz &amp; Übersetzungsdienst (MyMemory)</strong>
+            <span class="small">Für sofortige, kostenlose Online-Übersetzungen ist <strong>MyMemory</strong> voreingestellt. Deine eingegebenen Texte werden dafür über <strong>externe Server</strong> verarbeitet – gib daher bitte <strong>keine sensiblen persönlichen Daten</strong> (z.&nbsp;B. Passwörter, Adressen oder Gesundheitsdaten) unüberlegt ein. Alle eingebauten Alltagssätze laufen komplett offline; den Dienst kannst du jederzeit in den Einstellungen wechseln.</span>
+          </div>
           <div class="onb-feature-card accent">
             <strong style="font-size:0.88rem;">Ein Wisch nach unten: Gesprächshilfe für den Alltag</strong>
-            <span class="small">Ziehe oben nach unten für 15 Alltagskategorien mit sofortigen Sätzen und kurzen Gesprächspfaden – ideal, wenn es schnell gehen muss. Zum Schließen einfach am unteren Griff wieder nach oben wischen.</span>
-          </div>
-          <div class="onb-feature-card teal">
-            <strong style="font-size:0.88rem;">Einstellungen &amp; Infos</strong>
-            <span class="small">Im Menü unten rechts kannst du jederzeit Sprachen, API-Optionen, Backup, App-Infos und Zurücksetzen verwalten.</span>
+            <span class="small">Ziehe oben nach unten für 15 Alltagskategorien mit sofortigen Offline-Sätzen und kurzen Gesprächspfaden – ideal, wenn es schnell gehen muss.</span>
           </div>
           <div class="onb-feature-card sky">
             <strong style="font-size:0.88rem;">Spracheingabe &amp; Vorlesen</strong>
             <span class="small">${escapeHtml(micNote)} ${escapeHtml(ttsNote)}</span>
+          </div>
+          <div class="onb-feature-card teal">
+            <strong style="font-size:0.88rem;">Einstellungen &amp; Infos</strong>
+            <span class="small">Im Menü unten rechts verwaltest du jederzeit Sprachen, Übersetzungsdienst, Backup, App-Infos und Zurücksetzen.</span>
           </div>
         </div>
       `;
@@ -9915,8 +10874,10 @@ ${clean}`;
       if (srcTxt) {
         document.getElementById("meDisplay").textContent = srcTxt;
         document.getElementById("partnerDisplay").textContent = tgtTxt || srcTxt;
-        document.getElementById("partnerSub").textContent = "Gesprächshilfe → 180° Tandem";
-        lastMePair = { [srcLang]: srcTxt, [tgtLang]: tgtTxt || srcTxt };
+        document.getElementById("partnerSub").textContent = "";
+        const jumpedPair = { [srcLang]: srcTxt, [tgtLang]: tgtTxt || srcTxt };
+        lastMePair = jumpedPair;
+        lastActiveTandemPair = jumpedPair;
         updateAudioControlsVisibility();
       }
     }
@@ -10833,6 +11794,25 @@ ${clean}`;
           document.getElementById(id)?.addEventListener("pointerdown", (ev) => {
             ev.stopPropagation();
           });
+        });
+
+        // Intuitives Schließen per Klick ins restliche Bubble-Feld (mit Sicherheitsabstand)
+        document.getElementById("dialogCloudArena")?.addEventListener("pointerdown", (ev) => {
+          const pop = document.getElementById("cloudNumpadPopout");
+          if (!pop || !pop.classList.contains("is-open")) return;
+          if (ev.target.closest("#cloudNumpadPopout, #cloudNumpadMiniBtn, #numpadFloatingStatus")) return;
+          const x = ev.clientX;
+          const y = ev.clientY;
+          const SAFE_PAD = 34; // großzügiger Puffer gegen versehentliches Schließen beim Danebentippen
+          const protectedEls = Array.from(pop.querySelectorAll(".numpad-core-anchor, .numpad-unit-anchor"));
+          const isNearControl = protectedEls.some((el) => {
+            const r = el.getBoundingClientRect();
+            return x >= r.left - SAFE_PAD && x <= r.right + SAFE_PAD &&
+                   y >= r.top - SAFE_PAD && y <= r.bottom + SAFE_PAD;
+          });
+          if (!isNearControl) {
+            toggleNumpadPopout(false);
+          }
         });
       })();
 
