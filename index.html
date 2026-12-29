@@ -539,8 +539,345 @@
     .swipe-badge { position: absolute; top: 14px; padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: 0.82rem; opacity: 0; pointer-events: none; z-index: 5; }
     .swipe-badge.left { left: 16px; background: rgba(251,113,133,0.2); color: var(--danger); border: 1px solid var(--danger); }
     .swipe-badge.right { right: 16px; background: rgba(52,211,153,0.2); color: var(--ok); border: 1px solid var(--ok); }
-    .room-feed { display: flex; flex-direction: column; gap: 10px; max-height: 360px; overflow-y: auto; }
-    .room-msg { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+    /* V14.19: GRUPPENGESPRÄCH & MEETING-MODUS (SCHLANK, 0% MILCHGLAS, RESPONSIVE) */
+    #view-room.active {
+      gap: 10px;
+    }
+    .room-shell-card {
+      padding: 12px 14px;
+      gap: 10px;
+    }
+    .room-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .room-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    .room-topbar-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .room-code-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--teal);
+      color: var(--teal);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+    .room-icon-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .room-icon-btn {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .room-icon-btn:hover {
+      border-color: var(--teal);
+    }
+    .room-icon-btn.danger-ico {
+      color: var(--danger);
+      border-color: rgba(251, 113, 133, 0.35);
+    }
+    .room-icon-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #061820;
+    }
+    .room-icon-btn svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .room-setup-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .room-setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+      align-items: center;
+    }
+    .room-setup-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .room-recovery-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--gold);
+      font-size: 0.82rem;
+    }
+    .room-wlan-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .room-participants-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0;
+      scrollbar-width: none;
+    }
+    .room-participants-strip::-webkit-scrollbar { display: none; }
+    .room-p-bubble {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px 3px 4px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .room-p-bubble.is-me {
+      border-color: var(--teal);
+    }
+    .room-p-avatar {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.66rem;
+      font-weight: 800;
+      background: var(--teal);
+      color: #061820;
+    }
+    .room-typing-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      margin-inline-start: 2px;
+    }
+    .room-typing-dots i {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--teal);
+      display: inline-block;
+      animation: roomTypingPulse 1.1s ease-in-out infinite;
+    }
+    .room-typing-dots i:nth-child(2) { animation-delay: 0.18s; }
+    .room-typing-dots i:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes roomTypingPulse {
+      0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+      40% { opacity: 1; transform: translateY(-2px); }
+    }
+    .room-feed-card {
+      padding: 12px 14px;
+      gap: 10px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .room-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .room-filter-pills {
+      display: inline-flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .room-filter-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .room-filter-pill.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #061820;
+    }
+    .room-feed-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .room-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 220px;
+      max-height: clamp(260px, 52dvh, 520px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-inline-end: 2px;
+    }
+    .room-empty-state {
+      padding: 28px 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+    .room-new-msgs-btn {
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      z-index: 6;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--teal);
+      color: #061820;
+      border: none;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+      cursor: pointer;
+    }
+    .room-msg {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .room-msg.is-protocol {
+      background: var(--surface-2);
+      border-color: var(--teal);
+      border-inline-start: 4px solid var(--teal);
+    }
+    .room-msg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .room-role-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .room-msg.is-protocol .room-role-tag {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #061820;
+    }
+    .room-msg-text {
+      font-size: 0.95rem;
+      line-height: 1.38;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .room-msg-trans {
+      font-size: 0.85rem;
+      line-height: 1.35;
+      color: var(--teal);
+      word-break: break-word;
+    }
+    [data-theme="light"] .room-msg-trans {
+      color: #0f766e;
+    }
+    .room-composer-row {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .room-role-switch {
+      padding: 8px 11px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .room-role-switch.is-protocol {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #061820;
+    }
+    .room-composer-input {
+      flex: 1;
+      min-width: 150px;
+    }
+    @media (max-width: 520px) {
+      .room-shell-card, .room-feed-card { padding: 10px 11px; }
+      .room-feed { max-height: clamp(230px, 50dvh, 420px); }
+    }
 
 
     /* OPTION 1: HEADER LAUNCHER PILL + FULL-SCREEN OVERLAY */
@@ -6153,57 +6490,106 @@
       </div>
     </section>
 
-    <!-- VIEW: RUNDE & MEETING-MODUS -->
+    <!-- VIEW: GRUPPENGESPRÄCH & MEETING-MODUS (v14.19) -->
     <section id="view-room" class="view">
-      <div class="card card-sky-top">
-        <div class="row between">
-          <div>
-            <h2 data-i18n="roomTitle">Gruppengespräch (Kennnummer)</h2>
-            <p class="small" data-i18n="roomSubHint">Für 30+ Teilnehmende und mehrsprachige Sitzungen: Kennnummer erstellen oder beitreten. Lokal im Browser (Tab-Sync) ohne Teilnehmenden-Limit aktiv; geräteübergreifender Live-Sync über mehrere Geräte erfordert optionales Supabase-Setup.</p>
-          </div>
-          <div class="row">
-            <button type="button" id="roomMeetingToggleBtn" data-i18n="roomMeetingOff">Meeting-Modus: Aus</button>
-            <button type="button" id="roomExportPdfBtn" data-i18n="roomPdfBtn" title="PDF-Export">PDF-Export</button>
-            <button type="button" id="roomRefreshBtn" aria-label="Aktualisieren">↻</button>
-          </div>
-        </div>
-        <div class="row">
-          <button type="button" class="teal" id="roomCreateBtn" data-i18n="roomCreateBtn">Kennnummer erstellen</button>
-          <input type="text" id="roomCodeInput" placeholder="Kennnummer (z. B. MRK-482)" style="max-width:190px;" />
-          <input type="text" id="roomSenderInput" placeholder="Dein Name / Rolle" style="max-width:170px;" />
-          <select id="roomLangSelect" style="max-width:185px;">
-            <option value="de">🇩🇪 Deutsch</option>
-            <option value="tr">🇹🇷 Türkçe</option>
-            <option value="fr">🇫🇷 Français</option>
-            <option value="en">🇬🇧 English</option>
-            <option value="ku">☀️ Kurdî</option>
-            <option value="ary">🇲🇦 Darija</option>
-          </select>
-          <button type="button" class="primary" id="roomJoinBtn" data-i18n="roomJoinBtn">Beitreten</button>
-        </div>
-        <div class="row between">
-          <div class="row">
+      <div class="card card-sky-top room-shell-card">
+        <div class="room-topbar">
+          <div class="room-topbar-left">
+            <h2 class="room-topbar-title" data-i18n="roomTitle">Gruppengespräch</h2>
+            <span class="room-code-pill hidden" id="roomActiveCodePill"></span>
             <span class="badge" id="roomStatusBadge">Kein Raum aktiv</span>
-            <span class="badge ok hidden" id="roomParticipantsBadge">0 aktiv · 30+ Kapazität</span>
+            <span class="badge ok hidden" id="roomParticipantsBadge">0 aktiv</span>
           </div>
-          <div class="row" id="roomMeetingControls" style="display:none;">
-            <select id="roomMeetingRoleSelect" style="width:auto;padding:6px 10px;font-size:0.82rem;">
-              <option value="participant">💬 Teilnehmende (Input/Frage)</option>
-              <option value="interpreter">🎙️ Sitzungs-Dolmetschung (Newsfeed)</option>
-            </select>
-            <select id="roomFilterLangSelect" style="width:auto;padding:6px 10px;font-size:0.82rem;">
-              <option value="all">Alle Einträge</option>
-              <option value="interpreter">Nur Dolmetsch-Feed</option>
-              <option value="participant">Nur Inputs</option>
+          <div class="room-icon-actions">
+            <button type="button" class="room-icon-btn hidden" id="roomShareBtn" title="Raum-Link &amp; Code teilen" aria-label="Raum-Link und Code teilen">
+              <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </button>
+            <button type="button" class="room-icon-btn" id="roomExportPdfBtn" title="Protokoll drucken / PDF" aria-label="Protokoll drucken oder als PDF speichern">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </button>
+            <button type="button" class="room-icon-btn" id="roomRefreshBtn" title="Aktualisieren" aria-label="Aktualisieren">
+              <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+            <button type="button" class="room-icon-btn" id="roomSetupToggleBtn" title="Raum-Einstellungen auf-/zuklappen" aria-label="Raum-Einstellungen auf- oder zuklappen" aria-expanded="true">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <button type="button" class="room-icon-btn danger-ico hidden" id="roomLeaveBtn" title="Raum verlassen" aria-label="Raum verlassen">
+              <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Automatischer Absturz-/Reload-Schutz (nur sichtbar wenn letzte Sitzung lokal vorhanden) -->
+        <div class="room-recovery-bar hidden" id="roomRecoveryBar" role="status">
+          <span id="roomRecoveryText">Letzte Sitzung lokal gesichert.</span>
+          <div class="row" style="gap:6px;">
+            <button type="button" class="teal" id="roomRecoverBtn" style="padding:5px 10px;font-size:0.78rem;">Wiederherstellen</button>
+            <button type="button" class="icon-only-btn sm" id="roomRecoverDismissBtn" aria-label="Hinweis ausblenden">✕</button>
+          </div>
+        </div>
+
+        <!-- Einklappbarer Einrichtungsbereich -->
+        <div class="room-setup-panel" id="roomSetupPanel">
+          <div class="room-setup-grid">
+            <input type="text" id="roomCodeInput" placeholder="Raum-Code (z. B. MRK-482)" autocomplete="off" />
+            <input type="text" id="roomSenderInput" placeholder="Name (optional)" autocomplete="off" />
+            <select id="roomLangSelect" aria-label="Eigene Sprache im Raum">
+              <option value="de">🇩🇪 Deutsch</option>
+              <option value="tr">🇹🇷 Türkçe</option>
+              <option value="fr">🇫🇷 Français</option>
+              <option value="en">🇬🇧 English</option>
+              <option value="ku">☀️ Kurdî</option>
+              <option value="ary">🇲🇦 Darija</option>
             </select>
           </div>
+          <div class="room-setup-actions">
+            <button type="button" class="primary" id="roomJoinBtn" data-i18n="roomJoinBtn">Beitreten</button>
+            <button type="button" class="teal" id="roomCreateBtn">Neuer Raum</button>
+            <button type="button" id="roomMeetingToggleBtn" data-i18n="roomMeetingOff" style="font-size:0.8rem;padding:7px 11px;">Meeting-Modus: Aus</button>
+          </div>
+        </div>
+
+        <!-- Sichtbare Teilnehmenden-Leiste (Bubbles + vorbereitet für Live-Schreibpunkte) -->
+        <div class="room-participants-strip hidden" id="roomParticipantsStrip" aria-label="Teilnehmende im Raum"></div>
+
+        <!-- Diskreter, ausblendbarer MyMemory-WLAN-Hinweis -->
+        <div class="room-wlan-hint hidden" id="roomWlanHint">
+          <span>ℹ️ Gruppen-WLAN: Kostenloses MyMemory-Limit (~5.000 Zeichen/Tag) gilt pro WLAN. Tipp: Eigene E-Mail in den Einstellungen erhöht auf ~50.000.</span>
+          <button type="button" class="icon-only-btn sm" id="roomWlanHintCloseBtn" aria-label="Hinweis schließen" style="flex-shrink:0;">✕</button>
+        </div>
+
+        <!-- Hidden legacy selects kept in DOM for seamless compatibility -->
+        <div id="roomMeetingControls" class="hidden">
+          <select id="roomMeetingRoleSelect">
+            <option value="participant">💬 Wortmeldung</option>
+            <option value="interpreter">📋 Protokoll / Info</option>
+          </select>
+          <select id="roomFilterLangSelect">
+            <option value="all">Alle</option>
+            <option value="interpreter">Protokoll / Info</option>
+            <option value="participant">Wortmeldungen</option>
+          </select>
         </div>
       </div>
 
-      <div class="card">
-        <div class="room-feed" id="roomFeed"></div>
-        <div class="row">
-          <input type="text" id="roomMsgInput" placeholder="Nachricht oder Sitzungs-Beitrag schreiben…" />
+      <div class="card room-feed-card">
+        <div class="room-filter-bar">
+          <div class="room-filter-pills" id="roomFilterPills" role="tablist" aria-label="Beiträge filtern">
+            <button type="button" class="room-filter-pill active" data-room-filter="all">Alle</button>
+            <button type="button" class="room-filter-pill" data-room-filter="interpreter">📋 Protokoll / Info</button>
+            <button type="button" class="room-filter-pill" data-room-filter="participant">💬 Wortmeldungen</button>
+          </div>
+          <span class="small" id="roomMsgCountHint"></span>
+        </div>
+
+        <div class="room-feed-wrap">
+          <div class="room-feed" id="roomFeed"></div>
+          <button type="button" class="room-new-msgs-btn hidden" id="roomNewMsgsBtn">↓ Neue Beiträge</button>
+        </div>
+
+        <div class="room-composer-row">
+          <button type="button" class="room-role-switch" id="roomRoleQuickBtn" title="Zwischen Wortmeldung und Protokoll / Info wechseln">💬 Wortmeldung</button>
+          <input type="text" class="room-composer-input" id="roomMsgInput" placeholder="Beitrag schreiben…" />
           <button type="button" class="primary" id="roomSendBtn">Senden</button>
         </div>
       </div>
@@ -8241,12 +8627,53 @@
       document.getElementById("starMeBtn").addEventListener("click", () => starTandemTurn("me"));
       document.getElementById("starPartnerBtn").addEventListener("click", () => starTandemTurn("partner"));
 
-      // Gruppengespräch
+      // Gruppengespräch (v14.19)
       document.getElementById("roomCreateBtn").addEventListener("click", () => joinRoom("MRK-" + Math.floor(100 + Math.random() * 900)));
       document.getElementById("roomJoinBtn").addEventListener("click", () => joinRoom(document.getElementById("roomCodeInput").value));
-      document.getElementById("roomRefreshBtn").addEventListener("click", renderRoomFeed);
+      document.getElementById("roomCodeInput")?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") joinRoom(e.target.value);
+      });
+      document.getElementById("roomRefreshBtn").addEventListener("click", () => renderRoomFeed({ force: true }));
+      document.getElementById("roomShareBtn")?.addEventListener("click", shareActiveRoom);
+      document.getElementById("roomLeaveBtn")?.addEventListener("click", leaveRoom);
+      document.getElementById("roomSetupToggleBtn")?.addEventListener("click", () => toggleRoomSetupPanel());
+      document.getElementById("roomRecoverBtn")?.addEventListener("click", recoverLastRoomSession);
+      document.getElementById("roomRecoverDismissBtn")?.addEventListener("click", dismissRoomRecoveryBanner);
+      document.getElementById("roomWlanHintCloseBtn")?.addEventListener("click", () => {
+        roomWlanHintDismissed = true;
+        document.getElementById("roomWlanHint")?.classList.add("hidden");
+      });
+      document.getElementById("roomNewMsgsBtn")?.addEventListener("click", () => {
+        const feed = document.getElementById("roomFeed");
+        if (feed) feed.scrollTop = feed.scrollHeight;
+        document.getElementById("roomNewMsgsBtn")?.classList.add("hidden");
+      });
+      document.getElementById("roomFeed")?.addEventListener("scroll", () => {
+        const feed = document.getElementById("roomFeed");
+        if (!feed) return;
+        const nearBottom = (feed.scrollHeight - feed.scrollTop - feed.clientHeight) < 56;
+        if (nearBottom) document.getElementById("roomNewMsgsBtn")?.classList.add("hidden");
+      }, { passive: true });
+      document.querySelectorAll("#roomFilterPills .room-filter-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          roomActiveFilter = pill.dataset.roomFilter || "all";
+          const sel = document.getElementById("roomFilterLangSelect");
+          if (sel) sel.value = roomActiveFilter;
+          document.querySelectorAll("#roomFilterPills .room-filter-pill").forEach((p) => {
+            p.classList.toggle("active", p.dataset.roomFilter === roomActiveFilter);
+          });
+          renderRoomFeed({ force: true });
+        });
+      });
+      document.getElementById("roomRoleQuickBtn")?.addEventListener("click", () => {
+        setRoomComposerRole(roomComposerRole === "interpreter" ? "participant" : "interpreter");
+      });
+      document.getElementById("roomSenderInput")?.addEventListener("input", () => {
+        if (activeRoomCode) broadcastRoomPresence(false);
+      });
       document.getElementById("roomLangSelect").addEventListener("change", (e) => {
         AppState.set({ sourceLang: e.target.value }, { origin: "roomLangSelect" });
+        if (activeRoomCode) broadcastRoomPresence(false);
       });
       document.getElementById("cloudIceBtn")?.addEventListener("click", () => toggleQuickCloud("ice"));
       document.getElementById("tandemIcebreakerBtn")?.addEventListener("click", triggerTandemIcebreaker);
@@ -8263,44 +8690,74 @@
       document.getElementById("roomMeetingToggleBtn")?.addEventListener("click", () => {
         roomMeetingMode = !roomMeetingMode;
         const btn = document.getElementById("roomMeetingToggleBtn");
-        const ctrls = document.getElementById("roomMeetingControls");
         btn.classList.toggle("active", roomMeetingMode);
         btn.textContent = roomMeetingMode ? t("roomMeetingOn") : t("roomMeetingOff");
-        if (ctrls) ctrls.style.display = roomMeetingMode ? "flex" : "none";
-        renderRoomFeed();
+        setRoomComposerRole(roomMeetingMode ? "interpreter" : "participant");
+        saveLastRoomSessionMeta();
+        renderRoomFeed({ force: true });
       });
-      document.getElementById("roomFilterLangSelect")?.addEventListener("change", renderRoomFeed);
+      document.getElementById("roomFilterLangSelect")?.addEventListener("change", (e) => {
+        roomActiveFilter = e.target.value || "all";
+        renderRoomFeed({ force: true });
+      });
       document.getElementById("roomExportPdfBtn")?.addEventListener("click", exportRoomPdf);
 
-      const sendRoomMessage = async () => {
+      let roomTypingStopTimer = null;
+      document.getElementById("roomMsgInput")?.addEventListener("input", () => {
         if (!activeRoomCode) return;
+        broadcastRoomPresence(true);
+        clearTimeout(roomTypingStopTimer);
+        roomTypingStopTimer = setTimeout(() => broadcastRoomPresence(false), 2400);
+      });
+
+      const sendRoomMessage = async () => {
+        if (!activeRoomCode) {
+          showAppToast("Bitte zuerst einem Raum beitreten oder einen neuen Raum erstellen.");
+          toggleRoomSetupPanel(true);
+          return;
+        }
         const inp = document.getElementById("roomMsgInput");
         const txt = inp.value.trim();
         if (!txt) return;
         inp.value = "";
+        clearTimeout(roomTypingStopTimer);
+        broadcastRoomPresence(false);
+
         const msgObj = {
           id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
           sessionId: roomSessionId,
           lang: AppState.sourceLang,
           sender: document.getElementById("roomSenderInput")?.value.trim() || "",
-          role: roomMeetingMode ? (document.getElementById("roomMeetingRoleSelect")?.value || "participant") : "participant",
+          role: roomComposerRole || "participant",
           text: txt,
           ts: Date.now()
         };
         const key = roomStorageKey(activeRoomCode);
-        const msgs = JSON.parse(localStorage.getItem(key) || "[]");
-        msgs.push(msgObj);
-        localStorage.setItem(key, JSON.stringify(msgs.slice(-ROOM_MAX_MESSAGES)));
+        try {
+          const msgs = JSON.parse(localStorage.getItem(key) || "[]");
+          msgs.push(msgObj);
+          localStorage.setItem(key, JSON.stringify(msgs.slice(-ROOM_MAX_MESSAGES)));
+          saveLastRoomSessionMeta();
+        } catch (_) {
+          showAppToast("Hinweis: Lokaler Speicher voll — bitte Protokoll bald exportieren.");
+        }
         if (isSupabaseConfigured()) {
-          try { await supabaseInsertRoomMessage(activeRoomCode, msgObj); } catch (_) {}
+          try {
+            await supabaseInsertRoomMessage(activeRoomCode, msgObj);
+          } catch (_) {
+            showAppToast("Offline gespeichert — wird synchronisiert, sobald Netz da ist.");
+          }
         }
         roomChannel?.postMessage({ type: "sync", sessionId: roomSessionId });
-        renderRoomFeed();
+        renderRoomFeed({ force: true, scrollToBottom: true });
       };
       document.getElementById("roomSendBtn").addEventListener("click", sendRoomMessage);
       document.getElementById("roomMsgInput")?.addEventListener("keydown", (e) => {
         if (e.key === "Enter") sendRoomMessage();
       });
+
+      // Direktlink (?room=MRK-482) automatisch öffnen oder letzte lokale Sitzung zur Wiederherstellung anbieten
+      initRoomDeepLinkOrRecovery();
 
       // Doom-Learning (synchronisiert über AppState -> kein Darija-Reset)
       const learnSel = document.getElementById("learnTargetLang");
@@ -8634,9 +9091,9 @@
       }
 
       const rCode = document.getElementById("roomCodeInput");
-      if (rCode) rCode.placeholder = t("roomCodePlaceholder");
+      if (rCode) rCode.placeholder = "Raum-Code (z. B. MRK-482)";
       const rSender = document.getElementById("roomSenderInput");
-      if (rSender) rSender.placeholder = t("roomSenderPlaceholder");
+      if (rSender) rSender.placeholder = "Name (optional)";
       const rMsg = document.getElementById("roomMsgInput");
       if (rMsg) rMsg.placeholder = t("roomMsgPlaceholder");
       const rMeetBtn = document.getElementById("roomMeetingToggleBtn");
@@ -9122,120 +9579,432 @@
       return promise;
     }
 
-    function updateRoomParticipantsBadge(msgs = []) {
+    const ROOM_LAST_SESSION_KEY = "merhablah_last_active_room";
+    let roomComposerRole = "participant";
+    let roomActiveFilter = "all";
+    let roomSetupCollapsed = false;
+    let roomWlanHintDismissed = false;
+    let roomLastRenderSig = "";
+    let roomLastMsgCount = 0;
+
+    function getMyRoomProfile(isTyping = false) {
+      const senderInp = document.getElementById("roomSenderInput");
+      const rawName = (senderInp?.value || settings.userName || "").trim();
+      return {
+        sessionId: roomSessionId,
+        name: rawName || "Anonym",
+        lang: AppState.sourceLang || "de",
+        role: roomComposerRole,
+        typing: !!isTyping,
+        ts: Date.now()
+      };
+    }
+
+    function setRoomComposerRole(role) {
+      roomComposerRole = role === "interpreter" ? "interpreter" : "participant";
+      const btn = document.getElementById("roomRoleQuickBtn");
+      const sel = document.getElementById("roomMeetingRoleSelect");
+      if (sel) sel.value = roomComposerRole;
+      if (btn) {
+        const isProto = roomComposerRole === "interpreter";
+        btn.classList.toggle("is-protocol", isProto);
+        btn.textContent = isProto ? "📋 Protokoll / Info" : "💬 Wortmeldung";
+      }
+      if (activeRoomCode) broadcastRoomPresence(false);
+    }
+
+    function toggleRoomSetupPanel(forceOpen) {
+      const panel = document.getElementById("roomSetupPanel");
+      const btn = document.getElementById("roomSetupToggleBtn");
+      if (!panel) return;
+      const shouldShow = typeof forceOpen === "boolean" ? forceOpen : panel.classList.contains("hidden");
+      roomSetupCollapsed = !shouldShow;
+      panel.classList.toggle("hidden", !shouldShow);
+      if (btn) {
+        btn.setAttribute("aria-expanded", shouldShow ? "true" : "false");
+        btn.classList.toggle("active", shouldShow && !!activeRoomCode);
+      }
+    }
+
+    function updateRoomWlanHintVisibility() {
+      const hint = document.getElementById("roomWlanHint");
+      if (!hint) return;
+      const show = !!activeRoomCode && !roomWlanHintDismissed && (settings.provider || "mymemory") === "mymemory" && !settings.mmEmail;
+      hint.classList.toggle("hidden", !show);
+    }
+
+    function saveLastRoomSessionMeta() {
+      if (!activeRoomCode) return;
+      try {
+        localStorage.setItem(ROOM_LAST_SESSION_KEY, JSON.stringify({
+          code: activeRoomCode,
+          meetingMode: !!roomMeetingMode,
+          role: roomComposerRole,
+          updatedAt: Date.now()
+        }));
+      } catch (_) {}
+    }
+
+    function checkRoomRecoveryOffer() {
+      const bar = document.getElementById("roomRecoveryBar");
+      const txt = document.getElementById("roomRecoveryText");
+      if (!bar || activeRoomCode) {
+        bar?.classList.add("hidden");
+        return;
+      }
+      try {
+        const meta = JSON.parse(localStorage.getItem(ROOM_LAST_SESSION_KEY) || "null");
+        if (!meta?.code) { bar.classList.add("hidden"); return; }
+        const msgs = JSON.parse(localStorage.getItem(roomStorageKey(meta.code)) || "[]");
+        if (!Array.isArray(msgs) || msgs.length === 0) { bar.classList.add("hidden"); return; }
+        if (txt) txt.textContent = `Letzte Sitzung (${meta.code} · ${msgs.length} Beiträge) lokal gesichert.`;
+        bar.classList.remove("hidden");
+      } catch (_) {
+        bar.classList.add("hidden");
+      }
+    }
+
+    function recoverLastRoomSession() {
+      try {
+        const meta = JSON.parse(localStorage.getItem(ROOM_LAST_SESSION_KEY) || "null");
+        if (!meta?.code) return;
+        roomMeetingMode = !!meta.meetingMode;
+        const mBtn = document.getElementById("roomMeetingToggleBtn");
+        if (mBtn) {
+          mBtn.classList.toggle("active", roomMeetingMode);
+          mBtn.textContent = roomMeetingMode ? t("roomMeetingOn") : t("roomMeetingOff");
+        }
+        setRoomComposerRole(meta.role || "participant");
+        joinRoom(meta.code);
+        showAppToast(`Sitzung ${meta.code} wiederhergestellt ✓`);
+      } catch (_) {}
+    }
+
+    function dismissRoomRecoveryBanner() {
+      document.getElementById("roomRecoveryBar")?.classList.add("hidden");
+      try { localStorage.removeItem(ROOM_LAST_SESSION_KEY); } catch (_) {}
+    }
+
+    function initRoomDeepLinkOrRecovery() {
+      // Name aus Onboarding automatisch vorbefüllen (sofern noch leer)
+      const senderInp = document.getElementById("roomSenderInput");
+      if (senderInp && !senderInp.value.trim() && settings.userName) {
+        senderInp.value = settings.userName;
+      }
+      // Direktlink ?room=MRK-482 oder #room=MRK-482 prüfen
+      let urlRoom = "";
+      try {
+        const params = new URLSearchParams(window.location.search);
+        urlRoom = (params.get("room") || "").trim();
+        if (!urlRoom && window.location.hash) {
+          const hm = window.location.hash.match(/room=([A-Za-z0-9_-]{3,24})/i);
+          if (hm) urlRoom = hm[1];
+        }
+      } catch (_) {}
+      if (urlRoom) {
+        switchTab("room");
+        joinRoom(urlRoom);
+        showAppToast(`Raum ${urlRoom.toUpperCase()} per Link geöffnet ✓`);
+      } else {
+        checkRoomRecoveryOffer();
+      }
+    }
+
+    function broadcastRoomPresence(isTyping = false) {
+      if (!activeRoomCode) return;
+      const prof = getMyRoomProfile(isTyping);
+      roomPresenceMap.set(roomSessionId, prof);
+      if (roomChannel) {
+        try { roomChannel.postMessage({ type: "presence", profile: prof }); } catch (_) {}
+      }
+      renderRoomParticipantsStrip();
+    }
+
+    function renderRoomParticipantsStrip(msgs = []) {
+      const strip = document.getElementById("roomParticipantsStrip");
       const badge = document.getElementById("roomParticipantsBadge");
-      if (!badge) return;
       if (!activeRoomCode) {
-        badge.classList.add("hidden");
+        strip?.classList.add("hidden");
+        badge?.classList.add("hidden");
         return;
       }
       const now = Date.now();
-      for (const [sid, ts] of roomPresenceMap.entries()) {
-        if (now - ts > 35000) roomPresenceMap.delete(sid);
+      for (const [sid, val] of roomPresenceMap.entries()) {
+        const ts = typeof val === "number" ? val : (val?.ts || 0);
+        if (sid !== roomSessionId && now - ts > 35000) roomPresenceMap.delete(sid);
       }
-      roomPresenceMap.set(roomSessionId, now);
+      if (!roomPresenceMap.has(roomSessionId)) {
+        roomPresenceMap.set(roomSessionId, getMyRoomProfile(false));
+      }
 
-      const distinctSenders = new Set();
+      // Aktive Sessions + bekannte Namen aus bisherigen Nachrichten zusammenführen
+      const byKey = new Map();
+      for (const [sid, val] of roomPresenceMap.entries()) {
+        const prof = typeof val === "object" ? val : { sessionId: sid, name: "Gast", lang: "", typing: false };
+        byKey.set(sid, {
+          name: prof.name || "Anonym",
+          lang: prof.lang || "",
+          isMe: sid === roomSessionId,
+          typing: !!prof.typing && sid !== roomSessionId
+        });
+      }
       msgs.forEach((m) => {
-        if (m.sessionId) distinctSenders.add(m.sessionId);
-        else if (m.sender) distinctSenders.add("name:" + m.sender.toLowerCase());
+        const k = m.sessionId || (m.sender ? "name:" + m.sender.toLowerCase() : "");
+        if (k && !byKey.has(k)) {
+          byKey.set(k, {
+            name: m.sender || "Anonym",
+            lang: m.lang || "",
+            isMe: false,
+            typing: false
+          });
+        }
       });
-      const activeCount = Math.max(roomPresenceMap.size, distinctSenders.size, 1);
-      badge.classList.remove("hidden");
-      badge.textContent = `👥 ${activeCount} aktiv · 30+ Kapazität`;
+
+      const list = Array.from(byKey.values());
+      const activeCount = Math.max(list.length, 1);
+      if (badge) {
+        badge.classList.remove("hidden");
+        badge.textContent = `👥 ${activeCount}`;
+      }
+      if (!strip) return;
+      strip.classList.remove("hidden");
+      strip.innerHTML = "";
+      list.slice(0, 24).forEach((p) => {
+        const chip = document.createElement("span");
+        chip.className = "room-p-bubble" + (p.isMe ? " is-me" : "");
+        const initials = (p.name || "?").trim().slice(0, 2).toUpperCase();
+        const langTag = p.lang ? ` · ${escapeHtml(p.lang.toUpperCase())}` : "";
+        const typingHtml = p.typing ? `<span class="room-typing-dots" aria-label="schreibt"><i></i><i></i><i></i></span>` : "";
+        chip.innerHTML = `<span class="room-p-avatar">${escapeHtml(initials)}</span><span>${escapeHtml(p.name)}${p.isMe ? " (Du)" : ""}${langTag}</span>${typingHtml}`;
+        strip.appendChild(chip);
+      });
     }
 
-    async function renderRoomFeed() {
+    function updateRoomParticipantsBadge(msgs = []) {
+      renderRoomParticipantsStrip(msgs);
+    }
+
+    async function shareActiveRoom() {
+      if (!activeRoomCode) return;
+      let shareUrl = "";
+      if (/^https?:/i.test(window.location.protocol)) {
+        const base = window.location.origin + window.location.pathname;
+        shareUrl = `${base}?room=${encodeURIComponent(activeRoomCode)}`;
+      }
+      const shareText = shareUrl
+        ? `MerhaBlah Gruppengespräch · Raum-Code: ${activeRoomCode}
+Direktlink: ${shareUrl}`
+        : `MerhaBlah Gruppengespräch · Raum-Code: ${activeRoomCode}`;
+
+      if (navigator.share && shareUrl) {
+        try {
+          await navigator.share({ title: `MerhaBlah · Raum ${activeRoomCode}`, text: `Raum-Code: ${activeRoomCode}`, url: shareUrl });
+          return;
+        } catch (_) {}
+      }
+      try {
+        await navigator.clipboard?.writeText(shareUrl || activeRoomCode);
+        showAppToast(shareUrl ? `Raum-Link kopiert (${activeRoomCode}) ✓` : `Raum-Code kopiert: ${activeRoomCode} ✓`);
+      } catch (_) {
+        showAppToast(shareText);
+      }
+    }
+
+    function leaveRoom() {
+      if (!activeRoomCode) return;
+      const oldCode = activeRoomCode;
+      activeRoomCode = "";
+      roomLastRenderSig = "";
+      roomLastMsgCount = 0;
+      if (roomChannel) { try { roomChannel.close(); } catch (_) {} roomChannel = null; }
+      if (roomPollTimer) { clearInterval(roomPollTimer); roomPollTimer = null; }
+      if (roomPresenceTimer) { clearInterval(roomPresenceTimer); roomPresenceTimer = null; }
+      roomPresenceMap.clear();
+
+      document.getElementById("roomActiveCodePill")?.classList.add("hidden");
+      document.getElementById("roomShareBtn")?.classList.add("hidden");
+      document.getElementById("roomLeaveBtn")?.classList.add("hidden");
+      document.getElementById("roomParticipantsStrip")?.classList.add("hidden");
+      document.getElementById("roomParticipantsBadge")?.classList.add("hidden");
+      document.getElementById("roomWlanHint")?.classList.add("hidden");
+      document.getElementById("roomNewMsgsBtn")?.classList.add("hidden");
+      const statusBadge = document.getElementById("roomStatusBadge");
+      if (statusBadge) statusBadge.textContent = t("roomNoActive");
+      toggleRoomSetupPanel(true);
+      renderRoomFeed({ force: true });
+      checkRoomRecoveryOffer();
+      showAppToast(`Raum ${oldCode} verlassen (Verlauf bleibt lokal gesichert).`);
+    }
+
+    async function renderRoomFeed(opts = {}) {
       const feed = document.getElementById("roomFeed");
+      const countHint = document.getElementById("roomMsgCountHint");
       if (!feed) return;
       if (!activeRoomCode) {
-        feed.innerHTML = "";
-        updateRoomParticipantsBadge([]);
+        feed.innerHTML = `<div class="room-empty-state">Tritt oben mit einem <strong>Raum-Code</strong> bei oder erstelle einen <strong>neuen Raum</strong> — ohne Konto und optional ganz ohne Namen.</div>`;
+        if (countHint) countHint.textContent = "";
+        renderRoomParticipantsStrip([]);
         return;
       }
+
       let msgs = [];
       try { msgs = JSON.parse(localStorage.getItem(roomStorageKey(activeRoomCode)) || "[]"); } catch (_) {}
       if (isSupabaseConfigured()) {
         try {
           msgs = await supabaseFetchRoomMessages(activeRoomCode);
           localStorage.setItem(roomStorageKey(activeRoomCode), JSON.stringify(msgs.slice(-ROOM_MAX_MESSAGES)));
-          document.getElementById("roomStatusBadge").textContent = `☁️ Raum: ${activeRoomCode} (Supabase)`;
+          document.getElementById("roomStatusBadge").textContent = "☁️ Live (Supabase)";
         } catch (_) {
-          document.getElementById("roomStatusBadge").textContent = `⚠️ Raum: ${activeRoomCode} (Offline-Fallback)`;
+          document.getElementById("roomStatusBadge").textContent = "⚠️ Offline-Fallback";
         }
       }
-      updateRoomParticipantsBadge(msgs);
-      feed.innerHTML = "";
+
+      renderRoomParticipantsStrip(msgs);
+
       const myLang = AppState.sourceLang;
-      const filterType = document.getElementById("roomFilterLangSelect")?.value || "all";
+      const filterType = roomActiveFilter || "all";
+      const filtered = msgs.filter((m) => filterType === "all" || (m.role || "participant") === filterType);
+      const lastItem = filtered[filtered.length - 1];
+      const sig = `${activeRoomCode}|${myLang}|${filterType}|${filtered.length}|${lastItem?.id || lastItem?.ts || ""}`;
 
-      msgs
-        .filter((m) => !roomMeetingMode || filterType === "all" || (m.role || "participant") === filterType)
-        .forEach((m) => {
-          const div = document.createElement("div");
-          div.className = "room-msg";
-          const isInterp = m.role === "interpreter";
-          if (isInterp) div.style.borderInlineStart = "4px solid var(--teal)";
-          const timeStr = m.ts ? new Date(m.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
-          const senderTag = m.sender ? ` · ${escapeHtml(m.sender)}` : "";
-          const roleTag = isInterp ? "🎙️ Dolmetschung" : "💬 Beitrag";
-          const cacheKey = `${m.lang}|${myLang}|${m.text}`;
-          const cached = m.lang === myLang ? "" : (roomTranslationCache.get(cacheKey) || null);
+      if (countHint) {
+        countHint.textContent = filtered.length ? `${filtered.length} ${filtered.length === 1 ? "Beitrag" : "Beiträge"}` : "";
+      }
 
-          div.innerHTML = `<div class="row between"><span class="small">${roleTag}${senderTag} · ${LANG_META[m.lang]?.name || m.lang}</span><span class="small">${timeStr}</span></div><strong>${escapeHtml(m.text)}</strong><span class="small" data-room-src="${m.lang}">${m.lang === myLang ? "" : (cached ? `→ ${escapeHtml(cached)}` : "…")}</span>`;
-          if (m.lang !== myLang && !cached) {
-            translateRoomMessageCached(m.text, m.lang, myLang).then((translated) => {
-              const sub = div.querySelector("[data-room-src]");
-              if (sub && translated) sub.textContent = `→ ${translated}`;
-            });
-          }
-          feed.appendChild(div);
-        });
-      feed.scrollTop = feed.scrollHeight;
+      // Kein unnötiger DOM-Neuaufbau beim 4-Sek.-Polling, wenn sich nichts geändert hat -> 0 Flackern, 0 Scroll-Sprung!
+      if (!opts.force && sig === roomLastRenderSig) return;
+
+      const prevScrollTop = feed.scrollTop;
+      const wasNearBottom = opts.scrollToBottom || roomLastRenderSig === "" || (feed.scrollHeight - feed.scrollTop - feed.clientHeight) < 64;
+      const hasNewArrival = !opts.scrollToBottom && roomLastMsgCount > 0 && filtered.length > roomLastMsgCount;
+
+      roomLastRenderSig = sig;
+      roomLastMsgCount = filtered.length;
+
+      feed.innerHTML = "";
+      if (!filtered.length) {
+        const emptyText = msgs.length
+          ? "Keine Beiträge für diesen Filter."
+          : `Raum <strong>${escapeHtml(activeRoomCode)}</strong> ist bereit. Schreib den ersten Beitrag oder teile den Link oben.`;
+        feed.innerHTML = `<div class="room-empty-state">${emptyText}</div>`;
+        document.getElementById("roomNewMsgsBtn")?.classList.add("hidden");
+        return;
+      }
+
+      filtered.forEach((m) => {
+        const isProto = m.role === "interpreter";
+        const div = document.createElement("div");
+        div.className = "room-msg" + (isProto ? " is-protocol" : "");
+        const timeStr = m.ts ? new Date(m.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+        const senderTag = m.sender ? ` · ${escapeHtml(m.sender)}` : "";
+        const roleTag = isProto ? "📋 Protokoll / Info" : "💬 Wortmeldung";
+        const langName = LANG_META[m.lang]?.name || m.lang;
+        const cacheKey = `${m.lang}|${myLang}|${m.text}`;
+        const cached = m.lang === myLang ? "" : (roomTranslationCache.get(cacheKey) || null);
+
+        div.innerHTML =
+          `<div class="room-msg-meta">` +
+            `<span><span class="room-role-tag">${roleTag}</span>${senderTag} · ${escapeHtml(langName)}</span>` +
+            `<span>${timeStr}</span>` +
+          `</div>` +
+          `<div class="room-msg-text" dir="${LANG_META[m.lang]?.dir || "ltr"}">${escapeHtml(m.text)}</div>` +
+          (m.lang === myLang
+            ? ""
+            : `<div class="room-msg-trans" dir="${LANG_META[myLang]?.dir || "ltr"}" data-room-src="${escapeHtml(m.lang)}">${cached ? `→ ${escapeHtml(cached)}` : "…"}</div>`);
+
+        if (m.lang !== myLang && !cached) {
+          translateRoomMessageCached(m.text, m.lang, myLang).then((translated) => {
+            const sub = div.querySelector("[data-room-src]");
+            if (sub && translated) sub.textContent = `→ ${translated}`;
+          });
+        }
+        feed.appendChild(div);
+      });
+
+      if (wasNearBottom) {
+        feed.scrollTop = feed.scrollHeight;
+        document.getElementById("roomNewMsgsBtn")?.classList.add("hidden");
+      } else {
+        feed.scrollTop = prevScrollTop;
+        if (hasNewArrival) {
+          document.getElementById("roomNewMsgsBtn")?.classList.remove("hidden");
+        }
+      }
     }
 
     function joinRoom(code) {
-      activeRoomCode = code.trim().toUpperCase();
-      if (!activeRoomCode) return;
-      document.getElementById("roomCodeInput").value = activeRoomCode;
-      document.getElementById("roomStatusBadge").textContent = `Raum: ${activeRoomCode} (Lokal · Tab-Sync)`;
-      if (roomChannel) roomChannel.close();
+      const clean = String(code || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+      if (!clean) {
+        showAppToast("Bitte einen Raum-Code eingeben oder „Neuer Raum“ wählen.");
+        return;
+      }
+      activeRoomCode = clean;
+      roomLastRenderSig = "";
+      roomLastMsgCount = 0;
+
+      const codeInp = document.getElementById("roomCodeInput");
+      if (codeInp) codeInp.value = activeRoomCode;
+      const senderInp = document.getElementById("roomSenderInput");
+      if (senderInp && !senderInp.value.trim() && settings.userName) {
+        senderInp.value = settings.userName;
+      }
+
+      const codePill = document.getElementById("roomActiveCodePill");
+      if (codePill) {
+        codePill.textContent = activeRoomCode;
+        codePill.classList.remove("hidden");
+      }
+      document.getElementById("roomShareBtn")?.classList.remove("hidden");
+      document.getElementById("roomLeaveBtn")?.classList.remove("hidden");
+      document.getElementById("roomRecoveryBar")?.classList.add("hidden");
+      document.getElementById("roomStatusBadge").textContent = isSupabaseConfigured() ? "☁️ Live (Supabase)" : "Lokal (Tab-Sync)";
+
+      // Setup-Karte nach dem Beitreten automatisch einklappen -> voller Fokus auf den Feed!
+      toggleRoomSetupPanel(false);
+      updateRoomWlanHintVisibility();
+      saveLastRoomSessionMeta();
+
+      if (roomChannel) { try { roomChannel.close(); } catch (_) {} }
       if (roomPollTimer) { clearInterval(roomPollTimer); roomPollTimer = null; }
       if (roomPresenceTimer) { clearInterval(roomPresenceTimer); roomPresenceTimer = null; }
       roomPresenceMap.clear();
-      roomPresenceMap.set(roomSessionId, Date.now());
+      roomPresenceMap.set(roomSessionId, getMyRoomProfile(false));
 
       if ("BroadcastChannel" in window) {
         roomChannel = new BroadcastChannel(roomStorageKey(activeRoomCode));
         roomChannel.onmessage = (ev) => {
           const data = ev?.data;
-          if (data && typeof data === "object" && data.type === "ping") {
-            roomPresenceMap.set(data.sessionId, Date.now());
-            roomChannel.postMessage({ type: "pong", sessionId: roomSessionId });
-            updateRoomParticipantsBadge();
+          if (!data || typeof data !== "object") { renderRoomFeed(); return; }
+          if (data.type === "ping" || data.type === "presence") {
+            const prof = data.profile || { sessionId: data.sessionId, name: "Gast", lang: "", typing: false, ts: Date.now() };
+            if (prof.sessionId) roomPresenceMap.set(prof.sessionId, { ...prof, ts: Date.now() });
+            if (data.type === "ping") {
+              roomChannel.postMessage({ type: "pong", profile: getMyRoomProfile(false) });
+            }
+            renderRoomParticipantsStrip();
             return;
           }
-          if (data && typeof data === "object" && data.type === "pong") {
-            roomPresenceMap.set(data.sessionId, Date.now());
-            updateRoomParticipantsBadge();
+          if (data.type === "pong") {
+            const prof = data.profile || { sessionId: data.sessionId, name: "Gast", lang: "", typing: false, ts: Date.now() };
+            if (prof.sessionId) roomPresenceMap.set(prof.sessionId, { ...prof, ts: Date.now() });
+            renderRoomParticipantsStrip();
             return;
           }
           renderRoomFeed();
         };
-        roomChannel.postMessage({ type: "ping", sessionId: roomSessionId });
+        roomChannel.postMessage({ type: "ping", profile: getMyRoomProfile(false) });
         roomPresenceTimer = setInterval(() => {
           if (activeRoomCode && roomChannel) {
-            roomChannel.postMessage({ type: "ping", sessionId: roomSessionId });
+            roomChannel.postMessage({ type: "ping", profile: getMyRoomProfile(false) });
           }
-        }, 15000);
+        }, 12000);
       }
       if (isSupabaseConfigured()) {
-        document.getElementById("roomStatusBadge").textContent = `☁️ Raum: ${activeRoomCode} (Supabase)`;
         roomPollTimer = setInterval(() => {
           if (document.getElementById("view-room")?.classList.contains("active")) renderRoomFeed();
         }, 4000);
       }
-      renderRoomFeed();
+      renderRoomFeed({ force: true, scrollToBottom: true });
     }
 
     window.addEventListener("storage", (e) => {
