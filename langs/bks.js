@@ -52,7 +52,7 @@ window.MERHABLAH_LANGS.bks = {
     "meLabel": "Ja",
     "partnerLabel": "Partner",
     "pronunciation": "Izgovor",
-    "roomTitle": "Grupni razgovor (Kod sobe)",
+    "roomTitle": "Grupni razgovor & Sastanak",
     "roomSubHint": "Za 30+ učesnika i višejezične sastanke: napravi ili unesi kod. Lokalna sinhronizacija u pregledaču aktivna bez ograničenja; između različitih uređaja potreban je opcioni Supabase.",
     "labelTargetLang": "Strani jezik:",
     "btnDeckAgain": "Ponovi",

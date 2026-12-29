@@ -52,7 +52,7 @@ window.MERHABLAH_LANGS.it = {
     "meLabel": "Io",
     "partnerLabel": "Partner",
     "pronunciation": "Pronuncia",
-    "roomTitle": "Chat di gruppo (Codice stanza)",
+    "roomTitle": "Chat di gruppo e Riunione",
     "roomSubHint": "Per 30+ partecipanti e incontri multilingue: crea o inserisci un codice. Sincronizzazione locale nel browser attiva senza limiti; la sincronizzazione tra dispositivi diversi richiede Supabase opzionale.",
     "labelTargetLang": "Lingua straniera:",
     "btnDeckAgain": "Ripeti",

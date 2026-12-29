@@ -52,7 +52,7 @@ window.MERHABLAH_LANGS.pl = {
     "meLabel": "Ja",
     "partnerLabel": "Partner",
     "pronunciation": "Wymowa",
-    "roomTitle": "Rozmowa grupowa (Kod pokoju)",
+    "roomTitle": "Rozmowa grupowa i Spotkanie",
     "roomSubHint": "Dla 30+ uczestników i spotkań wielojęzycznych: utwórz lub wpisz kod. Lokalna synchronizacja w przeglądarce bez limitu osób; synchronizacja między urządzeniami wymaga opcjonalnego Supabase.",
     "labelTargetLang": "Język obcy:",
     "btnDeckAgain": "Powtórz",

@@ -52,7 +52,7 @@ window.MERHABLAH_LANGS.ti = {
     "meLabel": "ኣነ",
     "partnerLabel": "መዛርብቲ",
     "pronunciation": "ኣድማምጻ",
-    "roomTitle": "ናይ ጉጅለ ዝርርብ (ኮድ ክፍሊ)",
+    "roomTitle": "ናይ ጉጅለ ዝርርብን ኣኼባን",
     "roomSubHint": "ን30+ ተሳተፍትን ብዙሕ-ቋንቋ ዘለዎ ኣኼባታትን: ኮድ ፍጠር ወይ እቶ። ኣብ ብራውዘር ዘሎ ምትእስሳር ብዘይ ገደብ ተሳተፍቲ ይሰርሕ፤ ኣብ መንጎ ዝተፈላለዩ መሳርሒታት ኣማራጺ Supabase የድሊ።",
     "labelTargetLang": "ናይ ወጻኢ ቋንቋ:",
     "btnDeckAgain": "ደጊምካ ተመሃር",

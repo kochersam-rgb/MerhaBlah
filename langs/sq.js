@@ -52,7 +52,7 @@ window.MERHABLAH_LANGS.sq = {
     "meLabel": "Unë",
     "partnerLabel": "Partneri",
     "pronunciation": "Shqiptimi",
-    "roomTitle": "Bisedë në grup (Kodi i dhomës)",
+    "roomTitle": "Bisedë në grup dhe Takim",
     "roomSubHint": "Për 30+ pjesëmarrës dhe takime shumëgjuhëshe: krijo ose hyr me kod. Sinkronizimi lokal në shfletues është aktiv pa kufizim personash; sinkronizimi mes pajisjeve të ndryshme kërkon Supabase opsional.",
     "labelTargetLang": "Gjuha e huaj:",
     "btnDeckAgain": "Përsërit",

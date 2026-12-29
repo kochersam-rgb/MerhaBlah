@@ -874,6 +874,301 @@
       flex: 1;
       min-width: 150px;
     }
+    .room-msg-foot {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .room-msg-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .room-speak-btn {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      padding: 0;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--teal);
+      cursor: pointer;
+    }
+    .room-speak-btn:hover {
+      border-color: var(--teal);
+    }
+    .room-speak-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .room-pron-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      opacity: 0.9;
+    }
+    .export-lang-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 160px;
+      overflow-y: auto;
+      padding: 4px 0;
+    }
+    .export-lang-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+    .export-lang-chip.selected {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #061820;
+    }
+    .export-format-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .audio-help-list {
+      margin: 0;
+      padding-inline-start: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.42;
+    }
+    .audio-help-list strong {
+      color: var(--text);
+    }
+
+    /* V14.21: TRAKTANDENLISTE, FORMAT-TOOLBAR, BASIC-TABELLEN & PROTOKOLLVORLAGE */
+    .room-agenda-box {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .room-agenda-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .room-agenda-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .room-agenda-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 170px;
+      overflow-y: auto;
+    }
+    .room-agenda-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.83rem;
+    }
+    .room-agenda-item.is-done .room-agenda-text {
+      text-decoration: line-through;
+      opacity: 0.62;
+    }
+    .room-agenda-text {
+      flex: 1;
+      min-width: 0;
+      word-break: break-word;
+    }
+    .room-agenda-add {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .room-agenda-add input {
+      flex: 1;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .room-fmt-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      padding: 4px 6px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .room-fmt-btn {
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      line-height: 1.2;
+    }
+    .room-fmt-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .room-composer-input {
+      flex: 1;
+      min-width: 150px;
+      resize: none;
+      min-height: 40px;
+      max-height: 150px;
+      line-height: 1.38;
+      font-family: inherit;
+      padding: 9px 11px;
+    }
+    .room-msg-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .room-rich-h1 {
+      font-size: 1.12rem;
+      font-weight: 900;
+      margin: 2px 0 4px;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .room-rich-h2 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin: 2px 0 3px;
+      line-height: 1.3;
+      color: var(--teal);
+    }
+    .room-rich-list {
+      margin: 3px 0 3px 18px;
+      padding: 0;
+    }
+    .room-rich-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 5px 0;
+      font-size: 0.84rem;
+    }
+    .room-rich-table th,
+    .room-rich-table td {
+      border: 1px solid var(--border);
+      padding: 4px 7px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .room-rich-table th {
+      font-weight: 800;
+    }
+    .tpl-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .tpl-grid-2 { grid-template-columns: 1fr; }
+    }
+    .tpl-check-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tpl-check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tpl-preset-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    /* V14.22: AUDIO-SCHNELLTEST (ÜBER ONBOARDING SICHTBAR) */
+    #audioHelpModal {
+      z-index: 125;
+    }
+    .audio-test-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .audio-test-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .audio-meter-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .audio-meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--teal);
+      transition: width 0.08s linear;
+    }
     @media (max-width: 520px) {
       .room-shell-card, .room-feed-card { padding: 10px 11px; }
       .room-feed { max-height: clamp(230px, 50dvh, 420px); }
@@ -6378,6 +6673,9 @@
           <textarea id="inputText" placeholder="..."></textarea>
           <div class="translate-card-bar" style="justify-content:flex-end;">
             <div class="translate-card-actions">
+              <button type="button" class="audio-icon-btn" id="liveAudioInfoBtn" aria-label="Mikrofon, Lautsprecher und Audio-Hilfe" title="Mikrofon, Lautsprecher &amp; Audio-Hilfe" style="color:var(--muted);">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </button>
               <button type="button" class="audio-icon-btn hidden" id="micLiveBtn" aria-label="Spracheingabe" title="Spracheingabe">
                 <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
               </button>
@@ -6423,6 +6721,7 @@
         </div>
         <span class="tandem-turn-hint" id="flipTurnHint"></span>
         <span class="tandem-toolbar-divider" aria-hidden="true"></span>
+        <button type="button" class="icon-pill" id="tandemAudioInfoBtn" title="Mikrofon, Lautsprecher &amp; Audio-Hilfe" aria-label="Mikrofon, Lautsprecher und Audio-Hilfe" style="border-color:var(--border);color:var(--muted);">?</button>
         <button type="button" class="icon-pill" id="tandemInfoToggleBtn" title="API &amp; Info" aria-label="API &amp; Info" style="border-color:var(--sky);color:var(--sky);">ⓘ</button>
       </div>
 
@@ -6495,7 +6794,7 @@
       <div class="card card-sky-top room-shell-card">
         <div class="room-topbar">
           <div class="room-topbar-left">
-            <h2 class="room-topbar-title" data-i18n="roomTitle">Gruppengespräch</h2>
+            <h2 class="room-topbar-title" data-i18n="roomTitle">Gruppengespräch &amp; Meeting</h2>
             <span class="room-code-pill hidden" id="roomActiveCodePill"></span>
             <span class="badge" id="roomStatusBadge">Kein Raum aktiv</span>
             <span class="badge ok hidden" id="roomParticipantsBadge">0 aktiv</span>
@@ -6504,8 +6803,14 @@
             <button type="button" class="room-icon-btn hidden" id="roomShareBtn" title="Raum-Link &amp; Code teilen" aria-label="Raum-Link und Code teilen">
               <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
             </button>
-            <button type="button" class="room-icon-btn" id="roomExportPdfBtn" title="Protokoll drucken / PDF" aria-label="Protokoll drucken oder als PDF speichern">
+            <button type="button" class="room-icon-btn" id="roomTemplateBtn" title="Protokollvorlage &amp; Presets" aria-label="Protokollvorlage und Presets öffnen">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            </button>
+            <button type="button" class="room-icon-btn" id="roomExportPdfBtn" title="Protokoll exportieren (PDF, TXT, MD, CSV)" aria-label="Protokoll exportieren">
               <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </button>
+            <button type="button" class="room-icon-btn" id="roomAudioInfoBtn" title="Mikrofon, Lautsprecher &amp; Audio-Hilfe" aria-label="Mikrofon, Lautsprecher und Audio-Hilfe">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             </button>
             <button type="button" class="room-icon-btn" id="roomRefreshBtn" title="Aktualisieren" aria-label="Aktualisieren">
               <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
@@ -6533,6 +6838,7 @@
           <div class="room-setup-grid">
             <input type="text" id="roomCodeInput" placeholder="Raum-Code (z. B. MRK-482)" autocomplete="off" />
             <input type="text" id="roomSenderInput" placeholder="Name (optional)" autocomplete="off" />
+            <input type="text" id="roomPronounsInput" placeholder="Pronomen: they/them" aria-label="Pronomen (optional)" autocomplete="off" maxlength="28" />
             <select id="roomLangSelect" aria-label="Eigene Sprache im Raum">
               <option value="de">🇩🇪 Deutsch</option>
               <option value="tr">🇹🇷 Türkçe</option>
@@ -6552,9 +6858,24 @@
         <!-- Sichtbare Teilnehmenden-Leiste (Bubbles + vorbereitet für Live-Schreibpunkte) -->
         <div class="room-participants-strip hidden" id="roomParticipantsStrip" aria-label="Teilnehmende im Raum"></div>
 
+        <!-- Einklappbare gemeinsame Traktandenliste (alle können mit ausfüllen & abhaken) -->
+        <div class="room-agenda-box hidden" id="roomAgendaBox">
+          <div class="room-agenda-header" id="roomAgendaToggleBtn" role="button" tabindex="0" aria-expanded="false">
+            <span class="room-agenda-title">📌 Traktanden <span class="badge" id="roomAgendaCountBadge">0</span></span>
+            <span class="small" id="roomAgendaChevron">▾ Aufklappen</span>
+          </div>
+          <div id="roomAgendaBody" class="hidden" style="display:flex;flex-direction:column;gap:7px;">
+            <div class="room-agenda-list" id="roomAgendaList"></div>
+            <div class="room-agenda-add">
+              <input type="text" id="roomAgendaInput" placeholder="Neuen Traktandenpunkt ergänzen…" autocomplete="off" />
+              <button type="button" class="teal" id="roomAgendaAddBtn" style="padding:6px 11px;font-size:0.8rem;">+ Punkt</button>
+            </div>
+          </div>
+        </div>
+
         <!-- Diskreter, ausblendbarer MyMemory-WLAN-Hinweis -->
         <div class="room-wlan-hint hidden" id="roomWlanHint">
-          <span>ℹ️ Gruppen-WLAN: Kostenloses MyMemory-Limit (~5.000 Zeichen/Tag) gilt pro WLAN. Tipp: Eigene E-Mail in den Einstellungen erhöht auf ~50.000.</span>
+          <span>ℹ️ Gemeinsames WLAN: Alle Geräte im selben WLAN teilen sich ein kostenloses MyMemory-Tageslimit (~5.000 Zeichen/Tag). Mobilfunk (4G/5G) zählt separat; eine E-Mail in den Einstellungen erhöht auf ~50.000.</span>
           <button type="button" class="icon-only-btn sm" id="roomWlanHintCloseBtn" aria-label="Hinweis schließen" style="flex-shrink:0;">✕</button>
         </div>
 
@@ -6587,9 +6908,25 @@
           <button type="button" class="room-new-msgs-btn hidden" id="roomNewMsgsBtn">↓ Neue Beiträge</button>
         </div>
 
+        <!-- Text-Formatierungsleiste (Titel 1/2, Fett, Unterstrichen, Listen, Basic-Tabelle) -->
+        <div class="room-fmt-bar hidden" id="roomFormatBar" role="toolbar" aria-label="Text formatieren">
+          <button type="button" class="room-fmt-btn" data-fmt="h1" title="Titel 1">T1</button>
+          <button type="button" class="room-fmt-btn" data-fmt="h2" title="Titel 2">T2</button>
+          <button type="button" class="room-fmt-btn" data-fmt="bold" title="Fett"><strong>B</strong></button>
+          <button type="button" class="room-fmt-btn" data-fmt="underline" title="Unterstrichen"><u>U</u></button>
+          <button type="button" class="room-fmt-btn" data-fmt="ul" title="Aufzählungszeichen">• Liste</button>
+          <button type="button" class="room-fmt-btn" data-fmt="ol" title="Nummerierung">1. Liste</button>
+          <button type="button" class="room-fmt-btn" data-fmt="table" title="Einfache Tabelle einfügen">⊞ Tabelle</button>
+          <span class="small" style="margin-inline-start:auto;font-size:0.7rem;">Shift+Enter = neue Zeile</span>
+        </div>
+
         <div class="room-composer-row">
           <button type="button" class="room-role-switch" id="roomRoleQuickBtn" title="Zwischen Wortmeldung und Protokoll / Info wechseln">💬 Wortmeldung</button>
-          <input type="text" class="room-composer-input" id="roomMsgInput" placeholder="Beitrag schreiben…" />
+          <button type="button" class="room-icon-btn" id="roomFormatToggleBtn" title="Text-Formatierung ein-/ausblenden" aria-label="Text-Formatierung ein- oder ausblenden" style="font-size:0.8rem;font-weight:800;">Aa</button>
+          <textarea class="room-composer-input" id="roomMsgInput" rows="1" placeholder="Beitrag schreiben…"></textarea>
+          <button type="button" class="audio-icon-btn" id="micRoomBtn" title="Sprechen (Mikrofon)" aria-label="Sprechen (Mikrofon)">
+            <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </button>
           <button type="button" class="primary" id="roomSendBtn">Senden</button>
         </div>
       </div>
@@ -6880,6 +7217,14 @@
         <input type="checkbox" id="numpadLeftHandedToggle" />
       </label>
 
+      <div class="setting-toggle-row" style="cursor:default;">
+        <div>
+          <strong style="font-size:0.88rem;display:block;color:var(--text);">Mikrofon, Lautsprecher &amp; Audio-Hilfe</strong>
+          <span class="small">Angeschlossene Geräte prüfen und Tipps bei Mikrofon-Problemen.</span>
+        </div>
+        <button type="button" id="settingsOpenAudioHelpBtn" style="padding:6px 11px;font-size:0.8rem;flex-shrink:0;">Prüfen</button>
+      </div>
+
       <div>
         <label for="providerSelect" data-i18n="labelEngine">Übersetzungs-Engine</label>
         <select id="providerSelect">
@@ -6892,7 +7237,7 @@
       <div id="fields-mymemory">
         <label for="mmEmail" data-i18n="labelMmEmail">Optional: E-Mail für 10× höheres Tageslimit bei MyMemory</label>
         <input type="email" id="mmEmail" placeholder="name@beispiel.de" />
-        <p class="small" style="margin-top:4px;" data-i18n="hintMmEmail">Ohne E-Mail ca. 5.000 Zeichen/Tag frei, mit E-Mail ca. 50.000 Zeichen/Tag.</p>
+        <p class="small" style="margin-top:4px;" data-i18n="hintMmEmail">Ohne E-Mail ca. 5.000 Zeichen/Tag frei (im gemeinsamen WLAN pro Router geteilt; Mobilfunk zählt separat), mit E-Mail ca. 50.000 Zeichen/Tag.</p>
       </div>
 
       <div id="fields-gemini" class="hidden">
@@ -6940,7 +7285,7 @@
         <h3 id="aboutAppHeading" data-i18n="aboutTitle">ℹ️ About the App · Über MerhaBlah</h3>
         <div class="about-app-slogan" id="aboutAppSlogan">Sprachen verbinden mit MerhaBlah</div>
         <p class="small" data-i18n="heroSub">
-          Dein Begleiter für Deutsch, Türkisch, Französisch, Englisch, Kurdisch (Kurmancî) &amp; Marokkanisches Arabisch (Darija) – einfach öffnen, losschreiben oder im 180°-Tandem gegenübersitzen.
+          Dein kostenloser Begleiter für 16 Sprachen (inkl. Kurmancî, Darija, Tigrinya, Tamil, Ukrainisch u. v. m.) – einfach öffnen, offline nutzen, im Tandem reden oder gemeinsam in der Gruppe.
         </p>
         <ul class="about-app-list">
           <li>
@@ -6957,7 +7302,7 @@
           </li>
           <li>
             <strong data-i18n="aboutCostTitle">Kosten &amp; API-Transparenz:</strong>
-            <span data-i18n="aboutCostText">Nicht-kommerzielle Privatinitiative, 100 % kostenlos und ohne versteckte Gebühren. Kostenfreie Übersetzungs-APIs haben tägliche Limits (z. B. MyMemory: ca. 5.000 Zeichen/Tag ohne E-Mail bzw. ca. 50.000 Zeichen/Tag mit E-Mail). Bei Eingabe eines eigenen Google Gemini API-Keys können je nach persönlichem Google-Kontingent nutzerseitige API-Kosten entstehen.</span>
+            <span data-i18n="aboutCostText">Nicht-kommerzielle Privatinitiative, 100 % kostenlos und ohne versteckte Gebühren. Kostenfreie Übersetzungs-APIs haben tägliche Limits (z. B. MyMemory: ca. 5.000 Zeichen/Tag ohne E-Mail bzw. ca. 50.000 mit E-Mail — im gemeinsamen WLAN teilen sich alle Geräte ein Limit, eigenes Mobilfunknetz zählt separat). Bei Eingabe eines eigenen Google Gemini API-Keys können je nach persönlichem Google-Kontingent nutzerseitige API-Kosten entstehen.</span>
           </li>
         </ul>
       </section>
@@ -6990,7 +7335,7 @@
       </section>
 
       </div>
-      <div id="spanel-api" class="hidden" style="display:flex;flex-direction:column;gap:8px;"><ul><li><strong>MyMemory (Translated S.r.l., Italien):</strong> Kostenloser Standarddienst ohne Schlüssel (inkl. Kurdisch &amp; Arabisch/Darija). Vielen Dank an MyMemory für die kostenfreie Basis-API!</li><li><strong>Datenschutz-Hinweis:</strong> Online-Übersetzungen laufen über die Server des gewählten Dienstes (standardmäßig MyMemory). Bitte gib dort <strong>keine sensiblen persönlichen Daten</strong> (z.&nbsp;B. Passwörter, Adressen, Ausweisnummern oder Gesundheitsdaten) ein. Eingebaute Alltagssätze &amp; Icebreaker laufen komplett offline auf deinem Gerät.</li><li><strong>LibreTranslate &amp; Google Gemini:</strong> Optional jederzeit in den Einstellungen als Alternative oder für eigene Antwortvorschläge wählbar.</li><li><strong>Spracheingabe &amp; Vorlesen:</strong> Das In-App-Mikrofon läuft am stabilsten in Chrome/Edge über HTTPS. Auf iPhones ist oft die integrierte Tastatur-Diktierfunktion noch zuverlässiger. Fehlende Vorlese-Stimmen lassen sich meist als Sprachpaket in den Geräte-Einstellungen nachladen.</li></ul></div>
+      <div id="spanel-api" class="hidden" style="display:flex;flex-direction:column;gap:8px;"><ul><li><strong>MyMemory (Translated S.r.l., Italien):</strong> Kostenloser Standarddienst ohne Schlüssel (16 Sprachen inkl. Kurmancî, Darija, Tigrinya &amp; Tamil). Limit: ca. 5.000 Zeichen/Tag pro Internetanschluss (im selben WLAN teilen sich alle Geräte ein Limit; eigenes Mobilfunknetz zählt separat; mit E-Mail ca. 50.000).</li><li><strong>Datenschutz-Hinweis:</strong> Online-Übersetzungen laufen über die Server des gewählten Dienstes (standardmäßig MyMemory). Bitte gib dort <strong>keine sensiblen persönlichen Daten</strong> (z.&nbsp;B. Passwörter, Adressen, Ausweisnummern oder Gesundheitsdaten) ein. Eingebaute Alltagssätze &amp; Icebreaker laufen komplett offline auf deinem Gerät.</li><li><strong>LibreTranslate &amp; Google Gemini:</strong> Optional jederzeit in den Einstellungen als Alternative oder für eigene Antwortvorschläge wählbar.</li><li><strong>Spracheingabe &amp; Vorlesen:</strong> Das In-App-Mikrofon läuft am stabilsten in Chrome/Edge über HTTPS. Auf iPhones ist oft die integrierte Tastatur-Diktierfunktion noch zuverlässiger. Fehlende Vorlese-Stimmen lassen sich meist als Sprachpaket in den Geräte-Einstellungen nachladen.</li></ul></div>
 
       <div class="settings-sticky-footer" id="settingsFooterBar">
         <span class="settings-dirty-dot hidden" id="settingsDirtyIndicator">Ungespeicherte Änderungen</span>
@@ -7110,6 +7455,213 @@
       </button>
     </div>
     <span class="small" style="margin-top:12px;opacity:0.7;">Antippen zum Schließen</span>
+  </div>
+
+  <!-- MODAL: PROTOKOLLVORLAGE & LOKALE PRESETS (v14.21) -->
+  <div class="modal-backdrop hidden" id="roomTemplateModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="roomTemplateTitle" style="max-width:580px;max-height:88dvh;overflow-y:auto;">
+      <div class="row between">
+        <h2 id="roomTemplateTitle" style="font-size:1.1rem;">Protokollvorlage &amp; Presets</h2>
+        <button type="button" id="closeRoomTemplateModalBtn" aria-label="Schließen">✕</button>
+      </div>
+
+      <div class="tpl-preset-row">
+        <select id="roomTplPresetSelect" aria-label="Gespeicherte Vorlage wählen" style="flex:1;min-width:150px;padding:6px 8px;font-size:0.82rem;">
+          <option value="">Aktuelle Sitzungsvorlage</option>
+        </select>
+        <button type="button" class="teal" id="roomTplSavePresetBtn" style="padding:6px 10px;font-size:0.78rem;">Als Preset speichern</button>
+        <button type="button" id="roomTplDeletePresetBtn" title="Gewähltes Preset löschen" style="padding:6px 9px;font-size:0.78rem;">🗑</button>
+        <button type="button" id="roomTplExportJsonBtn" title="Vorlage als Datei herunterladen" style="padding:6px 9px;font-size:0.78rem;">↓ Datei</button>
+        <button type="button" id="roomTplImportJsonBtn" title="Vorlage aus Datei laden" style="padding:6px 9px;font-size:0.78rem;">↑ Laden</button>
+        <input type="file" id="roomTplImportFileInput" accept=".json,application/json" class="hidden" />
+      </div>
+
+      <div class="tpl-grid-2">
+        <div>
+          <label for="roomTplTypeSelect" style="font-size:0.8rem;font-weight:700;display:block;margin-bottom:3px;">Protokollart</label>
+          <select id="roomTplTypeSelect">
+            <option value="Stichwortprotokoll">Stichwortprotokoll</option>
+            <option value="Entscheidungsprotokoll">Entscheidungsprotokoll</option>
+            <option value="Verlaufsprotokoll">Verlaufsprotokoll</option>
+            <option value="Wörtliches Protokoll">Wörtliches Protokoll</option>
+            <option value="Kurzprotokoll">Kurzprotokoll / Treffen</option>
+          </select>
+        </div>
+        <div>
+          <label for="roomTplTitleInput" style="font-size:0.8rem;font-weight:700;display:block;margin-bottom:3px;">Titel / Anlass</label>
+          <input type="text" id="roomTplTitleInput" placeholder="z. B. Quartiertreff Nord" />
+        </div>
+        <div>
+          <label for="roomTplOrgInput" style="font-size:0.8rem;font-weight:700;display:block;margin-bottom:3px;">Organisation / Gruppe</label>
+          <input type="text" id="roomTplOrgInput" placeholder="optional" />
+        </div>
+        <div>
+          <label for="roomTplDatePlaceInput" style="font-size:0.8rem;font-weight:700;display:block;margin-bottom:3px;">Datum, Zeit &amp; Ort</label>
+          <input type="text" id="roomTplDatePlaceInput" placeholder="z. B. 29.12.2026, 18:00 · Gemeinschaftsraum" />
+        </div>
+        <div>
+          <label for="roomTplModInput" style="font-size:0.8rem;font-weight:700;display:block;margin-bottom:3px;">Moderation</label>
+          <input type="text" id="roomTplModInput" placeholder="optional" />
+        </div>
+        <div>
+          <label for="roomTplWriterInput" style="font-size:0.8rem;font-weight:700;display:block;margin-bottom:3px;">Protokollführung</label>
+          <input type="text" id="roomTplWriterInput" placeholder="optional" />
+        </div>
+      </div>
+
+      <div>
+        <div class="row between" style="margin-bottom:3px;">
+          <label for="roomTplAttendeesInput" style="font-size:0.8rem;font-weight:700;">Anwesende (optional)</label>
+          <button type="button" id="roomTplFillAttendeesBtn" style="padding:3px 8px;font-size:0.74rem;">Aus Raum übernehmen</button>
+        </div>
+        <input type="text" id="roomTplAttendeesInput" placeholder="Namen oder Anzahl (optional)" />
+      </div>
+
+      <div>
+        <label for="roomTplDecisionsInput" style="font-size:0.8rem;font-weight:700;display:block;margin-bottom:3px;">Beschlüsse &amp; Aufgaben (Wer macht was bis wann?)</label>
+        <textarea id="roomTplDecisionsInput" rows="3" placeholder="Optional — z. B. - Raum reservieren (Sam, bis Freitag)"></textarea>
+      </div>
+
+      <div>
+        <label for="roomTplFooterInput" style="font-size:0.8rem;font-weight:700;display:block;margin-bottom:3px;">Schlussnotiz / Nächster Termin</label>
+        <input type="text" id="roomTplFooterInput" placeholder="Optional — z. B. Nächstes Treffen am …" />
+      </div>
+
+      <div>
+        <span style="font-size:0.8rem;font-weight:700;display:block;margin-bottom:5px;">Im Export anzeigen:</span>
+        <div class="tpl-check-grid">
+          <label class="tpl-check-pill"><input type="checkbox" id="roomTplColTime" checked /> Zeit</label>
+          <label class="tpl-check-pill"><input type="checkbox" id="roomTplColRole" checked /> Rolle</label>
+          <label class="tpl-check-pill"><input type="checkbox" id="roomTplColSender" checked /> Person</label>
+          <label class="tpl-check-pill"><input type="checkbox" id="roomTplColLang" checked /> Sprache</label>
+          <label class="tpl-check-pill"><input type="checkbox" id="roomTplIncludeAgenda" checked /> Traktandenliste</label>
+        </div>
+      </div>
+
+      <div class="row between" style="margin-top:4px;">
+        <button type="button" id="roomTplResetBtn" style="font-size:0.8rem;">Zurücksetzen</button>
+        <button type="button" class="primary" id="roomTplApplyBtn">Übernehmen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: BEITRAG NACHBEARBEITEN & FORMATIEREN (WÄHREND / NACH DEM MEETING) -->
+  <div class="modal-backdrop hidden" id="roomEditMsgModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="roomEditMsgTitle" style="max-width:520px;">
+      <div class="row between">
+        <h2 id="roomEditMsgTitle" style="font-size:1.06rem;">Beitrag bearbeiten &amp; formatieren</h2>
+        <button type="button" id="closeRoomEditMsgModalBtn" aria-label="Schließen">✕</button>
+      </div>
+      <div class="room-fmt-bar" id="roomEditFormatBar" role="toolbar" aria-label="Text formatieren">
+        <button type="button" class="room-fmt-btn" data-fmt="h1">T1</button>
+        <button type="button" class="room-fmt-btn" data-fmt="h2">T2</button>
+        <button type="button" class="room-fmt-btn" data-fmt="bold"><strong>B</strong></button>
+        <button type="button" class="room-fmt-btn" data-fmt="underline"><u>U</u></button>
+        <button type="button" class="room-fmt-btn" data-fmt="ul">• Liste</button>
+        <button type="button" class="room-fmt-btn" data-fmt="ol">1. Liste</button>
+        <button type="button" class="room-fmt-btn" data-fmt="table">⊞ Tabelle</button>
+      </div>
+      <textarea id="roomEditMsgTextarea" rows="5" style="width:100%;font-family:inherit;line-height:1.4;"></textarea>
+      <div class="row between">
+        <select id="roomEditMsgRoleSelect" style="width:auto;font-size:0.82rem;padding:6px 10px;">
+          <option value="participant">💬 Wortmeldung</option>
+          <option value="interpreter">📋 Protokoll / Info</option>
+        </select>
+        <button type="button" class="primary" id="roomEditMsgSaveBtn">Speichern</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PROTOKOLL EXPORTIEREN (FILTER + ZIELSPRACHEN + PDF/TXT/MD/CSV) -->
+  <div class="modal-backdrop hidden" id="roomExportModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="roomExportTitle" style="max-width:520px;">
+      <div class="row between">
+        <h2 id="roomExportTitle" style="font-size:1.1rem;">Protokoll exportieren</h2>
+        <div class="row" style="gap:6px;">
+          <button type="button" id="roomExportOpenTemplateBtn" style="padding:5px 10px;font-size:0.78rem;">Vorlage anpassen</button>
+          <button type="button" id="closeRoomExportModalBtn" aria-label="Schließen">✕</button>
+        </div>
+      </div>
+      <p class="small" id="roomExportTemplateSummary" style="margin:0;color:var(--muted);"></p>
+
+      <div>
+        <label for="roomExportFilterSelect" style="font-size:0.84rem;font-weight:700;display:block;margin-bottom:5px;">Welche Beiträge exportieren?</label>
+        <select id="roomExportFilterSelect">
+          <option value="all">Alle Beiträge</option>
+          <option value="interpreter">Nur Protokoll / Info</option>
+          <option value="participant">Nur Wortmeldungen</option>
+        </select>
+      </div>
+
+      <div>
+        <span style="font-size:0.84rem;font-weight:700;display:block;margin-bottom:4px;">Zusätzlich übersetzen in (optional, Mehrfachwahl):</span>
+        <div class="export-lang-grid" id="roomExportLangGrid"></div>
+      </div>
+
+      <p class="small hidden" id="roomExportProgress" style="color:var(--teal);font-weight:700;"></p>
+
+      <div class="export-format-grid">
+        <button type="button" class="primary" id="roomExportRunPdfBtn">Drucken / PDF</button>
+        <button type="button" class="teal" id="roomExportRunTxtBtn">Text (.txt)</button>
+        <button type="button" id="roomExportRunMdBtn">Markdown (.md)</button>
+        <button type="button" id="roomExportRunCsvBtn">Tabelle (.csv)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: AUDIO-GERÄTE (MIKROFON / LAUTSPRECHER) & TROUBLESHOOTING -->
+  <div class="modal-backdrop hidden" id="audioHelpModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="audioHelpTitle" style="max-width:520px;">
+      <div class="row between">
+        <h2 id="audioHelpTitle" style="font-size:1.1rem;">Mikrofon, Lautsprecher &amp; Hilfe</h2>
+        <button type="button" id="closeAudioHelpModalBtn" aria-label="Schließen">✕</button>
+      </div>
+
+      <div class="audio-test-box">
+        <strong style="font-size:0.84rem;">Schnelltest (optional)</strong>
+        <div class="audio-test-actions">
+          <button type="button" class="teal" id="audioTestSpeakBtn" style="padding:6px 12px;font-size:0.82rem;">🔊 Ton testen</button>
+          <button type="button" class="primary" id="audioTestMicBtn" style="padding:6px 12px;font-size:0.82rem;">🎙️ Mikrofon testen (5 Sek.)</button>
+        </div>
+        <div class="audio-meter-track hidden" id="audioMicMeterTrack" aria-label="Mikrofon-Pegel">
+          <div class="audio-meter-fill" id="audioMicMeterFill"></div>
+        </div>
+        <span class="small" id="audioTestResultText">Prüfe mit einem Klick, ob Ton und Mikrofon auf diesem Gerät ankommen.</span>
+      </div>
+
+      <div class="row between" style="gap:8px;flex-wrap:wrap;">
+        <span class="small" id="audioDeviceStatusText">Tippe auf „Geräte erkennen“, um angeschlossene Mikrofone und Lautsprecher anzuzeigen.</span>
+        <button type="button" class="teal" id="audioDetectDevicesBtn" style="padding:6px 12px;font-size:0.82rem;">Geräte erkennen</button>
+      </div>
+
+      <div>
+        <label for="audioInputDeviceSelect" style="font-size:0.83rem;font-weight:700;display:block;margin-bottom:4px;">Erkannte Mikrofone (Eingabe)</label>
+        <select id="audioInputDeviceSelect">
+          <option value="">System-Standard (noch nicht geprüft)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="audioOutputDeviceSelect" style="font-size:0.83rem;font-weight:700;display:block;margin-bottom:4px;">Erkannte Lautsprecher / Kopfhörer (Ausgabe)</label>
+        <select id="audioOutputDeviceSelect">
+          <option value="">System-Standard (noch nicht geprüft)</option>
+        </select>
+      </div>
+
+      <p class="small" style="padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);">
+        <strong>Ehrlicher Browser-Hinweis:</strong> Die eingebaute Browser-Spracherkennung und das Vorlesen nutzen aus Sicherheitsgründen oft das <em>Standard-Gerät</em> deines Browsers oder Systems. Falls oben dein Wunsch-Mikrofon erscheint, es aber nicht genutzt wird, wähle es kurz über das Schloss-/Mikrofon-Symbol neben der Webadresse oder in den Mac-/Handy-Toneinstellungen als Standard aus.
+      </p>
+
+      <div>
+        <strong style="font-size:0.86rem;display:block;margin-bottom:6px;">Schnelle Hilfe bei bekannten Problemen</strong>
+        <ul class="audio-help-list">
+          <li><strong>iPhone / iPad (Safari &amp; Brave):</strong> Die Browser-Spracheingabe stoppt auf iOS oft schnell. <em>Tipp:</em> Ins Textfeld tippen und das <strong>Mikrofon direkt auf deiner Handy-Tastatur</strong> nutzen — klappt stabiler und teils sogar offline.</li>
+          <li><strong>Brave Browser (Computer):</strong> Brave blockiert den Sprachdienst standardmäßig. <em>Tipp:</em> Für Spracheingabe Chrome/Edge nutzen oder die Diktierfunktion deines Systems.</li>
+          <li><strong>Lokal geöffnet (file://):</strong> Der Browser fragt jedes Mal neu nach der Erlaubnis. Über die Online-Adresse (HTTPS) bleibt deine Freigabe gespeichert.</li>
+          <li><strong>Einzelne Sprachen (z. B. Kurmancî, Tigrinya):</strong> Manche Browser erkennen diese Sprachen noch nicht per Stimme — hier helfen Fast Bubbles oder Tippen.</li>
+        </ul>
+      </div>
+    </div>
   </div>
 
   <!-- MODAL: EIGENEN SATZ & FOLGESÄTZE ZUR KATEGORIE HINZUFÜGEN -->
@@ -7412,7 +7964,7 @@
         badgeReady: "⚡ Plug & Play · Sofort bereit",
         badgeGemini: "✨ Smart-Modus: Gemini API aktiv",
         heroTitle: "Sprachen verbinden mit <span>MerhaBlah</span>",
-        heroSub: "Dein Begleiter für Deutsch, Türkisch, Französisch, Englisch, Kurdisch (Kurmancî) & Marokkanisches Arabisch (Darija) – einfach öffnen, losschreiben oder im 180°-Tandem gegenübersitzen.",
+        heroSub: "Dein kostenloser Begleiter für 16 Sprachen – einfach öffnen, offline nutzen, im Tandem reden oder gemeinsam in der Gruppe.",
         btnStartTranslate: "✨ Jetzt übersetzen",
         btnStartTandem: "🔄 180° Tandem öffnen",
         btnOptions: "⚙️ API & Optionen",
@@ -7447,7 +7999,7 @@
         pronunciation: "Aussprache",
         guideTitle: "API- & Nutzungs-Guidelines",
         guides: [
-          "<strong>1. Plug & Play ohne API-Key:</strong> Funktioniert sofort für alle 6 Sprachen inklusive Kurdisch (Kurmancî) & Marokkanisch-Darija. Einfach die HTML-Datei an Freunde weitergeben.",
+          "<strong>1. Plug & Play ohne API-Key:</strong> Funktioniert sofort für alle 16 Sprachen (inkl. Kurmancî, Darija, Tigrinya & Tamil). Hinweis für Gruppen: Alle Geräte im selben WLAN teilen sich das kostenlose MyMemory-Tageslimit (~5.000 Zeichen; Mobilfunk zählt separat, mit E-Mail ~50.000).",
           "<strong>2. Offline-Phrasebook & Merkliste:</strong> Häufige Begrüßungen (mit Aussprache-Hilfe) und selbst gespeicherte Sätze (<strong>⭐ Offline merken</strong>) bleiben lokal im Browser gespeichert.",
           "<strong>3. Smart-Modus mit Gemini API-Key:</strong> Mit eigenem Key in ⚙️ übersetzt Gemini noch natürlicher in echtes marokkanisches Darija und liefert <strong>3 passende Antwortvorschläge</strong> im 180°-Tandem.",
           "<strong>4. Datenschutz:</strong> Online-Texte werden an den gewählten Dienst gesendet. Bitte keine Passwörter eingeben und eigene API-Keys niemals fest in den Code schreiben, bevor du die Datei teilst."
@@ -7459,7 +8011,7 @@
         optGemini: "Google Gemini API (Smart-Modus + Tandem-Antwortvorschläge)",
         optLibre: "LibreTranslate / Eigene Server-URL",
         labelMmEmail: "Optional: E-Mail für 10× höheres Tageslimit bei MyMemory",
-        hintMmEmail: "Ohne E-Mail ca. 5.000 Zeichen/Tag frei, mit E-Mail ca. 50.000 Zeichen/Tag.",
+        hintMmEmail: "Ohne E-Mail ca. 5.000 Zeichen/Tag frei (im gemeinsamen WLAN pro Router geteilt; Mobilfunk zählt separat), mit E-Mail ca. 50.000 Zeichen/Tag.",
         labelGmKey: "Google Gemini API-Key",
         hintGmKey: "Schaltet besonders echtes Marokkanisches Darija & 3 Antwortvorschläge im 180°-Tandem frei.",
         labelLtUrl: "LibreTranslate Endpunkt-URL",
@@ -7478,7 +8030,7 @@
         badgeReady: "⚡ Tak & Çalıştır · Hazır",
         badgeGemini: "✨ Akıllı Mod: Gemini API aktif",
         heroTitle: "<span>MerhaBlah</span> ile dilleri birleştir",
-        heroSub: "Türkçe, Almanca, Fransızca, İngilizce, Kürtçe (Kurmancî) ve Fas Arapçası (Darija) için pratik yardımcın – aç, yaz veya 180° karşılıklı konuş.",
+        heroSub: "16 dil için ücretsiz yardımcın – hemen aç, çevrimdışı kullan, Tandem veya grup sohbetinde konuş.",
         btnStartTranslate: "✨ Şimdi çevir",
         btnStartTandem: "🔄 180° Tandem aç",
         btnOptions: "⚙️ API & Seçenekler",
@@ -7544,7 +8096,7 @@
         badgeReady: "⚡ Plug & Play · Prêt",
         badgeGemini: "✨ Mode Smart : API Gemini active",
         heroTitle: "Relier les langues avec <span>MerhaBlah</span>",
-        heroSub: "Ton compagnon pour le français, l'allemand, le turc, l'anglais, le kurde (kurmandji) et l'arabe marocain (darija) – ouvre, écris ou discute face à face en mode Tandem 180°.",
+        heroSub: "Ton compagnon gratuit en 16 langues – ouvre, utilise hors-ligne, échange en tandem ou en groupe.",
         btnStartTranslate: "✨ Traduire maintenant",
         btnStartTandem: "🔄 Ouvrir Tandem 180°",
         btnOptions: "⚙️ API & Options",
@@ -7610,7 +8162,7 @@
         badgeReady: "⚡ Plug & Play · Ready",
         badgeGemini: "✨ Smart Mode: Gemini API active",
         heroTitle: "Connect languages with <span>MerhaBlah</span>",
-        heroSub: "Your companion for English, German, Turkish, French, Kurdish (Kurmanji) & Moroccan Arabic (Darija) – open, type, or chat face-to-face in 180° Tandem.",
+        heroSub: "Your free companion for 16 languages – open, use offline, chat in Tandem or with a group.",
         btnStartTranslate: "✨ Translate now",
         btnStartTandem: "🔄 Open 180° Tandem",
         btnOptions: "⚙️ API & Options",
@@ -7676,7 +8228,7 @@
         badgeReady: "⚡ Amade ye · Bê mifte",
         badgeGemini: "✨ Moda Zîrek: Gemini API çalak e",
         heroTitle: "Bi <span>MerhaBlah</span> zimanan bigihîne hev",
-        heroSub: "Hevalê te ji bo Kurdî (Kurmancî), Almanî, Tirkî, Fransî, Îngilîzî û Erebîya Fasê (Darija) – veke, binivîse an rû bi rû bi 180° Tandem biaxive.",
+        heroSub: "Hevalê te yê belaş ji bo 16 zimanan – veke, bê înternet bi kar bîne, di Tandem an komê de biaxive.",
         btnStartTranslate: "✨ Niha wergerîne",
         btnStartTandem: "🔄 180° Tandem veke",
         btnOptions: "⚙️ API & Vebijêrk",
@@ -7742,7 +8294,7 @@
         badgeReady: "⚡ خدام مباشرة · بلا كود",
         badgeGemini: "✨ الوضع الذكي: Gemini مفعل",
         heroTitle: "تواصل باللغات مع <span>MerhaBlah</span>",
-        heroSub: "رفيقك للدارجة المغربية، الألمانية، التركية، الفرنسية، الإنجليزية والكردية – حلّ التطبيق، كتب، ولا هضر وجه لوجه فوضع 180°.",
+        heroSub: "رفيقك المجاني لـ 16 لغة – حلّ التطبيق، استعملو بلا أنترنت، هضر فالتانديم ولا مع المجموعة.",
         btnStartTranslate: "✨ ترجم دابا",
         btnStartTandem: "🔄 حلّ حوار 180°",
         btnOptions: "⚙️ الإعدادات و API",
@@ -7833,7 +8385,7 @@
         btnRevealAnswer: "👁️ Antwort aufdecken",
         btnHideAnswer: "🙈 Antwort verdecken",
         btnContinueTandem: "🔄 Im 180°-Tandem",
-        roomTitle: "Gruppengespräch (Kennnummer)",
+        roomTitle: "Gruppengespräch & Meeting",
         labelTargetLang: "Fremdsprache:",
         btnDeckAgain: "Wieder lernen",
         btnDeckKnown: "Sitzt / kann ich",
@@ -7885,7 +8437,7 @@
         btnRevealAnswer: "👁️ Cevabı göster",
         btnHideAnswer: "🙈 Cevabı gizle",
         btnContinueTandem: "🔄 180° Tandem'de devam",
-        roomTitle: "Grup Sohbeti (Oda Kodu)",
+        roomTitle: "Grup Sohbeti & Toplantı",
         labelTargetLang: "Yabancı dil:",
         btnDeckAgain: "Tekrar çalış",
         btnDeckKnown: "Biliyorum / Tamam",
@@ -7937,7 +8489,7 @@
         btnRevealAnswer: "👁️ Révéler la réponse",
         btnHideAnswer: "🙈 Masquer la réponse",
         btnContinueTandem: "🔄 Continuer en Tandem 180°",
-        roomTitle: "Discussion de groupe (Code)",
+        roomTitle: "Discussion de groupe & Réunion",
         labelTargetLang: "Langue étrangère :",
         btnDeckAgain: "À revoir",
         btnDeckKnown: "Acquis / Je sais",
@@ -7989,7 +8541,7 @@
         btnRevealAnswer: "👁️ Reveal answer",
         btnHideAnswer: "🙈 Hide answer",
         btnContinueTandem: "🔄 Continue in 180° Tandem",
-        roomTitle: "Group Chat (Room Code)",
+        roomTitle: "Group Chat & Meeting",
         labelTargetLang: "Target language:",
         btnDeckAgain: "Learn again",
         btnDeckKnown: "Got it / Known",
@@ -8041,7 +8593,7 @@
         btnRevealAnswer: "👁️ Bersivê nîşan bide",
         btnHideAnswer: "🙈 Bersivê veşêre",
         btnContinueTandem: "🔄 Di 180° Tandem de bidomîne",
-        roomTitle: "Axaftina Komê (Kod)",
+        roomTitle: "Axaftina Komê & Civîn",
         labelTargetLang: "Zimanê biyanî:",
         btnDeckAgain: "Dîsa fêr bibe",
         btnDeckKnown: "Dizanim / Baş e",
@@ -8093,7 +8645,7 @@
         btnRevealAnswer: "👁️ إظهار الجواب",
         btnHideAnswer: "🙈 إخفاء الجواب",
         btnContinueTandem: "🔄 كمل فحوار 180°",
-        roomTitle: "دردشة جماعية (كود)",
+        roomTitle: "دردشة جماعية واجتماع",
         labelTargetLang: "اللغة الأجنبية:",
         btnDeckAgain: "نعاود نحفظها",
         btnDeckKnown: "حافظها / صافي",
@@ -8120,7 +8672,7 @@
         labelDefaultTargetLang: "Standard-Zielsprache / Fremdsprache",
         btnExitGame180: "✓ 180°-Ansicht beenden",
         pullDownCue: "↓ Nach unten ziehen für alle Schnellwahl-Kategorien & Dialogpfade",
-        roomSubHint: "Für 30+ Teilnehmende und mehrsprachige Sitzungen: Kennnummer erstellen oder beitreten. Lokal im Browser (Tab-Sync) ohne Teilnehmenden-Limit aktiv; geräteübergreifender Live-Sync über mehrere Geräte erfordert optionales Supabase-Setup.",
+        roomSubHint: "Für 30+ Teilnehmende und mehrsprachige Sitzungen: Raum-Code erstellen oder beitreten. Lokal im Browser (Tab-Sync) ohne Teilnehmenden-Limit aktiv; geräteübergreifender Live-Sync über mehrere Geräte erfordert optionales Supabase-Setup.",
         replayOnboardingLabel: "Kurze Einführung erneut ansehen:",
         btnReplayOnboarding: "👋 Einführung starten",
         aboutTitle: "ℹ️ About the App · Über MerhaBlah",
@@ -8131,7 +8683,7 @@
         aboutLangReqTitle: "Weitere Sprachen:",
         aboutLangReqText: "Zusätzliche Sprachen oder Dialekte können auf Wunsch jederzeit ergänzt werden.",
         aboutCostTitle: "Kosten & API-Transparenz:",
-        aboutCostText: "Nicht-kommerzielle Privatinitiative, 100 % kostenlos und ohne versteckte Gebühren. Kostenfreie Übersetzungs-APIs haben tägliche Limits (z. B. MyMemory: ca. 5.000 Zeichen/Tag ohne E-Mail bzw. ca. 50.000 Zeichen/Tag mit E-Mail). Bei Eingabe eines eigenen Google Gemini API-Keys können je nach persönlichem Google-Kontingent nutzerseitige API-Kosten entstehen."
+        aboutCostText: "Nicht-kommerzielle Privatinitiative, 100 % kostenlos und ohne versteckte Gebühren. Kostenfreie Übersetzungs-APIs haben tägliche Limits (z. B. MyMemory: ca. 5.000 Zeichen/Tag ohne E-Mail bzw. ca. 50.000 mit E-Mail — im gemeinsamen WLAN teilen sich alle Geräte ein Limit, Mobilfunk zählt separat). Bei Eingabe eines eigenen Google Gemini API-Keys können je nach persönlichem Google-Kontingent nutzerseitige API-Kosten entstehen."
       },
       tr: {
         labelDefaultTargetLang: "Varsayılan hedef dil / Yabancı dil",
@@ -8262,6 +8814,9 @@
       sbAnonKey: "",
       quickCardLangs: [],
       userName: "",
+      userPronouns: "",
+      preferredMicId: "",
+      preferredSpeakerId: "",
       useCases: [],
       pullDownEnabled: true,
       numpadLeftHanded: false,
@@ -8671,6 +9226,92 @@
       document.getElementById("roomSenderInput")?.addEventListener("input", () => {
         if (activeRoomCode) broadcastRoomPresence(false);
       });
+      document.getElementById("roomPronounsInput")?.addEventListener("input", (e) => {
+        settings.userPronouns = e.target.value.trim().slice(0, 28);
+        persistSettings();
+        if (activeRoomCode) broadcastRoomPresence(false);
+      });
+      document.getElementById("roomAudioInfoBtn")?.addEventListener("click", openAudioHelpModal);
+      document.getElementById("liveAudioInfoBtn")?.addEventListener("click", openAudioHelpModal);
+      document.getElementById("tandemAudioInfoBtn")?.addEventListener("click", openAudioHelpModal);
+      document.getElementById("roomTemplateBtn")?.addEventListener("click", openRoomTemplateModal);
+      document.getElementById("roomExportOpenTemplateBtn")?.addEventListener("click", () => {
+        closeRoomExportModal();
+        openRoomTemplateModal();
+      });
+      document.getElementById("closeRoomTemplateModalBtn")?.addEventListener("click", closeRoomTemplateModal);
+      document.getElementById("roomTemplateModal")?.addEventListener("click", (e) => {
+        if (e.target.id === "roomTemplateModal") closeRoomTemplateModal();
+      });
+      document.getElementById("roomTplApplyBtn")?.addEventListener("click", () => {
+        saveRoomTemplateFromUI();
+        closeRoomTemplateModal();
+        showAppToast("Protokollvorlage gespeichert ✓");
+      });
+      document.getElementById("roomTplResetBtn")?.addEventListener("click", resetRoomTemplateToDefault);
+      document.getElementById("roomTplFillAttendeesBtn")?.addEventListener("click", fillRoomTemplateAttendees);
+      document.getElementById("roomTplSavePresetBtn")?.addEventListener("click", saveCurrentRoomTemplateAsPreset);
+      document.getElementById("roomTplDeletePresetBtn")?.addEventListener("click", deleteSelectedRoomTemplatePreset);
+      document.getElementById("roomTplPresetSelect")?.addEventListener("change", (e) => loadRoomTemplatePresetByName(e.target.value));
+      document.getElementById("roomTplExportJsonBtn")?.addEventListener("click", exportRoomTemplateJson);
+      document.getElementById("roomTplImportJsonBtn")?.addEventListener("click", () => document.getElementById("roomTplImportFileInput")?.click());
+      document.getElementById("roomTplImportFileInput")?.addEventListener("change", importRoomTemplateJson);
+
+      document.getElementById("roomAgendaToggleBtn")?.addEventListener("click", () => toggleRoomAgendaPanel());
+      document.getElementById("roomAgendaToggleBtn")?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleRoomAgendaPanel(); }
+      });
+      document.getElementById("roomAgendaAddBtn")?.addEventListener("click", addRoomAgendaItem);
+      document.getElementById("roomAgendaInput")?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); addRoomAgendaItem(); }
+      });
+
+      document.getElementById("roomFormatToggleBtn")?.addEventListener("click", () => {
+        const bar = document.getElementById("roomFormatBar");
+        if (!bar) return;
+        const hidden = bar.classList.toggle("hidden");
+        document.getElementById("roomFormatToggleBtn")?.classList.toggle("active", !hidden);
+      });
+      document.querySelectorAll("#roomFormatBar .room-fmt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => applyRoomTextFormat(document.getElementById("roomMsgInput"), btn.dataset.fmt));
+      });
+      document.querySelectorAll("#roomEditFormatBar .room-fmt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => applyRoomTextFormat(document.getElementById("roomEditMsgTextarea"), btn.dataset.fmt));
+      });
+      document.getElementById("closeRoomEditMsgModalBtn")?.addEventListener("click", closeRoomEditMsgModal);
+      document.getElementById("roomEditMsgModal")?.addEventListener("click", (e) => {
+        if (e.target.id === "roomEditMsgModal") closeRoomEditMsgModal();
+      });
+      document.getElementById("roomEditMsgSaveBtn")?.addEventListener("click", saveEditedRoomMessage);
+      document.getElementById("settingsOpenAudioHelpBtn")?.addEventListener("click", () => {
+        closeSettings(false);
+        openAudioHelpModal();
+      });
+      document.getElementById("closeAudioHelpModalBtn")?.addEventListener("click", closeAudioHelpModal);
+      document.getElementById("audioHelpModal")?.addEventListener("click", (e) => {
+        if (e.target.id === "audioHelpModal") closeAudioHelpModal();
+      });
+      document.getElementById("audioDetectDevicesBtn")?.addEventListener("click", () => refreshAudioDeviceLists(true));
+      document.getElementById("audioTestSpeakBtn")?.addEventListener("click", runAudioSpeakTest);
+      document.getElementById("audioTestMicBtn")?.addEventListener("click", toggleAudioMicTest);
+      document.getElementById("audioInputDeviceSelect")?.addEventListener("change", (e) => {
+        settings.preferredMicId = e.target.value || "";
+        persistSettings();
+        showAppToast("Bevorzugtes Mikrofon gespeichert.");
+      });
+      document.getElementById("audioOutputDeviceSelect")?.addEventListener("change", (e) => {
+        settings.preferredSpeakerId = e.target.value || "";
+        persistSettings();
+        showAppToast("Bevorzugter Lautsprecher gespeichert.");
+      });
+      document.getElementById("closeRoomExportModalBtn")?.addEventListener("click", closeRoomExportModal);
+      document.getElementById("roomExportModal")?.addEventListener("click", (e) => {
+        if (e.target.id === "roomExportModal") closeRoomExportModal();
+      });
+      document.getElementById("roomExportRunPdfBtn")?.addEventListener("click", () => runRoomExport("pdf"));
+      document.getElementById("roomExportRunTxtBtn")?.addEventListener("click", () => runRoomExport("txt"));
+      document.getElementById("roomExportRunMdBtn")?.addEventListener("click", () => runRoomExport("md"));
+      document.getElementById("roomExportRunCsvBtn")?.addEventListener("click", () => runRoomExport("csv"));
       document.getElementById("roomLangSelect").addEventListener("change", (e) => {
         AppState.set({ sourceLang: e.target.value }, { origin: "roomLangSelect" });
         if (activeRoomCode) broadcastRoomPresence(false);
@@ -8700,7 +9341,7 @@
         roomActiveFilter = e.target.value || "all";
         renderRoomFeed({ force: true });
       });
-      document.getElementById("roomExportPdfBtn")?.addEventListener("click", exportRoomPdf);
+      document.getElementById("roomExportPdfBtn")?.addEventListener("click", openRoomExportModal);
 
       let roomTypingStopTimer = null;
       document.getElementById("roomMsgInput")?.addEventListener("input", () => {
@@ -8720,6 +9361,7 @@
         const txt = inp.value.trim();
         if (!txt) return;
         inp.value = "";
+        inp.style.height = "auto";
         clearTimeout(roomTypingStopTimer);
         broadcastRoomPresence(false);
 
@@ -8728,6 +9370,7 @@
           sessionId: roomSessionId,
           lang: AppState.sourceLang,
           sender: document.getElementById("roomSenderInput")?.value.trim() || "",
+          pronouns: document.getElementById("roomPronounsInput")?.value.trim() || "",
           role: roomComposerRole || "participant",
           text: txt,
           ts: Date.now()
@@ -8753,7 +9396,15 @@
       };
       document.getElementById("roomSendBtn").addEventListener("click", sendRoomMessage);
       document.getElementById("roomMsgInput")?.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") sendRoomMessage();
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          sendRoomMessage();
+        }
+      });
+      document.getElementById("roomMsgInput")?.addEventListener("input", (e) => {
+        const el = e.target;
+        el.style.height = "auto";
+        el.style.height = Math.min(150, Math.max(40, el.scrollHeight)) + "px";
       });
 
       // Direktlink (?room=MRK-482) automatisch öffnen oder letzte lokale Sitzung zur Wiederherstellung anbieten
@@ -9587,12 +10238,38 @@
     let roomLastRenderSig = "";
     let roomLastMsgCount = 0;
 
+    const ROOM_PRONOUN_EXAMPLES = [
+      "they/them",
+      "she/her",
+      "he/him",
+      "she/they",
+      "he/they",
+      "any / optional"
+    ];
+    let roomPronounCycleIdx = 0;
+    let roomPronounTimer = null;
+
+    function startRoomPronounPlaceholderCycle() {
+      if (roomPronounTimer) return;
+      roomPronounTimer = setInterval(() => {
+        const view = document.getElementById("view-room");
+        const inp = document.getElementById("roomPronounsInput");
+        if (!view || !view.classList.contains("active") || !inp) return;
+        if (inp.value.trim() || document.activeElement === inp) return;
+        roomPronounCycleIdx = (roomPronounCycleIdx + 1) % ROOM_PRONOUN_EXAMPLES.length;
+        inp.placeholder = `Pronomen: ${ROOM_PRONOUN_EXAMPLES[roomPronounCycleIdx]}`;
+      }, 2400);
+    }
+
     function getMyRoomProfile(isTyping = false) {
       const senderInp = document.getElementById("roomSenderInput");
+      const pronInp = document.getElementById("roomPronounsInput");
       const rawName = (senderInp?.value || settings.userName || "").trim();
+      const rawPron = (pronInp?.value || settings.userPronouns || "").trim();
       return {
         sessionId: roomSessionId,
         name: rawName || "Anonym",
+        pronouns: rawPron,
         lang: AppState.sourceLang || "de",
         role: roomComposerRole,
         typing: !!isTyping,
@@ -9609,6 +10286,12 @@
         const isProto = roomComposerRole === "interpreter";
         btn.classList.toggle("is-protocol", isProto);
         btn.textContent = isProto ? "📋 Protokoll / Info" : "💬 Wortmeldung";
+        const fmtBar = document.getElementById("roomFormatBar");
+        const fmtBtn = document.getElementById("roomFormatToggleBtn");
+        if (isProto && fmtBar) {
+          fmtBar.classList.remove("hidden");
+          fmtBtn?.classList.add("active");
+        }
       }
       if (activeRoomCode) broadcastRoomPresence(false);
     }
@@ -9686,11 +10369,16 @@
     }
 
     function initRoomDeepLinkOrRecovery() {
-      // Name aus Onboarding automatisch vorbefüllen (sofern noch leer)
+      // Name & Pronomen automatisch vorbefüllen (sofern noch leer)
       const senderInp = document.getElementById("roomSenderInput");
       if (senderInp && !senderInp.value.trim() && settings.userName) {
         senderInp.value = settings.userName;
       }
+      const pronInp = document.getElementById("roomPronounsInput");
+      if (pronInp && !pronInp.value.trim() && settings.userPronouns) {
+        pronInp.value = settings.userPronouns;
+      }
+      startRoomPronounPlaceholderCycle();
       // Direktlink ?room=MRK-482 oder #room=MRK-482 prüfen
       let urlRoom = "";
       try {
@@ -9740,9 +10428,10 @@
       // Aktive Sessions + bekannte Namen aus bisherigen Nachrichten zusammenführen
       const byKey = new Map();
       for (const [sid, val] of roomPresenceMap.entries()) {
-        const prof = typeof val === "object" ? val : { sessionId: sid, name: "Gast", lang: "", typing: false };
+        const prof = typeof val === "object" ? val : { sessionId: sid, name: "Gast", pronouns: "", lang: "", typing: false };
         byKey.set(sid, {
           name: prof.name || "Anonym",
+          pronouns: prof.pronouns || "",
           lang: prof.lang || "",
           isMe: sid === roomSessionId,
           typing: !!prof.typing && sid !== roomSessionId
@@ -9753,6 +10442,7 @@
         if (k && !byKey.has(k)) {
           byKey.set(k, {
             name: m.sender || "Anonym",
+            pronouns: m.pronouns || "",
             lang: m.lang || "",
             isMe: false,
             typing: false
@@ -9773,9 +10463,10 @@
         const chip = document.createElement("span");
         chip.className = "room-p-bubble" + (p.isMe ? " is-me" : "");
         const initials = (p.name || "?").trim().slice(0, 2).toUpperCase();
+        const pronTag = p.pronouns ? ` <span class="room-pron-tag">(${escapeHtml(p.pronouns)})</span>` : "";
         const langTag = p.lang ? ` · ${escapeHtml(p.lang.toUpperCase())}` : "";
         const typingHtml = p.typing ? `<span class="room-typing-dots" aria-label="schreibt"><i></i><i></i><i></i></span>` : "";
-        chip.innerHTML = `<span class="room-p-avatar">${escapeHtml(initials)}</span><span>${escapeHtml(p.name)}${p.isMe ? " (Du)" : ""}${langTag}</span>${typingHtml}`;
+        chip.innerHTML = `<span class="room-p-avatar">${escapeHtml(initials)}</span><span>${escapeHtml(p.name)}${pronTag}${p.isMe ? " (Du)" : ""}${langTag}</span>${typingHtml}`;
         strip.appendChild(chip);
       });
     }
@@ -9825,6 +10516,7 @@ Direktlink: ${shareUrl}`
       document.getElementById("roomShareBtn")?.classList.add("hidden");
       document.getElementById("roomLeaveBtn")?.classList.add("hidden");
       document.getElementById("roomParticipantsStrip")?.classList.add("hidden");
+      document.getElementById("roomAgendaBox")?.classList.add("hidden");
       document.getElementById("roomParticipantsBadge")?.classList.add("hidden");
       document.getElementById("roomWlanHint")?.classList.add("hidden");
       document.getElementById("roomNewMsgsBtn")?.classList.add("hidden");
@@ -9897,20 +10589,47 @@ Direktlink: ${shareUrl}`
         div.className = "room-msg" + (isProto ? " is-protocol" : "");
         const timeStr = m.ts ? new Date(m.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
         const senderTag = m.sender ? ` · ${escapeHtml(m.sender)}` : "";
+        const pronTag = m.pronouns ? ` <span class="room-pron-tag">(${escapeHtml(m.pronouns)})</span>` : "";
         const roleTag = isProto ? "📋 Protokoll / Info" : "💬 Wortmeldung";
         const langName = LANG_META[m.lang]?.name || m.lang;
         const cacheKey = `${m.lang}|${myLang}|${m.text}`;
         const cached = m.lang === myLang ? "" : (roomTranslationCache.get(cacheKey) || null);
+        const speakLang = m.lang === myLang ? m.lang : myLang;
+        const showSpeak = canSpeakLang(speakLang);
 
         div.innerHTML =
           `<div class="room-msg-meta">` +
-            `<span><span class="room-role-tag">${roleTag}</span>${senderTag} · ${escapeHtml(langName)}</span>` +
+            `<span><span class="room-role-tag">${roleTag}</span>${senderTag}${pronTag} · ${escapeHtml(langName)}</span>` +
             `<span>${timeStr}</span>` +
           `</div>` +
-          `<div class="room-msg-text" dir="${LANG_META[m.lang]?.dir || "ltr"}">${escapeHtml(m.text)}</div>` +
-          (m.lang === myLang
-            ? ""
-            : `<div class="room-msg-trans" dir="${LANG_META[myLang]?.dir || "ltr"}" data-room-src="${escapeHtml(m.lang)}">${cached ? `→ ${escapeHtml(cached)}` : "…"}</div>`);
+          `<div class="room-msg-foot">` +
+            `<div class="room-msg-body">` +
+              `<div class="room-msg-text" dir="${LANG_META[m.lang]?.dir || "ltr"}">${formatRoomRichTextHtml(m.text)}</div>` +
+              (m.lang === myLang
+                ? ""
+                : `<div class="room-msg-trans" dir="${LANG_META[myLang]?.dir || "ltr"}" data-room-src="${escapeHtml(m.lang)}">${cached ? `→ ${escapeHtml(cached)}` : "…"}</div>`) +
+            `</div>` +
+            `<div class="room-msg-actions">` +
+              `<button type="button" class="room-speak-btn room-edit-btn" title="Bearbeiten &amp; formatieren" aria-label="Beitrag bearbeiten" style="color:var(--muted);"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>` +
+              (showSpeak
+                ? `<button type="button" class="room-speak-btn room-play-btn" title="Vorlesen" aria-label="Beitrag vorlesen"><svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>`
+                : "") +
+            `</div>` +
+          `</div>`;
+
+        div.querySelector(".room-edit-btn")?.addEventListener("click", () => openRoomEditMsgModal(m.id));
+
+        if (showSpeak) {
+          const spkBtn = div.querySelector(".room-play-btn");
+          spkBtn?.addEventListener("click", () => {
+            if (m.lang === myLang) {
+              speakText(m.text, m.lang);
+            } else {
+              const cur = roomTranslationCache.get(cacheKey) || div.querySelector("[data-room-src]")?.textContent?.replace(/^→\s*/, "") || m.text;
+              speakText(cur === "…" ? m.text : cur, myLang);
+            }
+          });
+        }
 
         if (m.lang !== myLang && !cached) {
           translateRoomMessageCached(m.text, m.lang, myLang).then((translated) => {
@@ -9963,6 +10682,8 @@ Direktlink: ${shareUrl}`
       toggleRoomSetupPanel(false);
       updateRoomWlanHintVisibility();
       saveLastRoomSessionMeta();
+      document.getElementById("roomAgendaBox")?.classList.remove("hidden");
+      renderRoomAgenda();
 
       if (roomChannel) { try { roomChannel.close(); } catch (_) {} }
       if (roomPollTimer) { clearInterval(roomPollTimer); roomPollTimer = null; }
@@ -9990,7 +10711,11 @@ Direktlink: ${shareUrl}`
             renderRoomParticipantsStrip();
             return;
           }
-          renderRoomFeed();
+          if (data.type === "agenda") {
+            renderRoomAgenda();
+            return;
+          }
+          renderRoomFeed({ force: data.type === "edit" });
         };
         roomChannel.postMessage({ type: "ping", profile: getMyRoomProfile(false) });
         roomPresenceTimer = setInterval(() => {
@@ -10013,21 +10738,896 @@ Direktlink: ${shareUrl}`
       }
     });
 
-    function exportRoomPdf() {
+    // --- V14.20: FILTERBARER PROTOKOLL-EXPORT (PDF, TXT, MD, CSV + ZIELSPRACHEN) ---
+    let roomExportSelectedLangs = new Set();
+
+    function openRoomExportModal() {
+      if (!activeRoomCode) {
+        showAppToast("Bitte zuerst einem Raum beitreten.");
+        return;
+      }
+      const modal = document.getElementById("roomExportModal");
+      const filterSel = document.getElementById("roomExportFilterSelect");
+      const grid = document.getElementById("roomExportLangGrid");
+      const prog = document.getElementById("roomExportProgress");
+      if (!modal || !grid) return;
+
+      if (filterSel) filterSel.value = roomActiveFilter || "all";
+      if (prog) { prog.textContent = ""; prog.classList.add("hidden"); }
+
+      if (!roomExportSelectedLangs.size) {
+        roomExportSelectedLangs.add(AppState.sourceLang || "de");
+      }
+
+      grid.innerHTML = "";
+      const langs = window.MERHABLAH_REGISTRY?.languages || [];
+      langs.forEach((lg) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "export-lang-chip" + (roomExportSelectedLangs.has(lg.code) ? " selected" : "");
+        chip.textContent = lg.label || lg.native || lg.code;
+        chip.addEventListener("click", () => {
+          if (roomExportSelectedLangs.has(lg.code)) roomExportSelectedLangs.delete(lg.code);
+          else roomExportSelectedLangs.add(lg.code);
+          chip.classList.toggle("selected", roomExportSelectedLangs.has(lg.code));
+        });
+        grid.appendChild(chip);
+      });
+
+      const tpl = getRoomTemplateForActive();
+      const sumEl = document.getElementById("roomExportTemplateSummary");
+      if (sumEl) {
+        const titlePart = tpl.title ? ` · „${tpl.title}“` : "";
+        sumEl.textContent = `Aktive Vorlage: ${tpl.type || "Stichwortprotokoll"}${titlePart}`;
+      }
+      modal.classList.remove("hidden");
+    }
+
+    function closeRoomExportModal() {
+      document.getElementById("roomExportModal")?.classList.add("hidden");
+    }
+
+    function downloadTextFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1200);
+    }
+
+    async function runRoomExport(format) {
       if (!activeRoomCode) return;
       let msgs = [];
       try { msgs = JSON.parse(localStorage.getItem(roomStorageKey(activeRoomCode)) || "[]"); } catch (_) {}
-      const win = window.open("", "_blank");
-      if (!win) return;
-      const rows = msgs.map((m) => {
-        const ts = m.ts ? new Date(m.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
-        const role = m.role === "interpreter" ? "Dolmetschung" : "Input";
-        return `<tr><td>${ts}</td><td>${escapeHtml(role)}${m.sender ? " (" + escapeHtml(m.sender) + ")" : ""}</td><td>${escapeHtml(m.lang.toUpperCase())}</td><td>${escapeHtml(m.text)}</td></tr>`;
-      }).join("");
-      win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>MerhaBlah Sitzung ${escapeHtml(activeRoomCode)}</title><style>body{font-family:system-ui,sans-serif;padding:24px;color:#111}table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border:1px solid #ccc;padding:8px;text-align:left;font-size:13px}th{background:#f3f4f6}</style></head><body><h1>MerhaBlah · Sitzungs- & Gesprächsprotokoll</h1><p>Raum: <strong>${escapeHtml(activeRoomCode)}</strong> · Datum: ${new Date().toLocaleDateString()}</p><table><thead><tr><th>Zeit</th><th>Rolle / Name</th><th>Sprache</th><th>Beitrag</th></tr></thead><tbody>${rows}</tbody></table></body></html>`);
-      win.document.close();
-      win.focus();
-      win.print();
+      const filterType = document.getElementById("roomExportFilterSelect")?.value || "all";
+      const filtered = msgs.filter((m) => filterType === "all" || (m.role || "participant") === filterType);
+      if (!filtered.length) {
+        showAppToast("Keine Beiträge für diesen Filter vorhanden.");
+        return;
+      }
+
+      const targetLangs = Array.from(roomExportSelectedLangs);
+      const prog = document.getElementById("roomExportProgress");
+
+      const enriched = [];
+      for (let i = 0; i < filtered.length; i++) {
+        const m = filtered[i];
+        const translations = {};
+        for (let j = 0; j < targetLangs.length; j++) {
+          const tl = targetLangs[j];
+          if (tl === m.lang) {
+            translations[tl] = m.text;
+          } else {
+            const key = `${m.lang}|${tl}|${m.text}`;
+            if (roomTranslationCache.has(key)) {
+              translations[tl] = roomTranslationCache.get(key);
+            } else {
+              if (prog) {
+                prog.classList.remove("hidden");
+                prog.textContent = `Übersetze Beiträge (${i + 1}/${filtered.length})…`;
+              }
+              translations[tl] = await translateRoomMessageCached(m.text, m.lang, tl);
+            }
+          }
+        }
+        enriched.push({ ...m, translations });
+      }
+      if (prog) { prog.textContent = ""; prog.classList.add("hidden"); }
+
+      const tpl = getRoomTemplateForActive();
+      const agendaItems = tpl.includeAgenda ? getRoomAgendaItems(activeRoomCode) : [];
+      const dateIso = new Date().toISOString().slice(0, 10);
+      const dateDe = tpl.datePlace || new Date().toLocaleDateString();
+      const docTitle = tpl.title ? `${tpl.type} · ${tpl.title}` : `${tpl.type || "Sitzungsprotokoll"} (${activeRoomCode})`;
+      const baseName = `MerhaBlah_${activeRoomCode}_${dateIso}`;
+      const filterLabel = filterType === "interpreter" ? "Nur Protokoll / Info" : (filterType === "participant" ? "Nur Wortmeldungen" : "Alle Beiträge");
+
+      const metaPairs = [
+        ["Protokollart", tpl.type],
+        ["Raum", activeRoomCode],
+        ["Datum / Ort", dateDe],
+        ["Gruppe / Organisation", tpl.org],
+        ["Moderation", tpl.moderation],
+        ["Protokollführung", tpl.writer],
+        ["Anwesende", tpl.attendees],
+        ["Filter", filterLabel]
+      ].filter(([, v]) => String(v || "").trim());
+
+      if (format === "pdf") {
+        const win = window.open("", "_blank");
+        if (!win) { showAppToast("Pop-up blockiert — bitte für Druckansicht erlauben."); return; }
+        const cols = [];
+        if (tpl.colTime) cols.push("<th>Zeit</th>");
+        if (tpl.colRole || tpl.colSender) cols.push("<th>" + [tpl.colRole ? "Rolle" : "", tpl.colSender ? "Person" : ""].filter(Boolean).join(" / ") + "</th>");
+        if (tpl.colLang) cols.push("<th>Sprache</th>");
+        cols.push("<th>Beitrag (Original)</th>");
+        targetLangs.forEach((lc) => cols.push(`<th>Übersetzung (${escapeHtml(LANG_META[lc]?.name || lc.toUpperCase())})</th>`));
+
+        const rows = enriched.map((m) => {
+          const ts = m.ts ? new Date(m.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+          const role = m.role === "interpreter" ? "Protokoll / Info" : "Wortmeldung";
+          const who = [m.sender || "Anonym", m.pronouns ? `(${m.pronouns})` : ""].filter(Boolean).join(" ");
+          const cells = [];
+          if (tpl.colTime) cells.push(`<td>${ts}</td>`);
+          if (tpl.colRole || tpl.colSender) {
+            const p1 = tpl.colRole ? `<strong>${escapeHtml(role)}</strong>` : "";
+            const p2 = tpl.colSender ? escapeHtml(who) : "";
+            cells.push(`<td>${[p1, p2].filter(Boolean).join("<br>")}</td>`);
+          }
+          if (tpl.colLang) cells.push(`<td>${escapeHtml((m.lang || "").toUpperCase())}</td>`);
+          cells.push(`<td>${formatRoomRichTextHtml(m.text)}</td>`);
+          targetLangs.forEach((lc) => cells.push(`<td>${escapeHtml(m.translations[lc] || "")}</td>`));
+          return `<tr>${cells.join("")}</tr>`;
+        }).join("");
+
+        const metaHtml = `<div class="meta-grid">${metaPairs.map(([k, v]) => `<div><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v)}</div>`).join("")}</div>`;
+        const agendaHtml = agendaItems.length
+          ? `<h2>Traktanden</h2><ol>${agendaItems.map((it) => `<li>${it.done ? "✓ " : ""}${escapeHtml(it.text)}</li>`).join("")}</ol>`
+          : "";
+        const decisionsHtml = tpl.decisions.trim()
+          ? `<h2>Beschlüsse &amp; Aufgaben</h2><div>${formatRoomRichTextHtml(tpl.decisions)}</div>`
+          : "";
+        const footerHtml = tpl.footer.trim()
+          ? `<p class="footer-note"><strong>Schlussnotiz:</strong> ${escapeHtml(tpl.footer)}</p>`
+          : "";
+
+        win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(docTitle)}</title><style>body{font-family:system-ui,sans-serif;padding:24px;color:#111;line-height:1.45}h1{font-size:20px;margin:0 0 10px}h2{font-size:15px;margin:16px 0 6px}.meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;font-size:12.5px;color:#334155;margin-bottom:14px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top;font-size:12.5px}th{background:#f1f5f9}.room-rich-h1{font-size:15px;font-weight:800;margin:2px 0}.room-rich-h2{font-size:13.5px;font-weight:700;margin:2px 0}.room-rich-list{margin:2px 0 2px 16px;padding:0}.room-rich-table{width:100%;border-collapse:collapse;margin:4px 0}.room-rich-table th,.room-rich-table td{border:1px solid #94a3b8;padding:3px 6px;background:none}.footer-note{margin-top:16px;font-size:13px;border-top:1px solid #cbd5e1;padding-top:10px}</style></head><body><h1>${escapeHtml(docTitle)}</h1>${metaHtml}${agendaHtml}<h2>Verlauf / Einträge</h2><table><thead><tr>${cols.join("")}</tr></thead><tbody>${rows}</tbody></table>${decisionsHtml}${footerHtml}</body></html>`);
+        win.document.close();
+        win.focus();
+        win.print();
+        closeRoomExportModal();
+        return;
+      }
+
+      if (format === "txt") {
+        const out = [docTitle.toUpperCase(), "=".repeat(64)];
+        metaPairs.forEach(([k, v]) => out.push(`${k}: ${v}`));
+        out.push("");
+        if (agendaItems.length) {
+          out.push("TRAKTANDEN:");
+          agendaItems.forEach((it, idx) => out.push(`  ${idx + 1}. [${it.done ? "x" : " "}] ${it.text}`));
+          out.push("");
+        }
+        out.push("EINTRÄGE:");
+        enriched.forEach((m) => {
+          const ts = m.ts ? new Date(m.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+          const role = m.role === "interpreter" ? "Protokoll / Info" : "Wortmeldung";
+          const who = [m.sender || "Anonym", m.pronouns ? `(${m.pronouns})` : ""].filter(Boolean).join(" ");
+          const headParts = [];
+          if (tpl.colTime) headParts.push(`[${ts}]`);
+          if (tpl.colRole) headParts.push(role);
+          if (tpl.colSender) headParts.push(who);
+          if (tpl.colLang) headParts.push(`(${(m.lang || "").toUpperCase()})`);
+          out.push(headParts.join(" · "));
+          out.push(`  ${m.text}`);
+          targetLangs.forEach((lc) => {
+            if (lc !== m.lang && m.translations[lc]) out.push(`  -> [${lc.toUpperCase()}] ${m.translations[lc]}`);
+          });
+          out.push("");
+        });
+        if (tpl.decisions.trim()) { out.push("BESCHLÜSSE & AUFGABEN:", tpl.decisions.trim(), ""); }
+        if (tpl.footer.trim()) { out.push(`SCHLUSSNOTIZ: ${tpl.footer.trim()}`); }
+        downloadTextFile(`${baseName}.txt`, out.join("\n"), "text/plain;charset=utf-8");
+        showAppToast("TXT-Protokoll heruntergeladen ✓");
+        closeRoomExportModal();
+        return;
+      }
+
+      if (format === "md") {
+        const out = [`# ${docTitle}`, ""];
+        metaPairs.forEach(([k, v]) => out.push(`- **${k}:** ${v}`));
+        out.push("");
+        if (agendaItems.length) {
+          out.push("## Traktanden", "");
+          agendaItems.forEach((it) => out.push(`- [${it.done ? "x" : " "}] ${it.text}`));
+          out.push("");
+        }
+        out.push("---", "", "## Einträge", "");
+        enriched.forEach((m) => {
+          const ts = m.ts ? new Date(m.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+          const role = m.role === "interpreter" ? "**Protokoll / Info**" : "Wortmeldung";
+          const who = [m.sender || "Anonym", m.pronouns ? `(${m.pronouns})` : ""].filter(Boolean).join(" ");
+          const headParts = [];
+          if (tpl.colTime) headParts.push(ts);
+          if (tpl.colRole) headParts.push(role);
+          if (tpl.colSender) headParts.push(who);
+          if (tpl.colLang) headParts.push(`(${(m.lang || "").toUpperCase()})`);
+          out.push(`### ${headParts.join(" · ")}`);
+          out.push(m.text);
+          targetLangs.forEach((lc) => {
+            if (lc !== m.lang && m.translations[lc]) out.push(`> **${LANG_META[lc]?.name || lc.toUpperCase()}:** ${m.translations[lc]}`);
+          });
+          out.push("");
+        });
+        if (tpl.decisions.trim()) { out.push("## Beschlüsse & Aufgaben", "", tpl.decisions.trim(), ""); }
+        if (tpl.footer.trim()) { out.push("---", "", `**Schlussnotiz:** ${tpl.footer.trim()}`); }
+        downloadTextFile(`${baseName}.md`, out.join("\n"), "text/markdown;charset=utf-8");
+        showAppToast("Markdown-Protokoll heruntergeladen ✓");
+        closeRoomExportModal();
+        return;
+      }
+
+      if (format === "csv") {
+        const csvEsc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const header = [];
+        if (tpl.colTime) header.push("Zeit");
+        if (tpl.colRole) header.push("Rolle");
+        if (tpl.colSender) { header.push("Name"); header.push("Pronomen"); }
+        if (tpl.colLang) header.push("Sprache");
+        header.push("Original");
+        targetLangs.forEach((lc) => header.push(`Uebersetzung_${lc.toUpperCase()}`));
+
+        const linesCsv = [header.map(csvEsc).join(";")];
+        enriched.forEach((m) => {
+          const ts = m.ts ? new Date(m.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+          const role = m.role === "interpreter" ? "Protokoll / Info" : "Wortmeldung";
+          const row = [];
+          if (tpl.colTime) row.push(ts);
+          if (tpl.colRole) row.push(role);
+          if (tpl.colSender) { row.push(m.sender || "Anonym"); row.push(m.pronouns || ""); }
+          if (tpl.colLang) row.push((m.lang || "").toUpperCase());
+          row.push(m.text);
+          targetLangs.forEach((lc) => row.push(m.translations[lc] || ""));
+          linesCsv.push(row.map(csvEsc).join(";"));
+        });
+        downloadTextFile(`${baseName}.csv`, "\uFEFF" + linesCsv.join("\n"), "text/csv;charset=utf-8");
+        showAppToast("CSV-Tabelle heruntergeladen ✓");
+        closeRoomExportModal();
+      }
+    }
+
+    function exportRoomPdf() {
+      openRoomExportModal();
+    }
+
+    // --- V14.21: GEMEINSAME TRAKTANDENLISTE (EINKLAPPBAR, PRO RAUM GESPEICHERT) ---
+    function roomAgendaStorageKey(code) { return "merhablah_room_agenda_" + code; }
+
+    function getRoomAgendaItems(code) {
+      if (!code) return [];
+      try {
+        const list = JSON.parse(localStorage.getItem(roomAgendaStorageKey(code)) || "[]");
+        return Array.isArray(list) ? list : [];
+      } catch (_) { return []; }
+    }
+
+    function saveRoomAgendaItems(code, items) {
+      if (!code) return;
+      try { localStorage.setItem(roomAgendaStorageKey(code), JSON.stringify(items.slice(0, 60))); } catch (_) {}
+      if (roomChannel) {
+        try { roomChannel.postMessage({ type: "agenda", sessionId: roomSessionId }); } catch (_) {}
+      }
+    }
+
+    function toggleRoomAgendaPanel(forceOpen) {
+      const body = document.getElementById("roomAgendaBody");
+      const btn = document.getElementById("roomAgendaToggleBtn");
+      const chev = document.getElementById("roomAgendaChevron");
+      if (!body) return;
+      const open = typeof forceOpen === "boolean" ? forceOpen : body.classList.contains("hidden");
+      body.classList.toggle("hidden", !open);
+      btn?.setAttribute("aria-expanded", open ? "true" : "false");
+      if (chev) chev.textContent = open ? "▴ Zuklappen" : "▾ Aufklappen";
+    }
+
+    function renderRoomAgenda() {
+      const listEl = document.getElementById("roomAgendaList");
+      const badge = document.getElementById("roomAgendaCountBadge");
+      if (!listEl || !activeRoomCode) return;
+      const items = getRoomAgendaItems(activeRoomCode);
+      const doneCount = items.filter((i) => i.done).length;
+      if (badge) badge.textContent = items.length ? `${doneCount}/${items.length}` : "0";
+      listEl.innerHTML = "";
+      if (!items.length) {
+        listEl.innerHTML = `<span class="small" style="padding:2px 4px;">Noch keine Traktanden — alle im Raum können hier Punkte ergänzen.</span>`;
+        return;
+      }
+      items.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "room-agenda-item" + (item.done ? " is-done" : "");
+        row.innerHTML =
+          `<input type="checkbox" ${item.done ? "checked" : ""} aria-label="Punkt erledigt" />` +
+          `<span class="room-agenda-text">${idx + 1}. ${escapeHtml(item.text)}</span>` +
+          `<button type="button" class="icon-only-btn sm" aria-label="Punkt entfernen" title="Entfernen">✕</button>`;
+        row.querySelector('input[type="checkbox"]')?.addEventListener("change", (e) => {
+          const next = getRoomAgendaItems(activeRoomCode);
+          if (next[idx]) next[idx].done = !!e.target.checked;
+          saveRoomAgendaItems(activeRoomCode, next);
+          renderRoomAgenda();
+        });
+        row.querySelector("button")?.addEventListener("click", () => {
+          const next = getRoomAgendaItems(activeRoomCode).filter((_, i) => i !== idx);
+          saveRoomAgendaItems(activeRoomCode, next);
+          renderRoomAgenda();
+        });
+        listEl.appendChild(row);
+      });
+    }
+
+    function addRoomAgendaItem() {
+      if (!activeRoomCode) return;
+      const inp = document.getElementById("roomAgendaInput");
+      const val = (inp?.value || "").trim();
+      if (!val) return;
+      inp.value = "";
+      const items = getRoomAgendaItems(activeRoomCode);
+      items.push({ id: "ag_" + Date.now(), text: val, done: false });
+      saveRoomAgendaItems(activeRoomCode, items);
+      renderRoomAgenda();
+      toggleRoomAgendaPanel(true);
+    }
+
+    // --- V14.21: TEXT-FORMATIERUNG (T1, T2, FETT, UNTERSTRICHEN, LISTEN, BASIC-TABELLE) ---
+    function applyRoomTextFormat(textarea, fmt) {
+      if (!textarea) return;
+      const start = textarea.selectionStart ?? textarea.value.length;
+      const end = textarea.selectionEnd ?? textarea.value.length;
+      const val = textarea.value;
+      const sel = val.slice(start, end);
+      let insert = "";
+      let cursorOffset = 0;
+
+      const prefixLine = (prefix) => {
+        const needNl = start > 0 && val[start - 1] !== "\n" ? "\n" : "";
+        const text = sel || "";
+        return needNl + prefix + text;
+      };
+
+      switch (fmt) {
+        case "h1": insert = prefixLine("# "); break;
+        case "h2": insert = prefixLine("## "); break;
+        case "bold": insert = sel ? `**${sel}**` : "**Text**"; cursorOffset = sel ? 0 : -2; break;
+        case "underline": insert = sel ? `__${sel}__` : "__Text__"; cursorOffset = sel ? 0 : -2; break;
+        case "ul": insert = sel ? sel.split("\n").map((l) => `- ${l}`).join("\n") : prefixLine("- "); break;
+        case "ol": insert = sel ? sel.split("\n").map((l, i) => `${i + 1}. ${l}`).join("\n") : prefixLine("1. "); break;
+        case "table": {
+          const needNl = start > 0 && val[start - 1] !== "\n" ? "\n" : "";
+          insert = needNl + "| Spalte 1 | Spalte 2 |\n| --- | --- |\n| Eintrag | Eintrag |";
+          break;
+        }
+        default: return;
+      }
+
+      textarea.value = val.slice(0, start) + insert + val.slice(end);
+      const newPos = start + insert.length + cursorOffset;
+      textarea.focus();
+      try { textarea.setSelectionRange(newPos, newPos); } catch (_) {}
+      textarea.dispatchEvent(new Event("input"));
+    }
+
+    function formatInlineRichText(escapedLine) {
+      return escapedLine
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/__(.+?)__/g, "<u>$1</u>");
+    }
+
+    function formatRoomRichTextHtml(rawText) {
+      const lines = String(rawText || "").split(/\r?\n/);
+      const out = [];
+      let i = 0;
+
+      while (i < lines.length) {
+        const line = lines[i];
+        const trim = line.trim();
+
+        if (trim.startsWith("|") && trim.endsWith("|") && trim.includes("|")) {
+          const tblLines = [];
+          while (i < lines.length && lines[i].trim().startsWith("|") && lines[i].trim().endsWith("|")) {
+            tblLines.push(lines[i].trim());
+            i++;
+          }
+          const rows = tblLines
+            .filter((rl) => !/^\|[\s:\-|]+\|$/.test(rl))
+            .map((rl) => rl.slice(1, -1).split("|").map((c) => formatInlineRichText(escapeHtml(c.trim()))));
+          if (rows.length) {
+            const headRow = rows[0];
+            const bodyRows = rows.slice(1);
+            const thead = `<thead><tr>${headRow.map((c) => `<th>${c}</th>`).join("")}</tr></thead>`;
+            const tbody = bodyRows.length
+              ? `<tbody>${bodyRows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>`
+              : "";
+            out.push(`<table class="room-rich-table">${thead}${tbody}</table>`);
+          }
+          continue;
+        }
+
+        if (/^[-•*]\s+/.test(trim)) {
+          const items = [];
+          while (i < lines.length && /^[-•*]\s+/.test(lines[i].trim())) {
+            items.push(`<li>${formatInlineRichText(escapeHtml(lines[i].trim().replace(/^[-•*]\s+/, "")))}</li>`);
+            i++;
+          }
+          out.push(`<ul class="room-rich-list">${items.join("")}</ul>`);
+          continue;
+        }
+
+        if (/^\d+\.\s+/.test(trim)) {
+          const items = [];
+          while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+            items.push(`<li>${formatInlineRichText(escapeHtml(lines[i].trim().replace(/^\d+\.\s+/, "")))}</li>`);
+            i++;
+          }
+          out.push(`<ol class="room-rich-list">${items.join("")}</ol>`);
+          continue;
+        }
+
+        if (trim.startsWith("## ")) {
+          out.push(`<div class="room-rich-h2">${formatInlineRichText(escapeHtml(trim.slice(3)))}</div>`);
+          i++;
+          continue;
+        }
+
+        if (trim.startsWith("# ")) {
+          out.push(`<div class="room-rich-h1">${formatInlineRichText(escapeHtml(trim.slice(2)))}</div>`);
+          i++;
+          continue;
+        }
+
+        if (trim === "") {
+          out.push("<br>");
+        } else {
+          out.push(`<div>${formatInlineRichText(escapeHtml(line))}</div>`);
+        }
+        i++;
+      }
+
+      return out.join("");
+    }
+
+    // --- V14.21: BEITRAG NACHBEARBEITEN (WÄHREND / NACH DEM MEETING) ---
+    let editingRoomMsgId = null;
+
+    function openRoomEditMsgModal(msgId) {
+      if (!activeRoomCode || !msgId) return;
+      let msgs = [];
+      try { msgs = JSON.parse(localStorage.getItem(roomStorageKey(activeRoomCode)) || "[]"); } catch (_) {}
+      const target = msgs.find((m) => m.id === msgId);
+      if (!target) return;
+      editingRoomMsgId = msgId;
+      const ta = document.getElementById("roomEditMsgTextarea");
+      const roleSel = document.getElementById("roomEditMsgRoleSelect");
+      if (ta) ta.value = target.text || "";
+      if (roleSel) roleSel.value = target.role === "interpreter" ? "interpreter" : "participant";
+      document.getElementById("roomEditMsgModal")?.classList.remove("hidden");
+      ta?.focus();
+    }
+
+    function closeRoomEditMsgModal() {
+      editingRoomMsgId = null;
+      document.getElementById("roomEditMsgModal")?.classList.add("hidden");
+    }
+
+    function saveEditedRoomMessage() {
+      if (!activeRoomCode || !editingRoomMsgId) return;
+      const ta = document.getElementById("roomEditMsgTextarea");
+      const roleSel = document.getElementById("roomEditMsgRoleSelect");
+      const newText = (ta?.value || "").trim();
+      if (!newText) return;
+      const key = roomStorageKey(activeRoomCode);
+      let msgs = [];
+      try { msgs = JSON.parse(localStorage.getItem(key) || "[]"); } catch (_) {}
+      const idx = msgs.findIndex((m) => m.id === editingRoomMsgId);
+      if (idx >= 0) {
+        msgs[idx].text = newText;
+        msgs[idx].role = roleSel?.value === "interpreter" ? "interpreter" : "participant";
+        msgs[idx].editedAt = Date.now();
+        try { localStorage.setItem(key, JSON.stringify(msgs)); } catch (_) {}
+        roomChannel?.postMessage({ type: "edit", sessionId: roomSessionId });
+        renderRoomFeed({ force: true });
+        showAppToast("Beitrag aktualisiert ✓");
+      }
+      closeRoomEditMsgModal();
+    }
+
+    // --- V14.21: ANPASSBARE PROTOKOLLVORLAGE & LOKALE PRESETS ---
+    const ROOM_TPL_PRESETS_KEY = "merhablah_protocol_presets_v1";
+    function roomTemplateStorageKey(code) { return "merhablah_room_tpl_" + (code || "default"); }
+
+    function getDefaultRoomTemplate() {
+      return {
+        type: "Stichwortprotokoll",
+        title: "",
+        org: "",
+        datePlace: new Date().toLocaleDateString(),
+        moderation: "",
+        writer: settings.userName || "",
+        attendees: "",
+        decisions: "",
+        footer: "",
+        colTime: true,
+        colRole: true,
+        colSender: true,
+        colLang: true,
+        includeAgenda: true
+      };
+    }
+
+    function getRoomTemplateForActive() {
+      const def = getDefaultRoomTemplate();
+      try {
+        const saved = JSON.parse(localStorage.getItem(roomTemplateStorageKey(activeRoomCode)) || "null");
+        return saved ? { ...def, ...saved } : def;
+      } catch (_) { return def; }
+    }
+
+    function writeRoomTemplateToUI(tpl) {
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ""; };
+      const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = v !== false; };
+      setVal("roomTplTypeSelect", tpl.type || "Stichwortprotokoll");
+      setVal("roomTplTitleInput", tpl.title);
+      setVal("roomTplOrgInput", tpl.org);
+      setVal("roomTplDatePlaceInput", tpl.datePlace);
+      setVal("roomTplModInput", tpl.moderation);
+      setVal("roomTplWriterInput", tpl.writer);
+      setVal("roomTplAttendeesInput", tpl.attendees);
+      setVal("roomTplDecisionsInput", tpl.decisions);
+      setVal("roomTplFooterInput", tpl.footer);
+      setChk("roomTplColTime", tpl.colTime);
+      setChk("roomTplColRole", tpl.colRole);
+      setChk("roomTplColSender", tpl.colSender);
+      setChk("roomTplColLang", tpl.colLang);
+      setChk("roomTplIncludeAgenda", tpl.includeAgenda);
+    }
+
+    function readRoomTemplateFromUI() {
+      const getVal = (id) => (document.getElementById(id)?.value || "").trim();
+      const getChk = (id) => !!document.getElementById(id)?.checked;
+      return {
+        type: getVal("roomTplTypeSelect") || "Stichwortprotokoll",
+        title: getVal("roomTplTitleInput"),
+        org: getVal("roomTplOrgInput"),
+        datePlace: getVal("roomTplDatePlaceInput"),
+        moderation: getVal("roomTplModInput"),
+        writer: getVal("roomTplWriterInput"),
+        attendees: getVal("roomTplAttendeesInput"),
+        decisions: document.getElementById("roomTplDecisionsInput")?.value || "",
+        footer: getVal("roomTplFooterInput"),
+        colTime: getChk("roomTplColTime"),
+        colRole: getChk("roomTplColRole"),
+        colSender: getChk("roomTplColSender"),
+        colLang: getChk("roomTplColLang"),
+        includeAgenda: getChk("roomTplIncludeAgenda")
+      };
+    }
+
+    function saveRoomTemplateFromUI() {
+      const tpl = readRoomTemplateFromUI();
+      try { localStorage.setItem(roomTemplateStorageKey(activeRoomCode), JSON.stringify(tpl)); } catch (_) {}
+      return tpl;
+    }
+
+    function getRoomTemplatePresets() {
+      try {
+        const obj = JSON.parse(localStorage.getItem(ROOM_TPL_PRESETS_KEY) || "{}");
+        return (obj && typeof obj === "object") ? obj : {};
+      } catch (_) { return {}; }
+    }
+
+    function renderRoomTemplatePresetSelect(selectedName = "") {
+      const sel = document.getElementById("roomTplPresetSelect");
+      if (!sel) return;
+      const presets = getRoomTemplatePresets();
+      sel.innerHTML = `<option value="">Aktuelle Sitzungsvorlage</option>`;
+      Object.keys(presets).sort().forEach((name) => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        if (name === selectedName) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function openRoomTemplateModal() {
+      renderRoomTemplatePresetSelect("");
+      writeRoomTemplateToUI(getRoomTemplateForActive());
+      document.getElementById("roomTemplateModal")?.classList.remove("hidden");
+    }
+
+    function closeRoomTemplateModal() {
+      document.getElementById("roomTemplateModal")?.classList.add("hidden");
+    }
+
+    function resetRoomTemplateToDefault() {
+      writeRoomTemplateToUI(getDefaultRoomTemplate());
+      showAppToast("Vorlage auf Standard zurückgesetzt.");
+    }
+
+    function fillRoomTemplateAttendees() {
+      const names = new Set();
+      for (const [, val] of roomPresenceMap.entries()) {
+        if (val && typeof val === "object" && val.name) {
+          names.add(val.pronouns ? `${val.name} (${val.pronouns})` : val.name);
+        }
+      }
+      if (activeRoomCode) {
+        try {
+          const msgs = JSON.parse(localStorage.getItem(roomStorageKey(activeRoomCode)) || "[]");
+          msgs.forEach((m) => {
+            if (m.sender) names.add(m.pronouns ? `${m.sender} (${m.pronouns})` : m.sender);
+          });
+        } catch (_) {}
+      }
+      const inp = document.getElementById("roomTplAttendeesInput");
+      if (inp) inp.value = Array.from(names).join(", ");
+      showAppToast(names.size ? `${names.size} Person(en) übernommen ✓` : "Noch keine Namen im Raum vorhanden.");
+    }
+
+    function saveCurrentRoomTemplateAsPreset() {
+      const name = prompt("Name für dieses Vorlagen-Preset (z. B. Quartiertreff, Vorstand):");
+      if (!name || !name.trim()) return;
+      const clean = name.trim().slice(0, 48);
+      const tpl = saveRoomTemplateFromUI();
+      const presets = getRoomTemplatePresets();
+      presets[clean] = tpl;
+      try { localStorage.setItem(ROOM_TPL_PRESETS_KEY, JSON.stringify(presets)); } catch (_) {}
+      renderRoomTemplatePresetSelect(clean);
+      showAppToast(`Preset „${clean}“ gespeichert ✓`);
+    }
+
+    function loadRoomTemplatePresetByName(name) {
+      if (!name) {
+        writeRoomTemplateToUI(getRoomTemplateForActive());
+        return;
+      }
+      const presets = getRoomTemplatePresets();
+      if (presets[name]) {
+        writeRoomTemplateToUI({ ...getDefaultRoomTemplate(), ...presets[name] });
+        showAppToast(`Preset „${name}“ geladen.`);
+      }
+    }
+
+    function deleteSelectedRoomTemplatePreset() {
+      const sel = document.getElementById("roomTplPresetSelect");
+      const name = sel?.value || "";
+      if (!name) { showAppToast("Bitte zuerst ein gespeichertes Preset auswählen."); return; }
+      const presets = getRoomTemplatePresets();
+      delete presets[name];
+      try { localStorage.setItem(ROOM_TPL_PRESETS_KEY, JSON.stringify(presets)); } catch (_) {}
+      renderRoomTemplatePresetSelect("");
+      showAppToast(`Preset „${name}“ gelöscht.`);
+    }
+
+    function exportRoomTemplateJson() {
+      const tpl = saveRoomTemplateFromUI();
+      const safeTitle = (tpl.title || tpl.type || "Vorlage").replace(/[^A-Za-z0-9_-]+/g, "_").slice(0, 32);
+      downloadTextFile(`MerhaBlah_Vorlage_${safeTitle}.json`, JSON.stringify({ merhablahProtocolTemplate: 1, template: tpl }, null, 2), "application/json;charset=utf-8");
+      showAppToast("Vorlage heruntergeladen ✓");
+    }
+
+    function importRoomTemplateJson(ev) {
+      const file = ev.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          const tpl = parsed.template || parsed;
+          if (!tpl || typeof tpl !== "object") throw new Error("Ungültige Datei");
+          const merged = { ...getDefaultRoomTemplate(), ...tpl };
+          writeRoomTemplateToUI(merged);
+          saveRoomTemplateFromUI();
+          showAppToast("Vorlage geladen ✓");
+        } catch (_) {
+          showAppToast("Datei konnte nicht als Protokollvorlage gelesen werden.");
+        }
+        ev.target.value = "";
+      };
+      reader.readAsText(file);
+    }
+
+    // --- V14.20 / V14.22: AUDIO-GERÄTE-ERKENNUNG, 1-KLICK-TEST & HILFE ---
+    let audioMicTestStream = null;
+    let audioMicTestCtx = null;
+    let audioMicTestRaf = null;
+    let audioMicTestTimeout = null;
+
+    function stopAudioMicTest(finalMessage = "") {
+      if (audioMicTestTimeout) { clearTimeout(audioMicTestTimeout); audioMicTestTimeout = null; }
+      if (audioMicTestRaf) { cancelAnimationFrame(audioMicTestRaf); audioMicTestRaf = null; }
+      if (audioMicTestStream) {
+        try { audioMicTestStream.getTracks().forEach((tr) => tr.stop()); } catch (_) {}
+        audioMicTestStream = null;
+      }
+      if (audioMicTestCtx) {
+        try { audioMicTestCtx.close(); } catch (_) {}
+        audioMicTestCtx = null;
+      }
+      const btn = document.getElementById("audioTestMicBtn");
+      const fill = document.getElementById("audioMicMeterFill");
+      const resEl = document.getElementById("audioTestResultText");
+      if (btn) btn.textContent = "🎙️ Mikrofon testen (5 Sek.)";
+      if (fill) fill.style.width = "0%";
+      if (finalMessage && resEl) resEl.textContent = finalMessage;
+    }
+
+    function runAudioSpeakTest() {
+      const resEl = document.getElementById("audioTestResultText");
+      const testLang = canSpeakLang(AppState.appLang) ? AppState.appLang : (canSpeakLang(AppState.defaultTargetLang) ? AppState.defaultTargetLang : "de");
+      const sampleByLang = {
+        de: "Hallo! Der Ton funktioniert.",
+        en: "Hello! Audio output is working.",
+        fr: "Bonjour ! Le son fonctionne.",
+        tr: "Merhaba! Ses çalışıyor.",
+        es: "¡Hola! El sonido funciona.",
+        it: "Ciao! L'audio funziona.",
+        pt: "Olá! O som está funcionando.",
+        pl: "Cześć! Dźwięk działa.",
+        uk: "Привіт! Звук працює.",
+        ru: "Привет! Звук работает.",
+        ary: "مرحبا، الصوت خدام مزيان"
+      };
+      if (!("speechSynthesis" in window) || !canSpeakLang(testLang)) {
+        if (resEl) resEl.textContent = "Auf diesem Gerät ist gerade keine Vorlese-Stimme für deine Sprache gefunden worden (Tipp: Gerätelautstärke prüfen oder Stimme in den Systemeinstellungen aktivieren).";
+        return;
+      }
+      const phrase = sampleByLang[testLang] || "MerhaBlah Audio Test";
+      speakText(phrase, testLang);
+      if (resEl) resEl.textContent = `Ton-Test gestartet (${LANG_META[testLang]?.name || testLang}): „${phrase}“`;
+    }
+
+    async function toggleAudioMicTest() {
+      if (audioMicTestStream) {
+        stopAudioMicTest("Mikrofon-Test beendet.");
+        return;
+      }
+      const resEl = document.getElementById("audioTestResultText");
+      const btn = document.getElementById("audioTestMicBtn");
+      const track = document.getElementById("audioMicMeterTrack");
+      const fill = document.getElementById("audioMicMeterFill");
+
+      if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+        if (resEl) resEl.textContent = "Mikrofon-Test wird in diesem Browser nicht unterstützt (Tipp: Tastatur-Mikrofon nutzen).";
+        return;
+      }
+
+      try {
+        const audioConstraints = settings.preferredMicId
+          ? { deviceId: { ideal: settings.preferredMicId } }
+          : true;
+        audioMicTestStream = await navigator.mediaDevices.getUserMedia({ audio: audioConstraints });
+        refreshAudioDeviceLists(false);
+
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) {
+          stopAudioMicTest("Mikrofon freigegeben ✓ (Pegelanzeige wird von diesem Browser nicht unterstützt).");
+          return;
+        }
+        audioMicTestCtx = new AudioCtx();
+        const src = audioMicTestCtx.createMediaStreamSource(audioMicTestStream);
+        const analyser = audioMicTestCtx.createAnalyser();
+        analyser.fftSize = 256;
+        src.connect(analyser);
+        const dataArr = new Uint8Array(analyser.frequencyBinCount);
+
+        let peak = 0;
+        if (btn) btn.textContent = "⏹ Test stoppen";
+        if (track) track.classList.remove("hidden");
+        if (resEl) resEl.textContent = "Sprich jetzt kurz etwas — der Balken zeigt, ob Ton ankommt (stoppt nach 5 Sek.)…";
+
+        const loop = () => {
+          if (!audioMicTestStream) return;
+          analyser.getByteTimeDomainData(dataArr);
+          let maxDev = 0;
+          for (let i = 0; i < dataArr.length; i++) {
+            const dev = Math.abs(dataArr[i] - 128);
+            if (dev > maxDev) maxDev = dev;
+          }
+          const pct = Math.min(100, Math.round((maxDev / 64) * 100));
+          if (pct > peak) peak = pct;
+          if (fill) fill.style.width = `${pct}%`;
+          audioMicTestRaf = requestAnimationFrame(loop);
+        };
+        loop();
+
+        audioMicTestTimeout = setTimeout(() => {
+          const msg = peak >= 8
+            ? "Mikrofon funktioniert ✓ — es kam deutlich Ton an."
+            : "Mikrofon ist freigegeben, aber es kam kaum Pegel an (prüfe Stummschaltung oder Standard-Mikrofon).";
+          stopAudioMicTest(msg);
+        }, 5000);
+      } catch (_) {
+        stopAudioMicTest("Mikrofon-Zugriff wurde blockiert oder abgebrochen — siehe Hilfe unten.");
+      }
+    }
+
+    function openAudioHelpModal() {
+      document.getElementById("audioHelpModal")?.classList.remove("hidden");
+      refreshAudioDeviceLists(false);
+    }
+
+    function closeAudioHelpModal() {
+      stopAudioMicTest("");
+      document.getElementById("audioHelpModal")?.classList.add("hidden");
+    }
+
+    async function refreshAudioDeviceLists(requestPermission = false) {
+      const inSel = document.getElementById("audioInputDeviceSelect");
+      const outSel = document.getElementById("audioOutputDeviceSelect");
+      const statusEl = document.getElementById("audioDeviceStatusText");
+      if (!inSel || !outSel) return;
+
+      if (!navigator.mediaDevices || typeof navigator.mediaDevices.enumerateDevices !== "function") {
+        if (statusEl) statusEl.textContent = "Dieser Browser erlaubt keine Geräte-Abfrage (System-Standard wird genutzt).";
+        return;
+      }
+
+      if (requestPermission && typeof navigator.mediaDevices.getUserMedia === "function") {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          stream.getTracks().forEach((tr) => tr.stop());
+        } catch (err) {
+          if (statusEl) statusEl.textContent = "Mikrofon-Freigabe wurde blockiert oder abgebrochen — siehe Hilfe unten.";
+        }
+      }
+
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const inputs = devices.filter((d) => d.kind === "audioinput");
+        const outputs = devices.filter((d) => d.kind === "audiooutput");
+
+        inSel.innerHTML = "";
+        const defIn = document.createElement("option");
+        defIn.value = "";
+        defIn.textContent = inputs.length ? "System-Standard" : "Kein Mikrofon erkannt";
+        inSel.appendChild(defIn);
+        inputs.forEach((d, idx) => {
+          const opt = document.createElement("option");
+          opt.value = d.deviceId;
+          opt.textContent = d.label || `Mikrofon ${idx + 1} (Namen nach Freigabe sichtbar)`;
+          inSel.appendChild(opt);
+        });
+        if (settings.preferredMicId && Array.from(inSel.options).some((o) => o.value === settings.preferredMicId)) {
+          inSel.value = settings.preferredMicId;
+        }
+
+        outSel.innerHTML = "";
+        const defOut = document.createElement("option");
+        defOut.value = "";
+        defOut.textContent = outputs.length ? "System-Standard" : "System-Standard (Browser listet Ausgabegeräte nicht einzeln)";
+        outSel.appendChild(defOut);
+        outputs.forEach((d, idx) => {
+          const opt = document.createElement("option");
+          opt.value = d.deviceId;
+          opt.textContent = d.label || `Lautsprecher / Kopfhörer ${idx + 1}`;
+          outSel.appendChild(opt);
+        });
+        if (settings.preferredSpeakerId && Array.from(outSel.options).some((o) => o.value === settings.preferredSpeakerId)) {
+          outSel.value = settings.preferredSpeakerId;
+        }
+
+        const hasLabels = inputs.some((d) => !!d.label) || outputs.some((d) => !!d.label);
+        if (statusEl) {
+          statusEl.textContent = hasLabels
+            ? `Erkannt: ${inputs.length} Mikrofon(e), ${outputs.length} Ausgabegerät(e).`
+            : `Gefunden: ${inputs.length} Mikrofon(e). Tippe auf „Geräte erkennen“, um die echten Gerätenamen anzuzeigen.`;
+        }
+      } catch (_) {
+        if (statusEl) statusEl.textContent = "Geräte konnten nicht ausgelesen werden (System-Standard aktiv).";
+      }
     }
 
     function switchTab(tabName) {
@@ -11336,7 +12936,7 @@ ${clean}`;
 
     function updateAudioControlsVisibility() {
       const hasMic = !!SpeechRecCtor;
-      ["micLiveBtn", "micMeBtn", "micPartnerBtn", "micDashBtn"].forEach((id) => {
+      ["micLiveBtn", "micMeBtn", "micPartnerBtn", "micDashBtn", "micRoomBtn"].forEach((id) => {
         const b = document.getElementById(id);
         if (b) {
           b.classList.toggle("hidden", !hasMic);
@@ -11374,6 +12974,9 @@ ${clean}`;
       });
       document.getElementById("micPartnerBtn")?.addEventListener("click", (e) => {
         startVoiceInput(e.currentTarget, document.getElementById("partnerInput"), AppState.defaultTargetLang, null);
+      });
+      document.getElementById("micRoomBtn")?.addEventListener("click", (e) => {
+        startVoiceInput(e.currentTarget, document.getElementById("roomMsgInput"), AppState.sourceLang, null);
       });
 
       document.getElementById("speakLiveBtn")?.addEventListener("click", () => {
@@ -11717,38 +13320,32 @@ ${clean}`;
         return;
       }
 
-      // SCHRITT 6: Kurze System-, Datenschutz- & Geräte-Hinweise
-      const hasMic = !!SpeechRecCtor;
-      const hasTts = canSpeakLang(AppState.defaultTargetLang);
-      const tgtName = LANG_META[AppState.defaultTargetLang]?.name || AppState.defaultTargetLang;
-      const micNote = hasMic
-        ? "In-App-Mikrofon ist bereit (am stabilsten in Chrome/Edge über HTTPS; auf dem iPhone ist oft die Tastatur-Diktierfunktion noch zuverlässiger)."
-        : "Browser-Spracherkennung nicht aktiv – Tipp: Nutze einfach das Mikrofon deiner Gerätetastatur.";
-      const ttsNote = hasTts
-        ? `Vorlese-Stimme für ${tgtName} ist verfügbar.`
-        : `Für ${tgtName} kannst du bei Bedarf ein Sprachpaket in den Geräte-Einstellungen nachladen.`;
-
+      // SCHRITT 6: Kurze System-, Datenschutz- & Geräte-Hinweise (v14.22 aufgeräumt)
       bodyEl.innerHTML = `
         <h2 style="font-size:1.22rem;">Alles bereit${settings.userName ? ", " + escapeHtml(settings.userName) : ""}!</h2>
         <div class="onb-feature-list">
           <div class="onb-feature-card privacy-warn">
             <strong style="font-size:0.89rem;">Datenschutz &amp; Übersetzungsdienst (MyMemory)</strong>
-            <span class="small">Für sofortige, kostenlose Online-Übersetzungen ist <strong>MyMemory</strong> voreingestellt. Deine eingegebenen Texte werden dafür über <strong>externe Server</strong> verarbeitet – gib daher bitte <strong>keine sensiblen persönlichen Daten</strong> (z.&nbsp;B. Passwörter, Adressen oder Gesundheitsdaten) unüberlegt ein. Alle eingebauten Alltagssätze laufen komplett offline; den Dienst kannst du jederzeit in den Einstellungen wechseln.</span>
+            <span class="small">Für kostenlose Online-Übersetzungen ist <strong>MyMemory</strong> voreingestellt (externe Server) – gib bitte <strong>keine sensiblen persönlichen Daten</strong> (Passwörter, Adressen, Ausweis- oder Gesundheitsdaten) ein. Alle eingebauten Alltagssätze laufen <strong>komplett offline</strong>.</span>
           </div>
           <div class="onb-feature-card accent">
-            <strong style="font-size:0.88rem;">Ein Wisch nach unten: Gesprächshilfe für den Alltag</strong>
-            <span class="small">Ziehe oben nach unten für 15 Alltagskategorien mit sofortigen Offline-Sätzen und kurzen Gesprächspfaden – ideal, wenn es schnell gehen muss.</span>
+            <strong style="font-size:0.88rem;">Fast Bubbles · Gesprächshilfe</strong>
+            <span class="small">Wische auf dem Bildschirm nach unten (oder tippe im Menü auf Fast Bubbles) für 15 Offline-Alltagskategorien mit Zahlenblock und Aussprache-Hilfe.</span>
           </div>
           <div class="onb-feature-card sky">
-            <strong style="font-size:0.88rem;">Spracheingabe &amp; Vorlesen</strong>
-            <span class="small">${escapeHtml(micNote)} ${escapeHtml(ttsNote)}</span>
+            <div class="row between" style="gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:0.88rem;">Mikrofon &amp; Vorlesen</strong>
+              <button type="button" class="teal" id="onbTestAudioBtn" style="padding:4px 10px;font-size:0.76rem;">Kurz testen</button>
+            </div>
+            <span class="small">Optional direkt ausprobieren, ob Ton und Mikrofon auf diesem Gerät ankommen (jederzeit auch über „?“ oder Einstellungen erreichbar).</span>
           </div>
           <div class="onb-feature-card teal">
             <strong style="font-size:0.88rem;">Einstellungen &amp; Infos</strong>
-            <span class="small">Im Menü unten rechts verwaltest du jederzeit Sprachen, Übersetzungsdienst, Backup, App-Infos und Zurücksetzen.</span>
+            <span class="small">Über den <strong>Menü-Kreis in der Mitte unten</strong> verwaltest du jederzeit Sprachen, Übersetzungsdienst, Backup, Audio-Geräte und Zurücksetzen.</span>
           </div>
         </div>
       `;
+      document.getElementById("onbTestAudioBtn")?.addEventListener("click", openAudioHelpModal);
     }
 
     function openOnboardingModal() {
