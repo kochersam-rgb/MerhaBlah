@@ -912,20 +912,44 @@
       text-overflow: ellipsis;
     }
 
-    /* Fullpage Dialog-Graph Overlay */
+    /* Fullpage Dialog-Graph Overlay (v14.16.1: C1 satt deckend ohne Milchglas/Blur gegen WebKit-Blitzen) */
+    :root {
+      --dialog-overlay-dur: 560ms;
+      --dialog-overlay-opacity-dur: 420ms;
+    }
     .dialog-overlay {
       position: fixed;
       inset: 0;
       z-index: 85;
-      background: rgba(8, 12, 20, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #090e17;
       overflow-y: auto;
-      overscroll-behavior: contain;
+      overscroll-behavior: none;
+      overscroll-behavior-x: none;
       padding: 16px;
+      padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      opacity: 0;
+      transform: translate3d(0, -100%, 0);
+      transition:
+        transform var(--dialog-overlay-dur) cubic-bezier(0.22, 1, 0.36, 1),
+        opacity var(--dialog-overlay-opacity-dur) ease;
+    }
+    .dialog-overlay.is-animating {
+      will-change: transform, opacity;
+    }
+    .dialog-overlay.is-open {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
     }
     [data-theme="light"] .dialog-overlay {
-      background: rgba(246, 243, 238, 0.95);
+      background: #e2e8f0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dialog-overlay {
+        transition: none !important;
+      }
     }
     .dialog-overlay-inner {
       max-width: 860px;
@@ -1460,21 +1484,7 @@
       color: #062229;
     }
 
-    /* Fullpage 2D Fisheye Dialog Overlay (Smooth 360ms Transition, Swipe-Up to Close) */
-    .dialog-overlay {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      opacity: 0;
-      transform: translateY(-26px) scale(0.985);
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease;
-      padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-      overscroll-behavior: none;
-    }
-    .dialog-overlay.is-open {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
+    /* (.dialog-overlay zentral in Block 1 konsolidiert — v14.16.1) */
     .dialog-overlay-inner {
       width: 100%;
       flex: 1;
@@ -1674,7 +1684,6 @@
       color: var(--text);
       cursor: pointer;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      will-change: transform, opacity;
       transition: border-color 0.2s ease, box-shadow 0.22s ease;
       max-width: 240px;
       width: max-content;
@@ -2011,9 +2020,8 @@
       opacity: 0;
       pointer-events: none;
       transition:
-        transform 0.44s cubic-bezier(0.34, 1.56, 0.64, 1),
-        opacity 0.24s ease;
-      will-change: transform, opacity;
+        transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.22s ease;
     }
     .numpad-radial-stage.is-open .numpad-core-anchor {
       transform: translate3d(calc(-50% - 96px), calc(-50% - 102px), 0) scale(1);
@@ -2067,9 +2075,8 @@
       opacity: 0;
       pointer-events: none;
       transition:
-        transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) var(--pop-del, 0ms),
-        opacity 0.24s ease var(--pop-del, 0ms);
-      will-change: transform, opacity;
+        transform 0.44s cubic-bezier(0.34, 1.56, 0.64, 1) var(--pop-del, 0ms),
+        opacity 0.22s ease var(--pop-del, 0ms);
     }
     .numpad-radial-stage.is-open .numpad-unit-anchor {
       transform: translate3d(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px)), 0) scale(1);
@@ -2078,7 +2085,6 @@
     }
     .numpad-unit-float {
       animation: bubbleKeyFloatA var(--f-dur, 4.6s) ease-in-out var(--f-del, 0s) infinite;
-      will-change: transform;
     }
     .numpad-unit-anchor:nth-child(2n) .numpad-unit-float {
       animation-name: bubbleKeyFloatB;
@@ -2681,21 +2687,7 @@
       color: #062229;
     }
 
-    /* Fullpage 2D Fisheye Dialog Overlay (Smooth 360ms Transition, Swipe-Up to Close) */
-    .dialog-overlay {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      opacity: 0;
-      transform: translateY(-26px) scale(0.985);
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease;
-      padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-      overscroll-behavior: none;
-    }
-    .dialog-overlay.is-open {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
+    /* (.dialog-overlay zentral in Block 1 konsolidiert — v14.16.1) */
     .dialog-overlay-inner {
       width: 100%;
       flex: 1;
@@ -2895,7 +2887,6 @@
       color: var(--text);
       cursor: pointer;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      will-change: transform, opacity;
       transition: border-color 0.2s ease, box-shadow 0.22s ease;
       max-width: 240px;
       width: max-content;
@@ -5088,30 +5079,12 @@
       border-color: rgba(15, 23, 42, 0.16) !important;
       box-shadow: inset 0 2px 18px rgba(15, 23, 42, 0.08);
     }
-    [data-theme="light"] .dialog-overlay {
-      background: rgba(226, 232, 240, 0.94) !important;
-    }
-
     /* =========================================================================
-       V14.15: ANTI-BACK-SWIPE, SMOOTH 0.46s FAST-BUBBLES TRANSITION,
-               TRULY HUGE RESPONSIVE DASHBOARD TYPO & PULL-DOWN SETTING
+       V14.15 / V14.16.1: ANTI-BACK-SWIPE, DASHBOARD TYPO & PULL-DOWN SETTING
+       (.dialog-overlay Transition/Theme zentral konsolidiert ohne scale(0.97))
        ========================================================================= */
     html, body, .dialog-overlay, #dialogGraphOverlay {
       overscroll-behavior-x: none;
-    }
-
-    /* Sanfteres, organischeres Ausfahren für Fast Bubbles */
-    .dialog-overlay {
-      transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease !important;
-      will-change: transform, opacity;
-    }
-    .dialog-overlay:not(.is-open) {
-      transform: translate3d(0, -102%, 0) scale(0.97) !important;
-      opacity: 0 !important;
-    }
-    .dialog-overlay.is-open {
-      transform: translate3d(0, 0, 0) scale(1) !important;
-      opacity: 1 !important;
     }
 
     /* Großzügige, raumgreifende Editorial-Typo auf dem Dashboard */
@@ -5398,121 +5371,273 @@
       background: linear-gradient(180deg, transparent, rgba(226, 232, 240, 0.28) 18%, rgba(226, 232, 240, 0.28) 82%, transparent) !important;
     }
 
-    /* Fast Bubbles: noch weichere Öffnungs-/Schließanimation */
-    .dialog-overlay {
-      transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease !important;
-    }
-
-    /* Numpad & Mengenangaben: 100% DECKEND & daumenfreundlich VERGRÖSSERT */
-    .numpad-radial-stage.is-open .numpad-core-anchor {
-      transform: translate3d(calc(-50% - 118px), calc(-50% - 124px), 0) scale(1) !important;
-    }
-    .numpad-circle-core {
-      width: 224px !important;
-      height: 224px !important;
-      padding: 16px !important;
-      background: #1a2332 !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-      border: 2.5px solid #2dd4bf !important;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52) !important;
-    }
-    .numpad-circle-core .calc-cluster-grid {
-      grid-template-columns: repeat(3, 46px) !important;
-      gap: 7px !important;
-    }
-    .numpad-circle-core .calc-key-btn {
-      width: 44px !important;
-      height: 44px !important;
-      font-size: 1.06rem !important;
-      font-weight: 800 !important;
-      background: #263244 !important;
-      color: #f8fafc !important;
-      border: 1.5px solid #3c4d66 !important;
-    }
-    .numpad-circle-core .calc-key-btn:active {
-      background: #2dd4bf !important;
-      color: #06121a !important;
-    }
-    .numpad-unit-pill {
-      min-width: 44px !important;
-      height: 38px !important;
-      padding: 0 13px !important;
-      font-size: 0.86rem !important;
-      font-weight: 800 !important;
-      background: #f59e0b !important;
-      border: 2px solid #fef3c7 !important;
-      color: #111827 !important;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.36) !important;
-    }
-    .numpad-unit-pill.selected {
-      background: #2dd4bf !important;
-      border-color: #ecfeff !important;
-      color: #06121a !important;
-    }
-
     /* =========================================================================
-       V14.17: SUBTLE FAST-BUBBLES TAP-NAVIGATION DIVIDER & HALF-FIELD FLASH
+       V14.16.1: FAST BUBBLES 1A (RAND-PFEILE & TIPP-WELLE), 2A (ERGONOMISCHES
+                 100% DECKENDES NUMPAD + LINKSHÄNDER-MODUS), 3A (AUSSPRACHE-ZEILE)
        ========================================================================= */
-    .cloud-nav-divider {
+
+    /* 1A: Dezente Rand-Pfeile (‹ / ›) — nur sichtbar, wenn Navigation möglich ist */
+    .cloud-edge-cue {
       position: absolute;
-      top: 10%;
-      bottom: 10%;
-      left: 50%;
-      width: 0;
-      border-left: 1.5px dashed rgba(226, 232, 240, 0.24);
-      transform: translateX(-50%);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 12;
       pointer-events: none;
-      z-index: 1;
+      width: 34px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 300;
+      line-height: 1;
+      color: rgba(244, 247, 251, 0.42);
       opacity: 0;
-      transition: opacity 0.45s ease;
+      transition: opacity 0.28s ease;
+      user-select: none;
     }
-    #dialogGraphOverlay.is-open .cloud-nav-divider {
+    .cloud-edge-cue.left {
+      left: 6px;
+    }
+    .cloud-edge-cue.right {
+      right: 6px;
+    }
+    .cloud-edge-cue.is-available {
       opacity: 1;
     }
-    [data-theme="light"] .cloud-nav-divider {
-      border-left-color: rgba(248, 250, 252, 0.26);
+    [data-theme="light"] .cloud-edge-cue {
+      color: rgba(241, 245, 249, 0.48);
     }
-    .cloud-tap-zone-flash {
+
+    /* 1A: Sanfte Rand-Lichtwelle bei explizitem Tipp links/rechts ins leere Feld */
+    .cloud-edge-wave {
       position: absolute;
       top: 0;
       bottom: 0;
       width: 50%;
+      z-index: 6;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .cloud-edge-wave.left {
+      left: 0;
+      background: radial-gradient(ellipse 95% 65% at 0% 50%, rgba(45, 212, 191, 0.30), rgba(45, 212, 191, 0.08) 54%, transparent 78%);
+    }
+    .cloud-edge-wave.right {
+      right: 0;
+      background: radial-gradient(ellipse 95% 65% at 100% 50%, rgba(56, 189, 248, 0.30), rgba(56, 189, 248, 0.08) 54%, transparent 78%);
+    }
+
+    /* 2A: Ergonomischer 123-Mini-Button (daumenfreundlich + Linkshänder-Spiegelung) */
+    .cloud-numpad-mini-btn {
+      width: 54px !important;
+      height: 54px !important;
+      font-size: 0.88rem !important;
+      right: 12px;
+      left: auto;
+      bottom: 12px;
+      background: linear-gradient(145deg, #2dd4bf, #0ea5e9) !important;
+      border: 2px solid rgba(255, 255, 255, 0.45) !important;
+      color: #061820 !important;
+    }
+    .cloud-numpad-mini-btn.active {
+      background: linear-gradient(145deg, #ff6b4a, #e11d48) !important;
+      color: #ffffff !important;
+    }
+    .dialog-cloud-arena.numpad-left-handed .cloud-numpad-mini-btn {
+      right: auto;
+      left: 12px;
+    }
+
+    /* 2A: Numpad-Stage (positioniert dynamisch per JS --core-tx / --core-ty) */
+    .numpad-radial-stage {
+      left: 0 !important;
+      top: 0 !important;
+      right: auto !important;
+      bottom: auto !important;
+      width: 0;
+      height: 0;
+      z-index: 36;
+    }
+    .numpad-core-anchor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform: translate3d(calc(var(--anchor-x, 300px) - 50%), calc(var(--anchor-y, 400px) - 50%), 0) scale(0.16);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        transform 0.38s cubic-bezier(0.34, 1.46, 0.64, 1),
+        opacity 0.2s ease;
+    }
+    .numpad-radial-stage.is-open .numpad-core-anchor {
+      transform: translate3d(calc(var(--core-x, 220px) - 50%), calc(var(--core-y, 260px) - 50%), 0) scale(1) !important;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .numpad-unit-anchor {
+      transform: translate3d(calc(var(--anchor-x, 300px) - 50%), calc(var(--anchor-y, 400px) - 50%), 0) scale(0.12);
+    }
+    .numpad-radial-stage.is-open .numpad-unit-anchor {
+      transform: translate3d(calc(var(--tx, 160px) - 50%), calc(var(--ty, 160px) - 50%), 0) scale(1) !important;
+    }
+
+    /* 2A: Haupt-Zahlenblock — 100% DECKEND, ruhiges App-Design, daumenfreundlich groß */
+    .numpad-circle-core {
+      width: var(--np-core-w, 228px) !important;
+      height: var(--np-core-h, 271px) !important;
+      border-radius: var(--np-core-rad, 48px) !important;
+      padding: var(--np-pad, 18px) !important;
+      background: #151e2c !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: 2.5px solid #2dd4bf !important;
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.56),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+      animation: none !important;
+    }
+    [data-theme="light"] .numpad-circle-core {
+      background: #f6f2eb !important;
+      border: 2.5px solid #0d9488 !important;
+      box-shadow:
+        0 18px 40px rgba(15, 23, 42, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    }
+    .numpad-circle-core .calc-cluster-grid {
+      grid-template-columns: repeat(3, var(--np-key-w, 58px)) !important;
+      gap: var(--np-gap, 9px) !important;
+      justify-content: center;
+      align-content: center;
+    }
+    .numpad-circle-core .calc-key-slot {
+      animation: none !important;
       display: flex;
       align-items: center;
       justify-content: center;
-      pointer-events: none;
-      z-index: 4;
-      opacity: 0;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02));
     }
-    .cloud-tap-zone-flash.left {
-      left: 0;
+    .numpad-circle-core .calc-key-btn {
+      width: var(--np-key-w, 58px) !important;
+      height: var(--np-key-h, 52px) !important;
+      border-radius: 18px !important;
+      font-size: 1.24rem !important;
+      font-weight: 800 !important;
+      background: #223044 !important;
+      color: #f4f7fb !important;
+      border: 1.5px solid #384c68 !important;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28) !important;
     }
-    .cloud-tap-zone-flash.right {
-      right: 0;
-      background: linear-gradient(270deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02));
+    .numpad-circle-core .calc-key-btn.fn-key {
+      background: #2f2533 !important;
+      border-color: #6b4352 !important;
+      color: #ff9e8a !important;
     }
-    .cloud-tap-zone-flash svg {
-      width: 68px;
-      height: 68px;
-      stroke: rgba(248, 250, 252, 0.42);
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+    .numpad-circle-core .calc-key-btn:active {
+      background: #2dd4bf !important;
+      border-color: #99f6e4 !important;
+      color: #06141b !important;
     }
-    .cloud-tap-zone-flash.is-flashing {
-      animation: cloudTapZonePulse 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    [data-theme="light"] .numpad-circle-core .calc-key-btn {
+      background: #ffffff !important;
+      color: #1c2430 !important;
+      border: 1.5px solid #d5cab9 !important;
+      box-shadow: 0 3px 8px rgba(45, 35, 20, 0.10) !important;
     }
-    @keyframes cloudTapZonePulse {
-      0%   { opacity: 0; }
-      28%  { opacity: 1; }
-      100% { opacity: 0; }
+    [data-theme="light"] .numpad-circle-core .calc-key-btn.fn-key {
+      background: #fcebe6 !important;
+      border-color: #eab5a6 !important;
+      color: #c2410c !important;
+    }
+    [data-theme="light"] .numpad-circle-core .calc-key-btn:active {
+      background: #0d9488 !important;
+      border-color: #0d9488 !important;
+      color: #ffffff !important;
+    }
+
+    /* 2A: Maßeinheiten — 100% DECKEND, gedecktes Warm-Gold/Sand im App-Design */
+    .numpad-unit-pill {
+      min-width: var(--np-pill-minw, 48px) !important;
+      height: var(--np-pill-h, 38px) !important;
+      padding: 0 13px !important;
+      font-size: 0.88rem !important;
+      font-weight: 800 !important;
+      background: #dfb668 !important;
+      border: 2px solid #f4e1b4 !important;
+      color: #151c27 !important;
+      box-shadow: 0 7px 16px rgba(0, 0, 0, 0.40) !important;
+      opacity: 1 !important;
+    }
+    .numpad-unit-pill:hover {
+      background: #e9c57e !important;
+    }
+    .numpad-unit-pill.selected {
+      background: #2dd4bf !important;
+      border-color: #ecfeff !important;
+      color: #06141b !important;
+      box-shadow: 0 8px 20px rgba(45, 212, 191, 0.44) !important;
+    }
+    [data-theme="light"] .numpad-unit-pill {
+      background: #e8d5b0 !important;
+      border: 2px solid #b58432 !important;
+      color: #24190a !important;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.24) !important;
+    }
+    [data-theme="light"] .numpad-unit-pill:hover {
+      background: #efdcb7 !important;
+    }
+    [data-theme="light"] .numpad-unit-pill.selected {
+      background: #0d9488 !important;
+      border-color: #ccfbf1 !important;
+      color: #ffffff !important;
+    }
+
+    /* 2A: Schwebender Status-Chip ebenfalls 100% deckend & spiegelt bei Linkshänder-Modus */
+    .numpad-floating-status {
+      background: #151e2c !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: 1.5px solid #2dd4bf !important;
+    }
+    [data-theme="light"] .numpad-floating-status {
+      background: #f6f2eb !important;
+      border: 1.5px solid #0d9488 !important;
+      color: #0d9488 !important;
+    }
+    .dialog-cloud-arena.numpad-left-handed .numpad-floating-status {
+      right: auto;
+      left: 12px;
+    }
+
+    /* 3A: Aussprache- & Zahlenwort-Zeile unter jeder Fast-Bubbles-Übersetzung */
+    .ml-pronunciation {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.79rem;
+      line-height: 1.32;
+      font-weight: 600;
+      color: var(--teal);
+      opacity: 0.94;
+      word-break: break-word;
+    }
+    [data-theme="light"] .ml-pronunciation {
+      color: #0f766e;
+    }
+    .showcard-pronunciation {
+      font-size: clamp(1rem, 2.8vw, 1.35rem);
+      color: var(--teal);
+      font-weight: 600;
+      text-align: center;
+      max-width: 720px;
+      line-height: 1.4;
+      margin-top: -4px;
+    }
+    .showcard-pronunciation:empty {
+      display: none;
     }
     @media (prefers-reduced-motion: reduce) {
-      .cloud-tap-zone-flash.is-flashing {
-        animation: none;
+      .cloud-edge-cue, .cloud-edge-wave {
+        transition: none !important;
+        animation: none !important;
       }
     }
   </style>
@@ -6332,6 +6457,14 @@
         <input type="checkbox" id="pullDownEnabledToggle" checked />
       </label>
 
+      <label class="setting-toggle-row" for="numpadLeftHandedToggle">
+        <div>
+          <strong style="font-size:0.88rem;display:block;color:var(--text);">Zahlenblock für Linkshänder (links)</strong>
+          <span class="small">Platziert den 123-Zahlenblock und die Maßeinheiten in Fast Bubbles auf der linken Seite.</span>
+        </div>
+        <input type="checkbox" id="numpadLeftHandedToggle" />
+      </label>
+
       <div>
         <label for="providerSelect" data-i18n="labelEngine">Übersetzungs-Engine</label>
         <select id="providerSelect">
@@ -6499,6 +6632,10 @@
 
       <!-- 2D FISHEYE PANNING ARENA -->
       <div class="dialog-cloud-arena" id="dialogCloudArena">
+        <div class="cloud-edge-wave left" id="cloudEdgeWaveLeft" aria-hidden="true"></div>
+        <div class="cloud-edge-wave right" id="cloudEdgeWaveRight" aria-hidden="true"></div>
+        <div class="cloud-edge-cue left" id="cloudEdgeCueLeft" aria-hidden="true">‹</div>
+        <div class="cloud-edge-cue right" id="cloudEdgeCueRight" aria-hidden="true">›</div>
         <div class="cloud-quadrant-bg" id="cloudQuadrantBg" aria-hidden="true">
           <div class="cloud-axis-h"></div>
           <div class="cloud-axis-v"></div>
@@ -6507,9 +6644,6 @@
           <span class="cloud-q-label bl">Zuhause &amp; Miteinander</span>
           <span class="cloud-q-label br">Termine &amp; Ämter</span>
         </div>
-        <div class="cloud-nav-divider" id="cloudNavDivider" aria-hidden="true"></div>
-        <div class="cloud-tap-zone-flash left" id="cloudTapFlashLeft" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></div>
-        <div class="cloud-tap-zone-flash right" id="cloudTapFlashRight" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
         <div class="cloud-canvas" id="cloudCanvas"></div>
         <div class="numpad-floating-status" id="numpadFloatingStatus" aria-live="polite">
           <span id="numpadPreviewText">Zahlen &amp; Mengen</span>
@@ -6548,6 +6682,7 @@
   <div class="showcard-backdrop hidden" id="fullscreenShowCard" role="dialog" aria-modal="true" aria-label="Vorzeigekarte">
     <span class="showcard-lang-tag" id="showCardLangTag">–</span>
     <div class="showcard-main-text" id="showCardMainText">–</div>
+    <div class="showcard-pronunciation" id="showCardPronText"></div>
     <div class="showcard-sub-text" id="showCardSubText">–</div>
     <div class="showcard-actions">
       <button type="button" class="teal btn-ico-wrap hidden" id="showCardSpeakBtn">
@@ -7714,6 +7849,7 @@
       userName: "",
       useCases: [],
       pullDownEnabled: true,
+      numpadLeftHanded: false,
       uiScale: 1
     };
 
@@ -8352,6 +8488,12 @@
         settings.pullDownEnabled = !!e.target.checked;
         persistSettings();
         showAppToast(settings.pullDownEnabled ? "Pull-Down-Geste aktiviert" : "Pull-Down-Geste deaktiviert");
+      });
+      document.getElementById("numpadLeftHandedToggle")?.addEventListener("change", (e) => {
+        settings.numpadLeftHanded = !!e.target.checked;
+        persistSettings();
+        if (typeof applyNumpadHandedness === "function") applyNumpadHandedness();
+        showAppToast(settings.numpadLeftHanded ? "Zahlenblock links (Linkshänder)" : "Zahlenblock rechts (Standard)");
       });
       ["modalNativeLang", "modalDefaultTargetLang", "mmEmail", "gmKey", "ltUrl", "ltKey", "sbUrlInput", "sbAnonInput"].forEach((id) => {
         const el = document.getElementById(id);
@@ -9703,6 +9845,8 @@ ${clean}`;
       document.getElementById("modalNativeLang").value = AppState.appLang;
       const pdEl = document.getElementById("pullDownEnabledToggle");
       if (pdEl) pdEl.checked = settings.pullDownEnabled !== false;
+      const lhEl = document.getElementById("numpadLeftHandedToggle");
+      if (lhEl) lhEl.checked = settings.numpadLeftHanded === true;
       const defTgtEl = document.getElementById("modalDefaultTargetLang");
       if (defTgtEl) defTgtEl.value = AppState.defaultTargetLang;
       document.getElementById("providerSelect").value = settings.provider;
@@ -11168,11 +11312,13 @@ ${clean}`;
           };
         });
 
-        // 2b. Wenn Zahlen- & Mengen-Cluster unten rechts offen ist: reguläre Bubbles sanft nach oben links wegschieben
+        // 2b. Wenn Zahlen- & Mengen-Cluster offen ist: reguläre Bubbles sanft aus dem Cluster-Bereich schieben
         if (window.isNumpadPopoutOpen) {
-          const nCx = (arenaW * 0.5) - 132;
-          const nCy = (arenaH * 0.5) - 138;
-          const nRad = Math.min(186, Math.max(152, Math.min(arenaW, arenaH) * 0.46));
+          const npGeom = window._numpadLayoutGeom;
+          const isLeftNumpad = settings.numpadLeftHanded === true;
+          const nCx = npGeom ? (npGeom.coreX - arenaW * 0.5) : (isLeftNumpad ? -(arenaW * 0.5 - 140) : (arenaW * 0.5 - 140));
+          const nCy = npGeom ? (npGeom.coreY - arenaH * 0.5) : (arenaH * 0.5 - 165);
+          const nRad = npGeom ? npGeom.repelRadius : Math.min(205, Math.max(162, Math.min(arenaW, arenaH) * 0.48));
           framePos.forEach((P) => {
             const dx = P.sx - nCx;
             const dy = P.sy - nCy;
@@ -11230,13 +11376,30 @@ ${clean}`;
       cloudRafId = requestAnimationFrame(tick);
     }
 
-    function openDialogGraphOverlay() {
-      const ov = document.getElementById("dialogGraphOverlay");
-      if (!ov) return;
+    const DIALOG_OVERLAY_DURATION_MS = 560;
+    let dialogOverlayEndHandler = null;
+    let dialogOpenAnimTimer = null;
+
+    function clearDialogOverlayAnimWatchers(ov) {
       if (dialogCloseTimer) {
         clearTimeout(dialogCloseTimer);
         dialogCloseTimer = null;
       }
+      if (dialogOpenAnimTimer) {
+        clearTimeout(dialogOpenAnimTimer);
+        dialogOpenAnimTimer = null;
+      }
+      if (ov && dialogOverlayEndHandler) {
+        ov.removeEventListener("transitionend", dialogOverlayEndHandler);
+        dialogOverlayEndHandler = null;
+      }
+    }
+
+    function openDialogGraphOverlay() {
+      const ov = document.getElementById("dialogGraphOverlay");
+      if (!ov) return;
+      clearDialogOverlayAnimWatchers(ov);
+      ov.style.transition = "";
       ov.style.transform = "";
       ov.style.opacity = "";
       ov.classList.remove("hidden");
@@ -11250,9 +11413,31 @@ ${clean}`;
         currentCustomFollowups = [];
         dialogHistoryStack = [];
       }
+      if (typeof applyNumpadHandedness === "function") applyNumpadHandedness();
       renderDialogOverlayView();
-      requestAnimationFrame(() => {
+
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduceMotion) {
+        ov.classList.remove("is-animating");
         ov.classList.add("is-open");
+        return;
+      }
+      ov.classList.add("is-animating");
+      const finishOpen = () => {
+        clearDialogOverlayAnimWatchers(ov);
+        ov.classList.remove("is-animating");
+      };
+      dialogOverlayEndHandler = (ev) => {
+        if (ev.target === ov && ev.propertyName === "transform") finishOpen();
+      };
+      ov.addEventListener("transitionend", dialogOverlayEndHandler);
+      dialogOpenAnimTimer = setTimeout(finishOpen, DIALOG_OVERLAY_DURATION_MS + 80);
+
+      // Doppeltes rAF sorgt dafür, dass Safari/Chrome/Brave erst den Startzustand malen (kein weißer Blitz)
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          ov.classList.add("is-open");
+        });
       });
     }
 
@@ -11260,15 +11445,31 @@ ${clean}`;
       if (typeof toggleNumpadPopout === "function") toggleNumpadPopout(false);
       const ov = document.getElementById("dialogGraphOverlay");
       if (!ov || ov.classList.contains("hidden")) return;
-      ov.classList.remove("is-open");
-      if (dialogCloseTimer) clearTimeout(dialogCloseTimer);
-      dialogCloseTimer = setTimeout(() => {
+      clearDialogOverlayAnimWatchers(ov);
+
+      const finishClose = () => {
+        clearDialogOverlayAnimWatchers(ov);
         stopCloudAnimation();
+        ov.classList.remove("is-animating");
         ov.classList.add("hidden");
+        ov.style.transition = "";
         ov.style.transform = "";
         ov.style.opacity = "";
-        dialogCloseTimer = null;
-      }, 460);
+      };
+
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      ov.classList.add("is-animating");
+      ov.style.transition = "";
+      ov.classList.remove("is-open");
+      if (reduceMotion) {
+        finishClose();
+        return;
+      }
+      dialogOverlayEndHandler = (ev) => {
+        if (ev.target === ov && ev.propertyName === "transform") finishClose();
+      };
+      ov.addEventListener("transitionend", dialogOverlayEndHandler);
+      dialogCloseTimer = setTimeout(finishClose, DIALOG_OVERLAY_DURATION_MS + 60);
     }
 
     function captureDialogSnapshot() {
@@ -11299,14 +11500,60 @@ ${clean}`;
       document.getElementById("dialogManageFavBtn")?.classList.toggle("active", showOnlyPinnedInOverlay);
     }
 
+    function canDialogNavigateBack() {
+      const atRoot = cloudLevel === 0 && !showOnlyPinnedInOverlay && !dialogFilterQuery.trim();
+      return !(atRoot && dialogHistoryStack.length === 0);
+    }
+
+    function canDialogNavigateForward() {
+      return dialogForwardStack.length > 0;
+    }
+
     function updateSemiNavButtons() {
       const backBtn = document.getElementById("semiNavBackBtn");
       const catsBtn = document.getElementById("semiNavCatsBtn");
       const fwdBtn = document.getElementById("semiNavFwdBtn");
       const atRoot = cloudLevel === 0 && !showOnlyPinnedInOverlay && !dialogFilterQuery.trim();
-      if (backBtn) backBtn.disabled = atRoot && dialogHistoryStack.length === 0;
+      const canBack = canDialogNavigateBack();
+      const canFwd = canDialogNavigateForward();
+      if (backBtn) backBtn.disabled = !canBack;
       if (catsBtn) catsBtn.disabled = atRoot;
-      if (fwdBtn) fwdBtn.disabled = dialogForwardStack.length === 0;
+      if (fwdBtn) fwdBtn.disabled = !canFwd;
+
+      // 1A: Dezente Rand-Pfeile nur anzeigen, wenn Schritt tatsächlich möglich ist
+      const cueL = document.getElementById("cloudEdgeCueLeft");
+      const cueR = document.getElementById("cloudEdgeCueRight");
+      cueL?.classList.toggle("is-available", canBack);
+      cueR?.classList.toggle("is-available", canFwd);
+    }
+
+    function triggerCloudEdgeTapFeedback(side) {
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduceMotion) return;
+      const wave = document.getElementById(side === "left" ? "cloudEdgeWaveLeft" : "cloudEdgeWaveRight");
+      const cue = document.getElementById(side === "left" ? "cloudEdgeCueLeft" : "cloudEdgeCueRight");
+      if (wave && typeof wave.animate === "function") {
+        wave.getAnimations?.().forEach((a) => a.cancel());
+        wave.animate(
+          [
+            { opacity: 0, transform: side === "left" ? "translateX(-14%)" : "translateX(14%)" },
+            { opacity: 1, transform: "translateX(0%)", offset: 0.25 },
+            { opacity: 0, transform: "translateX(0%)" }
+          ],
+          { duration: 360, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "none" }
+        );
+      }
+      if (cue && typeof cue.animate === "function") {
+        cue.getAnimations?.().forEach((a) => a.cancel());
+        cue.animate(
+          [
+            { transform: "translateY(-50%) scale(1)", opacity: 0.55 },
+            { transform: side === "left" ? "translateY(-50%) translateX(-4px) scale(1.24)" : "translateY(-50%) translateX(4px) scale(1.24)", opacity: 1, offset: 0.32 },
+            { transform: "translateY(-50%) scale(1)", opacity: 0.55 }
+          ],
+          { duration: 340, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "none" }
+        );
+      }
     }
 
     function navigateDialogStepBack() {
@@ -11405,6 +11652,434 @@ ${clean}`;
       btn.textContent = pinned ? "Angepinnt ✓" : t("dialogPinBtn");
     }
 
+    // =========================================================================
+    // V14.16.1 (3A): OFFLINE ZAHLEN-ZU-WÖRTERN (16 SPRACHEN) & UMSCHRIFT (5 SCHRIFTEN)
+    // =========================================================================
+    const MB_NUM_DECIMAL_WORD = {
+      de: "Komma", tr: "virgül", fr: "virgule", en: "point", ku: "komma", ary: "fasila",
+      it: "virgola", es: "coma", pt: "vírgula", sq: "presje", bks: "zarez", pl: "przecinek",
+      ta: "pulli", ti: "netbi", uk: "koma", ru: "zapyataya"
+    };
+
+    function mbIntToWords(n, lang) {
+      n = Math.floor(Math.abs(Number(n)));
+      if (!Number.isFinite(n)) return "";
+      if (n > 999999) return String(n).split("").map((d) => mbIntToWords(Number(d), lang)).join(" ");
+
+      const simpleDict = (z, ones, tens, hundFn, thouFn, joiner = " ", tenJoin = " ") => {
+        if (n === 0) return z;
+        const under1000 = (x) => {
+          if (x === 0) return "";
+          const parts = [];
+          if (x >= 100) {
+            parts.push(hundFn(Math.floor(x / 100)));
+            x %= 100;
+          }
+          if (x > 0) {
+            if (x < ones.length && ones[x]) {
+              parts.push(ones[x]);
+            } else {
+              const t = Math.floor(x / 10);
+              const u = x % 10;
+              parts.push(u ? (tens[t] + tenJoin + ones[u]) : tens[t]);
+            }
+          }
+          return parts.filter(Boolean).join(joiner);
+        };
+        if (n < 1000) return under1000(n);
+        const th = Math.floor(n / 1000);
+        const rem = n % 1000;
+        return [thouFn(th, under1000), rem ? under1000(rem) : ""].filter(Boolean).join(" ");
+      };
+
+      switch (lang) {
+        case "de": {
+          if (n === 0) return "null";
+          const o = ["", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun",
+            "zehn", "elf", "zwölf", "dreizehn", "vierzehn", "fünfzehn", "sechzehn", "siebzehn", "achtzehn", "neunzehn"];
+          const t = ["", "", "zwanzig", "dreißig", "vierzig", "fünfzig", "sechzig", "siebzig", "achtzig", "neunzig"];
+          const u1000 = (x) => {
+            let s = "";
+            if (x >= 100) {
+              const h = Math.floor(x / 100);
+              s += (h === 1 ? "ein" : o[h]) + "hundert";
+              x %= 100;
+            }
+            if (x > 0) {
+              if (x < 20) s += o[x];
+              else {
+                const u = x % 10, d = Math.floor(x / 10);
+                s += u ? ((u === 1 ? "ein" : o[u]) + "und" + t[d]) : t[d];
+              }
+            }
+            return s;
+          };
+          if (n < 1000) return u1000(n);
+          const th = Math.floor(n / 1000), r = n % 1000;
+          return (th === 1 ? "eintausend" : u1000(th) + "tausend") + (r ? u1000(r) : "");
+        }
+        case "en": {
+          const o = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+            "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+          const t = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+          return simpleDict("zero", o, t, (h) => o[h] + " hundred", (th, u) => u(th) + " thousand", " ", "-");
+        }
+        case "fr": {
+          if (n === 0) return "zéro";
+          const o = ["", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf",
+            "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize", "dix-sept", "dix-huit", "dix-neuf"];
+          const t = ["", "dix", "vingt", "trente", "quarante", "cinquante", "soixante", "septante", "huitante", "nonante"];
+          const u100 = (x) => {
+            if (x < 20) return o[x];
+            if (x >= 70 && x < 80) return x === 71 ? "soixante et onze" : "soixante-" + o[x - 60];
+            if (x >= 80 && x < 100) return x === 80 ? "quatre-vingts" : "quatre-vingt-" + o[x - 80];
+            const d = Math.floor(x / 10), u = x % 10;
+            if (u === 0) return t[d];
+            if (u === 1) return t[d] + " et un";
+            return t[d] + "-" + o[u];
+          };
+          const u1000 = (x) => {
+            const p = [];
+            if (x >= 100) {
+              const h = Math.floor(x / 100);
+              const rem = x % 100;
+              p.push(h === 1 ? "cent" : o[h] + (rem === 0 ? " cents" : " cent"));
+              x = rem;
+            }
+            if (x > 0) p.push(u100(x));
+            return p.join(" ");
+          };
+          if (n < 1000) return u1000(n);
+          const th = Math.floor(n / 1000), r = n % 1000;
+          return [(th === 1 ? "mille" : u1000(th) + " mille"), r ? u1000(r) : ""].filter(Boolean).join(" ");
+        }
+        case "tr": {
+          const o = ["", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"];
+          const t = ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"];
+          return simpleDict("sıfır", o, t, (h) => (h === 1 ? "yüz" : o[h] + " yüz"), (th, u) => (th === 1 ? "bin" : u(th) + " bin"));
+        }
+        case "ku": {
+          const o = ["", "yek", "du", "sê", "çar", "pênc", "şeş", "heft", "heşt", "neh",
+            "deh", "yazdeh", "duwazdeh", "sêzdeh", "çardeh", "pazdeh", "şazdeh", "hevdeh", "hejdeh", "nozdeh"];
+          const t = ["", "", "bîst", "sî", "çil", "pêncî", "şêst", "heftê", "heştê", "nod"];
+          return simpleDict("sifir", o, t, (h) => (h === 1 ? "sed" : o[h] + " sed"), (th, u) => (th === 1 ? "hezar" : u(th) + " hezar"), " û ", " û ");
+        }
+        case "ary": {
+          if (n === 0) return "sifr";
+          const o = ["", "wahed", "jouj", "tlata", "rabaa", "khamsa", "setta", "sebaa", "tmanya", "tsoud",
+            "achra", "hdach", "tnach", "tltach", "rbatach", "khmstach", "settach", "sbatach", "tmntach", "tsatach"];
+          const t = ["", "", "achrin", "tlatin", "rbaain", "khamsin", "settin", "sbaain", "tmanin", "tsain"];
+          const u100 = (x) => {
+            if (x < 20) return o[x];
+            const d = Math.floor(x / 10), u = x % 10;
+            return u ? (o[u] + " u " + t[d]) : t[d];
+          };
+          const hNames = ["", "mya", "mitayn", "tltmya", "rbaamya", "khamsmya", "settmya", "sbaamya", "tmnmya", "tsamya"];
+          const u1000 = (x) => {
+            const p = [];
+            if (x >= 100) { p.push(hNames[Math.floor(x / 100)]); x %= 100; }
+            if (x > 0) p.push(u100(x));
+            return p.join(" u ");
+          };
+          if (n < 1000) return u1000(n);
+          const th = Math.floor(n / 1000), r = n % 1000;
+          const thStr = th === 1 ? "alf" : (th === 2 ? "alfayn" : u1000(th) + " alaf");
+          return [thStr, r ? u1000(r) : ""].filter(Boolean).join(" u ");
+        }
+        case "it": {
+          if (n === 0) return "zero";
+          const o = ["", "uno", "due", "tre", "quattro", "cinque", "sei", "sette", "otto", "nove",
+            "dieci", "undici", "dodici", "tredici", "quattordici", "quindici", "sedici", "diciassette", "diciotto", "diciannove"];
+          const t = ["", "", "venti", "trenta", "quaranta", "cinquanta", "sessanta", "settanta", "ottanta", "novanta"];
+          const u100 = (x) => {
+            if (x < 20) return o[x];
+            const d = Math.floor(x / 10), u = x % 10;
+            if (!u) return t[d];
+            const base = (u === 1 || u === 8) ? t[d].slice(0, -1) : t[d];
+            return base + (u === 3 ? "tré" : o[u]);
+          };
+          const u1000 = (x) => {
+            let s = "";
+            if (x >= 100) {
+              const h = Math.floor(x / 100);
+              s += (h === 1 ? "cento" : o[h] + "cento");
+              x %= 100;
+            }
+            if (x > 0) s += u100(x);
+            return s;
+          };
+          if (n < 1000) return u1000(n);
+          const th = Math.floor(n / 1000), r = n % 1000;
+          return (th === 1 ? "mille" : u1000(th) + "mila") + (r ? u1000(r) : "");
+        }
+        case "es": {
+          if (n === 0) return "cero";
+          const o = ["", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve",
+            "diez", "once", "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho", "diecinueve",
+            "veinte", "veintiuno", "veintidós", "veintitrés", "veinticuatro", "veinticinco", "veintiséis", "veintisiete", "veintiocho", "veintinueve"];
+          const t = ["", "", "", "treinta", "cuarenta", "cincuenta", "sesenta", "setenta", "ochenta", "noventa"];
+          const hN = ["", "ciento", "doscientos", "trescientos", "cuatrocientos", "quinientos", "seiscientos", "setecientos", "ochocientos", "novecientos"];
+          const u1000 = (x) => {
+            if (x === 100) return "cien";
+            const p = [];
+            if (x >= 100) { p.push(hN[Math.floor(x / 100)]); x %= 100; }
+            if (x > 0) {
+              if (x < 30) p.push(o[x]);
+              else {
+                const d = Math.floor(x / 10), u = x % 10;
+                p.push(u ? (t[d] + " y " + o[u]) : t[d]);
+              }
+            }
+            return p.join(" ");
+          };
+          if (n < 1000) return u1000(n);
+          const th = Math.floor(n / 1000), r = n % 1000;
+          return [(th === 1 ? "mil" : u1000(th) + " mil"), r ? u1000(r) : ""].filter(Boolean).join(" ");
+        }
+        case "pt": {
+          if (n === 0) return "zero";
+          const o = ["", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove",
+            "dez", "onze", "doze", "treze", "catorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"];
+          const t = ["", "", "vinte", "trinta", "quarenta", "cinquenta", "sessenta", "setenta", "oitenta", "noventa"];
+          const hN = ["", "cento", "duzentos", "trezentos", "quatrocentos", "quinhentos", "seiscentos", "setecentos", "oitocentos", "novecentos"];
+          const u1000 = (x) => {
+            if (x === 100) return "cem";
+            const p = [];
+            if (x >= 100) { p.push(hN[Math.floor(x / 100)]); x %= 100; }
+            if (x > 0) {
+              if (x < 20) p.push(o[x]);
+              else {
+                const d = Math.floor(x / 10), u = x % 10;
+                p.push(u ? (t[d] + " e " + o[u]) : t[d]);
+              }
+            }
+            return p.join(" e ");
+          };
+          if (n < 1000) return u1000(n);
+          const th = Math.floor(n / 1000), r = n % 1000;
+          return [(th === 1 ? "mil" : u1000(th) + " mil"), r ? u1000(r) : ""].filter(Boolean).join(" ");
+        }
+        case "sq": {
+          const o = ["", "një", "dy", "tre", "katër", "pesë", "gjashtë", "shtatë", "tetë", "nëntë",
+            "dhjetë", "njëmbëdhjetë", "dymbëdhjetë", "trembëdhjetë", "katërmbëdhjetë", "pesëmbëdhjetë", "gjashtëmbëdhjetë", "shtatëmbëdhjetë", "tetëmbëdhjetë", "nëntëmbëdhjetë"];
+          const t = ["", "", "njëzet", "tridhjetë", "dyzet", "pesëdhjetë", "gjashtëdhjetë", "shtatëdhjetë", "tetëdhjetë", "nëntëdhjetë"];
+          return simpleDict("zero", o, t, (h) => o[h] + "qind", (th, u) => u(th) + " mijë", " e ", " e ");
+        }
+        case "bks": {
+          const o = ["", "jedan", "dva", "tri", "četiri", "pet", "šest", "sedam", "osam", "devet",
+            "deset", "jedanaest", "dvanaest", "trinaest", "četrnaest", "petnaest", "šesnaest", "sedamnaest", "osamnaest", "devetnaest"];
+          const t = ["", "", "dvadeset", "trideset", "četrdeset", "pedeset", "šezdeset", "sedamdeset", "osamdeset", "devedeset"];
+          const hN = ["", "sto", "dvjesto", "tristo", "četiristo", "petsto", "šeststo", "sedamsto", "osamsto", "devetsto"];
+          return simpleDict("nula", o, t, (h) => hN[h], (th, u) => (th === 1 ? "hiljadu" : u(th) + " hiljada"));
+        }
+        case "pl": {
+          const o = ["", "jeden", "dwa", "trzy", "cztery", "pięć", "sześć", "siedem", "osiem", "dziewięć",
+            "dziesięć", "jedenaście", "dwanaście", "trzynaście", "czternaście", "piętnaście", "szesnaście", "siedemnaście", "osiemnaście", "dziewiętnaście"];
+          const t = ["", "", "dwadzieścia", "trzydzieści", "czterdzieści", "pięćdziesiąt", "sześćdziesiąt", "siedemdziesiąt", "osiemdziesiąt", "dziewięćdziesiąt"];
+          const hN = ["", "sto", "dwieście", "trzysta", "czterysta", "pięćset", "sześćset", "siedemset", "osiemset", "dziewięćset"];
+          return simpleDict("zero", o, t, (h) => hN[h], (th, u) => (th === 1 ? "tysiąc" : u(th) + " tysięcy"));
+        }
+        case "ru": {
+          const o = ["", "odin", "dva", "tri", "chetyre", "pyat'", "shest'", "sem'", "vosem'", "devyat'",
+            "desyat'", "odinnadtsat'", "dvenadtsat'", "trinadtsat'", "chetyrnadtsat'", "pyatnadtsat'", "shestnadtsat'", "semnadtsat'", "vosemnadtsat'", "devyatnadtsat'"];
+          const t = ["", "", "dvadtsat'", "tridtsat'", "sorok", "pyat'desyat", "shest'desyat", "sem'desyat", "vosem'desyat", "devyanosto"];
+          const hN = ["", "sto", "dvesti", "trista", "chetyresta", "pyat'sot", "shest'sot", "sem'sot", "vosem'sot", "devyat'sot"];
+          return simpleDict("nol'", o, t, (h) => hN[h], (th, u) => (th === 1 ? "tysyacha" : u(th) + " tysyach"));
+        }
+        case "uk": {
+          const o = ["", "odyn", "dva", "try", "chotyry", "p'yat'", "shist'", "sim", "visim", "dev'yat'",
+            "desyat'", "odynadtsyat'", "dvanadtsyat'", "trynadtsyat'", "chotyrnadtsyat'", "p'yatnadtsyat'", "shistnadtsyat'", "simnadtsyat'", "visimnadtsyat'", "dev'yatnadtsyat'"];
+          const t = ["", "", "dvadtsyat'", "trydtsyat'", "sorok", "p'yatdesyat", "shistdesyat", "simdesyat", "visimdesyat", "dev'yanosto"];
+          const hN = ["", "sto", "dvisti", "trysta", "chotyrysta", "p'yatsot", "shistsot", "simsot", "visimsot", "dev'yatsot"];
+          return simpleDict("nul'", o, t, (h) => hN[h], (th, u) => (th === 1 ? "tysyacha" : u(th) + " tysyach"));
+        }
+        case "ta": {
+          const o = ["", "onru", "irandu", "moonru", "naanku", "ainthu", "aaru", "ezhu", "ettu", "onpathu",
+            "patthu", "pathinonru", "pannirandu", "pathinmoonru", "pathinaanku", "pathinainthu", "pathinaaru", "pathinezhu", "pathinettu", "pathonpathu"];
+          const t = ["", "", "irupathu", "muppathu", "naarpathu", "aimpathu", "arupathu", "ezhupathu", "enpathu", "thonnooru"];
+          const hN = ["", "nooru", "irunooru", "munnooru", "naanooru", "ainooru", "arunooru", "ezhunooru", "ennooru", "thollayiram"];
+          return simpleDict("poojiyam", o, t, (h) => hN[h], (th, u) => (th === 1 ? "aayiram" : u(th) + " aayiram"));
+        }
+        case "ti": {
+          const o = ["", "hade", "kltte", "seleste", "arbaete", "hamushte", "shidushte", "shewaete", "shemonte", "teshaete",
+            "aserte", "aserte-hade", "aserte-kltte", "aserte-seleste", "aserte-arbaete", "aserte-hamushte", "aserte-shidushte", "aserte-shewaete", "aserte-shemonte", "aserte-teshaete"];
+          const t = ["", "", "isra", "selasa", "arbaa", "hamsa", "susa", "sebaa", "semanya", "tesaa"];
+          return simpleDict("zero", o, t, (h) => (h === 1 ? "mi'iti" : o[h] + " mi'iti"), (th, u) => (th === 1 ? "shih" : u(th) + " shih"));
+        }
+        default:
+          return String(n);
+      }
+    }
+
+    function mbNumberTokenToWords(token, lang) {
+      const clean = token.trim();
+      // Uhrzeit z.B. 14:30
+      if (/^\d{1,2}:\d{2}$/.test(clean)) {
+        const [hh, mm] = clean.split(":").map((x) => parseInt(x, 10));
+        const hW = mbIntToWords(hh, lang);
+        const mW = mm === 0 ? "" : mbIntToWords(mm, lang);
+        return mW ? `${hW} ${mW}` : hW;
+      }
+      // Dezimalzahl z.B. 2.5 oder 2,5
+      if (/^\d+[.,]\d+$/.test(clean)) {
+        const [intPart, decPart] = clean.split(/[.,]/);
+        const decWord = MB_NUM_DECIMAL_WORD[lang] || "Komma";
+        const decSpoken = decPart.length <= 2
+          ? mbIntToWords(parseInt(decPart, 10), lang)
+          : decPart.split("").map((d) => mbIntToWords(Number(d), lang)).join(" ");
+        return `${mbIntToWords(parseInt(intPart, 10), lang)} ${decWord} ${decSpoken}`;
+      }
+      if (/^\d+$/.test(clean)) {
+        return mbIntToWords(parseInt(clean, 10), lang);
+      }
+      return clean;
+    }
+
+    function mbExpandNumbersInText(text, lang) {
+      if (!text) return "";
+      // Ersetze Zahlen/Uhrzeiten/Dezimalzahlen durch gesprochene Wörter
+      return String(text).replace(/\d{1,2}:\d{2}|\d+[.,]\d+|\d+/g, (match) => mbNumberTokenToWords(match, lang));
+    }
+
+    // Automatische lateinische Umschrift für die 5 fremden Schriften (ary, ru, uk, ta, ti)
+    const MB_TRANSLIT_CYR_RU = {
+      а:"a", б:"b", в:"v", г:"g", д:"d", е:"ye", ё:"yo", ж:"zh", з:"z", и:"i", й:"y",
+      к:"k", л:"l", м:"m", н:"n", о:"o", п:"p", р:"r", с:"s", т:"t", у:"u", ф:"f",
+      х:"kh", ц:"ts", ч:"ch", ш:"sh", щ:"shch", ъ:"", ы:"y", ь:"'", э:"e", ю:"yu", я:"ya"
+    };
+    const MB_TRANSLIT_CYR_UK = {
+      а:"a", б:"b", в:"v", г:"h", ґ:"g", д:"d", е:"e", є:"ye", ж:"zh", з:"z", и:"y",
+      і:"i", ї:"yi", й:"y", к:"k", л:"l", м:"m", н:"n", о:"o", п:"p", р:"r", с:"s",
+      т:"t", у:"u", ф:"f", х:"kh", ц:"ts", ч:"ch", ш:"sh", щ:"shch", ь:"'", ю:"yu", я:"ya"
+    };
+    const MB_TRANSLIT_AR = {
+      ا:"a", أ:"a", إ:"i", آ:"aa", ٱ:"a", ب:"b", ت:"t", ث:"th", ج:"j", ح:"h", خ:"kh",
+      د:"d", ذ:"dh", ر:"r", ز:"z", س:"s", ش:"sh", ص:"s", ض:"d", ط:"t", ظ:"z", ع:"a",
+      غ:"gh", ف:"f", ق:"q", ك:"k", ک:"k", ل:"l", م:"m", ن:"n", ه:"h", و:"w", ي:"y", ى:"a",
+      ة:"a", ء:"'", ئ:"i", ؤ:"u", گ:"g", چ:"ch", پ:"p", ڤ:"v",
+      "َ":"a", "ُ":"u", "ِ":"i", "ً":"an", "ٌ":"un", "ٍ":"in", "ْ":"", "ّ":""
+    };
+    const MB_TA_VOWELS = {
+      "அ":"a","ஆ":"aa","இ":"i","ஈ":"ee","உ":"u","ஊ":"oo","எ":"e","ஏ":"ae","ஐ":"ai","ஒ":"o","ஓ":"oa","ஔ":"au"
+    };
+    const MB_TA_CONS = {
+      "க":"k","ங":"ng","ச":"ch","ஞ":"nj","ட":"t","ண":"n","த":"th","ந":"n","ப":"p","ம":"m",
+      "ய":"y","ர":"r","ல":"l","வ":"v","ழ":"zh","ள":"l","ற":"r","ன":"n","ஜ":"j","ஷ":"sh","ஸ":"s","ஹ":"h"
+    };
+    const MB_TA_SIGNS = {
+      "ா":"aa","ி":"i","ீ":"ee","ு":"u","ூ":"oo","ெ":"e","ே":"ae","ை":"ai","ொ":"o","ோ":"oa","ௌ":"au","்":""
+    };
+    // Ge'ez / Tigrinya Silbenschrift (Basis-Konsonantenreihe * 7 Vokale: e, u, i, a, ie, -, o)
+    const MB_TI_VOWELS = ["e", "u", "i", "a", "ie", "", "o", "wa"];
+    const MB_TI_BASES = [
+      [0x1200,"h"],[0x1208,"l"],[0x1210,"h"],[0x1218,"m"],[0x1220,"s"],[0x1228,"r"],
+      [0x1230,"s"],[0x1238,"sh"],[0x1240,"q"],[0x1250,"qh"],[0x1260,"b"],[0x1268,"v"],
+      [0x1270,"t"],[0x1278,"ch"],[0x1280,"h"],[0x1290,"n"],[0x1298,"ny"],[0x12A0,"a"],
+      [0x12A8,"k"],[0x12B8,"kh"],[0x12C8,"w"],[0x12D0,"a"],[0x12D8,"z"],[0x12E0,"zh"],
+      [0x12E8,"y"],[0x12F0,"d"],[0x1300,"j"],[0x1308,"g"],[0x1320,"t'"],[0x1328,"ch'"],
+      [0x1330,"p'"],[0x1338,"ts"],[0x1340,"ts"],[0x1348,"f"],[0x1350,"p"]
+    ];
+
+    function mbTransliterateToLatin(text, lang) {
+      if (!text) return "";
+      if (lang === "ru" || lang === "uk") {
+        const map = lang === "uk" ? MB_TRANSLIT_CYR_UK : MB_TRANSLIT_CYR_RU;
+        let out = "";
+        for (const ch of text) {
+          const low = ch.toLowerCase();
+          if (map[low] !== undefined) {
+            const tr = map[low];
+            out += (ch !== low && tr.length) ? (tr[0].toUpperCase() + tr.slice(1)) : tr;
+          } else {
+            out += ch;
+          }
+        }
+        return out;
+      }
+      if (lang === "ary") {
+        let out = "";
+        for (const ch of text) {
+          if (MB_TRANSLIT_AR[ch] !== undefined) out += MB_TRANSLIT_AR[ch];
+          else if (ch === "؟") out += "?";
+          else if (ch === "،") out += ",";
+          else out += ch;
+        }
+        return out.replace(/\s+/g, " ").trim();
+      }
+      if (lang === "ta") {
+        const chars = Array.from(text);
+        let out = "";
+        for (let i = 0; i < chars.length; i++) {
+          const c = chars[i];
+          if (MB_TA_VOWELS[c]) {
+            out += MB_TA_VOWELS[c];
+          } else if (MB_TA_CONS[c]) {
+            const nxt = chars[i + 1];
+            if (nxt && MB_TA_SIGNS[nxt] !== undefined) {
+              out += MB_TA_CONS[c] + MB_TA_SIGNS[nxt];
+              i++;
+            } else {
+              out += MB_TA_CONS[c] + "a";
+            }
+          } else {
+            out += c;
+          }
+        }
+        return out;
+      }
+      if (lang === "ti") {
+        let out = "";
+        for (const ch of text) {
+          const cp = ch.codePointAt(0);
+          if (cp >= 0x1200 && cp <= 0x1357) {
+            let matched = false;
+            for (let j = MB_TI_BASES.length - 1; j >= 0; j--) {
+              const [base, cons] = MB_TI_BASES[j];
+              if (cp >= base && cp < base + 8) {
+                const v = MB_TI_VOWELS[cp - base] || "";
+                out += (cons === "a" ? (v || "a") : (cons + v));
+                matched = true;
+                break;
+              }
+            }
+            if (!matched) out += ch;
+          } else if (cp === 0x1361) {
+            out += " ";
+          } else if (cp === 0x1362) {
+            out += ".";
+          } else if (cp === 0x1363) {
+            out += ",";
+          } else if (cp === 0x1367) {
+            out += "?";
+          } else {
+            out += ch;
+          }
+        }
+        return out.replace(/\s+/g, " ").trim();
+      }
+      return text;
+    }
+
+    function buildFastBubblePronunciation(text, langCode) {
+      if (!text || text === "…") return "";
+      const hasDigits = /\d/.test(text);
+      const isNonLatin = ["ary", "ru", "uk", "ta", "ti"].includes(langCode);
+
+      if (isNonLatin) {
+        // Erst Zahlen in gesprochene Wörter wandeln, dann fremde Schrift in lateinische Lesehilfe
+        const withNumWords = hasDigits ? mbExpandNumbersInText(text, langCode) : text;
+        const latin = mbTransliterateToLatin(withNumWords, langCode).replace(/\s+/g, " ").trim();
+        return latin && latin !== text ? latin : "";
+      }
+
+      // Bei lateinischen Schriften: Zahlen immer vollständig als Wörter ausschreiben
+      if (hasDigits) {
+        const expanded = mbExpandNumbersInText(text, langCode).replace(/\s+/g, " ").trim();
+        return expanded && expanded !== text ? expanded : "";
+      }
+      return "";
+    }
+
     function openFullscreenShowCard(mainText, langCode, subText) {
       const el = document.getElementById("fullscreenShowCard");
       const tag = document.getElementById("showCardLangTag");
@@ -11417,6 +12092,11 @@ ${clean}`;
       if (tag) tag.textContent = LANG_META[langCode]?.name || langCode;
       main.dir = LANG_META[langCode]?.dir || "ltr";
       main.textContent = mainText;
+      const pronEl = document.getElementById("showCardPronText");
+      if (pronEl) {
+        const pLine = buildFastBubblePronunciation(mainText, langCode);
+        pronEl.textContent = pLine ? `🗣️ ${pLine}` : "";
+      }
       if (sub) sub.textContent = subText || "";
 
       if (spk) {
@@ -11493,8 +12173,19 @@ ${clean}`;
 
         const txtWrap = document.createElement("div");
         txtWrap.className = "ml-item-text";
-        txtWrap.innerHTML = `<span class="small">${escapeHtml(LANG_META[lCode]?.name || lCode)}</span><strong>${escapeHtml(translated)}</strong>`;
+        const initialPron = (currentCustomText && lCode !== uiLang) ? "" : buildFastBubblePronunciation(translated, lCode);
+        txtWrap.innerHTML =
+          `<span class="small">${escapeHtml(LANG_META[lCode]?.name || lCode)}</span>` +
+          `<strong>${escapeHtml(translated)}</strong>` +
+          `<span class="ml-pronunciation" dir="ltr">${initialPron ? escapeHtml("🗣️ " + initialPron) : ""}</span>`;
         box.appendChild(txtWrap);
+
+        const updatePronEl = (finalTxt) => {
+          const pronSpan = txtWrap.querySelector(".ml-pronunciation");
+          if (!pronSpan) return;
+          const pStr = buildFastBubblePronunciation(finalTxt, lCode);
+          pronSpan.textContent = pStr ? `🗣️ ${pStr}` : "";
+        };
 
         const openShow = () => {
           const curVal = txtWrap.querySelector("strong")?.textContent || translated;
@@ -11521,8 +12212,15 @@ ${clean}`;
           const strongEl = txtWrap.querySelector("strong");
           if (strongEl) strongEl.textContent = "…";
           translateCore(currentCustomText, uiLang, lCode, false)
-            .then((res) => { if (strongEl && res?.text) strongEl.textContent = res.text; })
-            .catch(() => { if (strongEl) strongEl.textContent = currentCustomText; });
+            .then((res) => {
+              const outTxt = res?.text || currentCustomText;
+              if (strongEl) strongEl.textContent = outTxt;
+              updatePronEl(outTxt);
+            })
+            .catch(() => {
+              if (strongEl) strongEl.textContent = currentCustomText;
+              updatePronEl(currentCustomText);
+            });
         }
 
         gridEl.appendChild(box);
@@ -11785,35 +12483,8 @@ ${clean}`;
 
         activeCategoryObj.nodes.forEach((node) => {
           if (node.isQuantityHub && Array.isArray(node.quantities)) {
-            // 1. Alle Zahlen kompakt in einem runden Taschenrechner-Cluster (mehrstellig kombinierbar + Einheiten)
-            const cluster = document.createElement("div");
-            cluster.className = "bubble-chip hub-calc-cluster quick-bubble";
-            styleBubble(cluster, activeCategoryObj.id);
-            const grid = document.createElement("div");
-            grid.className = "calc-cluster-grid";
-            const calcKeys = ["7", "8", "9", "4", "5", "6", "1", "2", "3", "0", ".", "⌫"];
-            calcKeys.forEach((kStr, kIdx) => {
-              const slot = document.createElement("div");
-              slot.className = "calc-key-slot";
-              slot.style.setProperty("--f-dur", `${(3.6 + (kIdx % 5) * 0.42).toFixed(2)}s`);
-              slot.style.setProperty("--f-del", `${-((kIdx * 0.53) % 3.4).toFixed(2)}s`);
-              const kBtn = document.createElement("button");
-              kBtn.type = "button";
-              kBtn.className = "calc-key-btn" + (kStr === "⌫" ? " fn-key" : "");
-              kBtn.textContent = kStr;
-              attachSafeBubbleClick(kBtn, (ev) => {
-                ev.stopPropagation();
-                if (typeof triggerBubbleSquish === "function") triggerBubbleSquish(kBtn);
-                if (!activeRootNode) activeRootNode = node;
-                handleNumpadKey(kStr);
-              });
-              slot.appendChild(kBtn);
-              grid.appendChild(slot);
-            });
-            cluster.appendChild(grid);
-            canvas.appendChild(cluster);
-
-            // 2. Mengen-Wörter (Viel, Wenig, Alles, Nichts) als kompakte eigene Bubbles
+            // (v14.16.1: Alter doppelter Zahlenblock entfernt — durchgehendes 123-Numpad unten rechts/links ersetzt ihn)
+            // Mengen-Wörter (Viel, Wenig, Alles, Nichts) als kompakte eigene Bubbles
             node.quantities.filter((qItem) => qItem.startsWith("q_")).forEach((qKey) => {
               const btn = document.createElement("button");
               btn.type = "button";
@@ -12265,12 +12936,129 @@ ${clean}`;
         el._squishTimer = setTimeout(() => el.classList.remove("is-squish"), 380);
       };
 
+      function layoutNumpadRadial() {
+        const arena = document.getElementById("dialogCloudArena");
+        const pop = document.getElementById("cloudNumpadPopout");
+        const radialBox = document.getElementById("numpadRadialUnits");
+        if (!arena || !pop || !radialBox) return;
+
+        const isLeft = settings.numpadLeftHanded === true;
+        arena.classList.toggle("numpad-left-handed", isLeft);
+
+        const arenaW = arena.clientWidth || window.innerWidth || 390;
+        const arenaH = arena.clientHeight || Math.max(420, window.innerHeight - 190);
+
+        // Ergonomische Daumen-Größen nach Bildschirmklasse (Smartphone / Tablet / Desktop)
+        let keyW, keyH, gap, pad, pillH, pillHW, coreRad;
+        if (arenaW <= 440) {
+          keyW = 54; keyH = 48; gap = 8; pad = 16; pillH = 36; pillHW = 26; coreRad = 44;
+        } else if (arenaW <= 920) {
+          keyW = 64; keyH = 56; gap = 10; pad = 20; pillH = 40; pillHW = 29; coreRad = 52;
+        } else {
+          keyW = 58; keyH = 52; gap = 9; pad = 18; pillH = 38; pillHW = 27; coreRad = 48;
+        }
+
+        const gridW = 3 * keyW + 2 * gap;
+        const gridH = 4 * keyH + 3 * gap;
+        const coreW = gridW + pad * 2;
+        const coreH = gridH + pad * 2;
+        const gridHW = gridW / 2;
+        const gridHH = gridH / 2;
+        const pillHH = pillH / 2;
+
+        pop.style.setProperty("--np-key-w", `${keyW}px`);
+        pop.style.setProperty("--np-key-h", `${keyH}px`);
+        pop.style.setProperty("--np-gap", `${gap}px`);
+        pop.style.setProperty("--np-pad", `${pad}px`);
+        pop.style.setProperty("--np-core-w", `${coreW}px`);
+        pop.style.setProperty("--np-core-h", `${coreH}px`);
+        pop.style.setProperty("--np-core-rad", `${coreRad}px`);
+        pop.style.setProperty("--np-pill-h", `${pillH}px`);
+        pop.style.setProperty("--np-pill-minw", `${pillHW * 2 - 4}px`);
+
+        // Startpunkt der Pop-Animation (Mitte des 123-Buttons unten rechts bzw. unten links)
+        const anchorX = isLeft ? 39 : (arenaW - 39);
+        const anchorY = arenaH - 39;
+        pop.style.setProperty("--anchor-x", `${Math.round(anchorX)}px`);
+        pop.style.setProperty("--anchor-y", `${Math.round(anchorY)}px`);
+
+        // Bequeme Daumen-Position ohne Handgelenk-Verbiegen
+        const marginSide = arenaW <= 440 ? 10 : 28;
+        const marginBottom = arenaW <= 440 ? 70 : 78;
+        const coreX = isLeft ? (marginSide + coreW / 2) : (arenaW - marginSide - coreW / 2);
+        let coreY = arenaH - marginBottom - coreH / 2;
+        coreY = Math.min(arenaH - coreH / 2 - 12, Math.max(coreH / 2 + 78, coreY));
+        if (coreY + coreH / 2 > arenaH - 8) coreY = arenaH - coreH / 2 - 8;
+
+        pop.style.setProperty("--core-x", `${Math.round(coreX)}px`);
+        pop.style.setProperty("--core-y", `${Math.round(coreY)}px`);
+
+        // Abgerundetes Rechteck direkt am Außenrand des Ziffernblocks -> 0 px Überlappung mit Zifferntasten!
+        const bx1 = gridHW + pillHW + 8;
+        const by1 = gridHH + pillHH + 8;
+        const availInX = isLeft ? (arenaW - coreX - pillHW - 6) : (coreX - pillHW - 6);
+        const availTopY = coreY - pillHH - 8;
+        const bx2 = Math.min(bx1 + pillHW * 2 + 4, Math.max(bx1 + 36, availInX));
+        const by2 = Math.min(by1 + pillHH * 2 + 8, Math.max(by1 + 36, availTopY));
+
+        const roundedRectPt = (hw, hh, cr, rad) => {
+          const c = Math.cos(rad);
+          const s = Math.sin(rad);
+          const tx = Math.abs(c) > 1e-6 ? hw / Math.abs(c) : 1e9;
+          const ty = Math.abs(s) > 1e-6 ? hh / Math.abs(s) : 1e9;
+          const t = Math.min(tx, ty);
+          let x = t * c;
+          let y = t * s;
+          const ix = hw - cr;
+          const iy = hh - cr;
+          const ax = Math.abs(x);
+          const ay = Math.abs(y);
+          if (ax > ix && ay > iy) {
+            const dx = ax - ix;
+            const dy = ay - iy;
+            const d = Math.hypot(dx, dy);
+            if (d > cr) {
+              x = Math.sign(x) * (ix + (dx / d) * cr);
+              y = Math.sign(y) * (iy + (dy / d) * cr);
+            }
+          }
+          return [x, y];
+        };
+
+        const innerDeg = [-66, -88, -110, -132, -154, -176, -198, -220];
+        const outerDeg = [-78, -99, -120, -141, -162, -183, -204];
+        const anchors = Array.from(radialBox.querySelectorAll(".numpad-unit-anchor"));
+
+        anchors.forEach((anchor, idx) => {
+          const isInner = idx < NUMPAD_UNITS_TOP.length;
+          const subIdx = isInner ? idx : (idx - NUMPAD_UNITS_TOP.length);
+          const rawDeg = isInner ? (innerDeg[subIdx] ?? (-66 - subIdx * 22)) : (outerDeg[subIdx] ?? (-78 - subIdx * 21));
+          const deg = isLeft ? (180 - rawDeg) : rawDeg;
+          const [ox, oy] = roundedRectPt(isInner ? bx1 : bx2, isInner ? by1 : by2, isInner ? 24 : 42, (deg * Math.PI) / 180);
+          const px = Math.round(Math.max(pillHW + 6, Math.min(arenaW - pillHW - 6, coreX + ox)));
+          const py = Math.round(Math.max(pillHH + 6, Math.min(arenaH - pillHH - 6, coreY + oy)));
+          anchor.style.setProperty("--tx", `${px}px`);
+          anchor.style.setProperty("--ty", `${py}px`);
+        });
+
+        window._numpadLayoutGeom = {
+          coreX,
+          coreY,
+          repelRadius: Math.max(bx2, by2) * 0.88
+        };
+      }
+
+      window.applyNumpadHandedness = function() {
+        layoutNumpadRadial();
+      };
+
       function toggleNumpadPopout(forceOpen) {
         const pop = document.getElementById("cloudNumpadPopout");
         const mini = document.getElementById("cloudNumpadMiniBtn");
         const stat = document.getElementById("numpadFloatingStatus");
         if (!pop) return;
         const open = typeof forceOpen === "boolean" ? forceOpen : !pop.classList.contains("is-open");
+        if (open) layoutNumpadRadial();
         window.isNumpadPopoutOpen = open;
         pop.classList.toggle("is-open", open);
         pop.setAttribute("aria-hidden", open ? "false" : "true");
@@ -12287,15 +13075,13 @@ ${clean}`;
       }
 
       (() => {
-        // 1. Ziffern-Bubbles im runden Kern mit individuellem Schweben & Stagger-Pop-Out
+        // 1. Ziffern-Bubbles im ergonomischen Kern mit Stagger-Pop-Out
         const popGrid = document.getElementById("numpadPopoutGrid");
         if (popGrid && !popGrid.childElementCount) {
           ["7", "8", "9", "4", "5", "6", "1", "2", "3", "0", ".", "⌫"].forEach((kStr, idx) => {
             const slot = document.createElement("div");
             slot.className = "calc-key-slot";
-            slot.style.setProperty("--f-dur", `${(3.5 + (idx % 5) * 0.44).toFixed(2)}s`);
-            slot.style.setProperty("--f-del", `${-((idx * 0.47) % 3.2).toFixed(2)}s`);
-            slot.style.setProperty("--pop-del", `${30 + idx * 14}ms`);
+            slot.style.setProperty("--pop-del", `${24 + idx * 12}ms`);
 
             const btn = document.createElement("button");
             btn.type = "button";
@@ -12311,28 +13097,17 @@ ${clean}`;
           });
         }
 
-        // 2. Mengenangaben kreisförmig um das Zentrum (-96, -102) in 2 organischen Ringen anordnen
+        // 2. Mengenangaben-Pills erzeugen (Positionierung erfolgt dynamisch per layoutNumpadRadial)
         const radialBox = document.getElementById("numpadRadialUnits");
         if (radialBox && !radialBox.childElementCount) {
-          const coreOffX = -96;
-          const coreOffY = -102;
-          const innerAngles = [-20, -54, -88, -122, -156, -190, -224, -258]; // 8 metrische Einheiten (R = 108px)
-          const outerAngles = [-72, -96, -120, -144, -168, -192, -216];       // 7 Alltags-Einheiten im oberen-linken Bogen (R = 148px)
-
-          const spawnUnitBubble = (u, deg, radius, orderIdx) => {
-            const rad = (deg * Math.PI) / 180;
-            const tx = Math.round(coreOffX + Math.cos(rad) * radius);
-            const ty = Math.round(coreOffY + Math.sin(rad) * radius);
-
+          const spawnUnitBubble = (u, orderIdx) => {
             const anchor = document.createElement("div");
             anchor.className = "numpad-unit-anchor";
-            anchor.style.setProperty("--tx", `${tx}px`);
-            anchor.style.setProperty("--ty", `${ty}px`);
-            anchor.style.setProperty("--pop-del", `${45 + orderIdx * 16}ms`);
+            anchor.style.setProperty("--pop-del", `${40 + orderIdx * 14}ms`);
 
             const floater = document.createElement("div");
             floater.className = "numpad-unit-float";
-            floater.style.setProperty("--f-dur", `${(3.8 + (orderIdx % 6) * 0.42).toFixed(2)}s`);
+            floater.style.setProperty("--f-dur", `${(4.0 + (orderIdx % 6) * 0.42).toFixed(2)}s`);
             floater.style.setProperty("--f-del", `${-((orderIdx * 0.61) % 3.8).toFixed(2)}s`);
 
             const pill = document.createElement("button");
@@ -12351,13 +13126,14 @@ ${clean}`;
             radialBox.appendChild(anchor);
           };
 
-          NUMPAD_UNITS_TOP.forEach((u, i) => {
-            spawnUnitBubble(u, innerAngles[i] ?? (-20 - i * 34), 108, i);
-          });
-          NUMPAD_UNITS_BOTTOM.forEach((u, i) => {
-            spawnUnitBubble(u, outerAngles[i] ?? (-72 - i * 24), 148, NUMPAD_UNITS_TOP.length + i);
-          });
+          NUMPAD_UNITS_TOP.forEach((u, i) => spawnUnitBubble(u, i));
+          NUMPAD_UNITS_BOTTOM.forEach((u, i) => spawnUnitBubble(u, NUMPAD_UNITS_TOP.length + i));
         }
+
+        layoutNumpadRadial();
+        window.addEventListener("resize", () => {
+          if (window.isNumpadPopoutOpen) layoutNumpadRadial();
+        }, { passive: true });
 
         document.getElementById("cloudNumpadMiniBtn")?.addEventListener("click", (ev) => {
           ev.stopPropagation();
@@ -12373,7 +13149,7 @@ ${clean}`;
           });
         });
 
-        // Expliziter Tap ins leere Bubble-Feld: links der Mitte = Zurück, rechts der Mitte = Vorwärts
+        // 1A: Expliziter Tap ins leere Bubble-Feld: links = Zurück, rechts = Vorwärts (+ sanfte Rand-Lichtwelle)
         document.getElementById("dialogCloudArena")?.addEventListener("click", (ev) => {
           if (panMovedDist > 8) return; // Keine Navigation nach Pan-/Streichgeste
           const pop = document.getElementById("cloudNumpadPopout");
@@ -12383,19 +13159,16 @@ ${clean}`;
           if (!arenaEl) return;
           const rect = arenaEl.getBoundingClientRect();
           const midX = rect.left + rect.width / 2;
-          const triggerTapFlash = (id) => {
-            const el = document.getElementById(id);
-            if (!el) return;
-            el.classList.remove("is-flashing");
-            void el.offsetWidth;
-            el.classList.add("is-flashing");
-          };
           if (ev.clientX < midX) {
-            triggerTapFlash("cloudTapFlashLeft");
-            if (typeof navigateDialogStepBack === "function") navigateDialogStepBack();
+            if (canDialogNavigateBack()) {
+              triggerCloudEdgeTapFeedback("left");
+              if (typeof navigateDialogStepBack === "function") navigateDialogStepBack();
+            }
           } else {
-            triggerTapFlash("cloudTapFlashRight");
-            if (typeof navigateDialogStepForward === "function") navigateDialogStepForward();
+            if (canDialogNavigateForward()) {
+              triggerCloudEdgeTapFeedback("right");
+              if (typeof navigateDialogStepForward === "function") navigateDialogStepForward();
+            }
           }
         });
 
