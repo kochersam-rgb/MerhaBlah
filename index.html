@@ -17,7 +17,7 @@
       --bg-grad-3: rgba(251, 191, 36, 0.10);
       --surface: #151c27;
       --surface-2: #1e2838;
-      --surface-glass: rgba(21, 28, 39, 0.86);
+      --surface-glass: #151c27;
       --text: #f4f7fb;
       --muted: #98a8be;
       --accent: #ff6b4a;
@@ -40,7 +40,7 @@
       --bg-grad-3: rgba(251, 191, 36, 0.16);
       --surface: #ffffff;
       --surface-2: #f1ece4;
-      --surface-glass: rgba(255, 255, 255, 0.88);
+      --surface-glass: #ffffff;
       --text: #1c2430;
       --muted: #5e6d82;
       --accent: #ea5838;
@@ -65,7 +65,6 @@
         radial-gradient(circle at 12% 10%, var(--bg-grad-1), transparent 36%),
         radial-gradient(circle at 88% 18%, var(--bg-grad-2), transparent 38%),
         radial-gradient(circle at 50% 92%, var(--bg-grad-3), transparent 42%);
-      background-attachment: fixed;
       color: var(--text);
       line-height: 1.5;
       min-height: 100dvh;
@@ -83,8 +82,6 @@
       gap: 10px;
       padding: 12px 18px;
       background: var(--surface-glass);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -471,7 +468,6 @@
       position: fixed;
       inset: 0;
       background: rgba(6, 10, 16, 0.82);
-      backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -513,7 +509,7 @@
       background: linear-gradient(135deg, rgba(255,107,74,0.14), rgba(45,212,191,0.12)), var(--surface);
       border: 1px solid var(--teal); box-shadow: var(--shadow);
     }
-    .drawer-backdrop { position: fixed; inset: 0; background: rgba(6,10,16,0.68); backdrop-filter: blur(4px); z-index: 70; display: flex; }
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(6,10,16,0.82); z-index: 70; display: flex; }
     .drawer {
       width: min(310px, 84vw); height: 100%; background: var(--surface); border-inline-end: 1px solid var(--border);
       padding: 18px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; box-shadow: var(--shadow);
@@ -567,9 +563,7 @@
     .launcher-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(8, 12, 20, 0.84);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: #090e17;
       z-index: 80;
       display: flex;
       align-items: center;
@@ -936,9 +930,7 @@
         transform var(--dialog-overlay-dur) cubic-bezier(0.22, 1, 0.36, 1),
         opacity var(--dialog-overlay-opacity-dur) ease;
     }
-    .dialog-overlay.is-animating {
-      will-change: transform, opacity;
-    }
+    /* Kein Vollbild-will-change auf .dialog-overlay (spart ~15 MB Grafikspeicher auf iOS Retina) */
     .dialog-overlay.is-open {
       opacity: 1;
       transform: translate3d(0, 0, 0);
@@ -1109,8 +1101,6 @@
       gap: 4px;
       padding: 7px 10px calc(7px + env(safe-area-inset-bottom, 0px));
       background: var(--surface-glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
     }
     .mb-tab-btn {
@@ -1166,8 +1156,6 @@
       justify-content: center;
       padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
       background: var(--surface-glass);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
       box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.18);
     }
@@ -1598,10 +1586,8 @@
       width: 216px;
       height: 56px;
       border-radius: 999px 999px 0 0;
-      background: color-mix(in srgb, var(--surface) 74%, transparent);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
       border-bottom: none;
       box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.22);
       display: grid;
@@ -1906,11 +1892,6 @@
     .calc-key-slot {
       display: grid;
       place-items: center;
-      animation: bubbleKeyFloatA var(--f-dur, 4.4s) ease-in-out var(--f-del, 0s) infinite;
-      will-change: transform;
-    }
-    .calc-key-slot:nth-child(2n) {
-      animation-name: bubbleKeyFloatB;
     }
     .calc-key-btn {
       width: 36px;
@@ -2037,16 +2018,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background:
-        radial-gradient(circle at 28% 22%, rgba(45, 212, 191, 0.32), transparent 60%),
-        color-mix(in srgb, var(--surface-2) 92%, transparent);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 2px solid color-mix(in srgb, var(--teal) 72%, rgba(255, 255, 255, 0.3));
-      box-shadow:
-        0 18px 40px rgba(0, 0, 0, 0.36),
-        inset 0 2px 8px rgba(255, 255, 255, 0.2);
-      animation: bubbleKeyFloatB 5.6s ease-in-out infinite;
+      background: #151e2c;
+      border: 2.5px solid #2dd4bf;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
     }
     .numpad-circle-core .calc-cluster-grid {
       grid-template-columns: repeat(3, 36px);
@@ -2084,10 +2058,7 @@
       pointer-events: auto;
     }
     .numpad-unit-float {
-      animation: bubbleKeyFloatA var(--f-dur, 4.6s) ease-in-out var(--f-del, 0s) infinite;
-    }
-    .numpad-unit-anchor:nth-child(2n) .numpad-unit-float {
-      animation-name: bubbleKeyFloatB;
+      /* Ruhig & knackig ohne 15 permanente Hintergrund-Layer */
     }
     .numpad-unit-pill {
       min-width: 36px;
@@ -2145,9 +2116,7 @@
       gap: 7px;
       padding: 5px 10px 5px 12px;
       border-radius: 999px;
-      background: color-mix(in srgb, var(--surface) 88%, transparent);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: var(--surface);
       border: 1.5px solid color-mix(in srgb, var(--teal) 55%, var(--border));
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.26);
       font-size: 0.82rem;
@@ -2312,8 +2281,6 @@
       gap: 4px;
       padding: 7px 10px calc(7px + env(safe-area-inset-bottom, 0px));
       background: var(--surface-glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
     }
     .mb-tab-btn {
@@ -2369,8 +2336,6 @@
       justify-content: center;
       padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
       background: var(--surface-glass);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
       box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.18);
     }
@@ -2801,10 +2766,8 @@
       width: 216px;
       height: 56px;
       border-radius: 999px 999px 0 0;
-      background: color-mix(in srgb, var(--surface) 74%, transparent);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
       border-bottom: none;
       box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.22);
       display: grid;
@@ -3166,9 +3129,7 @@
       position: absolute;
       inset: 0;
       z-index: 35;
-      background: rgba(8, 12, 20, 0.74);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: #090e17;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -3293,9 +3254,7 @@
       position: fixed;
       inset: 0;
       z-index: 115;
-      background: rgba(6, 10, 16, 0.96);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: #090e17;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -3307,7 +3266,7 @@
       animation: fadeIn 0.24s ease;
     }
     [data-theme="light"] .showcard-backdrop {
-      background: rgba(250, 248, 244, 0.98);
+      background: #f6f3ee;
     }
     .showcard-lang-tag {
       font-size: 0.9rem;
@@ -4148,8 +4107,11 @@
       white-space: nowrap;
       color: var(--text);
       opacity: 0;
-      will-change: transform, opacity;
       animation: onbHelloFloat var(--dur, 12s) ease-in-out var(--delay, 0s) infinite;
+      animation-play-state: paused;
+    }
+    #onboardingModal:not(.hidden) .onb-hello-backdrop.active .onb-hello-word {
+      animation-play-state: running;
     }
     .onb-hello-word.f-serif { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; }
     .onb-hello-word.f-light { font-family: system-ui, -apple-system, sans-serif; font-weight: 200; letter-spacing: 0.08em; }
@@ -4170,8 +4132,6 @@
       z-index: 2;
       max-width: 500px;
       background: var(--surface-glass);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
     }
     .onb-cycle-title {
       font-size: 1.48rem;
@@ -5176,13 +5136,12 @@
       color: #06121a;
     }
 
-    /* Dezente Klick-/Tap-Animation für alle Buttons (nicht fürs Tippen) */
-    button:not(:disabled) {
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    /* Dezente Klick-/Tap-Animation für reguläre Buttons — Physik-Bubbles & Numpad-Tasten strikt ausgenommen! */
+    button:not(:disabled):not(.bubble-chip):not(.calc-key-btn):not(.numpad-unit-pill) {
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, background 0.16s ease;
     }
-    button:not(:disabled):active {
-      transform: scale(0.955);
-      filter: brightness(1.06);
+    button:not(:disabled):not(.bubble-chip):not(.calc-key-btn):not(.numpad-unit-pill):active {
+      transform: scale(0.96);
     }
 
     /* Dashboard: asymmetrische Raster-Atmungsfläche + ruhiges Hintergrund-B */
@@ -5489,8 +5448,6 @@
       border-radius: var(--np-core-rad, 48px) !important;
       padding: var(--np-pad, 18px) !important;
       background: #151e2c !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
       border: 2.5px solid #2dd4bf !important;
       box-shadow:
         0 20px 44px rgba(0, 0, 0, 0.56),
@@ -5594,8 +5551,6 @@
     /* 2A: Schwebender Status-Chip ebenfalls 100% deckend & spiegelt bei Linkshänder-Modus */
     .numpad-floating-status {
       background: #151e2c !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
       border: 1.5px solid #2dd4bf !important;
     }
     [data-theme="light"] .numpad-floating-status {
@@ -5639,6 +5594,80 @@
         transition: none !important;
         animation: none !important;
       }
+    }
+
+    /* =========================================================================
+       V14.18: iPHONE-KUR (0% MILCHGLAS, KEIN TRANSFORM-TRANSITION-STAU,
+               PAUSIERTE HINTERGRUND-ANIMATIONEN, 100% DECKENDE ELEMENTE)
+       ========================================================================= */
+
+    /* Physik-Bubbles: strikt KEINE CSS-transform-Transition (verhindert iOS WebKit Crash) + leichtere Schatten */
+    .bubble-chip {
+      transition: border-color 0.18s ease !important;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24) !important;
+    }
+    .bubble-chip.cat-bubble {
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.30) !important;
+    }
+    [data-theme="light"] .bubble-chip {
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14) !important;
+    }
+
+    /* Fast-Bubbles Halbkreis-Menü unten: 100% deckend im App-Design */
+    .cloud-semi-nav {
+      background: #151e2c !important;
+      border: 1.5px solid #2b384d !important;
+      border-bottom: none !important;
+      box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.32) !important;
+    }
+    [data-theme="light"] .cloud-semi-nav {
+      background: #f6f2eb !important;
+      border-color: #d5cab9 !important;
+      box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.18) !important;
+    }
+
+    /* Geschlossenes Numpad komplett aus dem GPU-Speicher nehmen (visibility: hidden) */
+    .numpad-radial-stage:not(.is-open) .numpad-core-anchor,
+    .numpad-radial-stage:not(.is-open) .numpad-unit-anchor {
+      visibility: hidden;
+      transition:
+        transform 0.24s ease,
+        opacity 0.18s ease,
+        visibility 0s linear 0.24s;
+    }
+    .numpad-radial-stage.is-open .numpad-core-anchor,
+    .numpad-radial-stage.is-open .numpad-unit-anchor {
+      visibility: visible;
+    }
+
+    /* Hintergrund-Animationen automatisch pausieren, wenn nicht sichtbar (Dashboard oder Fast Bubbles offen) */
+    #view-home:not(.active) .dash-ambient-mark,
+    #view-home:not(.active) .sprint-bg-rings,
+    #view-home:not(.active) .sprint-mascot,
+    #view-home:not(.active) .dash-compliment-hello,
+    #view-home:not(.active) .dash-compliment-caret,
+    #view-home:not(.active) .dash-qs-bg-ico,
+    body.dialog-overlay-open .dash-ambient-mark,
+    body.dialog-overlay-open .sprint-bg-rings,
+    body.dialog-overlay-open .sprint-mascot,
+    body.dialog-overlay-open .dash-compliment-hello,
+    body.dialog-overlay-open .dash-compliment-caret,
+    body.dialog-overlay-open .dash-qs-bg-ico,
+    body.dialog-overlay-open .float-word,
+    body.dialog-overlay-open .cloud-float-chip {
+      animation-play-state: paused !important;
+    }
+    /* Sobald Fast Bubbles komplett offen ist: darunterliegende Seite ausblenden -> iOS gibt Grafikspeicher frei */
+    body.dialog-overlay-settled main,
+    body.dialog-overlay-settled .bottom-nav-v14 {
+      visibility: hidden;
+    }
+    /* Leichtere Schatten auf dem Numpad-Kern für schnelle iPhone-Darstellung */
+    .numpad-circle-core {
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.48) !important;
+    }
+    [data-theme="light"] .numpad-circle-core {
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.26) !important;
     }
   </style>
 </head>
@@ -11193,8 +11222,29 @@ ${clean}`;
       return positions;
     }
 
+    let cloudTickFn = null;
+    let cloudArenaW = 360;
+    let cloudArenaH = 480;
+    let cloudIdleFrames = 0;
+
+    window.wakeCloudAnimation = function(refreshSize = false) {
+      if (!cloudTickFn || !cloudBubbles.length) return;
+      if (refreshSize) {
+        const arena = document.getElementById("dialogCloudArena");
+        if (arena) {
+          cloudArenaW = Math.max(260, arena.clientWidth || window.innerWidth || 360);
+          cloudArenaH = Math.max(260, arena.clientHeight || 460);
+        }
+      }
+      cloudIdleFrames = 0;
+      if (!cloudRafId) {
+        cloudRafId = requestAnimationFrame(cloudTickFn);
+      }
+    };
+
     function startCloudAnimation(isOrbStage = false, catsList = null) {
       stopCloudAnimation();
+      cloudTickFn = null;
       const arena = document.getElementById("dialogCloudArena");
       const canvas = document.getElementById("cloudCanvas");
       if (!arena || !canvas) return;
@@ -11206,29 +11256,37 @@ ${clean}`;
       panY = 0;
       velX = 0;
       velY = 0;
+      cloudIdleFrames = 0;
+
+      // Arena-Größe EINMAL messen (nie 60x/Sek. im Animations-Loop!)
+      cloudArenaW = Math.max(260, arena.clientWidth || window.innerWidth || 360);
+      cloudArenaH = Math.max(260, arena.clientHeight || 460);
 
       let boundX = 95;
       let boundY = 95;
 
       cloudBubbles = els.map((el, i) => {
         const pos = positions[i] || { x: 0, y: 0, w: 120, h: 52, weight: 1 };
+        const w = pos.w || 120;
+        const h = pos.h || 52;
         boundX = Math.max(boundX, Math.abs(pos.x));
         boundY = Math.max(boundY, Math.abs(pos.y));
+        // Einmalig sauber vorzentrieren -> im Loop reines translate3d(px, px, 0) ohne calc(-50% + ...)
+        el.style.left = `${(-w * 0.5).toFixed(1)}px`;
+        el.style.top = `${(-h * 0.5).toFixed(1)}px`;
+        el.style.opacity = "1";
         return {
           el,
           isOrb: el.classList.contains("cat-bubble"),
           baseX: pos.x,
           baseY: pos.y,
-          w: pos.w || 120,
-          h: pos.h || 52,
+          w,
+          h,
           weight: pos.weight || 1,
-          // Feder-Physik für lebendiges Nachschwingen & sanftes Anschubsen
           ox: 0, oy: 0, vx: 0, vy: 0,
           mass: 0.85 + (i % 5) * 0.11,
-          phaseX: (i * 1.37) % (Math.PI * 2),
-          phaseY: (i * 2.11) % (Math.PI * 2),
-          speedX: 0.00055 + (i % 5) * 0.00009,
-          speedY: 0.00062 + (i % 4) * 0.0001
+          lastTf: "",
+          lastZ: -1
         };
       });
 
@@ -11238,26 +11296,34 @@ ${clean}`;
       const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const quadBg = document.getElementById("cloudQuadrantBg");
       let prevPanX = panX, prevPanY = panY;
+      let lastQuadTf = "";
 
-      const tick = (ts) => {
+      const renderOneFrame = () => {
         const ov = document.getElementById("dialogGraphOverlay");
         if (!ov || ov.classList.contains("hidden")) {
           stopCloudAnimation();
-          return;
+          cloudTickFn = null;
+          return false;
         }
 
-        if (!isPanDragging) {
-          panX += velX;
-          panY += velY;
-          velX *= 0.90;
-          velY *= 0.90;
-          if (Math.abs(velX) < 0.05) velX = 0;
-          if (Math.abs(velY) < 0.05) velY = 0;
+        let isMoving = isPanDragging;
 
-          if (panX > maxPanX) panX += (maxPanX - panX) * 0.16;
-          if (panX < -maxPanX) panX += (-maxPanX - panX) * 0.16;
-          if (panY > maxPanY) panY += (maxPanY - panY) * 0.16;
-          if (panY < -maxPanY) panY += (-maxPanY - panY) * 0.16;
+        if (!isPanDragging) {
+          if (Math.abs(velX) >= 0.08 || Math.abs(velY) >= 0.08) {
+            panX += velX;
+            panY += velY;
+            velX *= 0.89;
+            velY *= 0.89;
+            isMoving = true;
+          } else {
+            velX = 0;
+            velY = 0;
+          }
+
+          if (panX > maxPanX) { panX += (maxPanX - panX) * 0.18; if (Math.abs(panX - maxPanX) < 0.25) panX = maxPanX; else isMoving = true; }
+          if (panX < -maxPanX) { panX += (-maxPanX - panX) * 0.18; if (Math.abs(panX + maxPanX) < 0.25) panX = -maxPanX; else isMoving = true; }
+          if (panY > maxPanY) { panY += (maxPanY - panY) * 0.18; if (Math.abs(panY - maxPanY) < 0.25) panY = maxPanY; else isMoving = true; }
+          if (panY < -maxPanY) { panY += (-maxPanY - panY) * 0.18; if (Math.abs(panY + maxPanY) < 0.25) panY = -maxPanY; else isMoving = true; }
         }
 
         const dPanX = panX - prevPanX;
@@ -11265,80 +11331,82 @@ ${clean}`;
         prevPanX = panX;
         prevPanY = panY;
 
-        const arenaW = Math.max(260, arena.clientWidth);
-        const arenaH = Math.max(260, arena.clientHeight);
-        const rx = arenaW * 0.44;
-        const ry = arenaH * 0.44;
+        const rx = cloudArenaW * 0.44;
+        const ry = cloudArenaH * 0.44;
 
         if (quadBg && !quadBg.classList.contains("hidden")) {
-          quadBg.style.transform = `translate3d(${(panX * 0.18).toFixed(1)}px, ${(panY * 0.18).toFixed(1)}px, 0)`;
+          const qTf = `translate3d(${(panX * 0.18).toFixed(1)}px, ${(panY * 0.18).toFixed(1)}px, 0)`;
+          if (qTf !== lastQuadTf) {
+            quadBg.style.transform = qTf;
+            lastQuadTf = qTf;
+          }
         }
 
-        // 1. Trägheit & Feder-Wobble aktualisieren
+        // 1. Trägheit & Feder-Nachschwingen (klingt sauber auf 0 aus)
         if (!reduceMotion) {
-          cloudBubbles.forEach((b) => {
-            b.vx += (-dPanX * 0.14 * b.mass - b.ox * 0.14);
-            b.vy += (-dPanY * 0.14 * b.mass - b.oy * 0.14);
-            b.vx *= 0.78;
-            b.vy *= 0.78;
-            b.ox = Math.max(-22, Math.min(22, b.ox + b.vx));
-            b.oy = Math.max(-22, Math.min(22, b.oy + b.vy));
-          });
+          for (let i = 0; i < cloudBubbles.length; i++) {
+            const b = cloudBubbles[i];
+            if (Math.abs(dPanX) > 0.02 || Math.abs(dPanY) > 0.02 || Math.abs(b.ox) > 0.08 || Math.abs(b.oy) > 0.08 || Math.abs(b.vx) > 0.06 || Math.abs(b.vy) > 0.06) {
+              b.vx += (-dPanX * 0.12 * b.mass - b.ox * 0.16);
+              b.vy += (-dPanY * 0.12 * b.mass - b.oy * 0.16);
+              b.vx *= 0.74;
+              b.vy *= 0.74;
+              b.ox = Math.max(-18, Math.min(18, b.ox + b.vx));
+              b.oy = Math.max(-18, Math.min(18, b.oy + b.vy));
+              if (Math.abs(b.ox) < 0.08 && Math.abs(b.vx) < 0.06) { b.ox = 0; b.vx = 0; }
+              if (Math.abs(b.oy) < 0.08 && Math.abs(b.vy) < 0.06) { b.oy = 0; b.vy = 0; }
+              if (b.ox !== 0 || b.oy !== 0 || b.vx !== 0 || b.vy !== 0) isMoving = true;
+            }
+          }
         }
 
-        // 2. Zielpositionen & Fisheye-Zoom berechnen
-        const framePos = cloudBubbles.map((b) => {
-          const driftX = reduceMotion ? 0 : Math.sin(ts * b.speedX + b.phaseX) * (b.isOrb ? 2.4 : 1.7);
-          const driftY = reduceMotion ? 0 : Math.cos(ts * b.speedY + b.phaseY) * (b.isOrb ? 2.8 : 1.9);
-          const rawX = b.baseX + panX + driftX + b.ox;
-          const rawY = b.baseY + panY + driftY + b.oy;
-
+        // 2. Zielpositionen & Fisheye-Zoom (100% deckend, Tiefe über Größe & 3D-Kreuz)
+        const framePos = new Array(cloudBubbles.length);
+        for (let i = 0; i < cloudBubbles.length; i++) {
+          const b = cloudBubbles[i];
+          const rawX = b.baseX + panX + b.ox;
+          const rawY = b.baseY + panY + b.oy;
           const distNorm = Math.hypot(rawX / rx, rawY / ry);
           const lens = Math.exp(-(distNorm * distNorm) * 1.75);
           const fisheye = b.isOrb
-            ? (0.58 + lens * 0.66)   // Orbs: 1.24x im Zentrum -> 0.58x am Rand
-            : (0.64 + lens * 0.54);  // Satz-Bubbles: 1.18x im Zentrum -> 0.64x am Rand
+            ? (0.62 + lens * 0.60)
+            : (0.68 + lens * 0.48);
           const finalScale = fisheye * b.weight;
-
           const spread = 1 + lens * (b.isOrb ? 0.11 : 0.08);
           const edgePull = distNorm > 1.08 ? 1 - Math.min(0.14, (distNorm - 1.08) * 0.10) : 1;
-          return {
+          framePos[i] = {
             b,
             sx: rawX * spread * edgePull,
             sy: rawY * spread * edgePull,
             scale: finalScale,
-            lens,
-            distNorm
+            lens
           };
-        });
+        }
 
-        // 2b. Wenn Zahlen- & Mengen-Cluster offen ist: reguläre Bubbles sanft aus dem Cluster-Bereich schieben
+        // 2b. Wenn Numpad offen ist: Bubbles sanft aus dem Cluster-Bereich schieben
         if (window.isNumpadPopoutOpen) {
           const npGeom = window._numpadLayoutGeom;
           const isLeftNumpad = settings.numpadLeftHanded === true;
-          const nCx = npGeom ? (npGeom.coreX - arenaW * 0.5) : (isLeftNumpad ? -(arenaW * 0.5 - 140) : (arenaW * 0.5 - 140));
-          const nCy = npGeom ? (npGeom.coreY - arenaH * 0.5) : (arenaH * 0.5 - 165);
-          const nRad = npGeom ? npGeom.repelRadius : Math.min(205, Math.max(162, Math.min(arenaW, arenaH) * 0.48));
-          framePos.forEach((P) => {
+          const nCx = npGeom ? (npGeom.coreX - cloudArenaW * 0.5) : (isLeftNumpad ? -(cloudArenaW * 0.5 - 140) : (cloudArenaW * 0.5 - 140));
+          const nCy = npGeom ? (npGeom.coreY - cloudArenaH * 0.5) : (cloudArenaH * 0.5 - 165);
+          const nRad = npGeom ? npGeom.repelRadius : Math.min(205, Math.max(162, Math.min(cloudArenaW, cloudArenaH) * 0.48));
+          for (let i = 0; i < framePos.length; i++) {
+            const P = framePos[i];
             const dx = P.sx - nCx;
             const dy = P.sy - nCy;
             const dist = Math.hypot(dx, dy);
-            const minD = nRad + Math.max(P.b.w, P.b.h) * P.scale * 0.38;
+            const minD = nRad + Math.max(P.b.w, P.b.h) * P.scale * 0.36;
             if (dist < minD) {
-              const nx = dist > 1 ? dx / dist : -0.72;
+              const nx = dist > 1 ? dx / dist : (isLeftNumpad ? 0.72 : -0.72);
               const ny = dist > 1 ? dy / dist : -0.69;
               const push = (minD - dist) * 0.92;
               P.sx += nx * push;
               P.sy += ny * push;
-              if (!reduceMotion) {
-                P.b.vx += nx * Math.min(2.4, push * 0.045);
-                P.b.vy += ny * Math.min(2.4, push * 0.045);
-              }
             }
-          });
+          }
         }
 
-        // 3. Echtzeit-Anschubsen (verhindert jede Überlappung auch bei schnellem Wischen & auf kleinen Screens)
+        // 3. Überlappungen verhindern
         for (let i = 0; i < framePos.length; i++) {
           for (let j = i + 1; j < framePos.length; j++) {
             const A = framePos[i], B = framePos[j];
@@ -11352,28 +11420,50 @@ ${clean}`;
               if (ovX < ovY) {
                 const p = (ovX * 0.52) * (dx >= 0 ? 1 : -1);
                 A.sx -= p; B.sx += p;
-                if (!reduceMotion) { A.b.vx -= p * 0.06; B.b.vx += p * 0.06; }
               } else {
                 const p = (ovY * 0.52) * (dy >= 0 ? 1 : -1);
                 A.sy -= p; B.sy += p;
-                if (!reduceMotion) { A.b.vy -= p * 0.06; B.b.vy += p * 0.06; }
               }
             }
           }
         }
 
-        // 4. Anwenden inkl. dezenter Wobble-Neigung bei schneller Bewegung
-        framePos.forEach(({ b, sx, sy, scale, lens, distNorm }) => {
-          const opacity = Math.max(0.32, Math.min(1, 0.42 + lens * 0.64 + (distNorm < 0.9 ? 0.14 : 0)));
-          const wobbleDeg = reduceMotion ? 0 : Math.max(-3.5, Math.min(3.5, b.vx * 0.35));
-          b.el.style.transform = `translate3d(calc(-50% + ${sx.toFixed(1)}px), calc(-50% + ${sy.toFixed(1)}px), 0) scale(${scale.toFixed(3)}) rotate(${wobbleDeg.toFixed(2)}deg)`;
-          b.el.style.opacity = opacity.toFixed(2);
-          b.el.style.zIndex = String(Math.max(1, Math.round(1 + lens * 22)));
-        });
+        // 4. Nur bei echter Änderung ins DOM schreiben (spart iOS WebKit GPU-Rasterisierung)
+        for (let i = 0; i < framePos.length; i++) {
+          const { b, sx, sy, scale, lens } = framePos[i];
+          const tf = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) scale(${scale.toFixed(2)})`;
+          if (tf !== b.lastTf) {
+            b.el.style.transform = tf;
+            b.lastTf = tf;
+          }
+          const zBucket = 1 + Math.round(lens * 5);
+          if (zBucket !== b.lastZ) {
+            b.el.style.zIndex = String(zBucket);
+            b.lastZ = zBucket;
+          }
+        }
 
-        cloudRafId = requestAnimationFrame(tick);
+        return isMoving;
       };
-      cloudRafId = requestAnimationFrame(tick);
+
+      const tick = () => {
+        cloudRafId = null;
+        const stillMoving = renderOneFrame();
+        if (stillMoving) {
+          cloudIdleFrames = 0;
+          cloudRafId = requestAnimationFrame(tick);
+        } else {
+          cloudIdleFrames++;
+          // Nach 2 ruhigen Kontrollframes komplett schlafen legen (0% CPU & 0% GPU!)
+          if (cloudIdleFrames < 2) {
+            cloudRafId = requestAnimationFrame(tick);
+          }
+        }
+      };
+
+      cloudTickFn = tick;
+      // Erstes Bild sofort synchron setzen -> kein Hüpfen beim Öffnen, Loop startet erst bei Bewegung!
+      renderOneFrame();
     }
 
     const DIALOG_OVERLAY_DURATION_MS = 560;
@@ -11416,16 +11506,18 @@ ${clean}`;
       if (typeof applyNumpadHandedness === "function") applyNumpadHandedness();
       renderDialogOverlayView();
 
+      document.body.classList.add("dialog-overlay-open");
       const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduceMotion) {
-        ov.classList.remove("is-animating");
         ov.classList.add("is-open");
+        document.body.classList.add("dialog-overlay-settled");
         return;
       }
-      ov.classList.add("is-animating");
       const finishOpen = () => {
         clearDialogOverlayAnimWatchers(ov);
-        ov.classList.remove("is-animating");
+        if (ov.classList.contains("is-open")) {
+          document.body.classList.add("dialog-overlay-settled");
+        }
       };
       dialogOverlayEndHandler = (ev) => {
         if (ev.target === ov && ev.propertyName === "transform") finishOpen();
@@ -11447,10 +11539,13 @@ ${clean}`;
       if (!ov || ov.classList.contains("hidden")) return;
       clearDialogOverlayAnimWatchers(ov);
 
+      // Hintergrund sofort wieder sichtbar machen, bevor Overlay nach oben wegfährt
+      document.body.classList.remove("dialog-overlay-settled");
+      stopCloudAnimation();
+
       const finishClose = () => {
         clearDialogOverlayAnimWatchers(ov);
-        stopCloudAnimation();
-        ov.classList.remove("is-animating");
+        document.body.classList.remove("dialog-overlay-open", "dialog-overlay-settled");
         ov.classList.add("hidden");
         ov.style.transition = "";
         ov.style.transform = "";
@@ -11458,7 +11553,6 @@ ${clean}`;
       };
 
       const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      ov.classList.add("is-animating");
       ov.style.transition = "";
       ov.classList.remove("is-open");
       if (reduceMotion) {
@@ -12636,6 +12730,7 @@ ${clean}`;
         velX = 0;
         velY = 0;
         arena.classList.add("is-dragging");
+        if (typeof window.wakeCloudAnimation === "function") window.wakeCloudAnimation(false);
       });
 
       window.addEventListener("pointermove", (e) => {
@@ -12653,12 +12748,14 @@ ${clean}`;
         panY += dy * resistY;
         velX = dx * 0.72;
         velY = dy * 0.72;
+        if (typeof window.wakeCloudAnimation === "function") window.wakeCloudAnimation(false);
       });
 
       const endPanDrag = () => {
         if (!isPanDragging) return;
         isPanDragging = false;
         arena?.classList.remove("is-dragging");
+        if (typeof window.wakeCloudAnimation === "function") window.wakeCloudAnimation(false);
         setTimeout(() => { panMovedDist = 0; }, 50);
       };
       window.addEventListener("pointerup", endPanDrag);
@@ -12669,6 +12766,7 @@ ${clean}`;
         e.preventDefault();
         panX = Math.max(-maxPanX, Math.min(maxPanX, panX - e.deltaX * 0.85));
         panY = Math.max(-maxPanY, Math.min(maxPanY, panY - e.deltaY * 0.85));
+        if (typeof window.wakeCloudAnimation === "function") window.wakeCloudAnimation(false);
       }, { passive: false });
 
       // Filtersuche im Overlay
@@ -13060,6 +13158,7 @@ ${clean}`;
         const open = typeof forceOpen === "boolean" ? forceOpen : !pop.classList.contains("is-open");
         if (open) layoutNumpadRadial();
         window.isNumpadPopoutOpen = open;
+        if (typeof window.wakeCloudAnimation === "function") window.wakeCloudAnimation(true);
         pop.classList.toggle("is-open", open);
         pop.setAttribute("aria-hidden", open ? "false" : "true");
         stat?.classList.toggle("is-open", open);
@@ -13133,6 +13232,7 @@ ${clean}`;
         layoutNumpadRadial();
         window.addEventListener("resize", () => {
           if (window.isNumpadPopoutOpen) layoutNumpadRadial();
+          if (typeof window.wakeCloudAnimation === "function") window.wakeCloudAnimation(true);
         }, { passive: true });
 
         document.getElementById("cloudNumpadMiniBtn")?.addEventListener("click", (ev) => {
