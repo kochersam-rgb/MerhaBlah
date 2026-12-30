@@ -7561,6 +7561,116 @@
       line-height: 1.42;
       color: var(--text);
     }
+
+    /* =========================================================================
+       V14.28: 1A + 2A VISUELLE HIERARCHIE IM GRUPPENRAUM
+               (ÜBERSETZUNG GROSS & FETT OBEN · ORIGINAL KLEIN DARUNTER ·
+                EIGENE CHAT-BEITRÄGE RUHIG EINGERÜCKT · PROTOKOLL VOLLBREIT)
+       ========================================================================= */
+    /* Eingehende Beiträge anderer: klar, groß & auf den ersten Blick erfassbar */
+    .room-msg:not(.is-mine) .room-msg-text {
+      font-size: 1.03rem;
+      font-weight: 600;
+      line-height: 1.42;
+      color: var(--text);
+    }
+
+    /* 1A: Empfangene fremdsprachige Beiträge -> Übersetzung in eigener Sprache OBEN, groß & halbfett */
+    .room-msg.has-trans .room-msg-trans {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.42;
+      color: var(--text);
+    }
+    [data-theme="light"] .room-msg.has-trans .room-msg-trans {
+      color: #0f172a;
+    }
+    .room-msg.has-trans .room-msg-trans .room-rich-h1,
+    .room-msg.has-trans .room-msg-trans .room-rich-h2 {
+      color: var(--text);
+    }
+    [data-theme="light"] .room-msg.has-trans .room-msg-trans .room-rich-h1,
+    [data-theme="light"] .room-msg.has-trans .room-msg-trans .room-rich-h2 {
+      color: #0f172a;
+    }
+    .room-msg-trans-loading {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--teal);
+      font-style: italic;
+    }
+
+    /* 1A: Originaltext darunter — dezent, kleiner & gedämpft als Referenz */
+    .room-msg.has-trans .room-msg-orig-ref {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.22);
+      font-size: 0.78rem;
+      font-weight: 400;
+      line-height: 1.36;
+      color: var(--muted);
+    }
+    .room-msg.has-trans .room-msg-orig-ref .room-msg-text {
+      font-size: 0.78rem;
+      font-weight: 400;
+      line-height: 1.36;
+      color: var(--muted);
+      flex: 1;
+      min-width: 0;
+    }
+    .room-orig-lang-chip {
+      display: inline-block;
+      padding: 0 5px;
+      border-radius: 5px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    /* 2A: Eigene gesendete Chat-Beiträge -> ruhig eingerückt & dezenter (man kennt den eigenen Text schon) */
+    .room-msg.is-mine:not(.is-protocol) {
+      margin-inline-start: clamp(20px, 10%, 76px);
+      background: var(--bg);
+      border-color: var(--border);
+      border-inline-end: 3px solid var(--sky);
+      padding: 8px 12px;
+      opacity: 0.90;
+    }
+    .room-msg.is-mine:not(.is-protocol):hover,
+    .room-msg.is-mine:not(.is-protocol).is-react-open {
+      opacity: 1;
+    }
+    .room-msg.is-mine:not(.is-protocol) .room-msg-text {
+      font-size: 0.88rem;
+      font-weight: 400;
+      line-height: 1.38;
+      color: #cbd5e1;
+    }
+    [data-theme="light"] .room-msg.is-mine:not(.is-protocol) .room-msg-text {
+      color: #475569;
+    }
+    .room-msg.is-mine:not(.is-protocol) .room-msg-meta {
+      font-size: 0.7rem;
+      opacity: 0.86;
+    }
+
+    /* 2A Ausnahme: Eigene Protokoll-Beiträge bleiben vollbreit & gut lesbar */
+    .room-msg.is-mine.is-protocol {
+      margin-inline-start: 0;
+      opacity: 1;
+    }
+    .room-msg.is-mine.is-protocol .room-msg-text {
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text);
+    }
   </style>
 </head>
 <body>
@@ -13294,8 +13404,9 @@
       filtered.forEach((m) => {
         const isProto = m.role === "interpreter";
         const isMine = !!(m.sessionId && m.sessionId === roomSessionId);
+        const hasTrans = m.lang !== myLang;
         const div = document.createElement("div");
-        div.className = "room-msg" + (isProto ? " is-protocol" : "") + (isMine ? " is-mine" : "");
+        div.className = "room-msg" + (isProto ? " is-protocol" : "") + (isMine ? " is-mine" : "") + (hasTrans ? " has-trans" : "");
         const timeStr = m.ts ? new Date(m.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
         const senderTag = m.sender ? ` · ${escapeHtml(m.sender)}` : "";
         const meBadge = isMine ? `<span class="room-me-pill">Du</span>` : "";
@@ -13318,7 +13429,12 @@
         const allowEdit = canEditRoomMessage(m);
         const pendingTag = m._pendingSync ? `<span class="room-msg-pending" title="Wartet auf Verbindung">⏳ lokal</span>` : "";
         const renderTransInner = (txt) =>
-          `<div class="room-msg-trans-inner"><span class="room-msg-trans-arrow" aria-hidden="true">→</span><div class="room-msg-trans-content">${formatRoomRichTextHtml(txt)}</div></div>`;
+          `<div class="room-msg-trans-content">${formatRoomRichTextHtml(txt)}</div>`;
+
+        const msgBodyInner = hasTrans
+          ? `<div class="room-msg-trans" dir="${LANG_META[myLang]?.dir || "ltr"}" data-room-src="${escapeHtml(m.lang)}">${cached ? renderTransInner(cached) : `<span class="room-msg-trans-loading">Übersetze…</span>`}</div>` +
+            `<div class="room-msg-orig-ref" dir="${LANG_META[m.lang]?.dir || "ltr"}"><span class="room-orig-lang-chip">${escapeHtml((m.lang || "").toUpperCase())}</span><div class="room-msg-text">${formatRoomRichTextHtml(m.text)}</div></div>`
+          : `<div class="room-msg-text" dir="${LANG_META[m.lang]?.dir || "ltr"}">${formatRoomRichTextHtml(m.text)}</div>`;
 
         div.innerHTML =
           `<div class="room-msg-meta">` +
@@ -13327,10 +13443,7 @@
           `</div>` +
           `<div class="room-msg-foot">` +
             `<div class="room-msg-body">` +
-              `<div class="room-msg-text" dir="${LANG_META[m.lang]?.dir || "ltr"}">${formatRoomRichTextHtml(m.text)}</div>` +
-              (m.lang === myLang
-                ? ""
-                : `<div class="room-msg-trans" dir="${LANG_META[myLang]?.dir || "ltr"}" data-room-src="${escapeHtml(m.lang)}">${cached ? renderTransInner(cached) : "…"}</div>`) +
+              msgBodyInner +
             `</div>` +
             `<div class="room-msg-actions">` +
               (allowEdit
