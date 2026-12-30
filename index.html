@@ -1517,25 +1517,26 @@
       opacity: 1;
     }
 
-    /* Toast Banner */
+    /* Toast Banner (v14.27: oben positioniert & mehrzeilig lesbar, nie hinter Handy-Tastatur) */
     .toast-banner {
       position: fixed;
-      bottom: 84px;
+      top: calc(14px + env(safe-area-inset-top, 0px));
       left: 50%;
       transform: translateX(-50%);
-      z-index: 120;
+      z-index: 140;
       padding: 9px 16px;
-      border-radius: 999px;
+      border-radius: 16px;
       background: var(--surface);
-      border: 1px solid var(--teal);
+      border: 1.5px solid var(--teal);
       color: var(--text);
       font-size: 0.84rem;
       font-weight: 700;
+      line-height: 1.38;
+      text-align: center;
       box-shadow: var(--shadow);
-      max-width: 92vw;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      max-width: min(460px, 92vw);
+      white-space: normal;
+      word-break: break-word;
     }
 
     /* Fullpage Dialog-Graph Overlay (v14.16.1: C1 satt deckend ohne Milchglas/Blur gegen WebKit-Blitzen) */
@@ -7423,6 +7424,143 @@
     body.room-focus-active #roomQrDock {
       display: none !important;
     }
+
+    /* =========================================================================
+       V14.27: PORTION 3.3 + LESEFOKUS + HANDY-TASTATUR-SCHUTZ + REAKTIONEN
+               (0 % MILCHGLAS, 100 % DECKEND, KONSTRUKTIVES VOTING)
+       ========================================================================= */
+    /* Wenn virtuelle Handy-Tastatur aktiv ist: Bottom-Nav ausblenden -> Textfeld & Senden bleiben sichtbar! */
+    body.kb-open .bottom-nav-v14 {
+      display: none !important;
+    }
+    body.kb-open main {
+      padding-bottom: 14px;
+    }
+
+    /* Umgedrehter Fokusmodus = Ruhiger Lesefokus (nur Feed + Übersetzungen, ohne Composer-Ablenkung) */
+    body.room-focus-active #roomFeedCard .room-composer-box,
+    body.room-focus-active #roomFeedCard .room-fmt-bar,
+    body.room-focus-active #roomFeedCard .room-fmt-preview {
+      display: none !important;
+    }
+    body.room-focus-active #roomFeedCard .room-filter-bar {
+      display: flex !important;
+    }
+    body.room-focus-active #roomFeedCard {
+      top: calc(10px + env(safe-area-inset-top, 0px)) !important;
+      height: calc(100dvh - 20px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+    }
+    .room-focus-header-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .room-focus-write-btn {
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--teal), var(--sky));
+      border: none;
+      color: #061820;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Konstruktive Reaktionen auf Feed-Beiträgen (❤️ Herz · 🌸 Blume · 👍 Daumen hoch) */
+    .room-msg {
+      cursor: pointer;
+      transition: border-color 0.16s ease;
+    }
+    .room-msg-react-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+    }
+    .room-msg-react-row:empty {
+      display: none;
+    }
+    .room-react-counts {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .room-react-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      line-height: 1.3;
+    }
+    .room-react-pill:hover {
+      border-color: var(--teal);
+    }
+    .room-react-pill.is-voted {
+      background: var(--surface-2);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    [data-theme="light"] .room-react-pill.is-voted {
+      background: #e6f7f4;
+      border-color: #0d9488;
+      color: #0f766e;
+    }
+    .room-react-picker {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 6px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--teal);
+    }
+    .room-msg.is-react-open .room-react-picker {
+      display: inline-flex;
+      animation: fadeIn 0.14s ease;
+    }
+    .room-react-pick-btn {
+      width: 30px;
+      height: 28px;
+      padding: 0;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.96rem;
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .room-react-pick-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--teal);
+    }
+    .room-react-pick-btn.is-voted {
+      background: var(--surface-2);
+      border-color: var(--teal);
+    }
+    .audio-mobile-tip {
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--teal);
+      border-inline-start: 4px solid var(--teal);
+      font-size: 0.82rem;
+      line-height: 1.42;
+      color: var(--text);
+    }
   </style>
 </head>
 <body>
@@ -8044,13 +8182,15 @@
       <!-- ZONE 2 & 3 + OPTIONALES DAUERHAFT SICHTBARES QR- & LINK-DOCK FÜR DESKTOP/BEAMER -->
       <div class="room-stage-grid" id="roomStageGrid">
         <div class="card room-feed-card" id="roomFeedCard">
-          <!-- Nur im Fokusmodus sichtbar: schneller, klarer Ausstieg + Fokus-Schalter -->
+          <!-- Nur im Lesefokus sichtbar: ruhiger Mitlese-Modus mit schnellem Wechsel zum Schreiben -->
           <div class="room-focus-header" id="roomFocusHeader">
             <div class="room-focus-header-left">
-              <button type="button" class="room-focus-exit-btn" id="roomFocusExitBtn">← Übersicht</button>
+              <button type="button" class="room-focus-exit-btn" id="roomFocusExitBtn">← Zurück</button>
               <span class="room-code-pill" id="roomFocusCodeLabel"></span>
             </div>
-            <button type="button" class="room-focus-pref-btn is-on" id="roomFocusHeaderToggleBtn" title="Automatischen Fokusmodus beim Tippen ein- oder ausschalten">Fokus: An</button>
+            <div class="room-focus-header-right">
+              <button type="button" class="room-focus-write-btn" id="roomFocusHeaderToggleBtn" title="Lesefokus verlassen und Beitrag schreiben">✎ Schreiben</button>
+            </div>
           </div>
 
           <div class="room-filter-bar">
@@ -8101,7 +8241,7 @@
                   <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
                 </button>
               </div>
-              <button type="button" class="room-focus-pref-btn is-on" id="roomFocusPrefBtn" title="Beim Tippen automatisch in den ruhigen Fokusmodus wechseln">Fokus: An</button>
+              <button type="button" class="room-focus-pref-btn" id="roomFocusPrefBtn" title="Ruhigen Lesefokus öffnen (nur Feed &amp; Reaktionen)">📖 Lesefokus</button>
             </div>
             <div class="room-composer-main">
               <textarea class="room-composer-input" id="roomMsgInput" rows="1" placeholder="Beitrag schreiben…" maxlength="6000"></textarea>
@@ -8997,6 +9137,10 @@
       <div class="row between">
         <h2 id="audioHelpTitle" style="font-size:1.1rem;">Mikrofon, Lautsprecher &amp; Hilfe</h2>
         <button type="button" id="closeAudioHelpModalBtn" aria-label="Schließen">✕</button>
+      </div>
+
+      <div class="audio-mobile-tip">
+        <strong>Tipp für Handy &amp; Tablet:</strong> Tippe einfach ins Textfeld und nutze das <strong>Mikrofon direkt auf deiner Gerätetastatur</strong> — das läuft stabiler, braucht keine Browser-Freigaben und funktioniert oft sogar offline.
       </div>
 
       <div class="audio-test-box">
@@ -10773,14 +10917,25 @@
       document.getElementById("roomAgendaToggleBtn")?.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleRoomAgendaPanel(false); }
       });
-      document.getElementById("roomFocusExitBtn")?.addEventListener("click", () => exitRoomFocusMode(true));
-      document.getElementById("roomFocusBackdrop")?.addEventListener("click", () => exitRoomFocusMode(true));
-      document.getElementById("roomFocusPrefBtn")?.addEventListener("click", toggleRoomAutoFocusPref);
-      document.getElementById("roomFocusHeaderToggleBtn")?.addEventListener("click", toggleRoomAutoFocusPref);
+      document.getElementById("roomFocusExitBtn")?.addEventListener("click", () => exitRoomFocusMode(false));
+      document.getElementById("roomFocusBackdrop")?.addEventListener("click", () => exitRoomFocusMode(false));
+      document.getElementById("roomFocusPrefBtn")?.addEventListener("click", () => enterRoomFocusMode());
+      document.getElementById("roomFocusHeaderToggleBtn")?.addEventListener("click", () => {
+        exitRoomFocusMode(false);
+        setTimeout(() => {
+          const inp = document.getElementById("roomMsgInput");
+          if (inp) {
+            inp.focus();
+            try { inp.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (_) {}
+          }
+        }, 60);
+      });
       document.getElementById("roomMsgInput")?.addEventListener("focus", () => {
-        if (activeRoomCode && settings.roomAutoFocus !== false && !roomFocusJustExited) {
-          enterRoomFocusMode();
-        }
+        setTimeout(() => {
+          try {
+            document.getElementById("roomMsgInput")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+          } catch (_) {}
+        }, 260);
       });
       syncRoomFocusPrefUI();
       initRoomFocusViewportSync();
@@ -11896,7 +12051,8 @@
       if (roomSyncState.status === "online") {
         const cfg = getEffectiveSupabaseConfig();
         const srv = cfg.isDefault ? "MerhaBlah EU-Server (Frankfurt)" : "Eigener Supabase-Server";
-        showAppToast(`Online verbunden · ${srv} (24h-Auto-Löschung)`);
+        const cacheNote = roomSharedCacheHits > 0 ? ` · ${roomSharedCacheHits}× Gruppen-Cache genutzt` : " · Gruppen-Cache aktiv";
+        showAppToast(`Online verbunden · ${srv}${cacheNote} (24h-Auto-Löschung)`);
       } else if (roomSyncState.status === "error") {
         const errBar = document.getElementById("roomSyncErrorBar");
         if (errBar) errBar.classList.remove("hidden");
@@ -11938,9 +12094,101 @@
         pronouns: r.pronouns || "",
         role: r.role === "interpreter" ? "interpreter" : "participant",
         text: r.text || "",
+        meta: (r.meta && typeof r.meta === "object") ? r.meta : {},
         ts: r.created_at ? Date.parse(r.created_at) : Date.now(),
         editedAt: r.edited_at ? Date.parse(r.edited_at) : 0
       }));
+    }
+
+    async function supabaseUpdateRoomMessageMeta(code, msgId, metaObj) {
+      const cfg = getEffectiveSupabaseConfig();
+      const url = `${cfg.url}/rest/v1/merhablah_room_messages?id=eq.${encodeURIComponent(msgId)}&room_code=eq.${encodeURIComponent(code)}`;
+      const res = await fetchWithTimeout(url, {
+        method: "PATCH",
+        headers: buildSupabaseHeaders({
+          "Content-Type": "application/json",
+          Prefer: "return=minimal"
+        }),
+        body: JSON.stringify({ meta: metaObj || {} })
+      }, 6500);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    }
+
+    async function supabaseFetchSingleMessageMeta(code, msgId) {
+      const cfg = getEffectiveSupabaseConfig();
+      const url = `${cfg.url}/rest/v1/merhablah_room_messages?id=eq.${encodeURIComponent(msgId)}&room_code=eq.${encodeURIComponent(code)}&select=meta&limit=1`;
+      const res = await fetchWithTimeout(url, { headers: buildSupabaseHeaders() }, 6000);
+      if (!res.ok) return null;
+      const rows = await res.json();
+      if (Array.isArray(rows) && rows[0] && rows[0].meta && typeof rows[0].meta === "object") {
+        return rows[0].meta;
+      }
+      return {};
+    }
+
+    // --- PORTION 3.3: GEMEINSAMER RAUMGEBUNDENER 24h-ÜBERSETZUNGS-CACHE (SUPABASE) ---
+    const roomSharedTransCache = new Map();
+    let roomSharedCacheHits = 0;
+
+    function buildRoomTranslationCacheKey(text, srcLang, tgtLang, kind = "p") {
+      const s = String(text || "").trim();
+      let h1 = 2166136261 >>> 0;
+      let h2 = 1469598103 >>> 0;
+      for (let i = 0; i < s.length; i++) {
+        const c = s.charCodeAt(i);
+        h1 ^= c;
+        h1 = Math.imul(h1, 16777619) >>> 0;
+        h2 ^= (c + i) & 0xFFFF;
+        h2 = Math.imul(h2, 2246822519) >>> 0;
+      }
+      const hex = h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0");
+      const sl = String(srcLang || "de").slice(0, 8);
+      const tl = String(tgtLang || "de").slice(0, 8);
+      return `v1|${kind}|${sl}|${tl}|${hex}|${s.length}`.slice(0, 120);
+    }
+
+    async function supabaseFetchRoomTranslations(code) {
+      if (!code || !isSupabaseConfigured()) return 0;
+      const cfg = getEffectiveSupabaseConfig();
+      const url = `${cfg.url}/rest/v1/merhablah_room_translations?room_code=eq.${encodeURIComponent(code)}&select=cache_key,translated_text&limit=1000`;
+      try {
+        const res = await fetchWithTimeout(url, { headers: buildSupabaseHeaders() }, 6500);
+        if (!res.ok) return 0;
+        const rows = await res.json();
+        if (!Array.isArray(rows)) return 0;
+        rows.forEach((r) => {
+          if (r && r.cache_key && r.translated_text) {
+            roomSharedTransCache.set(`${code}|${r.cache_key}`, r.translated_text);
+          }
+        });
+        return rows.length;
+      } catch (_) {
+        return 0;
+      }
+    }
+
+    async function supabaseInsertRoomTranslation(code, cacheKey, srcLang, tgtLang, translatedText) {
+      if (!code || !cacheKey || !translatedText || !isSupabaseConfigured()) return;
+      const cleanOut = String(translatedText).trim().slice(0, 8000);
+      if (!cleanOut) return;
+      const cfg = getEffectiveSupabaseConfig();
+      const url = `${cfg.url}/rest/v1/merhablah_room_translations?on_conflict=room_code,cache_key`;
+      try {
+        await fetchWithTimeout(url, {
+          method: "POST",
+          headers: buildSupabaseHeaders({
+            "Content-Type": "application/json",
+            Prefer: "resolution=ignore-duplicates,return=minimal"
+          }),
+          body: JSON.stringify({
+            room_code: code,
+            cache_key: String(cacheKey).slice(0, 128),
+            src_lang: String(srcLang || "de").slice(0, 10),
+            tgt_lang: String(tgtLang || "de").slice(0, 10),
+            translated_text: cleanOut
+          })
+        }, 6500);
+      } catch (_) {}
     }
 
     async function supabaseInsertRoomMessage(code, msgObj) {
@@ -11961,7 +12209,7 @@
           role: msgObj.role === "interpreter" ? "interpreter" : "participant",
           lang: String(msgObj.lang || "de").slice(0, 10),
           text: String(msgObj.text || "").trim().slice(0, 6000),
-          meta: {}
+          meta: (msgObj.meta && typeof msgObj.meta === "object") ? msgObj.meta : {}
         })
       }, 7500);
       if (!res.ok && res.status !== 409) throw new Error(`HTTP ${res.status}`);
@@ -12499,10 +12747,34 @@
     const roomTranslationInFlight = new Map();
     let roomPresenceTimer = null;
 
+    function getSharedCachedRoomTranslation(text, srcLang, tgtLang, kind = "p") {
+      if (!activeRoomCode) return null;
+      const remoteKey = buildRoomTranslationCacheKey(text, srcLang, tgtLang, kind);
+      const val = roomSharedTransCache.get(`${activeRoomCode}|${remoteKey}`);
+      return val || null;
+    }
+
+    function storeSharedCachedRoomTranslation(text, srcLang, tgtLang, translated, kind = "p") {
+      if (!activeRoomCode || !translated || srcLang === tgtLang) return;
+      const remoteKey = buildRoomTranslationCacheKey(text, srcLang, tgtLang, kind);
+      const mapKey = `${activeRoomCode}|${remoteKey}`;
+      if (roomSharedTransCache.has(mapKey)) return;
+      roomSharedTransCache.set(mapKey, translated);
+      if (isSupabaseConfigured()) {
+        supabaseInsertRoomTranslation(activeRoomCode, remoteKey, srcLang, tgtLang, translated);
+      }
+    }
+
     function translateRoomMessageCached(text, srcLang, tgtLang) {
       const cacheKey = `${srcLang}|${tgtLang}|${text}`;
       if (roomTranslationCache.has(cacheKey)) {
         return Promise.resolve(roomTranslationCache.get(cacheKey));
+      }
+      const sharedHit = getSharedCachedRoomTranslation(text, srcLang, tgtLang, "p");
+      if (sharedHit) {
+        roomTranslationCache.set(cacheKey, sharedHit);
+        roomSharedCacheHits++;
+        return Promise.resolve(sharedHit);
       }
       if (roomTranslationInFlight.has(cacheKey)) {
         return roomTranslationInFlight.get(cacheKey);
@@ -12510,7 +12782,10 @@
       const promise = translateCore(text, srcLang, tgtLang, false)
         .then((res) => {
           const out = res?.text || "";
-          if (out) roomTranslationCache.set(cacheKey, out);
+          if (out) {
+            roomTranslationCache.set(cacheKey, out);
+            storeSharedCachedRoomTranslation(text, srcLang, tgtLang, out, "p");
+          }
           return out;
         })
         .catch(() => "")
@@ -12882,7 +13157,8 @@
         const [remoteMsgs, remoteAgenda, remotePresence] = await Promise.all([
           supabaseFetchRoomMessages(code),
           supabaseFetchRoomAgenda(code),
-          supabaseFetchRoomPresence(code)
+          supabaseFetchRoomPresence(code),
+          supabaseFetchRoomTranslations(code)
         ]);
 
         // 1. Nachrichten sauber zusammenführen (lokale Warteschlange erhalten)
@@ -12984,7 +13260,12 @@
       const lastItem = filtered[filtered.length - 1];
       const lastEdited = filtered.reduce((mx, m) => Math.max(mx, m.editedAt || 0), 0);
       const pendingCnt = filtered.filter((m) => m._pendingSync).length;
-      const sig = `${activeRoomCode}|${myLang}|${filterType}|${roomComposerRole}|${filtered.length}|${lastItem?.id || lastItem?.ts || ""}|${lastEdited}|${pendingCnt}`;
+      const reactSig = filtered.map((m) => {
+        const r = m.meta?.reactions;
+        if (!r) return "";
+        return `${(r.heart || []).length},${(r.flower || []).length},${(r.thumb || []).length}`;
+      }).join(";");
+      const sig = `${activeRoomCode}|${myLang}|${filterType}|${roomComposerRole}|${filtered.length}|${lastItem?.id || lastItem?.ts || ""}|${lastEdited}|${pendingCnt}|${reactSig}`;
 
       if (countHint) {
         countHint.textContent = filtered.length ? `${filtered.length} ${filtered.length === 1 ? "Beitrag" : "Beiträge"}` : "";
@@ -13022,7 +13303,16 @@
         const roleTag = isProto ? "📋 Protokoll" : "💬 Chat";
         const langName = LANG_META[m.lang]?.name || m.lang;
         const richCacheKey = getRoomRichCacheKey(m.text, m.lang, myLang);
-        const cached = m.lang === myLang ? "" : (roomTranslationCache.get(richCacheKey) || null);
+        const isRichMsg = hasRoomRichFormatting(m.text) || String(m.text || "").includes("\n");
+        let cached = m.lang === myLang ? "" : (roomTranslationCache.get(richCacheKey) || null);
+        if (m.lang !== myLang && !cached) {
+          const sharedVal = getSharedCachedRoomTranslation(m.text, m.lang, myLang, isRichMsg ? "r" : "p");
+          if (sharedVal) {
+            roomTranslationCache.set(richCacheKey, sharedVal);
+            roomSharedCacheHits++;
+            cached = sharedVal;
+          }
+        }
         const speakLang = m.lang === myLang ? m.lang : myLang;
         const showSpeak = canSpeakLang(speakLang);
         const allowEdit = canEditRoomMessage(m);
@@ -13050,13 +13340,37 @@
                 ? `<button type="button" class="room-speak-btn room-play-btn" title="Vorlesen" aria-label="Beitrag vorlesen"><svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>`
                 : "") +
             `</div>` +
-          `</div>`;
+          `</div>` +
+          buildRoomReactionsRowHtml(m);
 
-        div.querySelector(".room-edit-btn")?.addEventListener("click", () => openRoomEditMsgModal(m.id));
+        if (roomOpenReactionMsgId && roomOpenReactionMsgId === m.id) {
+          div.classList.add("is-react-open");
+        }
+        div.addEventListener("click", (ev) => {
+          if (ev.target.closest("button, a, input, textarea, select")) return;
+          const selText = window.getSelection ? String(window.getSelection()).trim() : "";
+          if (selText) return;
+          const willOpen = !div.classList.contains("is-react-open");
+          feed.querySelectorAll(".room-msg.is-react-open").forEach((el) => el.classList.remove("is-react-open"));
+          roomOpenReactionMsgId = willOpen ? m.id : null;
+          if (willOpen) div.classList.add("is-react-open");
+        });
+        div.querySelectorAll("[data-react-kind]").forEach((rBtn) => {
+          rBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            toggleRoomMessageReaction(m.id, rBtn.dataset.reactKind);
+          });
+        });
+
+        div.querySelector(".room-edit-btn")?.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          openRoomEditMsgModal(m.id);
+        });
 
         if (showSpeak) {
           const spkBtn = div.querySelector(".room-play-btn");
-          spkBtn?.addEventListener("click", () => {
+          spkBtn?.addEventListener("click", (ev) => {
+            ev.stopPropagation();
             if (m.lang === myLang) {
               speakText(stripRoomFormattingForSpeech(m.text), m.lang);
             } else {
@@ -13165,7 +13479,7 @@
             renderRoomAgenda();
             return;
           }
-          renderRoomFeed({ force: data.type === "edit", skipRemote: true });
+          renderRoomFeed({ force: data.type === "edit" || data.type === "react", skipRemote: true });
         };
         roomChannel.postMessage({ type: "ping", profile: getMyRoomProfile(false) });
       }
@@ -13266,6 +13580,9 @@
 
       const targetLangs = Array.from(roomExportSelectedLangs);
       const prog = document.getElementById("roomExportProgress");
+      if (isSupabaseConfigured()) {
+        await supabaseFetchRoomTranslations(activeRoomCode);
+      }
 
       const enriched = [];
       for (let i = 0; i < filtered.length; i++) {
@@ -13477,43 +13794,128 @@
       }
     }
 
-    // --- V14.25: F1 AUTOMATISCHER FOKUSMODUS-OVERLAY + VISUAL-VIEWPORT-SYNC ---
-    let roomFocusJustExited = false;
+    // --- V14.27: RUHIGER LESEFOKUS, HANDY-TASTATUR-SCHUTZ & KONSTRUKTIVE REAKTIONEN (❤️ 🌸 👍) ---
     let roomAgendaEditingIdx = -1;
+    let roomOpenReactionMsgId = null;
+
+    const ROOM_REACTION_DEFS = [
+      { key: "heart",  emoji: "❤️", label: "Herz" },
+      { key: "flower", emoji: "🌸", label: "Blume" },
+      { key: "thumb",  emoji: "👍", label: "Daumen hoch" }
+    ];
+
+    function normalizeMessageReactions(metaObj) {
+      const raw = (metaObj && typeof metaObj === "object" && metaObj.reactions && typeof metaObj.reactions === "object")
+        ? metaObj.reactions
+        : {};
+      const out = { heart: [], flower: [], thumb: [] };
+      ROOM_REACTION_DEFS.forEach(({ key }) => {
+        if (Array.isArray(raw[key])) {
+          out[key] = Array.from(new Set(raw[key].map((v) => String(v || "").trim()).filter(Boolean))).slice(0, 120);
+        }
+      });
+      return out;
+    }
+
+    function buildRoomReactionsRowHtml(m) {
+      const r = normalizeMessageReactions(m.meta);
+      const countPills = ROOM_REACTION_DEFS.map(({ key, emoji, label }) => {
+        const list = r[key];
+        if (!list.length) return "";
+        const voted = list.includes(roomSessionId);
+        return `<button type="button" class="room-react-pill${voted ? " is-voted" : ""}" data-react-kind="${key}" title="${label} (${list.length})" aria-pressed="${voted ? "true" : "false"}"><span>${emoji}</span><span>${list.length}</span></button>`;
+      }).filter(Boolean).join("");
+
+      const pickerBtns = ROOM_REACTION_DEFS.map(({ key, emoji, label }) => {
+        const voted = r[key].includes(roomSessionId);
+        return `<button type="button" class="room-react-pick-btn${voted ? " is-voted" : ""}" data-react-kind="${key}" title="${label}" aria-label="${label}" aria-pressed="${voted ? "true" : "false"}">${emoji}</button>`;
+      }).join("");
+
+      return `<div class="room-msg-react-row">` +
+        `<div class="room-react-counts">${countPills}</div>` +
+        `<div class="room-react-picker" role="group" aria-label="Reaktion wählen">${pickerBtns}</div>` +
+      `</div>`;
+    }
+
+    async function toggleRoomMessageReaction(msgId, kind) {
+      if (!activeRoomCode || !msgId || !["heart", "flower", "thumb"].includes(kind)) return;
+      const key = roomStorageKey(activeRoomCode);
+      let msgs = [];
+      try { msgs = JSON.parse(localStorage.getItem(key) || "[]"); } catch (_) {}
+      const idx = msgs.findIndex((m) => m.id === msgId);
+      if (idx < 0) return;
+
+      const curMeta = (msgs[idx].meta && typeof msgs[idx].meta === "object") ? { ...msgs[idx].meta } : {};
+      const reactions = normalizeMessageReactions(curMeta);
+      const set = new Set(reactions[kind]);
+      const willAdd = !set.has(roomSessionId);
+      if (willAdd) set.add(roomSessionId);
+      else set.delete(roomSessionId);
+      reactions[kind] = Array.from(set);
+      curMeta.reactions = reactions;
+      msgs[idx].meta = curMeta;
+
+      roomOpenReactionMsgId = null;
+      try { localStorage.setItem(key, JSON.stringify(msgs)); } catch (_) {}
+      roomChannel?.postMessage({ type: "react", sessionId: roomSessionId });
+      renderRoomFeed({ force: true, skipRemote: true });
+
+      if (isSupabaseConfigured()) {
+        try {
+          const freshMeta = await supabaseFetchSingleMessageMeta(activeRoomCode, msgId);
+          const mergedMeta = (freshMeta && typeof freshMeta === "object") ? { ...freshMeta } : {};
+          const mergedReacts = normalizeMessageReactions(mergedMeta);
+          const mSet = new Set(mergedReacts[kind]);
+          if (willAdd) mSet.add(roomSessionId);
+          else mSet.delete(roomSessionId);
+          mergedReacts[kind] = Array.from(mSet);
+          mergedMeta.reactions = mergedReacts;
+          await supabaseUpdateRoomMessageMeta(activeRoomCode, msgId, mergedMeta);
+          try {
+            const curList = JSON.parse(localStorage.getItem(key) || "[]");
+            const cIdx = curList.findIndex((m) => m.id === msgId);
+            if (cIdx >= 0) {
+              curList[cIdx].meta = mergedMeta;
+              localStorage.setItem(key, JSON.stringify(curList));
+            }
+          } catch (_) {}
+          setRoomSyncStatus("online", "");
+          renderRoomFeed({ force: true, skipRemote: true });
+        } catch (err) {
+          handleSupabaseSyncError(err);
+        }
+      }
+    }
 
     function isRoomFocusActive() {
       return document.body.classList.contains("room-focus-active");
     }
 
     function syncRoomFocusPrefUI() {
-      const enabled = settings.roomAutoFocus !== false;
-      const label = enabled ? "Fokus: An" : "Fokus: Aus";
-      ["roomFocusPrefBtn", "roomFocusHeaderToggleBtn"].forEach((id) => {
-        const b = document.getElementById(id);
-        if (!b) return;
-        b.textContent = label;
-        b.classList.toggle("is-on", enabled);
-        b.setAttribute("aria-pressed", enabled ? "true" : "false");
-      });
+      const btn = document.getElementById("roomFocusPrefBtn");
+      if (!btn) return;
+      const on = isRoomFocusActive();
+      btn.classList.toggle("is-on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
     }
 
-    function updateRoomFocusViewportMetrics() {
-      if (!isRoomFocusActive()) return;
+    function updateMobileKeyboardState() {
+      const activeTag = document.activeElement?.tagName;
+      const isEditing = activeTag === "INPUT" || activeTag === "TEXTAREA";
       const vv = window.visualViewport;
-      if (vv) {
-        document.documentElement.style.setProperty("--room-vv-h", `${Math.round(vv.height)}px`);
-        document.documentElement.style.setProperty("--room-vv-top", `${Math.round(vv.offsetTop)}px`);
-      } else {
-        document.documentElement.style.setProperty("--room-vv-h", "100dvh");
-        document.documentElement.style.setProperty("--room-vv-top", "0px");
+      const kbLikelyOpen = isEditing && vv && window.innerWidth <= 900 && (vv.height < window.innerHeight * 0.8);
+      document.body.classList.toggle("kb-open", !!kbLikelyOpen);
+      if (kbLikelyOpen && document.activeElement && document.activeElement.id === "roomMsgInput") {
+        try { document.activeElement.scrollIntoView({ block: "nearest" }); } catch (_) {}
       }
     }
 
     function initRoomFocusViewportSync() {
       if (window.visualViewport) {
-        window.visualViewport.addEventListener("resize", updateRoomFocusViewportMetrics);
-        window.visualViewport.addEventListener("scroll", updateRoomFocusViewportMetrics);
+        window.visualViewport.addEventListener("resize", updateMobileKeyboardState);
       }
+      document.addEventListener("focusin", () => setTimeout(updateMobileKeyboardState, 180));
+      document.addEventListener("focusout", () => setTimeout(updateMobileKeyboardState, 180));
       window.addEventListener("keydown", (e) => {
         if (e.key !== "Escape" || !isRoomFocusActive()) return;
         const higherModalOpen =
@@ -13523,19 +13925,23 @@
           !document.getElementById("settingsModal")?.classList.contains("hidden");
         if (!higherModalOpen) {
           e.preventDefault();
-          exitRoomFocusMode(true);
+          exitRoomFocusMode(false);
         }
       });
     }
 
     function enterRoomFocusMode() {
-      if (!activeRoomCode || isRoomFocusActive()) return;
+      if (!activeRoomCode) {
+        showAppToast("Bitte zuerst einem Raum beitreten.");
+        return;
+      }
+      if (isRoomFocusActive()) return;
+      document.activeElement?.blur?.();
       const codeLbl = document.getElementById("roomFocusCodeLabel");
       if (codeLbl) codeLbl.textContent = activeRoomCode;
       document.getElementById("roomFocusBackdrop")?.classList.remove("hidden");
       document.body.classList.add("room-focus-active");
       syncRoomFocusPrefUI();
-      updateRoomFocusViewportMetrics();
       requestAnimationFrame(() => {
         const feed = document.getElementById("roomFeed");
         if (feed) feed.scrollTop = feed.scrollHeight;
@@ -13544,27 +13950,11 @@
 
     function exitRoomFocusMode(blurInput = false) {
       if (!isRoomFocusActive()) return;
-      roomFocusJustExited = true;
-      setTimeout(() => { roomFocusJustExited = false; }, 280);
       document.body.classList.remove("room-focus-active");
       document.getElementById("roomFocusBackdrop")?.classList.add("hidden");
-      document.documentElement.style.removeProperty("--room-vv-h");
-      document.documentElement.style.removeProperty("--room-vv-top");
+      syncRoomFocusPrefUI();
       if (blurInput) {
         document.getElementById("roomMsgInput")?.blur();
-      }
-    }
-
-    function toggleRoomAutoFocusPref() {
-      const next = settings.roomAutoFocus === false;
-      settings.roomAutoFocus = next;
-      persistSettings();
-      syncRoomFocusPrefUI();
-      if (!next && isRoomFocusActive()) {
-        exitRoomFocusMode(false);
-        showAppToast("Automatischer Fokusmodus: Aus (jederzeit wieder aktivierbar)");
-      } else if (next) {
-        showAppToast("Automatischer Fokusmodus: An (aktiviert sich beim Tippen)");
       }
     }
 
@@ -14200,6 +14590,12 @@
       if (!hasRoomRichFormatting(s) && !s.includes("\n")) {
         return translateRoomMessageCached(s, srcLang, tgtLang);
       }
+      const sharedRich = getSharedCachedRoomTranslation(s, srcLang, tgtLang, "r");
+      if (sharedRich) {
+        roomTranslationCache.set(cacheKey, sharedRich);
+        roomSharedCacheHits++;
+        return sharedRich;
+      }
       if (roomTranslationInFlight.has(cacheKey)) return roomTranslationInFlight.get(cacheKey);
 
       const promise = (async () => {
@@ -14248,7 +14644,10 @@
           outLines.push(await translateInlineRichSegment(trim, srcLang, tgtLang));
         }
         const joined = outLines.join("\n");
-        if (joined) roomTranslationCache.set(cacheKey, joined);
+        if (joined) {
+          roomTranslationCache.set(cacheKey, joined);
+          storeSharedCachedRoomTranslation(s, srcLang, tgtLang, joined, "r");
+        }
         return joined;
       })()
         .catch(() => "")
@@ -16109,8 +16508,15 @@ ${clean}`;
       }
     }
 
+    function isTouchMobileDevice() {
+      if (isIOSDevice()) return true;
+      if (/Android|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || "")) return true;
+      return !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches && window.innerWidth <= 900);
+    }
+
     function updateAudioControlsVisibility() {
-      const hasMic = !!SpeechRecCtor && isVoiceInputAllowed();
+      // 1A: Auf Mobilgeräten (iOS/Android) nativ über die Gerätetastatur diktieren (0 Pop-ups, stabiler, oft offline)
+      const hasMic = !!SpeechRecCtor && isVoiceInputAllowed() && !isTouchMobileDevice();
       ["micLiveBtn", "micMeBtn", "micPartnerBtn", "micDashBtn", "micRoomBtn"].forEach((id) => {
         const b = document.getElementById(id);
         if (b) {
