@@ -6301,6 +6301,652 @@
     [data-theme="light"] .numpad-circle-core {
       box-shadow: 0 10px 24px rgba(15, 23, 42, 0.26) !important;
     }
+
+    /* =========================================================================
+       V14.23: DATENSCHUTZ-KARTE 7, DIENST-SCHALTER & EINFACHE-SPRACHE-AGB-LISTE
+       ========================================================================= */
+    .onb-privacy-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .onb-privacy-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+    }
+    .onb-privacy-btn .sub {
+      font-size: 0.74rem;
+      font-weight: 500;
+      opacity: 0.88;
+    }
+    .onb-privacy-btn.offline-opt {
+      background: var(--surface-2);
+      border: 1.5px solid var(--teal);
+      color: var(--text);
+    }
+    .privacy-controls-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .privacy-sub-toggles {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: opacity 0.16s ease;
+    }
+    .privacy-sub-toggles.is-disabled {
+      opacity: 0.48;
+      pointer-events: none;
+    }
+    .privacy-service-list {
+      list-style: none;
+      padding: 0;
+      margin: 4px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .privacy-service-list li {
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+    .privacy-service-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 5px;
+    }
+    .privacy-service-links a {
+      color: var(--sky);
+      font-size: 0.79rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .privacy-local-banner {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--teal);
+      border-inline-start: 4px solid var(--teal);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+    .privacy-warn-banner {
+      padding: 9px 12px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--gold);
+      border-inline-start: 4px solid var(--gold);
+      font-size: 0.83rem;
+      line-height: 1.45;
+    }
+
+    /* =========================================================================
+       V14.24: CHECKBOX-FIX (TRAKTANDEN/VORLAGE), RICH-TEXT/LISTEN/TABELLEN-BAUKASTEN,
+               LIVE-VORSCHAU & BOT-GESCHÜTZTER KONTAKT-BLOCK (0 % MILCHGLAS)
+       ========================================================================= */
+    .room-agenda-item input[type="checkbox"],
+    .tpl-check-pill input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      padding: 0;
+      margin: 0;
+      border-radius: 5px;
+      accent-color: var(--teal);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .room-rich-list {
+      display: block;
+      margin: 4px 0;
+      padding-inline-start: 22px;
+      padding-inline-end: 0;
+    }
+    ul.room-rich-list {
+      list-style-type: disc;
+    }
+    ol.room-rich-list {
+      list-style-type: decimal;
+    }
+    .room-rich-list li {
+      display: list-item;
+      margin: 2px 0;
+      line-height: 1.4;
+    }
+    .room-rich-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 5px 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    .room-rich-table {
+      width: 100%;
+      min-width: 180px;
+      border-collapse: collapse;
+      margin: 0;
+      font-size: 0.84rem;
+    }
+    .room-rich-table th,
+    .room-rich-table td {
+      border: 1px solid var(--border);
+      padding: 5px 8px;
+      text-align: start;
+      vertical-align: top;
+    }
+    .room-msg-trans .room-rich-h1,
+    .room-msg-trans .room-rich-h2 {
+      color: var(--teal);
+    }
+    [data-theme="light"] .room-msg-trans .room-rich-h1,
+    [data-theme="light"] .room-msg-trans .room-rich-h2 {
+      color: #0f766e;
+    }
+    .room-msg-trans-inner {
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+    }
+    .room-msg-trans-arrow {
+      flex-shrink: 0;
+      font-weight: 800;
+      opacity: 0.85;
+    }
+    .room-msg-trans-content {
+      flex: 1;
+      min-width: 0;
+    }
+    .room-fmt-preview {
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px dashed var(--teal);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 160px;
+      overflow-y: auto;
+    }
+    .room-fmt-preview-label {
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+    .room-fmt-preview-body {
+      font-size: 0.9rem;
+      line-height: 1.38;
+      color: var(--text);
+      word-break: break-word;
+    }
+    #roomTableBuilderModal {
+      z-index: 130;
+    }
+    .room-tb-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 9px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .room-tb-ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .room-tb-ctrl-group button {
+      padding: 4px 9px;
+      font-size: 0.8rem;
+      min-width: 30px;
+    }
+    .room-tb-grid-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .room-tb-grid {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .room-tb-grid th,
+    .room-tb-grid td {
+      border: 1px solid var(--border);
+      padding: 4px;
+      min-width: 96px;
+    }
+    .room-tb-grid th {
+      background: var(--surface-2);
+    }
+    .room-tb-grid input {
+      padding: 6px 8px;
+      font-size: 0.83rem;
+      border-radius: 8px;
+    }
+    .room-tb-grid th input {
+      font-weight: 700;
+    }
+    .contact-shield-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--sky);
+      font-size: 0.83rem;
+      line-height: 1.45;
+    }
+    .contact-shield-reveal-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .contact-email-pill {
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--teal);
+      color: var(--teal);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      user-select: all;
+    }
+
+    /* =========================================================================
+       V14.25: 2A RUHIGES 3-ZONEN-KONZEPT + F1 AUTOMATISCHER FOKUSMODUS (0 % MILCHGLAS)
+       ========================================================================= */
+    .room-shell-card {
+      padding: 11px 14px;
+      gap: 9px;
+    }
+    .room-topbar {
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+    .room-topbar-left {
+      flex: 1;
+      min-width: 0;
+      gap: 6px;
+    }
+    .room-shell-card.has-room .room-topbar-title {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .room-icon-actions {
+      gap: 5px;
+    }
+    .room-icon-btn.accent-ico {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .room-agenda-top-btn {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .room-agenda-top-btn:hover {
+      border-color: var(--teal);
+    }
+    .room-agenda-top-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #061820;
+    }
+    .room-agenda-top-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .room-agenda-top-btn.active .room-agenda-top-count {
+      background: rgba(6, 24, 32, 0.16);
+      border-color: rgba(6, 24, 32, 0.25);
+      color: #061820;
+    }
+    .room-tools-strip {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .room-tool-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .room-tool-chip:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .room-tool-chip svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .room-agenda-sheet {
+      border-top: 1px solid var(--border);
+      padding: 10px 11px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .room-agenda-item-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .room-agenda-mini-btn {
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .room-agenda-mini-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .room-agenda-mini-btn.send-topic {
+      color: var(--teal);
+    }
+    .room-agenda-edit-input {
+      flex: 1;
+      min-width: 0;
+      padding: 4px 8px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+    .room-feed-card {
+      padding: 12px 14px;
+      gap: 9px;
+    }
+    .room-feed {
+      min-height: 250px;
+      max-height: clamp(290px, 56dvh, 560px);
+      gap: 9px;
+    }
+    .room-msg.is-mine {
+      border-inline-end: 3px solid var(--sky);
+      background: var(--surface-2);
+    }
+    .room-msg.is-protocol.is-mine {
+      border-inline-start: 4px solid var(--teal);
+      border-inline-end: 1px solid var(--teal);
+    }
+    .room-me-pill {
+      display: inline-block;
+      padding: 0 5px;
+      margin-inline-start: 4px;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      background: var(--surface);
+      border: 1px solid var(--sky);
+      color: var(--sky);
+    }
+    /* Geordnete 2-Zeilen-Eingabe (bricht auf keinem Handy schief um) */
+    .room-composer-box {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .room-composer-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .room-composer-toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .room-focus-pref-btn {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .room-focus-pref-btn.is-on {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .room-composer-main {
+      display: flex;
+      align-items: flex-end;
+      gap: 7px;
+      width: 100%;
+    }
+    .room-composer-main .room-composer-input {
+      flex: 1;
+      min-width: 0;
+    }
+    .room-composer-main #roomSendBtn {
+      flex-shrink: 0;
+      min-height: 40px;
+      padding: 8px 15px;
+      white-space: nowrap;
+    }
+
+    /* F1: AUTOMATISCHER FOKUSMODUS-OVERLAY (0 % MILCHGLAS, 100 % DECKEND) */
+    .room-focus-header {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .room-focus-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .room-focus-exit-btn {
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .room-focus-exit-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .room-focus-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background: rgba(6, 10, 16, 0.90);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: calc(8px + env(safe-area-inset-top, 0px));
+      cursor: pointer;
+    }
+    [data-theme="light"] .room-focus-backdrop {
+      background: rgba(15, 23, 42, 0.72);
+    }
+    .room-focus-backdrop-hint {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    body.room-focus-active {
+      overflow: hidden;
+    }
+    body.room-focus-active .bottom-nav-v14 {
+      display: none !important;
+    }
+    body.room-focus-active #view-room.active {
+      animation: none;
+      transform: none;
+    }
+    body.room-focus-active #roomFeedCard {
+      position: fixed;
+      z-index: 58;
+      left: 50%;
+      transform: translateX(-50%);
+      top: calc(var(--room-vv-top, 0px) + 42px + env(safe-area-inset-top, 0px));
+      width: min(760px, calc(100vw - 20px));
+      height: calc(var(--room-vv-h, 100dvh) - 52px - env(safe-area-inset-top, 0px));
+      margin: 0;
+      padding: 11px 13px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1.5px solid var(--teal);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+    }
+    body.room-focus-active #roomFeedCard .room-focus-header {
+      display: flex;
+    }
+    body.room-focus-active #roomFeedCard .room-filter-bar {
+      display: none;
+    }
+    body.room-focus-active #roomFeedCard .room-feed-wrap {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+    body.room-focus-active #roomFeedCard .room-feed {
+      flex: 1;
+      min-height: 0;
+      max-height: none;
+      height: 100%;
+    }
+    body.room-focus-active #roomFeedCard .room-composer-box {
+      flex-shrink: 0;
+      padding-top: 6px;
+    }
+    body.room-focus-active #roomFeedCard .room-fmt-preview {
+      max-height: 96px;
+      flex-shrink: 0;
+    }
+    body.room-focus-active #roomFeedCard .room-fmt-bar {
+      flex-shrink: 0;
+    }
+    @media (max-width: 560px) {
+      .room-topbar {
+        flex-wrap: wrap;
+      }
+      .room-shell-card.has-room .room-topbar-title {
+        display: none;
+      }
+      .room-agenda-top-btn span.room-agenda-top-label {
+        display: none;
+      }
+      .room-feed {
+        max-height: clamp(260px, 52dvh, 450px);
+      }
+      body.room-focus-active #roomFeedCard {
+        width: calc(100vw - 12px);
+        top: calc(var(--room-vv-top, 0px) + 38px + env(safe-area-inset-top, 0px));
+        height: calc(var(--room-vv-h, 100dvh) - 44px - env(safe-area-inset-top, 0px));
+        padding: 9px 10px;
+        border-radius: 16px;
+      }
+      body.room-focus-active .room-focus-backdrop {
+        padding-top: calc(6px + env(safe-area-inset-top, 0px));
+      }
+    }
   </style>
 </head>
 <body>
@@ -6789,9 +7435,10 @@
       </div>
     </section>
 
-    <!-- VIEW: GRUPPENGESPRÄCH & MEETING-MODUS (v14.19) -->
+    <!-- VIEW: GRUPPENGESPRÄCH & MEETING-MODUS (v14.25 · 3-ZONEN-KONZEPT + FOKUSMODUS) -->
     <section id="view-room" class="view">
-      <div class="card card-sky-top room-shell-card">
+      <!-- ZONE 1: SCHLANKE KOPFZEILE, SETUP & TRAKTANDEN-BLATT -->
+      <div class="card card-sky-top room-shell-card" id="roomShellCard">
         <div class="room-topbar">
           <div class="room-topbar-left">
             <h2 class="room-topbar-title" data-i18n="roomTitle">Gruppengespräch &amp; Meeting</h2>
@@ -6800,23 +7447,17 @@
             <span class="badge ok hidden" id="roomParticipantsBadge">0 aktiv</span>
           </div>
           <div class="room-icon-actions">
-            <button type="button" class="room-icon-btn hidden" id="roomShareBtn" title="Raum-Link &amp; Code teilen" aria-label="Raum-Link und Code teilen">
+            <button type="button" class="room-icon-btn accent-ico hidden" id="roomShareBtn" title="Raum-Link &amp; Code teilen" aria-label="Raum-Link und Code teilen">
               <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
             </button>
-            <button type="button" class="room-icon-btn" id="roomTemplateBtn" title="Protokollvorlage &amp; Presets" aria-label="Protokollvorlage und Presets öffnen">
-              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            <button type="button" class="room-agenda-top-btn hidden" id="roomAgendaTopBtn" title="Traktandenliste öffnen oder schließen" aria-label="Traktandenliste öffnen" aria-expanded="false">
+              <span>📌</span><span class="room-agenda-top-label">Traktanden</span><span class="room-agenda-top-count" id="roomAgendaTopCount">0</span>
             </button>
             <button type="button" class="room-icon-btn" id="roomExportPdfBtn" title="Protokoll exportieren (PDF, TXT, MD, CSV)" aria-label="Protokoll exportieren">
               <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             </button>
-            <button type="button" class="room-icon-btn" id="roomAudioInfoBtn" title="Mikrofon, Lautsprecher &amp; Audio-Hilfe" aria-label="Mikrofon, Lautsprecher und Audio-Hilfe">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            </button>
-            <button type="button" class="room-icon-btn" id="roomRefreshBtn" title="Aktualisieren" aria-label="Aktualisieren">
-              <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-            </button>
-            <button type="button" class="room-icon-btn" id="roomSetupToggleBtn" title="Raum-Einstellungen auf-/zuklappen" aria-label="Raum-Einstellungen auf- oder zuklappen" aria-expanded="true">
-              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            <button type="button" class="room-icon-btn" id="roomSetupToggleBtn" title="Raum-Daten &amp; Werkzeuge ein-/ausklappen" aria-label="Raum-Daten und Werkzeuge" aria-expanded="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
             </button>
             <button type="button" class="room-icon-btn danger-ico hidden" id="roomLeaveBtn" title="Raum verlassen" aria-label="Raum verlassen">
               <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
@@ -6833,7 +7474,7 @@
           </div>
         </div>
 
-        <!-- Einklappbarer Einrichtungsbereich -->
+        <!-- Einklappbarer Einrichtungs- & Werkzeugbereich (doppelter Meeting-Modus entfernt) -->
         <div class="room-setup-panel" id="roomSetupPanel">
           <div class="room-setup-grid">
             <input type="text" id="roomCodeInput" placeholder="Raum-Code (z. B. MRK-482)" autocomplete="off" />
@@ -6851,20 +7492,33 @@
           <div class="room-setup-actions">
             <button type="button" class="primary" id="roomJoinBtn" data-i18n="roomJoinBtn">Beitreten</button>
             <button type="button" class="teal" id="roomCreateBtn">Neuer Raum</button>
-            <button type="button" id="roomMeetingToggleBtn" data-i18n="roomMeetingOff" style="font-size:0.8rem;padding:7px 11px;">Meeting-Modus: Aus</button>
+          </div>
+          <div class="room-tools-strip">
+            <button type="button" class="room-tool-chip" id="roomTemplateBtn" title="Protokollvorlage &amp; Presets">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+              <span>Protokollvorlage</span>
+            </button>
+            <button type="button" class="room-tool-chip" id="roomAudioInfoBtn" title="Mikrofon, Lautsprecher &amp; Audio-Hilfe">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>Audio-Hilfe</span>
+            </button>
+            <button type="button" class="room-tool-chip" id="roomRefreshBtn" title="Beiträge neu laden">
+              <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              <span>Aktualisieren</span>
+            </button>
           </div>
         </div>
 
         <!-- Sichtbare Teilnehmenden-Leiste (Bubbles + vorbereitet für Live-Schreibpunkte) -->
         <div class="room-participants-strip hidden" id="roomParticipantsStrip" aria-label="Teilnehmende im Raum"></div>
 
-        <!-- Einklappbare gemeinsame Traktandenliste (alle können mit ausfüllen & abhaken) -->
-        <div class="room-agenda-box hidden" id="roomAgendaBox">
+        <!-- Aufklappbares Traktanden-Blatt (gesteuert über Kopfzeilen-Knopf -> 0 Platz wenn geschlossen) -->
+        <div class="room-agenda-sheet hidden" id="roomAgendaBox">
           <div class="room-agenda-header" id="roomAgendaToggleBtn" role="button" tabindex="0" aria-expanded="false">
             <span class="room-agenda-title">📌 Traktanden <span class="badge" id="roomAgendaCountBadge">0</span></span>
-            <span class="small" id="roomAgendaChevron">▾ Aufklappen</span>
+            <span class="small" id="roomAgendaChevron">✕ Zuklappen</span>
           </div>
-          <div id="roomAgendaBody" class="hidden" style="display:flex;flex-direction:column;gap:7px;">
+          <div id="roomAgendaBody" style="display:flex;flex-direction:column;gap:7px;">
             <div class="room-agenda-list" id="roomAgendaList"></div>
             <div class="room-agenda-add">
               <input type="text" id="roomAgendaInput" placeholder="Neuen Traktandenpunkt ergänzen…" autocomplete="off" />
@@ -6879,8 +7533,9 @@
           <button type="button" class="icon-only-btn sm" id="roomWlanHintCloseBtn" aria-label="Hinweis schließen" style="flex-shrink:0;">✕</button>
         </div>
 
-        <!-- Hidden legacy selects kept in DOM for seamless compatibility -->
+        <!-- Hidden legacy controls kept in DOM for seamless compatibility (cleanup in Etappe 4) -->
         <div id="roomMeetingControls" class="hidden">
+          <button type="button" id="roomMeetingToggleBtn" data-i18n="roomMeetingOff">Meeting-Modus: Aus</button>
           <select id="roomMeetingRoleSelect">
             <option value="participant">💬 Wortmeldung</option>
             <option value="interpreter">📋 Protokoll / Info</option>
@@ -6893,7 +7548,22 @@
         </div>
       </div>
 
-      <div class="card room-feed-card">
+      <!-- F1: ABGEDUNKELTER AUSSENBEREICH FÜR FOKUSMODUS (ANTIPPEN = ZURÜCK ZUR ÜBERSICHT) -->
+      <div class="room-focus-backdrop hidden" id="roomFocusBackdrop" role="button" tabindex="-1" aria-label="Fokusmodus verlassen und zur Gruppenübersicht zurückkehren">
+        <span class="room-focus-backdrop-hint">Antippen für Übersicht</span>
+      </div>
+
+      <!-- ZONE 2 & 3: RUHIGER FEED + GEORDNETE 2-ZEILEN-EINGABE (WIRD IM FOKUSMODUS ZUM OVERLAY) -->
+      <div class="card room-feed-card" id="roomFeedCard">
+        <!-- Nur im Fokusmodus sichtbar: schneller, klarer Ausstieg + Fokus-Schalter -->
+        <div class="room-focus-header" id="roomFocusHeader">
+          <div class="room-focus-header-left">
+            <button type="button" class="room-focus-exit-btn" id="roomFocusExitBtn">← Übersicht</button>
+            <span class="room-code-pill" id="roomFocusCodeLabel"></span>
+          </div>
+          <button type="button" class="room-focus-pref-btn is-on" id="roomFocusHeaderToggleBtn" title="Automatischen Fokusmodus beim Tippen ein- oder ausschalten">Fokus: An</button>
+        </div>
+
         <div class="room-filter-bar">
           <div class="room-filter-pills" id="roomFilterPills" role="tablist" aria-label="Beiträge filtern">
             <button type="button" class="room-filter-pill active" data-room-filter="all">Alle</button>
@@ -6908,6 +7578,12 @@
           <button type="button" class="room-new-msgs-btn hidden" id="roomNewMsgsBtn">↓ Neue Beiträge</button>
         </div>
 
+        <!-- Dezente Live-Vorschau (nur sichtbar, sobald Formatierungen im Entwurf stecken) -->
+        <div class="room-fmt-preview hidden" id="roomComposerPreview" aria-live="polite">
+          <span class="room-fmt-preview-label">Live-Vorschau</span>
+          <div class="room-fmt-preview-body" id="roomComposerPreviewBody"></div>
+        </div>
+
         <!-- Text-Formatierungsleiste (Titel 1/2, Fett, Unterstrichen, Listen, Basic-Tabelle) -->
         <div class="room-fmt-bar hidden" id="roomFormatBar" role="toolbar" aria-label="Text formatieren">
           <button type="button" class="room-fmt-btn" data-fmt="h1" title="Titel 1">T1</button>
@@ -6916,18 +7592,26 @@
           <button type="button" class="room-fmt-btn" data-fmt="underline" title="Unterstrichen"><u>U</u></button>
           <button type="button" class="room-fmt-btn" data-fmt="ul" title="Aufzählungszeichen">• Liste</button>
           <button type="button" class="room-fmt-btn" data-fmt="ol" title="Nummerierung">1. Liste</button>
-          <button type="button" class="room-fmt-btn" data-fmt="table" title="Einfache Tabelle einfügen">⊞ Tabelle</button>
-          <span class="small" style="margin-inline-start:auto;font-size:0.7rem;">Shift+Enter = neue Zeile</span>
+          <button type="button" class="room-fmt-btn" data-fmt="table" title="Einfache Tabelle über Baukasten einfügen">⊞ Tabelle</button>
+          <span class="small" id="roomFormatEnterHint" style="margin-inline-start:auto;font-size:0.7rem;">Enter = neue Zeile · Senden per Knopf</span>
         </div>
 
-        <div class="room-composer-row">
-          <button type="button" class="room-role-switch" id="roomRoleQuickBtn" title="Zwischen Wortmeldung und Protokoll / Info wechseln">💬 Wortmeldung</button>
-          <button type="button" class="room-icon-btn" id="roomFormatToggleBtn" title="Text-Formatierung ein-/ausblenden" aria-label="Text-Formatierung ein- oder ausblenden" style="font-size:0.8rem;font-weight:800;">Aa</button>
-          <textarea class="room-composer-input" id="roomMsgInput" rows="1" placeholder="Beitrag schreiben…"></textarea>
-          <button type="button" class="audio-icon-btn" id="micRoomBtn" title="Sprechen (Mikrofon)" aria-label="Sprechen (Mikrofon)">
-            <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-          </button>
-          <button type="button" class="primary" id="roomSendBtn">Senden</button>
+        <!-- ZONE 3: GEORDNETE 2-ZEILEN-EINGABE -->
+        <div class="room-composer-box">
+          <div class="room-composer-toolbar">
+            <div class="room-composer-toolbar-left">
+              <button type="button" class="room-role-switch" id="roomRoleQuickBtn" title="Zwischen Wortmeldung und Protokoll / Info wechseln">💬 Wortmeldung</button>
+              <button type="button" class="room-icon-btn" id="roomFormatToggleBtn" title="Text-Formatierung ein-/ausblenden" aria-label="Text-Formatierung ein- oder ausblenden" style="font-size:0.8rem;font-weight:800;">Aa</button>
+              <button type="button" class="audio-icon-btn" id="micRoomBtn" title="Sprechen (Mikrofon)" aria-label="Sprechen (Mikrofon)">
+                <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+              </button>
+            </div>
+            <button type="button" class="room-focus-pref-btn is-on" id="roomFocusPrefBtn" title="Beim Tippen automatisch in den ruhigen Fokusmodus wechseln">Fokus: An</button>
+          </div>
+          <div class="room-composer-main">
+            <textarea class="room-composer-input" id="roomMsgInput" rows="1" placeholder="Beitrag schreiben…"></textarea>
+            <button type="button" class="primary" id="roomSendBtn">Senden</button>
+          </div>
         </div>
       </div>
     </section>
@@ -7109,8 +7793,21 @@
         <div class="scenario-grid" id="scenarioGrid"></div>
       </div>
       <div class="card card-sky-top">
-        <h2 data-i18n="guideTitle">Schnittstellen &amp; Datenschutz</h2>
-        <ul id="guideList"></ul>
+        <div class="row between" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <h2 data-i18n="guideTitle" style="margin:0;">Schnittstellen &amp; Datenschutz</h2>
+          <button type="button" class="teal" id="guidelinesOpenPrivacyBtn" style="padding:6px 12px;font-size:0.8rem;">Datenschutz-Schalter öffnen</button>
+        </div>
+        <div class="privacy-local-banner" style="margin-bottom:10px;">
+          <strong>MerhaBlah sammelt keine Daten.</strong> Kein Konto, keine Werbung, kein Tracking. Alles bleibt lokal auf deinem Gerät. Einzige Ausnahme: Der Online-Gruppenchat speichert Nachrichten maximal <strong>24 Stunden</strong> und löscht sie danach automatisch. Du kannst jeden Online-Dienst oder alle zusammen jederzeit in den Einstellungen ausschalten.
+        </div>
+        <ul id="guideList" class="privacy-service-list"></ul>
+        <div class="contact-shield-box" style="margin-top:12px;">
+          <strong>Kontakt &amp; deine Datenschutz-Rechte (Schweiz revDSG / EU-DSGVO)</strong>
+          <span>MerhaBlah ist ein privates, nicht-kommerzielles Projekt. Du hast jederzeit das Recht auf Auskunft und Löschung. Alle lokalen Daten kannst du direkt in den Einstellungen unter <em>„Werkseinstellungen“</em> selbst löschen. Für Fragen, Feedback oder Datenschutz-Anliegen nutze den geschützten Projekt-Kontakt (Spam-Bot-Schutz per Klick):</span>
+          <div class="contact-shield-reveal-row" data-contact-slot="guidelines">
+            <button type="button" class="teal contact-reveal-btn" id="guidelinesRevealEmailBtn" style="padding:6px 12px;font-size:0.8rem;">Kontakt-E-Mail anzeigen</button>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -7304,6 +8001,10 @@
             <strong data-i18n="aboutCostTitle">Kosten &amp; API-Transparenz:</strong>
             <span data-i18n="aboutCostText">Nicht-kommerzielle Privatinitiative, 100 % kostenlos und ohne versteckte Gebühren. Kostenfreie Übersetzungs-APIs haben tägliche Limits (z. B. MyMemory: ca. 5.000 Zeichen/Tag ohne E-Mail bzw. ca. 50.000 mit E-Mail — im gemeinsamen WLAN teilen sich alle Geräte ein Limit, eigenes Mobilfunknetz zählt separat). Bei Eingabe eines eigenen Google Gemini API-Keys können je nach persönlichem Google-Kontingent nutzerseitige API-Kosten entstehen.</span>
           </li>
+          <li>
+            <strong>Datenschutz &amp; Offline-Schutz:</strong>
+            <span>MerhaBlah sammelt keine Daten. Alles bleibt lokal auf deinem Gerät (Online-Gruppenchat max. 24 Std.). Alle externen Dienste, AGB-Links und Offline-Schalter findest du oben im Tab <strong>„Schnittstellen &amp; Datenschutz“</strong>.</span>
+          </li>
         </ul>
       </section>
 
@@ -7335,7 +8036,111 @@
       </section>
 
       </div>
-      <div id="spanel-api" class="hidden" style="display:flex;flex-direction:column;gap:8px;"><ul><li><strong>MyMemory (Translated S.r.l., Italien):</strong> Kostenloser Standarddienst ohne Schlüssel (16 Sprachen inkl. Kurmancî, Darija, Tigrinya &amp; Tamil). Limit: ca. 5.000 Zeichen/Tag pro Internetanschluss (im selben WLAN teilen sich alle Geräte ein Limit; eigenes Mobilfunknetz zählt separat; mit E-Mail ca. 50.000).</li><li><strong>Datenschutz-Hinweis:</strong> Online-Übersetzungen laufen über die Server des gewählten Dienstes (standardmäßig MyMemory). Bitte gib dort <strong>keine sensiblen persönlichen Daten</strong> (z.&nbsp;B. Passwörter, Adressen, Ausweisnummern oder Gesundheitsdaten) ein. Eingebaute Alltagssätze &amp; Icebreaker laufen komplett offline auf deinem Gerät.</li><li><strong>LibreTranslate &amp; Google Gemini:</strong> Optional jederzeit in den Einstellungen als Alternative oder für eigene Antwortvorschläge wählbar.</li><li><strong>Spracheingabe &amp; Vorlesen:</strong> Das In-App-Mikrofon läuft am stabilsten in Chrome/Edge über HTTPS. Auf iPhones ist oft die integrierte Tastatur-Diktierfunktion noch zuverlässiger. Fehlende Vorlese-Stimmen lassen sich meist als Sprachpaket in den Geräte-Einstellungen nachladen.</li></ul></div>
+      <div id="spanel-api" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="privacy-local-banner">
+          <strong>MerhaBlah sammelt selbst keine Daten.</strong> Kein Konto, kein Tracking, keine Werbung. Alles bleibt lokal auf deinem Gerät — einzige Ausnahme ist der Online-Gruppenchat (wird nach <strong>24 Stunden</strong> automatisch gelöscht).
+        </div>
+
+        <div class="privacy-controls-box">
+          <div class="row between" style="gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:0.9rem;">Externe Dienste steuern</strong>
+            <span class="badge ok" id="privacyModeStatusPill">Online-Hilfe aktiv</span>
+          </div>
+
+          <label class="setting-toggle-row" for="privacyOfflineOnlyToggle" style="border-color:var(--teal);">
+            <div>
+              <strong style="font-size:0.87rem;display:block;color:var(--text);">Nur offline nutzen (alle externen Dienste aus)</strong>
+              <span class="small">Stoppt alle Online-Verbindungen. Alle 16-Sprachen-Alltagssätze, Zahlenblock, Lernkarten &amp; Tandem-Spiel laufen weiter offline.</span>
+            </div>
+            <input type="checkbox" id="privacyOfflineOnlyToggle" />
+          </label>
+
+          <div class="privacy-sub-toggles" id="privacyServiceTogglesBox">
+            <label class="setting-toggle-row" for="privacyAllowTranslateToggle">
+              <div>
+                <strong style="font-size:0.84rem;display:block;color:var(--text);">Online-Übersetzung (MyMemory / Gemini / LibreTranslate)</strong>
+                <span class="small">Wenn aus: Nur eingebaute Offline-Alltagssätze werden genutzt.</span>
+              </div>
+              <input type="checkbox" id="privacyAllowTranslateToggle" checked />
+            </label>
+
+            <label class="setting-toggle-row" for="privacyAllowSupabaseToggle">
+              <div>
+                <strong style="font-size:0.84rem;display:block;color:var(--text);">Online-Gruppenchat (Supabase, 24h)</strong>
+                <span class="small">Wenn aus: Gruppenchat bleibt rein lokal auf deinem Gerät.</span>
+              </div>
+              <input type="checkbox" id="privacyAllowSupabaseToggle" checked />
+            </label>
+
+            <label class="setting-toggle-row" for="privacyAllowVoiceToggle">
+              <div>
+                <strong style="font-size:0.84rem;display:block;color:var(--text);">Mikrofon-Spracheingabe (Browser-Diktat)</strong>
+                <span class="small">Wenn aus: Diktier-Knöpfe sind ausgeblendet. Vorlesen bleibt lokal aktiv.</span>
+              </div>
+              <input type="checkbox" id="privacyAllowVoiceToggle" checked />
+            </label>
+          </div>
+        </div>
+
+        <div class="privacy-warn-banner">
+          <strong>Wichtige Regel für deine Sicherheit:</strong> Gib bei Online-Diensten <strong>keine sensiblen persönlichen Daten</strong> ein (keine Namen, Adressen, Ausweisnummern, Passwörter, Asyl- oder Gesundheitsdaten).
+        </div>
+
+        <strong style="font-size:0.88rem;margin-top:2px;">Genutzte Dienste, Risiken &amp; offizielle Bedingungen (AGB)</strong>
+        <ul class="privacy-service-list">
+          <li>
+            <strong>1. MyMemory (Standard-Übersetzer · Translated S.r.l., Italien)</strong><br />
+            Sendet deinen Text und deine Internet-Adresse (IP) nach Italien. <strong>Achtung:</strong> Laut AGB speichert MyMemory übersetzte Texte langfristig im Archiv. Limit: ca. 5.000 Zeichen/Tag pro Internetanschluss (im selben WLAN geteilt; Mobilfunk zählt separat; mit E-Mail ca. 50.000).
+            <div class="privacy-service-links">
+              <a href="https://mymemory.translated.net/terms-and-conditions" target="_blank" rel="noopener noreferrer">AGB &amp; Datenschutz (MyMemory)</a>
+              <a href="https://translated.com/confidentiality" target="_blank" rel="noopener noreferrer">Datenschutz (Translated)</a>
+            </div>
+          </li>
+          <li>
+            <strong>2. Supabase (Online-Gruppenchat · Server EU-Frankfurt, US-Anbieter)</strong><br />
+            Wird nur genutzt, wenn du einem Online-Gruppenraum beitrittst. Raum-Nachrichten und Traktanden werden maximal <strong>24 Stunden</strong> gespeichert und automatisch gelöscht. Technisch erfasst der Server IP-Adressen; keine Ende-zu-Ende-Verschlüsselung.
+            <div class="privacy-service-links">
+              <a href="https://supabase.com/terms" target="_blank" rel="noopener noreferrer">AGB (Supabase)</a>
+              <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutz (Supabase)</a>
+            </div>
+          </li>
+          <li>
+            <strong>3. GitHub Pages (Webseiten-Speicherort · GitHub / Microsoft, USA)</strong><br />
+            Nur beim Öffnen über das Internet (<code>github.io</code>) verarbeitet GitHub technisch deine IP-Adresse, um die Seite zu laden. Wenn du MerhaBlah als lokale Datei öffnest, wird GitHub nicht kontaktiert.
+            <div class="privacy-service-links">
+              <a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service" target="_blank" rel="noopener noreferrer">AGB (GitHub)</a>
+              <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutz (GitHub)</a>
+            </div>
+          </li>
+          <li>
+            <strong>4. Google Gemini API (optional · nur mit eigenem Schlüssel, ab 18 J.)</strong><br />
+            Wird nur aktiv, wenn du selbst einen Google-Schlüssel einträgst. Sendet übersetzte Texte und IP an Google (USA/EU).
+            <div class="privacy-service-links">
+              <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Gemini API AGB</a>
+              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Datenschutz</a>
+            </div>
+          </li>
+          <li>
+            <strong>5. LibreTranslate (optional · nur mit eigener Server-URL)</strong><br />
+            Wird nur aktiv, wenn du selbst eine Server-Adresse einträgst. Es gelten die Datenschutz-Regeln des von dir gewählten Servers.
+            <div class="privacy-service-links">
+              <a href="https://portal.libretranslate.com/privacy.html" target="_blank" rel="noopener noreferrer">Datenschutz (offizielles Portal)</a>
+            </div>
+          </li>
+          <li>
+            <strong>6. Mikrofon &amp; Vorlesen (Browser-Funktionen)</strong><br />
+            Beim Diktieren über das Mikrofon-Symbol sendet dein Browser (z.&nbsp;B. Chrome, Safari oder Edge) die Sprachaufnahme je nach Gerät an Google, Apple oder Microsoft. Das <strong>Vorlesen</strong> nutzt meist lokale Stimmen direkt auf deinem Gerät.
+          </li>
+        </ul>
+
+        <div class="contact-shield-box">
+          <strong>Kontakt &amp; deine Datenschutz-Rechte (Schweiz revDSG / EU-DSGVO)</strong>
+          <span>MerhaBlah ist ein privates, nicht-kommerzielles Projekt. Du hast jederzeit das Recht auf Auskunft und Löschung. Deine lokalen Daten löschst du direkt im Tab <em>„Allgemein“</em> unter <em>„Werkseinstellungen“</em>. Bei Fragen, Feedback oder Datenschutz-Anliegen erreichst du uns per Klick (Schutz vor Spam-Bots):</span>
+          <div class="contact-shield-reveal-row" data-contact-slot="settings">
+            <button type="button" class="teal contact-reveal-btn" id="settingsRevealEmailBtn" style="padding:6px 12px;font-size:0.8rem;">Kontakt-E-Mail anzeigen</button>
+          </div>
+        </div>
+      </div>
 
       <div class="settings-sticky-footer" id="settingsFooterBar">
         <span class="settings-dirty-dot hidden" id="settingsDirtyIndicator">Ungespeicherte Änderungen</span>
@@ -7562,12 +8367,46 @@
         <button type="button" class="room-fmt-btn" data-fmt="table">⊞ Tabelle</button>
       </div>
       <textarea id="roomEditMsgTextarea" rows="5" style="width:100%;font-family:inherit;line-height:1.4;"></textarea>
+      <div class="room-fmt-preview hidden" id="roomEditPreview" aria-live="polite">
+        <span class="room-fmt-preview-label">Live-Vorschau</span>
+        <div class="room-fmt-preview-body" id="roomEditPreviewBody"></div>
+      </div>
       <div class="row between">
         <select id="roomEditMsgRoleSelect" style="width:auto;font-size:0.82rem;padding:6px 10px;">
           <option value="participant">💬 Wortmeldung</option>
           <option value="interpreter">📋 Protokoll / Info</option>
         </select>
         <button type="button" class="primary" id="roomEditMsgSaveBtn">Speichern</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EINFACHER TABELLEN-BAUKASTEN (V14.24 · OHNE ROHEN CODE) -->
+  <div class="modal-backdrop hidden" id="roomTableBuilderModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="roomTableBuilderTitle" style="max-width:560px;max-height:88dvh;overflow-y:auto;">
+      <div class="row between">
+        <h2 id="roomTableBuilderTitle" style="font-size:1.06rem;">Einfache Tabelle erstellen</h2>
+        <button type="button" id="closeRoomTableBuilderBtn" aria-label="Schließen">✕</button>
+      </div>
+      <p class="small" style="margin:0;">Fülle einfach die Felder aus — MerhaBlah baut daraus eine saubere, schlichte Tabelle für Chat &amp; Protokoll.</p>
+      <div class="room-tb-controls">
+        <div class="room-tb-ctrl-group">
+          <span>Spalten: <strong id="roomTbColCount">2</strong></span>
+          <button type="button" id="roomTbDelColBtn" aria-label="Spalte entfernen">−</button>
+          <button type="button" id="roomTbAddColBtn" aria-label="Spalte hinzufügen">+</button>
+        </div>
+        <div class="room-tb-ctrl-group">
+          <span>Zeilen: <strong id="roomTbRowCount">2</strong></span>
+          <button type="button" id="roomTbDelRowBtn" aria-label="Zeile entfernen">−</button>
+          <button type="button" id="roomTbAddRowBtn" aria-label="Zeile hinzufügen">+</button>
+        </div>
+      </div>
+      <div class="room-tb-grid-wrap">
+        <table class="room-tb-grid" id="roomTbGridTable"></table>
+      </div>
+      <div class="row" style="justify-content:flex-end;gap:8px;">
+        <button type="button" id="cancelRoomTableBuilderBtn">Abbrechen</button>
+        <button type="button" class="primary" id="insertRoomTableBuilderBtn">Tabelle einfügen</button>
       </div>
     </div>
   </div>
@@ -7696,7 +8535,7 @@
     <div class="onb-hello-backdrop" id="onbHelloBackdrop" aria-hidden="true"></div>
     <div class="modal" id="onboardingCard" role="dialog" aria-modal="true" aria-label="Willkommen bei MerhaBlah">
       <div class="row between">
-        <span class="badge" id="onbStepBadge" style="border-color:var(--accent);color:var(--accent);">MerhaBlah · 1 / 6</span>
+        <span class="badge" id="onbStepBadge" style="border-color:var(--accent);color:var(--accent);">MerhaBlah · 1 / 7</span>
         <button type="button" id="skipOnboardingBtn" style="padding:5px 11px;font-size:0.8rem;">Überspringen</button>
       </div>
       <div id="onboardingSlideBody" style="min-height:210px;display:flex;flex-direction:column;justify-content:center;gap:11px;padding:4px 2px;"></div>
@@ -7997,12 +8836,13 @@
         meLabel: "Ich",
         partnerLabel: "Partner",
         pronunciation: "Aussprache",
-        guideTitle: "API- & Nutzungs-Guidelines",
+        guideTitle: "Schnittstellen, Dienste & Datenschutz",
         guides: [
-          "<strong>1. Plug & Play ohne API-Key:</strong> Funktioniert sofort für alle 16 Sprachen (inkl. Kurmancî, Darija, Tigrinya & Tamil). Hinweis für Gruppen: Alle Geräte im selben WLAN teilen sich das kostenlose MyMemory-Tageslimit (~5.000 Zeichen; Mobilfunk zählt separat, mit E-Mail ~50.000).",
-          "<strong>2. Offline-Phrasebook & Merkliste:</strong> Häufige Begrüßungen (mit Aussprache-Hilfe) und selbst gespeicherte Sätze (<strong>⭐ Offline merken</strong>) bleiben lokal im Browser gespeichert.",
-          "<strong>3. Smart-Modus mit Gemini API-Key:</strong> Mit eigenem Key in ⚙️ übersetzt Gemini noch natürlicher in echtes marokkanisches Darija und liefert <strong>3 passende Antwortvorschläge</strong> im 180°-Tandem.",
-          "<strong>4. Datenschutz:</strong> Online-Texte werden an den gewählten Dienst gesendet. Bitte keine Passwörter eingeben und eigene API-Keys niemals fest in den Code schreiben, bevor du die Datei teilst."
+          "<strong>1. MyMemory (Standard-Übersetzer · Italien):</strong> Sendet Text + IP-Adresse; laut AGB werden Texte langfristig im Archiv gespeichert. Limit: ca. 5.000 Zeichen/Tag pro WLAN/Anschluss (Mobilfunk zählt separat; mit E-Mail ca. 50.000). <strong>Keine sensiblen Daten eingeben.</strong><div class=\"privacy-service-links\"><a href=\"https://mymemory.translated.net/terms-and-conditions\" target=\"_blank\" rel=\"noopener noreferrer\">MyMemory AGB &amp; Datenschutz</a><a href=\"https://translated.com/confidentiality\" target=\"_blank\" rel=\"noopener noreferrer\">Translated Datenschutz</a></div>",
+          "<strong>2. Supabase (Online-Gruppenchat · EU-Server Frankfurt, US-Anbieter):</strong> Nur bei Online-Gruppenräumen aktiv. Nachrichten &amp; Traktanden werden nach <strong>24 Stunden automatisch gelöscht</strong>. Technisch werden IP-Adressen erfasst; keine Ende-zu-Ende-Verschlüsselung.<div class=\"privacy-service-links\"><a href=\"https://supabase.com/terms\" target=\"_blank\" rel=\"noopener noreferrer\">Supabase AGB</a><a href=\"https://supabase.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Supabase Datenschutz</a></div>",
+          "<strong>3. GitHub Pages (Webseiten-Hosting · Microsoft/USA):</strong> Nur beim Online-Öffnen der Webseite (technische IP-Protokolle). Lokal als Datei auf dem Gerät komplett ohne Server.<div class=\"privacy-service-links\"><a href=\"https://docs.github.com/en/site-policy/github-terms/github-terms-of-service\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub AGB</a><a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub Datenschutz</a></div>",
+          "<strong>4. Google Gemini API &amp; LibreTranslate (optional):</strong> Nur aktiv, wenn du selbst einen Schlüssel bzw. eine eigene Server-URL in den Einstellungen einträgst (Gemini ab 18 Jahren).<div class=\"privacy-service-links\"><a href=\"https://ai.google.dev/gemini-api/terms\" target=\"_blank\" rel=\"noopener noreferrer\">Gemini API AGB</a><a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Google Datenschutz</a><a href=\"https://portal.libretranslate.com/privacy.html\" target=\"_blank\" rel=\"noopener noreferrer\">LibreTranslate Datenschutz</a></div>",
+          "<strong>5. Mikrofon-Diktat &amp; 100 % Offline-Funktionen:</strong> Beim Diktieren verarbeitet dein Browser (Google/Apple/Microsoft) das Audio — jederzeit abschaltbar. Alle 16-Sprachen-Alltagssätze, Zahlenblock, Lernkarten, Vorlesen (Geräte-Stimmen) und Tandem-Spiel funktionieren komplett offline."
         ],
         settingsTitle: "⚙️ Einstellungen",
         labelUiLang: "Muttersprache / App-Sprache",
@@ -8820,8 +9660,73 @@
       useCases: [],
       pullDownEnabled: true,
       numpadLeftHanded: false,
-      uiScale: 1
+      uiScale: 1,
+      offlineOnlyMode: false,
+      allowOnlineTranslate: true,
+      allowSupabaseSync: true,
+      allowVoiceInput: true,
+      privacyAcknowledged: false,
+      roomAutoFocus: true
     };
+
+    function isOnlineTranslateAllowed() {
+      return !settings.offlineOnlyMode && settings.allowOnlineTranslate !== false;
+    }
+    function isSupabaseSyncAllowed() {
+      return !settings.offlineOnlyMode && settings.allowSupabaseSync !== false;
+    }
+    function isVoiceInputAllowed() {
+      return !settings.offlineOnlyMode && settings.allowVoiceInput !== false;
+    }
+    function syncPrivacyControlUI() {
+      const offEl = document.getElementById("privacyOfflineOnlyToggle");
+      const trEl = document.getElementById("privacyAllowTranslateToggle");
+      const sbEl = document.getElementById("privacyAllowSupabaseToggle");
+      const vcEl = document.getElementById("privacyAllowVoiceToggle");
+      const subBox = document.getElementById("privacyServiceTogglesBox");
+      const pill = document.getElementById("privacyModeStatusPill");
+      const isOff = !!settings.offlineOnlyMode;
+      if (offEl) offEl.checked = isOff;
+      if (trEl) trEl.checked = settings.allowOnlineTranslate !== false;
+      if (sbEl) sbEl.checked = settings.allowSupabaseSync !== false;
+      if (vcEl) vcEl.checked = settings.allowVoiceInput !== false;
+      if (subBox) subBox.classList.toggle("is-disabled", isOff);
+      if (pill) {
+        if (isOff) {
+          pill.textContent = "100 % Offline-Modus";
+          pill.className = "badge ok";
+        } else if (!isOnlineTranslateAllowed() || !isSupabaseSyncAllowed() || !isVoiceInputAllowed()) {
+          pill.textContent = "Teilweise begrenzt";
+          pill.className = "badge";
+        } else {
+          pill.textContent = "Online-Hilfe aktiv";
+          pill.className = "badge ok";
+        }
+      }
+      const sbPill = document.getElementById("supabaseStatusPill");
+      if (sbPill) {
+        if (!isSupabaseSyncAllowed()) {
+          sbPill.textContent = "Deaktiviert (Offline)";
+          sbPill.className = "badge";
+        } else {
+          const active = !!(settings.sbUrl && settings.sbAnonKey);
+          sbPill.textContent = active ? "Supabase verbunden" : "Lokal aktiv";
+          sbPill.className = active ? "badge ok" : "badge";
+        }
+      }
+    }
+    function applyPrivacyModeEffects() {
+      syncPrivacyControlUI();
+      if (typeof updateEngineUI === "function") updateEngineUI();
+      if (typeof updateAudioControlsVisibility === "function") updateAudioControlsVisibility();
+      if (!isVoiceInputAllowed() && typeof stopVoiceInput === "function") stopVoiceInput();
+      if (!isSupabaseSyncAllowed() && typeof roomPollTimer !== "undefined" && roomPollTimer) {
+        clearInterval(roomPollTimer);
+        roomPollTimer = null;
+        const rStat = document.getElementById("roomStatusBadge");
+        if (rStat && activeRoomCode) rStat.textContent = "Lokal (Offline-Modus)";
+      }
+    }
 
     // Globaler reaktiver Sprach-State (Single Source of Truth -> behebt Darija-Reset-Bug)
     const AppState = {
@@ -9257,10 +10162,22 @@
       document.getElementById("roomTplImportJsonBtn")?.addEventListener("click", () => document.getElementById("roomTplImportFileInput")?.click());
       document.getElementById("roomTplImportFileInput")?.addEventListener("change", importRoomTemplateJson);
 
-      document.getElementById("roomAgendaToggleBtn")?.addEventListener("click", () => toggleRoomAgendaPanel());
+      document.getElementById("roomAgendaTopBtn")?.addEventListener("click", () => toggleRoomAgendaPanel());
+      document.getElementById("roomAgendaToggleBtn")?.addEventListener("click", () => toggleRoomAgendaPanel(false));
       document.getElementById("roomAgendaToggleBtn")?.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleRoomAgendaPanel(); }
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleRoomAgendaPanel(false); }
       });
+      document.getElementById("roomFocusExitBtn")?.addEventListener("click", () => exitRoomFocusMode(true));
+      document.getElementById("roomFocusBackdrop")?.addEventListener("click", () => exitRoomFocusMode(true));
+      document.getElementById("roomFocusPrefBtn")?.addEventListener("click", toggleRoomAutoFocusPref);
+      document.getElementById("roomFocusHeaderToggleBtn")?.addEventListener("click", toggleRoomAutoFocusPref);
+      document.getElementById("roomMsgInput")?.addEventListener("focus", () => {
+        if (activeRoomCode && settings.roomAutoFocus !== false && !roomFocusJustExited) {
+          enterRoomFocusMode();
+        }
+      });
+      syncRoomFocusPrefUI();
+      initRoomFocusViewportSync();
       document.getElementById("roomAgendaAddBtn")?.addEventListener("click", addRoomAgendaItem);
       document.getElementById("roomAgendaInput")?.addEventListener("keydown", (e) => {
         if (e.key === "Enter") { e.preventDefault(); addRoomAgendaItem(); }
@@ -9271,6 +10188,7 @@
         if (!bar) return;
         const hidden = bar.classList.toggle("hidden");
         document.getElementById("roomFormatToggleBtn")?.classList.toggle("active", !hidden);
+        updateRoomComposerPreview();
       });
       document.querySelectorAll("#roomFormatBar .room-fmt-btn").forEach((btn) => {
         btn.addEventListener("click", () => applyRoomTextFormat(document.getElementById("roomMsgInput"), btn.dataset.fmt));
@@ -9278,11 +10196,36 @@
       document.querySelectorAll("#roomEditFormatBar .room-fmt-btn").forEach((btn) => {
         btn.addEventListener("click", () => applyRoomTextFormat(document.getElementById("roomEditMsgTextarea"), btn.dataset.fmt));
       });
+      document.getElementById("roomEditMsgTextarea")?.addEventListener("input", updateRoomEditPreview);
+      document.getElementById("roomEditMsgTextarea")?.addEventListener("keydown", (e) => {
+        if (e.isComposing) return;
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+          e.preventDefault();
+          saveEditedRoomMessage();
+          return;
+        }
+        if (e.key === "Enter") {
+          handleSmartListEnter(e.target, e);
+        }
+      });
       document.getElementById("closeRoomEditMsgModalBtn")?.addEventListener("click", closeRoomEditMsgModal);
       document.getElementById("roomEditMsgModal")?.addEventListener("click", (e) => {
         if (e.target.id === "roomEditMsgModal") closeRoomEditMsgModal();
       });
       document.getElementById("roomEditMsgSaveBtn")?.addEventListener("click", saveEditedRoomMessage);
+      document.getElementById("closeRoomTableBuilderBtn")?.addEventListener("click", closeRoomTableBuilder);
+      document.getElementById("cancelRoomTableBuilderBtn")?.addEventListener("click", closeRoomTableBuilder);
+      document.getElementById("roomTableBuilderModal")?.addEventListener("click", (e) => {
+        if (e.target.id === "roomTableBuilderModal") closeRoomTableBuilder();
+      });
+      document.getElementById("roomTbAddColBtn")?.addEventListener("click", () => resizeRoomTableBuilder(0, 1));
+      document.getElementById("roomTbDelColBtn")?.addEventListener("click", () => resizeRoomTableBuilder(0, -1));
+      document.getElementById("roomTbAddRowBtn")?.addEventListener("click", () => resizeRoomTableBuilder(1, 0));
+      document.getElementById("roomTbDelRowBtn")?.addEventListener("click", () => resizeRoomTableBuilder(-1, 0));
+      document.getElementById("insertRoomTableBuilderBtn")?.addEventListener("click", insertRoomTableFromBuilder);
+      document.querySelectorAll(".contact-reveal-btn").forEach((btn) => {
+        btn.addEventListener("click", () => revealProtectedContactEmail(btn.closest("[data-contact-slot]")));
+      });
       document.getElementById("settingsOpenAudioHelpBtn")?.addEventListener("click", () => {
         closeSettings(false);
         openAudioHelpModal();
@@ -9362,6 +10305,7 @@
         if (!txt) return;
         inp.value = "";
         inp.style.height = "auto";
+        updateRoomComposerPreview();
         clearTimeout(roomTypingStopTimer);
         broadcastRoomPresence(false);
 
@@ -9396,15 +10340,33 @@
       };
       document.getElementById("roomSendBtn").addEventListener("click", sendRoomMessage);
       document.getElementById("roomMsgInput")?.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" && !e.shiftKey) {
+        if (e.isComposing) return;
+        if (e.key === "Escape" && isRoomFocusActive()) {
+          e.preventDefault();
+          exitRoomFocusMode(true);
+          return;
+        }
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
           e.preventDefault();
           sendRoomMessage();
+          return;
+        }
+        const fmtOpen = !document.getElementById("roomFormatBar")?.classList.contains("hidden");
+        if (e.key === "Enter") {
+          if (!fmtOpen && !e.shiftKey) {
+            e.preventDefault();
+            sendRoomMessage();
+            return;
+          }
+          // Handy-sicherer Formatierungs-Modus oder Shift+Enter: neue Zeile + automatische Listen-Fortführung
+          handleSmartListEnter(e.target, e);
         }
       });
       document.getElementById("roomMsgInput")?.addEventListener("input", (e) => {
         const el = e.target;
         el.style.height = "auto";
         el.style.height = Math.min(150, Math.max(40, el.scrollHeight)) + "px";
+        updateRoomComposerPreview();
       });
 
       // Direktlink (?room=MRK-482) automatisch öffnen oder letzte lokale Sitzung zur Wiederherstellung anbieten
@@ -9528,7 +10490,12 @@
                           !document.getElementById("bookmarkPanel")?.classList.contains("hidden") ||
                           !document.getElementById("dialogGraphOverlay")?.classList.contains("hidden") ||
                           !document.getElementById("icebreakerModal")?.classList.contains("hidden") ||
-                          !document.getElementById("onboardingModal")?.classList.contains("hidden");
+                          !document.getElementById("onboardingModal")?.classList.contains("hidden") ||
+                          !document.getElementById("roomTableBuilderModal")?.classList.contains("hidden") ||
+                          !document.getElementById("roomEditMsgModal")?.classList.contains("hidden") ||
+                          !document.getElementById("roomTemplateModal")?.classList.contains("hidden") ||
+                          !document.getElementById("roomExportModal")?.classList.contains("hidden") ||
+                          document.body.classList.contains("room-focus-active");
         const tag = document.activeElement?.tagName;
         if (modalOpen || tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
@@ -9632,6 +10599,34 @@
         if (typeof applyNumpadHandedness === "function") applyNumpadHandedness();
         showAppToast(settings.numpadLeftHanded ? "Zahlenblock links (Linkshänder)" : "Zahlenblock rechts (Standard)");
       });
+      document.getElementById("guidelinesOpenPrivacyBtn")?.addEventListener("click", () => {
+        openSettings("api");
+      });
+      document.getElementById("privacyOfflineOnlyToggle")?.addEventListener("change", (e) => {
+        settings.offlineOnlyMode = !!e.target.checked;
+        persistSettings();
+        applyPrivacyModeEffects();
+        showAppToast(settings.offlineOnlyMode ? "Offline-Modus aktiv – alle externen Dienste aus" : "Externe Dienste wieder freigegeben");
+      });
+      document.getElementById("privacyAllowTranslateToggle")?.addEventListener("change", (e) => {
+        settings.allowOnlineTranslate = !!e.target.checked;
+        persistSettings();
+        applyPrivacyModeEffects();
+        showAppToast(settings.allowOnlineTranslate ? "Online-Übersetzung aktiv" : "Online-Übersetzung ausgeschaltet (nur Offline-Sätze)");
+      });
+      document.getElementById("privacyAllowSupabaseToggle")?.addEventListener("change", (e) => {
+        settings.allowSupabaseSync = !!e.target.checked;
+        persistSettings();
+        applyPrivacyModeEffects();
+        showAppToast(settings.allowSupabaseSync ? "Online-Gruppenchat (Supabase) erlaubt" : "Online-Gruppenchat ausgeschaltet (nur lokal)");
+      });
+      document.getElementById("privacyAllowVoiceToggle")?.addEventListener("change", (e) => {
+        settings.allowVoiceInput = !!e.target.checked;
+        persistSettings();
+        applyPrivacyModeEffects();
+        showAppToast(settings.allowVoiceInput ? "Mikrofon-Spracheingabe erlaubt" : "Mikrofon-Spracheingabe ausgeschaltet");
+      });
+      syncPrivacyControlUI();
       ["modalNativeLang", "modalDefaultTargetLang", "mmEmail", "gmKey", "ltUrl", "ltKey", "sbUrlInput", "sbAnonInput"].forEach((id) => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -10156,6 +11151,7 @@
     let roomPollTimer = null;
     function roomStorageKey(code) { return "merhablah_room_" + code; }
     function isSupabaseConfigured() {
+      if (!isSupabaseSyncAllowed()) return false;
       return !!(settings.sbUrl && settings.sbAnonKey && /^https?:\/\//i.test(settings.sbUrl));
     }
     async function supabaseFetchRoomMessages(code) {
@@ -10512,8 +11508,12 @@ Direktlink: ${shareUrl}`
       if (roomPresenceTimer) { clearInterval(roomPresenceTimer); roomPresenceTimer = null; }
       roomPresenceMap.clear();
 
+      exitRoomFocusMode(false);
+      document.getElementById("roomShellCard")?.classList.remove("has-room");
       document.getElementById("roomActiveCodePill")?.classList.add("hidden");
       document.getElementById("roomShareBtn")?.classList.add("hidden");
+      document.getElementById("roomAgendaTopBtn")?.classList.add("hidden");
+      document.getElementById("roomAgendaTopBtn")?.classList.remove("active");
       document.getElementById("roomLeaveBtn")?.classList.add("hidden");
       document.getElementById("roomParticipantsStrip")?.classList.add("hidden");
       document.getElementById("roomAgendaBox")?.classList.add("hidden");
@@ -10557,7 +11557,8 @@ Direktlink: ${shareUrl}`
       const filterType = roomActiveFilter || "all";
       const filtered = msgs.filter((m) => filterType === "all" || (m.role || "participant") === filterType);
       const lastItem = filtered[filtered.length - 1];
-      const sig = `${activeRoomCode}|${myLang}|${filterType}|${filtered.length}|${lastItem?.id || lastItem?.ts || ""}`;
+      const lastEdited = filtered.reduce((mx, m) => Math.max(mx, m.editedAt || 0), 0);
+      const sig = `${activeRoomCode}|${myLang}|${filterType}|${filtered.length}|${lastItem?.id || lastItem?.ts || ""}|${lastEdited}`;
 
       if (countHint) {
         countHint.textContent = filtered.length ? `${filtered.length} ${filtered.length === 1 ? "Beitrag" : "Beiträge"}` : "";
@@ -10585,21 +11586,25 @@ Direktlink: ${shareUrl}`
 
       filtered.forEach((m) => {
         const isProto = m.role === "interpreter";
+        const isMine = !!(m.sessionId && m.sessionId === roomSessionId);
         const div = document.createElement("div");
-        div.className = "room-msg" + (isProto ? " is-protocol" : "");
+        div.className = "room-msg" + (isProto ? " is-protocol" : "") + (isMine ? " is-mine" : "");
         const timeStr = m.ts ? new Date(m.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
         const senderTag = m.sender ? ` · ${escapeHtml(m.sender)}` : "";
+        const meBadge = isMine ? `<span class="room-me-pill">Du</span>` : "";
         const pronTag = m.pronouns ? ` <span class="room-pron-tag">(${escapeHtml(m.pronouns)})</span>` : "";
         const roleTag = isProto ? "📋 Protokoll / Info" : "💬 Wortmeldung";
         const langName = LANG_META[m.lang]?.name || m.lang;
-        const cacheKey = `${m.lang}|${myLang}|${m.text}`;
-        const cached = m.lang === myLang ? "" : (roomTranslationCache.get(cacheKey) || null);
+        const richCacheKey = getRoomRichCacheKey(m.text, m.lang, myLang);
+        const cached = m.lang === myLang ? "" : (roomTranslationCache.get(richCacheKey) || null);
         const speakLang = m.lang === myLang ? m.lang : myLang;
         const showSpeak = canSpeakLang(speakLang);
+        const renderTransInner = (txt) =>
+          `<div class="room-msg-trans-inner"><span class="room-msg-trans-arrow" aria-hidden="true">→</span><div class="room-msg-trans-content">${formatRoomRichTextHtml(txt)}</div></div>`;
 
         div.innerHTML =
           `<div class="room-msg-meta">` +
-            `<span><span class="room-role-tag">${roleTag}</span>${senderTag}${pronTag} · ${escapeHtml(langName)}</span>` +
+            `<span><span class="room-role-tag">${roleTag}</span>${senderTag}${meBadge}${pronTag} · ${escapeHtml(langName)}${m.editedAt ? " · bearbeitet" : ""}</span>` +
             `<span>${timeStr}</span>` +
           `</div>` +
           `<div class="room-msg-foot">` +
@@ -10607,7 +11612,7 @@ Direktlink: ${shareUrl}`
               `<div class="room-msg-text" dir="${LANG_META[m.lang]?.dir || "ltr"}">${formatRoomRichTextHtml(m.text)}</div>` +
               (m.lang === myLang
                 ? ""
-                : `<div class="room-msg-trans" dir="${LANG_META[myLang]?.dir || "ltr"}" data-room-src="${escapeHtml(m.lang)}">${cached ? `→ ${escapeHtml(cached)}` : "…"}</div>`) +
+                : `<div class="room-msg-trans" dir="${LANG_META[myLang]?.dir || "ltr"}" data-room-src="${escapeHtml(m.lang)}">${cached ? renderTransInner(cached) : "…"}</div>`) +
             `</div>` +
             `<div class="room-msg-actions">` +
               `<button type="button" class="room-speak-btn room-edit-btn" title="Bearbeiten &amp; formatieren" aria-label="Beitrag bearbeiten" style="color:var(--muted);"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>` +
@@ -10623,18 +11628,18 @@ Direktlink: ${shareUrl}`
           const spkBtn = div.querySelector(".room-play-btn");
           spkBtn?.addEventListener("click", () => {
             if (m.lang === myLang) {
-              speakText(m.text, m.lang);
+              speakText(stripRoomFormattingForSpeech(m.text), m.lang);
             } else {
-              const cur = roomTranslationCache.get(cacheKey) || div.querySelector("[data-room-src]")?.textContent?.replace(/^→\s*/, "") || m.text;
-              speakText(cur === "…" ? m.text : cur, myLang);
+              const cur = roomTranslationCache.get(richCacheKey) || div.querySelector(".room-msg-trans-content")?.textContent || m.text;
+              speakText(stripRoomFormattingForSpeech(cur === "…" ? m.text : cur), myLang);
             }
           });
         }
 
         if (m.lang !== myLang && !cached) {
-          translateRoomMessageCached(m.text, m.lang, myLang).then((translated) => {
+          translateRoomRichTextCached(m.text, m.lang, myLang).then((translated) => {
             const sub = div.querySelector("[data-room-src]");
-            if (sub && translated) sub.textContent = `→ ${translated}`;
+            if (sub && translated) sub.innerHTML = renderTransInner(translated);
           });
         }
         feed.appendChild(div);
@@ -10673,16 +11678,18 @@ Direktlink: ${shareUrl}`
         codePill.textContent = activeRoomCode;
         codePill.classList.remove("hidden");
       }
+      document.getElementById("roomShellCard")?.classList.add("has-room");
       document.getElementById("roomShareBtn")?.classList.remove("hidden");
+      document.getElementById("roomAgendaTopBtn")?.classList.remove("hidden");
       document.getElementById("roomLeaveBtn")?.classList.remove("hidden");
       document.getElementById("roomRecoveryBar")?.classList.add("hidden");
       document.getElementById("roomStatusBadge").textContent = isSupabaseConfigured() ? "☁️ Live (Supabase)" : "Lokal (Tab-Sync)";
 
-      // Setup-Karte nach dem Beitreten automatisch einklappen -> voller Fokus auf den Feed!
+      // Setup-Karte & Traktanden-Blatt nach dem Beitreten ruhig einklappen -> voller Fokus auf den Feed!
       toggleRoomSetupPanel(false);
+      toggleRoomAgendaPanel(false);
       updateRoomWlanHintVisibility();
       saveLastRoomSessionMeta();
-      document.getElementById("roomAgendaBox")?.classList.remove("hidden");
       renderRoomAgenda();
 
       if (roomChannel) { try { roomChannel.close(); } catch (_) {} }
@@ -10733,8 +11740,11 @@ Direktlink: ${shareUrl}`
     }
 
     window.addEventListener("storage", (e) => {
-      if (activeRoomCode && e.key === roomStorageKey(activeRoomCode)) {
+      if (!activeRoomCode) return;
+      if (e.key === roomStorageKey(activeRoomCode)) {
         renderRoomFeed();
+      } else if (e.key === roomAgendaStorageKey(activeRoomCode)) {
+        renderRoomAgenda();
       }
     });
 
@@ -10822,7 +11832,7 @@ Direktlink: ${shareUrl}`
           if (tl === m.lang) {
             translations[tl] = m.text;
           } else {
-            const key = `${m.lang}|${tl}|${m.text}`;
+            const key = getRoomRichCacheKey(m.text, m.lang, tl);
             if (roomTranslationCache.has(key)) {
               translations[tl] = roomTranslationCache.get(key);
             } else {
@@ -10830,7 +11840,7 @@ Direktlink: ${shareUrl}`
                 prog.classList.remove("hidden");
                 prog.textContent = `Übersetze Beiträge (${i + 1}/${filtered.length})…`;
               }
-              translations[tl] = await translateRoomMessageCached(m.text, m.lang, tl);
+              translations[tl] = await translateRoomRichTextCached(m.text, m.lang, tl);
             }
           }
         }
@@ -10880,7 +11890,7 @@ Direktlink: ${shareUrl}`
           }
           if (tpl.colLang) cells.push(`<td>${escapeHtml((m.lang || "").toUpperCase())}</td>`);
           cells.push(`<td>${formatRoomRichTextHtml(m.text)}</td>`);
-          targetLangs.forEach((lc) => cells.push(`<td>${escapeHtml(m.translations[lc] || "")}</td>`));
+          targetLangs.forEach((lc) => cells.push(`<td>${formatRoomRichTextHtml(m.translations[lc] || "")}</td>`));
           return `<tr>${cells.join("")}</tr>`;
         }).join("");
 
@@ -11023,24 +12033,153 @@ Direktlink: ${shareUrl}`
       }
     }
 
+    // --- V14.25: F1 AUTOMATISCHER FOKUSMODUS-OVERLAY + VISUAL-VIEWPORT-SYNC ---
+    let roomFocusJustExited = false;
+    let roomAgendaEditingIdx = -1;
+
+    function isRoomFocusActive() {
+      return document.body.classList.contains("room-focus-active");
+    }
+
+    function syncRoomFocusPrefUI() {
+      const enabled = settings.roomAutoFocus !== false;
+      const label = enabled ? "Fokus: An" : "Fokus: Aus";
+      ["roomFocusPrefBtn", "roomFocusHeaderToggleBtn"].forEach((id) => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.textContent = label;
+        b.classList.toggle("is-on", enabled);
+        b.setAttribute("aria-pressed", enabled ? "true" : "false");
+      });
+    }
+
+    function updateRoomFocusViewportMetrics() {
+      if (!isRoomFocusActive()) return;
+      const vv = window.visualViewport;
+      if (vv) {
+        document.documentElement.style.setProperty("--room-vv-h", `${Math.round(vv.height)}px`);
+        document.documentElement.style.setProperty("--room-vv-top", `${Math.round(vv.offsetTop)}px`);
+      } else {
+        document.documentElement.style.setProperty("--room-vv-h", "100dvh");
+        document.documentElement.style.setProperty("--room-vv-top", "0px");
+      }
+    }
+
+    function initRoomFocusViewportSync() {
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", updateRoomFocusViewportMetrics);
+        window.visualViewport.addEventListener("scroll", updateRoomFocusViewportMetrics);
+      }
+      window.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape" || !isRoomFocusActive()) return;
+        const higherModalOpen =
+          !document.getElementById("roomTableBuilderModal")?.classList.contains("hidden") ||
+          !document.getElementById("roomEditMsgModal")?.classList.contains("hidden") ||
+          !document.getElementById("audioHelpModal")?.classList.contains("hidden") ||
+          !document.getElementById("settingsModal")?.classList.contains("hidden");
+        if (!higherModalOpen) {
+          e.preventDefault();
+          exitRoomFocusMode(true);
+        }
+      });
+    }
+
+    function enterRoomFocusMode() {
+      if (!activeRoomCode || isRoomFocusActive()) return;
+      const codeLbl = document.getElementById("roomFocusCodeLabel");
+      if (codeLbl) codeLbl.textContent = activeRoomCode;
+      document.getElementById("roomFocusBackdrop")?.classList.remove("hidden");
+      document.body.classList.add("room-focus-active");
+      syncRoomFocusPrefUI();
+      updateRoomFocusViewportMetrics();
+      requestAnimationFrame(() => {
+        const feed = document.getElementById("roomFeed");
+        if (feed) feed.scrollTop = feed.scrollHeight;
+      });
+    }
+
+    function exitRoomFocusMode(blurInput = false) {
+      if (!isRoomFocusActive()) return;
+      roomFocusJustExited = true;
+      setTimeout(() => { roomFocusJustExited = false; }, 280);
+      document.body.classList.remove("room-focus-active");
+      document.getElementById("roomFocusBackdrop")?.classList.add("hidden");
+      document.documentElement.style.removeProperty("--room-vv-h");
+      document.documentElement.style.removeProperty("--room-vv-top");
+      if (blurInput) {
+        document.getElementById("roomMsgInput")?.blur();
+      }
+    }
+
+    function toggleRoomAutoFocusPref() {
+      const next = settings.roomAutoFocus === false;
+      settings.roomAutoFocus = next;
+      persistSettings();
+      syncRoomFocusPrefUI();
+      if (!next && isRoomFocusActive()) {
+        exitRoomFocusMode(false);
+        showAppToast("Automatischer Fokusmodus: Aus (jederzeit wieder aktivierbar)");
+      } else if (next) {
+        showAppToast("Automatischer Fokusmodus: An (aktiviert sich beim Tippen)");
+      }
+    }
+
     function toggleRoomAgendaPanel(forceOpen) {
-      const body = document.getElementById("roomAgendaBody");
-      const btn = document.getElementById("roomAgendaToggleBtn");
-      const chev = document.getElementById("roomAgendaChevron");
-      if (!body) return;
-      const open = typeof forceOpen === "boolean" ? forceOpen : body.classList.contains("hidden");
-      body.classList.toggle("hidden", !open);
-      btn?.setAttribute("aria-expanded", open ? "true" : "false");
-      if (chev) chev.textContent = open ? "▴ Zuklappen" : "▾ Aufklappen";
+      const box = document.getElementById("roomAgendaBox");
+      const topBtn = document.getElementById("roomAgendaTopBtn");
+      const headBtn = document.getElementById("roomAgendaToggleBtn");
+      if (!box || !activeRoomCode) return;
+      const open = typeof forceOpen === "boolean" ? forceOpen : box.classList.contains("hidden");
+      box.classList.toggle("hidden", !open);
+      topBtn?.classList.toggle("active", open);
+      topBtn?.setAttribute("aria-expanded", open ? "true" : "false");
+      headBtn?.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        renderRoomAgenda();
+      } else {
+        roomAgendaEditingIdx = -1;
+      }
+    }
+
+    async function postAgendaItemAsTopic(item, idx) {
+      if (!activeRoomCode || !item?.text) return;
+      const topicText = `## 📌 Traktandum ${idx + 1}: ${item.text}`;
+      const msgObj = {
+        id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        sessionId: roomSessionId,
+        lang: AppState.sourceLang,
+        sender: document.getElementById("roomSenderInput")?.value.trim() || "",
+        pronouns: document.getElementById("roomPronounsInput")?.value.trim() || "",
+        role: "interpreter",
+        text: topicText,
+        ts: Date.now()
+      };
+      const key = roomStorageKey(activeRoomCode);
+      try {
+        const msgs = JSON.parse(localStorage.getItem(key) || "[]");
+        msgs.push(msgObj);
+        localStorage.setItem(key, JSON.stringify(msgs.slice(-ROOM_MAX_MESSAGES)));
+        saveLastRoomSessionMeta();
+      } catch (_) {}
+      if (isSupabaseConfigured()) {
+        try { await supabaseInsertRoomMessage(activeRoomCode, msgObj); } catch (_) {}
+      }
+      roomChannel?.postMessage({ type: "sync", sessionId: roomSessionId });
+      toggleRoomAgendaPanel(false);
+      renderRoomFeed({ force: true, scrollToBottom: true });
+      showAppToast(`Traktandum ${idx + 1} als Thema in den Chat gesetzt ✓`);
     }
 
     function renderRoomAgenda() {
       const listEl = document.getElementById("roomAgendaList");
       const badge = document.getElementById("roomAgendaCountBadge");
+      const topCount = document.getElementById("roomAgendaTopCount");
       if (!listEl || !activeRoomCode) return;
       const items = getRoomAgendaItems(activeRoomCode);
       const doneCount = items.filter((i) => i.done).length;
-      if (badge) badge.textContent = items.length ? `${doneCount}/${items.length}` : "0";
+      const countText = items.length ? `${doneCount}/${items.length}` : "0";
+      if (badge) badge.textContent = countText;
+      if (topCount) topCount.textContent = countText;
       listEl.innerHTML = "";
       if (!items.length) {
         listEl.innerHTML = `<span class="small" style="padding:2px 4px;">Noch keine Traktanden — alle im Raum können hier Punkte ergänzen.</span>`;
@@ -11049,18 +12188,59 @@ Direktlink: ${shareUrl}`
       items.forEach((item, idx) => {
         const row = document.createElement("div");
         row.className = "room-agenda-item" + (item.done ? " is-done" : "");
+
+        if (roomAgendaEditingIdx === idx) {
+          row.innerHTML =
+            `<input type="text" class="room-agenda-edit-input" value="${escapeHtml(item.text)}" aria-label="Traktandenpunkt bearbeiten" />` +
+            `<button type="button" class="room-agenda-mini-btn send-topic" data-ag-save="1" title="Speichern" aria-label="Speichern">✓</button>` +
+            `<button type="button" class="room-agenda-mini-btn" data-ag-cancel="1" title="Abbrechen" aria-label="Abbrechen">✕</button>`;
+          const edInp = row.querySelector(".room-agenda-edit-input");
+          const commitEdit = () => {
+            const nextVal = (edInp?.value || "").trim();
+            if (nextVal) {
+              const next = getRoomAgendaItems(activeRoomCode);
+              if (next[idx]) next[idx].text = nextVal;
+              saveRoomAgendaItems(activeRoomCode, next);
+            }
+            roomAgendaEditingIdx = -1;
+            renderRoomAgenda();
+          };
+          row.querySelector('[data-ag-save]')?.addEventListener("click", commitEdit);
+          row.querySelector('[data-ag-cancel]')?.addEventListener("click", () => {
+            roomAgendaEditingIdx = -1;
+            renderRoomAgenda();
+          });
+          edInp?.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") { e.preventDefault(); commitEdit(); }
+            else if (e.key === "Escape") { e.preventDefault(); roomAgendaEditingIdx = -1; renderRoomAgenda(); }
+          });
+          setTimeout(() => { edInp?.focus(); edInp?.select(); }, 20);
+          listEl.appendChild(row);
+          return;
+        }
+
         row.innerHTML =
           `<input type="checkbox" ${item.done ? "checked" : ""} aria-label="Punkt erledigt" />` +
           `<span class="room-agenda-text">${idx + 1}. ${escapeHtml(item.text)}</span>` +
-          `<button type="button" class="icon-only-btn sm" aria-label="Punkt entfernen" title="Entfernen">✕</button>`;
+          `<div class="room-agenda-item-actions">` +
+            `<button type="button" class="room-agenda-mini-btn send-topic" data-ag-topic="1" title="Als Thema in den Chat senden" aria-label="Als Thema in den Chat senden">↳</button>` +
+            `<button type="button" class="room-agenda-mini-btn" data-ag-edit="1" title="Punkt bearbeiten" aria-label="Punkt bearbeiten">✎</button>` +
+            `<button type="button" class="room-agenda-mini-btn" data-ag-del="1" title="Entfernen" aria-label="Punkt entfernen">✕</button>` +
+          `</div>`;
         row.querySelector('input[type="checkbox"]')?.addEventListener("change", (e) => {
           const next = getRoomAgendaItems(activeRoomCode);
           if (next[idx]) next[idx].done = !!e.target.checked;
           saveRoomAgendaItems(activeRoomCode, next);
           renderRoomAgenda();
         });
-        row.querySelector("button")?.addEventListener("click", () => {
+        row.querySelector('[data-ag-topic]')?.addEventListener("click", () => postAgendaItemAsTopic(item, idx));
+        row.querySelector('[data-ag-edit]')?.addEventListener("click", () => {
+          roomAgendaEditingIdx = idx;
+          renderRoomAgenda();
+        });
+        row.querySelector('[data-ag-del]')?.addEventListener("click", () => {
           const next = getRoomAgendaItems(activeRoomCode).filter((_, i) => i !== idx);
+          roomAgendaEditingIdx = -1;
           saveRoomAgendaItems(activeRoomCode, next);
           renderRoomAgenda();
         });
@@ -11081,41 +12261,288 @@ Direktlink: ${shareUrl}`
       toggleRoomAgendaPanel(true);
     }
 
-    // --- V14.21: TEXT-FORMATIERUNG (T1, T2, FETT, UNTERSTRICHEN, LISTEN, BASIC-TABELLE) ---
+    // --- V14.24: TEXT-FORMATIERUNG (1A), LISTEN-AUTOMATIK, LIVE-VORSCHAU, TABELLEN-BAUKASTEN & SAUBERE ÜBERSETZUNG ---
+    function hasRoomRichFormatting(rawText) {
+      const s = String(rawText || "");
+      return /(^|\n)\s*(#{1,2}\s+|[-•*]\s+|\d+\.\s+|\|[^\n]+\|)/.test(s) ||
+        /\*\*[^*\n]+\*\*/.test(s) ||
+        /__[^_\n]+__/.test(s);
+    }
+
+    function updateRoomPreviewBox(textareaId, boxId, bodyId) {
+      const ta = document.getElementById(textareaId);
+      const box = document.getElementById(boxId);
+      const body = document.getElementById(bodyId);
+      if (!ta || !box || !body) return;
+      const txt = ta.value || "";
+      const show = txt.trim().length > 0 && hasRoomRichFormatting(txt);
+      box.classList.toggle("hidden", !show);
+      if (show) {
+        body.innerHTML = formatRoomRichTextHtml(txt);
+      } else {
+        body.innerHTML = "";
+      }
+    }
+
+    function updateRoomComposerPreview() {
+      updateRoomPreviewBox("roomMsgInput", "roomComposerPreview", "roomComposerPreviewBody");
+    }
+
+    function updateRoomEditPreview() {
+      updateRoomPreviewBox("roomEditMsgTextarea", "roomEditPreview", "roomEditPreviewBody");
+    }
+
+    function handleSmartListEnter(textarea, ev) {
+      if (!textarea) return false;
+      const start = textarea.selectionStart ?? textarea.value.length;
+      const end = textarea.selectionEnd ?? textarea.value.length;
+      if (start !== end) return false;
+      const val = textarea.value;
+      const lineStart = val.lastIndexOf("\n", start - 1) + 1;
+      const beforeCursor = val.slice(lineStart, start);
+
+      // Leere Listen-Zeile ("- " oder "2. ") -> Liste sauber beenden
+      const emptyUl = beforeCursor.match(/^(\s*)[-•*]\s*$/);
+      if (emptyUl) {
+        ev.preventDefault();
+        textarea.value = val.slice(0, lineStart) + val.slice(end);
+        textarea.setSelectionRange(lineStart, lineStart);
+        textarea.dispatchEvent(new Event("input"));
+        return true;
+      }
+      const emptyOl = beforeCursor.match(/^(\s*)(\d+)\.\s*$/);
+      if (emptyOl) {
+        ev.preventDefault();
+        textarea.value = val.slice(0, lineStart) + val.slice(end);
+        textarea.setSelectionRange(lineStart, lineStart);
+        textarea.dispatchEvent(new Event("input"));
+        return true;
+      }
+
+      // Befüllte Aufzählung -> automatisch nächster Punkt
+      const ulMatch = beforeCursor.match(/^(\s*)([-•*])\s+(.+)$/);
+      if (ulMatch) {
+        ev.preventDefault();
+        const ins = "\n" + ulMatch[1] + "- ";
+        textarea.value = val.slice(0, start) + ins + val.slice(end);
+        const pos = start + ins.length;
+        textarea.setSelectionRange(pos, pos);
+        textarea.dispatchEvent(new Event("input"));
+        return true;
+      }
+
+      // Befüllte Nummerierung -> automatisch hochzählen (1. -> 2. -> 3.)
+      const olMatch = beforeCursor.match(/^(\s*)(\d+)\.\s+(.+)$/);
+      if (olMatch) {
+        ev.preventDefault();
+        const nextNum = parseInt(olMatch[2], 10) + 1;
+        const ins = `\n${olMatch[1]}${nextNum}. `;
+        textarea.value = val.slice(0, start) + ins + val.slice(end);
+        const pos = start + ins.length;
+        textarea.setSelectionRange(pos, pos);
+        textarea.dispatchEvent(new Event("input"));
+        return true;
+      }
+      return false;
+    }
+
+    // --- TABELLEN-BAUKASTEN (EINFACHES RASTER STATT ROHEN | STRICHEN) ---
+    let roomTbTargetTextarea = null;
+    let roomTbCols = 2;
+    let roomTbRows = 2;
+    let roomTbHeaders = ["Spalte 1", "Spalte 2"];
+    let roomTbBody = [["", ""], ["", ""]];
+
+    function syncRoomTbDataFromInputs() {
+      const tbl = document.getElementById("roomTbGridTable");
+      if (!tbl) return;
+      const headInputs = tbl.querySelectorAll("thead input");
+      headInputs.forEach((inp, c) => { roomTbHeaders[c] = inp.value; });
+      const bodyRows = tbl.querySelectorAll("tbody tr");
+      bodyRows.forEach((tr, r) => {
+        if (!roomTbBody[r]) roomTbBody[r] = [];
+        tr.querySelectorAll("input").forEach((inp, c) => { roomTbBody[r][c] = inp.value; });
+      });
+    }
+
+    function renderRoomTableBuilderGrid() {
+      const tbl = document.getElementById("roomTbGridTable");
+      const colBadge = document.getElementById("roomTbColCount");
+      const rowBadge = document.getElementById("roomTbRowCount");
+      if (!tbl) return;
+      if (colBadge) colBadge.textContent = String(roomTbCols);
+      if (rowBadge) rowBadge.textContent = String(roomTbRows);
+
+      const ths = [];
+      for (let c = 0; c < roomTbCols; c++) {
+        const val = roomTbHeaders[c] ?? `Spalte ${c + 1}`;
+        ths.push(`<th><input type="text" value="${escapeHtml(val)}" placeholder="Spalte ${c + 1}" aria-label="Spaltentitel ${c + 1}" /></th>`);
+      }
+      const trs = [];
+      for (let r = 0; r < roomTbRows; r++) {
+        const tds = [];
+        for (let c = 0; c < roomTbCols; c++) {
+          const val = (roomTbBody[r] && roomTbBody[r][c]) || "";
+          tds.push(`<td><input type="text" value="${escapeHtml(val)}" placeholder="Eintrag" aria-label="Zeile ${r + 1} Spalte ${c + 1}" /></td>`);
+        }
+        trs.push(`<tr>${tds.join("")}</tr>`);
+      }
+      tbl.innerHTML = `<thead><tr>${ths.join("")}</tr></thead><tbody>${trs.join("")}</tbody>`;
+    }
+
+    function openRoomTableBuilder(textarea) {
+      roomTbTargetTextarea = textarea || document.getElementById("roomMsgInput");
+      roomTbCols = 2;
+      roomTbRows = 2;
+      roomTbHeaders = ["Spalte 1", "Spalte 2"];
+      roomTbBody = [["", ""], ["", ""]];
+      renderRoomTableBuilderGrid();
+      document.getElementById("roomTableBuilderModal")?.classList.remove("hidden");
+      setTimeout(() => {
+        const firstInp = document.querySelector("#roomTbGridTable thead input");
+        firstInp?.focus();
+        firstInp?.select();
+      }, 30);
+    }
+
+    function closeRoomTableBuilder() {
+      document.getElementById("roomTableBuilderModal")?.classList.add("hidden");
+      roomTbTargetTextarea?.focus();
+    }
+
+    function resizeRoomTableBuilder(dRows, dCols) {
+      syncRoomTbDataFromInputs();
+      const nextCols = Math.min(5, Math.max(2, roomTbCols + dCols));
+      const nextRows = Math.min(8, Math.max(1, roomTbRows + dRows));
+      roomTbCols = nextCols;
+      roomTbRows = nextRows;
+      while (roomTbHeaders.length < roomTbCols) roomTbHeaders.push(`Spalte ${roomTbHeaders.length + 1}`);
+      roomTbHeaders = roomTbHeaders.slice(0, roomTbCols);
+      while (roomTbBody.length < roomTbRows) roomTbBody.push(Array(roomTbCols).fill(""));
+      roomTbBody = roomTbBody.slice(0, roomTbRows).map((row) => {
+        const copy = row.slice(0, roomTbCols);
+        while (copy.length < roomTbCols) copy.push("");
+        return copy;
+      });
+      renderRoomTableBuilderGrid();
+    }
+
+    function insertRoomTableFromBuilder() {
+      syncRoomTbDataFromInputs();
+      const cleanCell = (s, fallback) => {
+        const v = String(s || "").replace(/\|/g, "/").replace(/\r?\n/g, " ").trim();
+        return v || fallback;
+      };
+      const headLine = "| " + roomTbHeaders.slice(0, roomTbCols).map((h, i) => cleanCell(h, `Spalte ${i + 1}`)).join(" | ") + " |";
+      const sepLine = "| " + Array(roomTbCols).fill("---").join(" | ") + " |";
+      const bodyLines = roomTbBody.slice(0, roomTbRows).map((row) =>
+        "| " + row.slice(0, roomTbCols).map((c) => cleanCell(c, "–")).join(" | ") + " |"
+      );
+      const mdTable = [headLine, sepLine, ...bodyLines].join("\n");
+      const ta = roomTbTargetTextarea || document.getElementById("roomMsgInput");
+      if (ta) {
+        const start = ta.selectionStart ?? ta.value.length;
+        const end = ta.selectionEnd ?? ta.value.length;
+        const val = ta.value;
+        const prefix = start > 0 && val[start - 1] !== "\n" ? "\n" : "";
+        const suffix = end < val.length && val[end] !== "\n" ? "\n" : "\n";
+        const insert = prefix + mdTable + suffix;
+        ta.value = val.slice(0, start) + insert + val.slice(end);
+        const pos = start + insert.length;
+        document.getElementById("roomTableBuilderModal")?.classList.add("hidden");
+        ta.focus();
+        try { ta.setSelectionRange(pos, pos); } catch (_) {}
+        ta.dispatchEvent(new Event("input"));
+      } else {
+        closeRoomTableBuilder();
+      }
+    }
+
     function applyRoomTextFormat(textarea, fmt) {
       if (!textarea) return;
+      if (fmt === "table") {
+        openRoomTableBuilder(textarea);
+        return;
+      }
       const start = textarea.selectionStart ?? textarea.value.length;
       const end = textarea.selectionEnd ?? textarea.value.length;
       const val = textarea.value;
       const sel = val.slice(start, end);
-      let insert = "";
-      let cursorOffset = 0;
 
-      const prefixLine = (prefix) => {
-        const needNl = start > 0 && val[start - 1] !== "\n" ? "\n" : "";
-        const text = sel || "";
-        return needNl + prefix + text;
-      };
+      // Inline-Formate: Fett & Unterstrichen (sauberes Ein-/Ausschalten + Platzhalter markieren)
+      if (fmt === "bold" || fmt === "underline") {
+        const marker = fmt === "bold" ? "**" : "__";
+        const mLen = marker.length;
 
-      switch (fmt) {
-        case "h1": insert = prefixLine("# "); break;
-        case "h2": insert = prefixLine("## "); break;
-        case "bold": insert = sel ? `**${sel}**` : "**Text**"; cursorOffset = sel ? 0 : -2; break;
-        case "underline": insert = sel ? `__${sel}__` : "__Text__"; cursorOffset = sel ? 0 : -2; break;
-        case "ul": insert = sel ? sel.split("\n").map((l) => `- ${l}`).join("\n") : prefixLine("- "); break;
-        case "ol": insert = sel ? sel.split("\n").map((l, i) => `${i + 1}. ${l}`).join("\n") : prefixLine("1. "); break;
-        case "table": {
-          const needNl = start > 0 && val[start - 1] !== "\n" ? "\n" : "";
-          insert = needNl + "| Spalte 1 | Spalte 2 |\n| --- | --- |\n| Eintrag | Eintrag |";
-          break;
+        // Fall 1: Marker sitzen direkt außerhalb der Auswahl -> sauber entfernen
+        if (sel && start >= mLen && val.slice(start - mLen, start) === marker && val.slice(end, end + mLen) === marker) {
+          textarea.value = val.slice(0, start - mLen) + sel + val.slice(end + mLen);
+          textarea.focus();
+          try { textarea.setSelectionRange(start - mLen, end - mLen); } catch (_) {}
+          textarea.dispatchEvent(new Event("input"));
+          return;
         }
-        default: return;
+        // Fall 2: Marker sitzen innerhalb der Auswahl -> sauber entfernen
+        if (sel && sel.length >= mLen * 2 && sel.startsWith(marker) && sel.endsWith(marker)) {
+          const inner = sel.slice(mLen, sel.length - mLen);
+          textarea.value = val.slice(0, start) + inner + val.slice(end);
+          textarea.focus();
+          try { textarea.setSelectionRange(start, start + inner.length); } catch (_) {}
+          textarea.dispatchEvent(new Event("input"));
+          return;
+        }
+        // Fall 3: Auswahl einrahmen oder Platzhalter "Text" einfügen & direkt markieren
+        const innerText = sel || "Text";
+        const wrapped = marker + innerText + marker;
+        textarea.value = val.slice(0, start) + wrapped + val.slice(end);
+        textarea.focus();
+        try { textarea.setSelectionRange(start + mLen, start + mLen + innerText.length); } catch (_) {}
+        textarea.dispatchEvent(new Event("input"));
+        return;
       }
 
-      textarea.value = val.slice(0, start) + insert + val.slice(end);
-      const newPos = start + insert.length + cursorOffset;
+      // Zeilen-Formate: T1, T2, • Liste, 1. Liste -> wirken immer auf volle Zeilen (zerreißen nie Sätze!)
+      const lineStart = val.lastIndexOf("\n", Math.max(0, start - 1)) + 1;
+      const lineEndIdx = val.indexOf("\n", end);
+      const lineEnd = lineEndIdx === -1 ? val.length : lineEndIdx;
+      const block = val.slice(lineStart, lineEnd);
+      const lines = block.split("\n");
+
+      const stripAnyBlockPrefix = (ln) => ln.replace(/^(\s*)(#{1,2}\s+|[-•*]\s+|\d+\.\s+)/, "$1");
+      const allHave = (re) => lines.every((ln) => re.test(ln));
+
+      let nextLines;
+      if (fmt === "h1") {
+        nextLines = allHave(/^\s*#\s+/)
+          ? lines.map((ln) => ln.replace(/^(\s*)#\s+/, "$1"))
+          : lines.map((ln) => stripAnyBlockPrefix(ln).replace(/^(\s*)/, "$1# "));
+      } else if (fmt === "h2") {
+        nextLines = allHave(/^\s*##\s+/)
+          ? lines.map((ln) => ln.replace(/^(\s*)##\s+/, "$1"))
+          : lines.map((ln) => stripAnyBlockPrefix(ln).replace(/^(\s*)/, "$1## "));
+      } else if (fmt === "ul") {
+        nextLines = allHave(/^\s*[-•*]\s+/)
+          ? lines.map((ln) => ln.replace(/^(\s*)[-•*]\s+/, "$1"))
+          : lines.map((ln) => stripAnyBlockPrefix(ln).replace(/^(\s*)/, "$1- "));
+      } else if (fmt === "ol") {
+        nextLines = allHave(/^\s*\d+\.\s+/)
+          ? lines.map((ln) => ln.replace(/^(\s*)\d+\.\s+/, "$1"))
+          : lines.map((ln, idx) => stripAnyBlockPrefix(ln).replace(/^(\s*)/, `$1${idx + 1}. `));
+      } else {
+        return;
+      }
+
+      const replacement = nextLines.join("\n");
+      textarea.value = val.slice(0, lineStart) + replacement + val.slice(lineEnd);
       textarea.focus();
-      try { textarea.setSelectionRange(newPos, newPos); } catch (_) {}
+      const newEnd = lineStart + replacement.length;
+      try {
+        if (lines.length === 1 && !sel) {
+          textarea.setSelectionRange(newEnd, newEnd);
+        } else {
+          textarea.setSelectionRange(lineStart, newEnd);
+        }
+      } catch (_) {}
       textarea.dispatchEvent(new Event("input"));
     }
 
@@ -11123,6 +12550,25 @@ Direktlink: ${shareUrl}`
       return escapedLine
         .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
         .replace(/__(.+?)__/g, "<u>$1</u>");
+    }
+
+    function isRoomTableCandidateLine(line) {
+      const t = String(line || "").trim();
+      if (!t.includes("|")) return false;
+      const pipeCount = (t.match(/\|/g) || []).length;
+      return (t.startsWith("|") && pipeCount >= 2) || pipeCount >= 2;
+    }
+
+    function isRoomTableSepLine(line) {
+      const t = String(line || "").trim();
+      return /^\|?[\s:\-|]+\|?$/.test(t) && t.includes("-") && t.includes("|");
+    }
+
+    function splitRoomTableCells(line) {
+      let t = String(line || "").trim();
+      if (t.startsWith("|")) t = t.slice(1);
+      if (t.endsWith("|")) t = t.slice(0, -1);
+      return t.split("|").map((c) => c.trim());
     }
 
     function formatRoomRichTextHtml(rawText) {
@@ -11134,23 +12580,31 @@ Direktlink: ${shareUrl}`
         const line = lines[i];
         const trim = line.trim();
 
-        if (trim.startsWith("|") && trim.endsWith("|") && trim.includes("|")) {
+        // Fehlertolerante Tabellen-Erkennung (auch bei fehlendem Schluss-Strich |)
+        const nextLine = i + 1 < lines.length ? lines[i + 1] : "";
+        if (isRoomTableCandidateLine(trim) && (trim.startsWith("|") || isRoomTableSepLine(nextLine))) {
           const tblLines = [];
-          while (i < lines.length && lines[i].trim().startsWith("|") && lines[i].trim().endsWith("|")) {
+          while (i < lines.length && isRoomTableCandidateLine(lines[i])) {
             tblLines.push(lines[i].trim());
             i++;
           }
           const rows = tblLines
-            .filter((rl) => !/^\|[\s:\-|]+\|$/.test(rl))
-            .map((rl) => rl.slice(1, -1).split("|").map((c) => formatInlineRichText(escapeHtml(c.trim()))));
+            .filter((rl) => !isRoomTableSepLine(rl))
+            .map((rl) => splitRoomTableCells(rl).map((c) => formatInlineRichText(escapeHtml(c))));
           if (rows.length) {
-            const headRow = rows[0];
-            const bodyRows = rows.slice(1);
+            const maxCols = rows.reduce((mx, r) => Math.max(mx, r.length), 1);
+            const normRow = (r) => {
+              const copy = r.slice();
+              while (copy.length < maxCols) copy.push("");
+              return copy;
+            };
+            const headRow = normRow(rows[0]);
+            const bodyRows = rows.slice(1).map(normRow);
             const thead = `<thead><tr>${headRow.map((c) => `<th>${c}</th>`).join("")}</tr></thead>`;
             const tbody = bodyRows.length
               ? `<tbody>${bodyRows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>`
               : "";
-            out.push(`<table class="room-rich-table">${thead}${tbody}</table>`);
+            out.push(`<div class="room-rich-table-wrap"><table class="room-rich-table">${thead}${tbody}</table></div>`);
           }
           continue;
         }
@@ -11198,6 +12652,185 @@ Direktlink: ${shareUrl}`
       return out.join("");
     }
 
+    // Sauberer Klartext für Vorlesen (ohne **, __, #, | --- |)
+    function stripRoomFormattingForSpeech(rawText) {
+      return String(rawText || "")
+        .split(/\r?\n/)
+        .filter((ln) => !isRoomTableSepLine(ln))
+        .map((ln) => {
+          let s = ln.trim();
+          if (isRoomTableCandidateLine(s)) {
+            s = splitRoomTableCells(s).filter((c) => c && c !== "–" && c !== "-").join(", ");
+          }
+          return s
+            .replace(/^#{1,2}\s+/, "")
+            .replace(/^[-•*]\s+/, "")
+            .replace(/\*\*(.+?)\*\*/g, "$1")
+            .replace(/__(.+?)__/g, "$1");
+        })
+        .filter(Boolean)
+        .join(". ");
+    }
+
+    function getRoomRichCacheKey(rawText, srcLang, tgtLang) {
+      const s = String(rawText || "");
+      const isRich = hasRoomRichFormatting(s) || s.includes("\n");
+      return isRich ? `rich|${srcLang}|${tgtLang}|${s}` : `${srcLang}|${tgtLang}|${s}`;
+    }
+
+    async function translateInlineRichSegment(text, srcLang, tgtLang) {
+      const clean = String(text || "").trim();
+      if (!clean || clean === "–" || clean === "-") return clean;
+      if (!/\*\*[^*]+\*\*|__[^_]+__/.test(clean)) {
+        const res = await translateRoomMessageCached(clean, srcLang, tgtLang);
+        return res || clean;
+      }
+      // Inline-Segmente mit Fett/Unterstrichen stückweise übersetzen, damit Marker erhalten bleiben
+      const tokens = [];
+      const re = /(\*{2}[^*]+\*{2}|__[^_]+__)/g;
+      let lastIdx = 0;
+      let m;
+      while ((m = re.exec(clean)) !== null) {
+        if (m.index > lastIdx) tokens.push({ type: "plain", text: clean.slice(lastIdx, m.index) });
+        const raw = m[0];
+        const marker = raw.startsWith("**") ? "**" : "__";
+        tokens.push({ type: "marked", marker, text: raw.slice(2, -2) });
+        lastIdx = m.index + raw.length;
+      }
+      if (lastIdx < clean.length) tokens.push({ type: "plain", text: clean.slice(lastIdx) });
+
+      const parts = [];
+      for (let i = 0; i < tokens.length; i++) {
+        const tk = tokens[i];
+        const lead = tk.text.match(/^\s*/)?.[0] || "";
+        const trail = tk.text.match(/\s*$/)?.[0] || "";
+        const core = tk.text.trim();
+        if (!core) {
+          parts.push(tk.text);
+          continue;
+        }
+        const tr = (await translateRoomMessageCached(core, srcLang, tgtLang)) || core;
+        if (tk.type === "marked") {
+          parts.push(`${lead}${tk.marker}${tr}${tk.marker}${trail}`);
+        } else {
+          parts.push(`${lead}${tr}${trail}`);
+        }
+      }
+      return parts.join("");
+    }
+
+    async function translateRoomRichTextCached(rawText, srcLang, tgtLang) {
+      const s = String(rawText || "");
+      if (!s.trim() || srcLang === tgtLang) return s;
+      const cacheKey = getRoomRichCacheKey(s, srcLang, tgtLang);
+      if (roomTranslationCache.has(cacheKey)) return roomTranslationCache.get(cacheKey);
+      if (!hasRoomRichFormatting(s) && !s.includes("\n")) {
+        return translateRoomMessageCached(s, srcLang, tgtLang);
+      }
+      if (roomTranslationInFlight.has(cacheKey)) return roomTranslationInFlight.get(cacheKey);
+
+      const promise = (async () => {
+        const lines = s.split(/\r?\n/);
+        const outLines = [];
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          const trim = line.trim();
+          if (!trim) {
+            outLines.push("");
+            continue;
+          }
+          if (isRoomTableSepLine(trim)) {
+            outLines.push(trim);
+            continue;
+          }
+          if (isRoomTableCandidateLine(trim) && (trim.startsWith("|") || (i + 1 < lines.length && isRoomTableSepLine(lines[i + 1])))) {
+            const cells = splitRoomTableCells(trim);
+            const trCells = [];
+            for (let c = 0; c < cells.length; c++) {
+              trCells.push(await translateInlineRichSegment(cells[c], srcLang, tgtLang));
+            }
+            outLines.push("| " + trCells.join(" | ") + " |");
+            continue;
+          }
+          const h2 = trim.match(/^##\s+(.+)$/);
+          if (h2) {
+            outLines.push("## " + await translateInlineRichSegment(h2[1], srcLang, tgtLang));
+            continue;
+          }
+          const h1 = trim.match(/^#\s+(.+)$/);
+          if (h1) {
+            outLines.push("# " + await translateInlineRichSegment(h1[1], srcLang, tgtLang));
+            continue;
+          }
+          const ul = trim.match(/^[-•*]\s+(.+)$/);
+          if (ul) {
+            outLines.push("- " + await translateInlineRichSegment(ul[1], srcLang, tgtLang));
+            continue;
+          }
+          const ol = trim.match(/^(\d+\.)\s+(.+)$/);
+          if (ol) {
+            outLines.push(ol[1] + " " + await translateInlineRichSegment(ol[2], srcLang, tgtLang));
+            continue;
+          }
+          outLines.push(await translateInlineRichSegment(trim, srcLang, tgtLang));
+        }
+        const joined = outLines.join("\n");
+        if (joined) roomTranslationCache.set(cacheKey, joined);
+        return joined;
+      })()
+        .catch(() => "")
+        .finally(() => {
+          roomTranslationInFlight.delete(cacheKey);
+        });
+
+      roomTranslationInFlight.set(cacheKey, promise);
+      return promise;
+    }
+
+    // --- V14.24: BOT-GESCHÜTZTER KONTAKT-ALIAS (KEIN KLARTEXT IM HTML) ---
+    function getProtectedContactEmail() {
+      const p1 = String.fromCharCode(109, 101, 114, 104, 97, 98, 108, 97, 104);
+      const p2 = String.fromCharCode(105, 99, 108, 111, 117, 100);
+      const p3 = String.fromCharCode(99, 111, 109);
+      return p1 + String.fromCharCode(64) + p2 + "." + p3;
+    }
+
+    function revealProtectedContactEmail(slotEl) {
+      if (!slotEl) return;
+      const addr = getProtectedContactEmail();
+      slotEl.innerHTML = "";
+
+      const pill = document.createElement("span");
+      pill.className = "contact-email-pill";
+      pill.textContent = addr;
+
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "teal";
+      copyBtn.style.cssText = "padding:6px 11px;font-size:0.78rem;";
+      copyBtn.textContent = "Kopieren";
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard?.writeText(addr);
+          showAppToast("Kontakt-E-Mail kopiert ✓");
+        } catch (_) {
+          showAppToast(addr);
+        }
+      });
+
+      const mailBtn = document.createElement("button");
+      mailBtn.type = "button";
+      mailBtn.style.cssText = "padding:6px 11px;font-size:0.78rem;";
+      mailBtn.textContent = "Mail-App öffnen";
+      mailBtn.addEventListener("click", () => {
+        window.location.href = "mai" + "lto:" + addr + "?subject=MerhaBlah%20Kontakt";
+      });
+
+      slotEl.appendChild(pill);
+      slotEl.appendChild(copyBtn);
+      slotEl.appendChild(mailBtn);
+    }
+
     // --- V14.21: BEITRAG NACHBEARBEITEN (WÄHREND / NACH DEM MEETING) ---
     let editingRoomMsgId = null;
 
@@ -11212,6 +12845,7 @@ Direktlink: ${shareUrl}`
       const roleSel = document.getElementById("roomEditMsgRoleSelect");
       if (ta) ta.value = target.text || "";
       if (roleSel) roleSel.value = target.role === "interpreter" ? "interpreter" : "participant";
+      updateRoomEditPreview();
       document.getElementById("roomEditMsgModal")?.classList.remove("hidden");
       ta?.focus();
     }
@@ -11631,6 +13265,9 @@ Direktlink: ${shareUrl}`
     }
 
     function switchTab(tabName) {
+      if (tabName !== "room" && typeof exitRoomFocusMode === "function") {
+        exitRoomFocusMode(false);
+      }
       document.querySelectorAll("section.view").forEach((sec) => {
         sec.classList.toggle("active", sec.id === `view-${tabName}`);
       });
@@ -11655,6 +13292,11 @@ Direktlink: ${shareUrl}`
     function updateEngineUI() {
       const dashBadge = document.getElementById("dashEngineBadge");
       if (!dashBadge) return;
+      if (!isOnlineTranslateAllowed()) {
+        dashBadge.textContent = settings.offlineOnlyMode ? "100 % Offline-Modus" : "Nur Offline-Sätze";
+        dashBadge.className = "badge ok";
+        return;
+      }
       const hasGemini = settings.provider === "gemini" && !!settings.gmKey;
       if (hasGemini) {
         dashBadge.textContent = t("badgeGemini");
@@ -11924,6 +13566,12 @@ Direktlink: ${shareUrl}`
       if (!withReplies) {
         const exactOffline = findOfflineDialogMatch(clean, src, tgt, false);
         if (exactOffline) return exactOffline;
+      }
+
+      if (!isOnlineTranslateAllowed()) {
+        const fuzzyOffline = findOfflineDialogMatch(clean, src, tgt, true);
+        if (fuzzyOffline) return fuzzyOffline;
+        throw new Error("Offline-Modus aktiv: Nur eingebaute Alltagssätze verfügbar (Online-Übersetzung in Einstellungen aktivierbar).");
       }
 
       const tryOnline = async () => {
@@ -12239,7 +13887,13 @@ ${clean}`;
       lastTranslation = "";
     }
 
-    function openSettings() {
+    function openSettings(initialTab) {
+      const openApiTab = typeof initialTab === "string" && initialTab === "api";
+      document.getElementById("stabGeneral")?.classList.toggle("active", !openApiTab);
+      document.getElementById("stabApi")?.classList.toggle("active", openApiTab);
+      document.getElementById("spanel-general")?.classList.toggle("hidden", openApiTab);
+      document.getElementById("spanel-api")?.classList.toggle("hidden", !openApiTab);
+      syncPrivacyControlUI();
       document.getElementById("modalNativeLang").value = AppState.appLang;
       const pdEl = document.getElementById("pullDownEnabledToggle");
       if (pdEl) pdEl.checked = settings.pullDownEnabled !== false;
@@ -12258,9 +13912,14 @@ ${clean}`;
       if (sbU) sbU.value = settings.sbUrl || "";
       if (sbK) sbK.value = settings.sbAnonKey || "";
       if (sbPill) {
-        const active = !!(settings.sbUrl && settings.sbAnonKey);
-        sbPill.textContent = active ? "Supabase verbunden" : "Lokal aktiv";
-        sbPill.className = active ? "badge ok" : "badge";
+        if (!isSupabaseSyncAllowed()) {
+          sbPill.textContent = "Deaktiviert (Offline)";
+          sbPill.className = "badge";
+        } else {
+          const active = !!(settings.sbUrl && settings.sbAnonKey);
+          sbPill.textContent = active ? "Supabase verbunden" : "Lokal aktiv";
+          sbPill.className = active ? "badge ok" : "badge";
+        }
       }
       const frInput = document.getElementById("factoryResetInput");
       const frBtn = document.getElementById("factoryResetBtn");
@@ -12842,6 +14501,10 @@ ${clean}`;
     }
 
     function startVoiceInput(btnEl, targetInputEl, langCode, onResultCallback) {
+      if (!isVoiceInputAllowed()) {
+        showAppToast("Mikrofon-Spracheingabe ist in den Datenschutz-Einstellungen ausgeschaltet.");
+        return;
+      }
       if (!SpeechRecCtor || !targetInputEl) {
         showAppToast("Browser-Spracheingabe nicht verfügbar – Tipp: Nutze die Diktierfunktion deiner Tastatur oder Chrome/Edge über HTTPS.");
         return;
@@ -12935,7 +14598,7 @@ ${clean}`;
     }
 
     function updateAudioControlsVisibility() {
-      const hasMic = !!SpeechRecCtor;
+      const hasMic = !!SpeechRecCtor && isVoiceInputAllowed();
       ["micLiveBtn", "micMeBtn", "micPartnerBtn", "micDashBtn", "micRoomBtn"].forEach((id) => {
         const b = document.getElementById(id);
         if (b) {
@@ -13023,7 +14686,7 @@ ${clean}`;
       { id: "practice", title: "Sprachtandem & Üben",     shortDesc: "Karten & Rollenspiele",       desc: "Gesprächsübungen, Rollenspiele & Karteikarten",      action: "learn",  color: "#c084fc", svg: '<rect x="5" y="4" width="12" height="16" rx="2"/><path d="M9 2h8a2 2 0 0 1 2 2v12"/><path d="M8.5 10h5"/><path d="M8.5 14h3.5"/>' }
     ];
 
-    const ONB_TOTAL_STEPS = 6;
+    const ONB_TOTAL_STEPS = 7;
     let onbSlideIdx = 0;
     let onbCycleTimer = null;
     let onbCyclePos = 0;
@@ -13170,7 +14833,9 @@ ${clean}`;
         `<span class="onb-dot ${i === onbSlideIdx ? "active" : ""}"></span>`
       ).join("");
       prevBtn.disabled = onbSlideIdx === 0;
-      nextBtn.textContent = onbSlideIdx === ONB_TOTAL_STEPS - 1 ? "Los geht's" : t("gameNext");
+      const isLastOnbStep = onbSlideIdx === ONB_TOTAL_STEPS - 1;
+      nextBtn.classList.toggle("hidden", isLastOnbStep);
+      nextBtn.textContent = isLastOnbStep ? "Los geht's" : t("gameNext");
 
       bodyEl.innerHTML = "";
       const langs = window.MERHABLAH_REGISTRY?.languages || VALID_LANGS.map((code) => ({
@@ -13320,32 +14985,75 @@ ${clean}`;
         return;
       }
 
-      // SCHRITT 6: Kurze System-, Datenschutz- & Geräte-Hinweise (v14.22 aufgeräumt)
+      // SCHRITT 6: Kurze Start-Tipps & Audio-Test (v14.23: Datenschutz sauber nach Karte 7 ausgelagert)
+      if (onbSlideIdx === 5) {
+        bodyEl.innerHTML = `
+          <h2 style="font-size:1.22rem;">Fast bereit${settings.userName ? ", " + escapeHtml(settings.userName) : ""}!</h2>
+          <div class="onb-feature-list">
+            <div class="onb-feature-card accent">
+              <strong style="font-size:0.88rem;">Fast Bubbles · Gesprächshilfe</strong>
+              <span class="small">Wische auf dem Bildschirm nach unten (oder tippe im Menü auf Fast Bubbles) für 15 Offline-Alltagskategorien mit Zahlenblock und Aussprache-Hilfe.</span>
+            </div>
+            <div class="onb-feature-card sky">
+              <div class="row between" style="gap:8px;flex-wrap:wrap;">
+                <strong style="font-size:0.88rem;">Mikrofon &amp; Vorlesen</strong>
+                <button type="button" class="teal" id="onbTestAudioBtn" style="padding:4px 10px;font-size:0.76rem;">Kurz testen</button>
+              </div>
+              <span class="small">Optional direkt ausprobieren, ob Ton und Mikrofon auf diesem Gerät ankommen (jederzeit auch über „?“ oder Einstellungen erreichbar).</span>
+            </div>
+            <div class="onb-feature-card teal">
+              <strong style="font-size:0.88rem;">Einstellungen &amp; Infos</strong>
+              <span class="small">Über den <strong>Menü-Kreis in der Mitte unten</strong> verwaltest du jederzeit Sprachen, Datenschutz-Schalter, Backup, Audio-Geräte und Zurücksetzen.</span>
+            </div>
+          </div>
+        `;
+        document.getElementById("onbTestAudioBtn")?.addEventListener("click", openAudioHelpModal);
+        return;
+      }
+
+      // SCHRITT 7: Datenschutz & externe Dienste in Einfacher Sprache + direkte Wahl (v14.23)
       bodyEl.innerHTML = `
-        <h2 style="font-size:1.22rem;">Alles bereit${settings.userName ? ", " + escapeHtml(settings.userName) : ""}!</h2>
+        <h2 style="font-size:1.2rem;">Deine Daten gehören dir</h2>
         <div class="onb-feature-list">
+          <div class="onb-feature-card teal">
+            <strong style="font-size:0.87rem;">MerhaBlah sammelt keine Daten</strong>
+            <span class="small">Kein Konto, keine Werbung, kein Tracking. Alles bleibt <strong>lokal auf deinem Gerät</strong>. Einzige Ausnahme: Der Online-Gruppenchat löscht Nachrichten automatisch nach <strong>24 Stunden</strong>.</span>
+          </div>
           <div class="onb-feature-card privacy-warn">
-            <strong style="font-size:0.89rem;">Datenschutz &amp; Übersetzungsdienst (MyMemory)</strong>
-            <span class="small">Für kostenlose Online-Übersetzungen ist <strong>MyMemory</strong> voreingestellt (externe Server) – gib bitte <strong>keine sensiblen persönlichen Daten</strong> (Passwörter, Adressen, Ausweis- oder Gesundheitsdaten) ein. Alle eingebauten Alltagssätze laufen <strong>komplett offline</strong>.</span>
+            <strong style="font-size:0.87rem;">Wenn du Online-Hilfe nutzt</strong>
+            <span class="small">Für freie Übersetzungen (<strong>MyMemory</strong>, Italien) und Online-Gruppenräume (<strong>Supabase</strong>) werden Text und IP-Adresse an externe Server gesendet (MyMemory speichert Texte langfristig). Optional gilt das auch für Mikrofon-Diktat, Gemini oder eigene Server. <strong>Gib dort keine sensiblen Daten ein</strong> (z.&nbsp;B. Adressen, Ausweisnummern, Passwörter oder Gesundheitsdaten).</span>
           </div>
           <div class="onb-feature-card accent">
-            <strong style="font-size:0.88rem;">Fast Bubbles · Gesprächshilfe</strong>
-            <span class="small">Wische auf dem Bildschirm nach unten (oder tippe im Menü auf Fast Bubbles) für 15 Offline-Alltagskategorien mit Zahlenblock und Aussprache-Hilfe.</span>
-          </div>
-          <div class="onb-feature-card sky">
-            <div class="row between" style="gap:8px;flex-wrap:wrap;">
-              <strong style="font-size:0.88rem;">Mikrofon &amp; Vorlesen</strong>
-              <button type="button" class="teal" id="onbTestAudioBtn" style="padding:4px 10px;font-size:0.76rem;">Kurz testen</button>
-            </div>
-            <span class="small">Optional direkt ausprobieren, ob Ton und Mikrofon auf diesem Gerät ankommen (jederzeit auch über „?“ oder Einstellungen erreichbar).</span>
-          </div>
-          <div class="onb-feature-card teal">
-            <strong style="font-size:0.88rem;">Einstellungen &amp; Infos</strong>
-            <span class="small">Über den <strong>Menü-Kreis in der Mitte unten</strong> verwaltest du jederzeit Sprachen, Übersetzungsdienst, Backup, Audio-Geräte und Zurücksetzen.</span>
+            <strong style="font-size:0.87rem;">Du hast die volle Kontrolle</strong>
+            <span class="small">Alle 16-Sprachen-Alltagssätze, Zahlenblock, Lernkarten &amp; Tandem-Spiel laufen <strong>100 % offline</strong>. In den Einstellungen kannst du jeden Dienst einzeln oder alle zusammen ausschalten und alle AGB nachlesen.</span>
           </div>
         </div>
+        <div class="onb-privacy-actions">
+          <button type="button" class="primary onb-privacy-btn" id="onbAcceptOnlineBtn">
+            <span>Verstanden &amp; los geht's</span>
+            <span class="sub">Bedingungen akzeptieren · Online-Hilfe aktiv (jederzeit änderbar)</span>
+          </button>
+          <button type="button" class="onb-privacy-btn offline-opt" id="onbStartOfflineBtn">
+            <span>Nur offline nutzen (ohne externe Dienste)</span>
+            <span class="sub">Keine Daten nach außen · alle Offline-Funktionen sofort bereit</span>
+          </button>
+        </div>
       `;
-      document.getElementById("onbTestAudioBtn")?.addEventListener("click", openAudioHelpModal);
+      document.getElementById("onbAcceptOnlineBtn")?.addEventListener("click", () => {
+        settings.offlineOnlyMode = false;
+        settings.privacyAcknowledged = true;
+        persistSettings();
+        applyPrivacyModeEffects();
+        finishOnboarding();
+      });
+      document.getElementById("onbStartOfflineBtn")?.addEventListener("click", () => {
+        settings.offlineOnlyMode = true;
+        settings.privacyAcknowledged = true;
+        persistSettings();
+        applyPrivacyModeEffects();
+        finishOnboarding();
+        showAppToast("Offline-Modus aktiv – keine externen Dienste");
+      });
     }
 
     function openOnboardingModal() {
@@ -15766,7 +17474,8 @@ ${clean}`;
         const overlayOpen = !overlay?.classList.contains("hidden");
         const modalOpen = !document.getElementById("onboardingModal")?.classList.contains("hidden") ||
                           !document.getElementById("settingsModal")?.classList.contains("hidden") ||
-                          !document.getElementById("bookmarkPanel")?.classList.contains("hidden");
+                          !document.getElementById("bookmarkPanel")?.classList.contains("hidden") ||
+                          document.body.classList.contains("room-focus-active");
         // Edge-Guard: im geöffneten Fast-Bubbles-Overlay äußerste 28 px links/rechts blockieren (gegen Browser-Zurück/Vor)
         if (overlayOpen && e.touches?.length) {
           const tx = e.touches[0].clientX;
@@ -15844,7 +17553,8 @@ ${clean}`;
         const overlayOpen = !overlay?.classList.contains("hidden");
         const modalOpen = !document.getElementById("onboardingModal")?.classList.contains("hidden") ||
                           !document.getElementById("settingsModal")?.classList.contains("hidden") ||
-                          !document.getElementById("bookmarkPanel")?.classList.contains("hidden");
+                          !document.getElementById("bookmarkPanel")?.classList.contains("hidden") ||
+                          document.body.classList.contains("room-focus-active");
         if (overlayOpen || modalOpen || settings.pullDownEnabled === false) return;
         if (window.scrollY <= 2 && e.deltaY < -18) {
           wheelPullAccum += Math.abs(e.deltaY);
