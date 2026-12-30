@@ -11732,8 +11732,28 @@ Direktlink: ${shareUrl}`
         }, 12000);
       }
       if (isSupabaseConfigured()) {
-        roomPollTimer = setInterval(() => {
-          if (document.getElementById("view-room")?.classList.contains("active")) renderRoomFeed();
+        roomPollTimer = setInterval(async () => {
+          if (!document.getElementById("view-room")?.classList.contains("active") || !activeRoomCode) return;
+          try {
+            const pRows = await supabaseFetchPresence(activeRoomCode);
+            pRows.forEach((r) => {
+              if (r.session_id) {
+                roomPresenceMap.set(r.session_id, {
+                  sessionId: r.session_id, name: r.name || "Anonym", pronouns: r.pronouns || "",
+                  lang: r.lang || "", role: r.role || "participant", typing: !!r.typing,
+                  ts: r.last_seen ? Date.parse(r.last_seen) : Date.now()
+                });
+              }
+            });
+          } catch (_) {}
+          try {
+            const agRows = await supabaseFetchAgenda(activeRoomCode);
+            if (Array.isArray(agRows) && agRows.length) {
+              localStorage.setItem(roomAgendaStorageKey(activeRoomCode), JSON.stringify(agRows.slice(0, 60)));
+              renderRoomAgenda();
+            }
+          } catch (_) {}
+          renderRoomFeed();
         }, 4000);
       }
       renderRoomFeed({ force: true, scrollToBottom: true });
@@ -12027,7 +12047,9 @@ Direktlink: ${shareUrl}`
 
     function saveRoomAgendaItems(code, items) {
       if (!code) return;
-      try { localStorage.setItem(roomAgendaStorageKey(code), JSON.stringify(items.slice(0, 60))); } catch (_) {}
+      const sliced = items.slice(0, 60);
+      try { localStorage.setItem(roomAgendaStorageKey(code), JSON.stringify(sliced)); } catch (_) {}
+      if (isSupabaseConfigured()) supabaseSyncAgendaItems(code, sliced).catch(() => {});
       if (roomChannel) {
         try { roomChannel.postMessage({ type: "agenda", sessionId: roomSessionId }); } catch (_) {}
       }
@@ -12870,6 +12892,7 @@ Direktlink: ${shareUrl}`
         msgs[idx].role = roleSel?.value === "interpreter" ? "interpreter" : "participant";
         msgs[idx].editedAt = Date.now();
         try { localStorage.setItem(key, JSON.stringify(msgs)); } catch (_) {}
+        if (isSupabaseConfigured()) supabaseUpdateRoomMessage(activeRoomCode, msgs[idx]).catch(() => {});
         roomChannel?.postMessage({ type: "edit", sessionId: roomSessionId });
         renderRoomFeed({ force: true });
         showAppToast("Beitrag aktualisiert ✓");
