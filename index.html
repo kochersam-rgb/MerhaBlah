@@ -7671,6 +7671,50 @@
       font-weight: 500;
       color: var(--text);
     }
+
+    /* =========================================================================
+       V14.29: AUTOMATISCHE PERSONEN-FARBEN IM GRUPPENRAUM (DARK & LIGHT MODE)
+               (0 % MILCHGLAS, KONSISTENT PRO RAUM & PERSON, PROTOKOLL BLEIBT PETROL)
+       ========================================================================= */
+    .room-p-bubble,
+    .room-msg {
+      --p-col: var(--p-dk, var(--teal));
+    }
+    [data-theme="light"] .room-p-bubble,
+    [data-theme="light"] .room-msg {
+      --p-col: var(--p-lt, #0d9488);
+    }
+    .room-p-bubble .room-p-avatar {
+      background: var(--p-col);
+      color: #0b1220;
+    }
+    [data-theme="light"] .room-p-bubble .room-p-avatar {
+      color: #ffffff;
+    }
+    .room-p-bubble.is-me {
+      border-color: var(--p-col);
+    }
+    .room-msg:not(.is-protocol):not(.is-mine) {
+      border-inline-start: 4px solid var(--p-col);
+    }
+    .room-msg.is-mine:not(.is-protocol) {
+      border-inline-end: 3px solid var(--p-col);
+    }
+    .room-sender-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 700;
+      color: var(--p-col);
+    }
+    .room-sender-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--p-col);
+      display: inline-block;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -8263,9 +8307,9 @@
           </div>
         </div>
 
-        <!-- Diskreter, ausblendbarer MyMemory-WLAN-Hinweis -->
+        <!-- Diskreter, ausblendbarer MyMemory- & Kurz-fassen-Hinweis -->
         <div class="room-wlan-hint hidden" id="roomWlanHint">
-          <span>ℹ️ Gemeinsames WLAN: Alle Geräte im selben WLAN teilen sich ein kostenloses MyMemory-Tageslimit (~5.000 Zeichen/Tag). Mobilfunk (4G/5G) zählt separat; eine E-Mail in den Einstellungen erhöht auf ~50.000.</span>
+          <span>ℹ️ Bitte fass dich möglichst kurz — das hält den Chat übersichtlich, spart Papier beim Drucken und schont das kostenlose MyMemory-Limit (~5.000 Zeichen/Tag pro WLAN). Wer eigenes Mobilfunknetz (4G/5G) hat, schaltet im Meeting am besten kurz das WLAN aus.</span>
           <button type="button" class="icon-only-btn sm" id="roomWlanHintCloseBtn" aria-label="Hinweis schließen" style="flex-shrink:0;">✕</button>
         </div>
 
@@ -8703,7 +8747,7 @@
       <div id="fields-mymemory">
         <label for="mmEmail" data-i18n="labelMmEmail">Optional: E-Mail für 10× höheres Tageslimit bei MyMemory</label>
         <input type="email" id="mmEmail" placeholder="name@beispiel.de" />
-        <p class="small" style="margin-top:4px;" data-i18n="hintMmEmail">Ohne E-Mail ca. 5.000 Zeichen/Tag frei (im gemeinsamen WLAN pro Router geteilt; Mobilfunk zählt separat), mit E-Mail ca. 50.000 Zeichen/Tag.</p>
+        <p class="small" style="margin-top:4px;" data-i18n="hintMmEmail">Ohne E-Mail ca. 5.000 Zeichen/Tag frei (im gemeinsamen WLAN pro Router geteilt; Mobilfunk zählt separat). Mit einer eigenen, echten E-Mail-Adresse (z. B. einer separaten Zweit- oder Newsletter-Adresse) erhöht sich das Limit für dieses Gerät auf ca. 50.000 Zeichen/Tag. Wichtig: Bitte keine erfundenen Fake-Adressen eintragen — MyMemory kann ungültige Adressen blockieren und damit im schlimmsten Fall Anfragen auf dem Gerät oder im gemeinsamen Netzwerk sperren.</p>
       </div>
 
       <div id="fields-gemini" class="hidden">
@@ -9097,7 +9141,7 @@
 
       <div>
         <label for="roomTplDecisionsInput" style="font-size:0.8rem;font-weight:700;display:block;margin-bottom:3px;">Beschlüsse &amp; Aufgaben (Wer macht was bis wann?)</label>
-        <textarea id="roomTplDecisionsInput" rows="3" placeholder="Optional — z. B. - Raum reservieren (Sam, bis Freitag)"></textarea>
+        <textarea id="roomTplDecisionsInput" rows="3" placeholder="Optional — z. B. - Raum reservieren (Orga-Team, bis Freitag)"></textarea>
       </div>
 
       <div>
@@ -9648,7 +9692,7 @@
         optGemini: "Google Gemini API (Smart-Modus + Tandem-Antwortvorschläge)",
         optLibre: "LibreTranslate / Eigene Server-URL",
         labelMmEmail: "Optional: E-Mail für 10× höheres Tageslimit bei MyMemory",
-        hintMmEmail: "Ohne E-Mail ca. 5.000 Zeichen/Tag frei (im gemeinsamen WLAN pro Router geteilt; Mobilfunk zählt separat), mit E-Mail ca. 50.000 Zeichen/Tag.",
+        hintMmEmail: "Ohne E-Mail ca. 5.000 Zeichen/Tag frei (im gemeinsamen WLAN pro Router geteilt; Mobilfunk zählt separat). Mit einer eigenen, echten E-Mail-Adresse (z. B. einer separaten Zweit- oder Newsletter-Adresse) erhöht sich das Limit für dieses Gerät auf ca. 50.000 Zeichen/Tag. Wichtig: Bitte keine erfundenen Fake-Adressen eintragen — MyMemory kann ungültige Adressen blockieren und damit im schlimmsten Fall Anfragen auf dem Gerät oder im gemeinsamen Netzwerk sperren.",
         labelGmKey: "Google Gemini API-Key",
         hintGmKey: "Schaltet besonders echtes Marokkanisches Darija & 3 Antwortvorschläge im 180°-Tandem frei.",
         labelLtUrl: "LibreTranslate Endpunkt-URL",
@@ -12449,7 +12493,7 @@
           typing: !!r.typing,
           ts: r.last_seen ? Date.parse(r.last_seen) : 0
         }))
-        .filter((p) => p.sessionId && (now - p.ts) < 50000);
+        .filter((p) => p.sessionId && (now - p.ts) < 35000);
     }
 
     async function supabaseDeleteRoomPresence(code, sid, useKeepalive = false) {
@@ -12991,7 +13035,7 @@
     function updateRoomWlanHintVisibility() {
       const hint = document.getElementById("roomWlanHint");
       if (!hint) return;
-      const show = !!activeRoomCode && !roomWlanHintDismissed && (settings.provider || "mymemory") === "mymemory" && !settings.mmEmail;
+      const show = !!activeRoomCode && !roomWlanHintDismissed && (settings.provider || "mymemory") === "mymemory";
       hint.classList.toggle("hidden", !show);
     }
 
@@ -13100,7 +13144,33 @@
       }
     }
 
-    function renderRoomParticipantsStrip(msgs = []) {
+    const ROOM_PERSON_PALETTE = [
+      { dk: "#fb923c", lt: "#c2410c" },
+      { dk: "#38bdf8", lt: "#0369a1" },
+      { dk: "#c084fc", lt: "#7e22ce" },
+      { dk: "#f472b6", lt: "#be185d" },
+      { dk: "#fbbf24", lt: "#b45309" },
+      { dk: "#34d399", lt: "#047857" },
+      { dk: "#818cf8", lt: "#4338ca" },
+      { dk: "#a3e635", lt: "#4d7c0f" },
+      { dk: "#e879f9", lt: "#a21caf" },
+      { dk: "#22d3ee", lt: "#0e7490" },
+      { dk: "#fb7185", lt: "#be123c" },
+      { dk: "#fcd34d", lt: "#a16207" }
+    ];
+
+    function getRoomPersonColor(roomCode, sessionId, senderName) {
+      const idPart = sessionId || ("name:" + String(senderName || "anon").trim().toLowerCase());
+      const seed = `${String(roomCode || "").toUpperCase()}|${idPart}`;
+      let h = 2166136261;
+      for (let i = 0; i < seed.length; i++) {
+        h ^= seed.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return ROOM_PERSON_PALETTE[(h >>> 0) % ROOM_PERSON_PALETTE.length];
+    }
+
+    function renderRoomParticipantsStrip() {
       const strip = document.getElementById("roomParticipantsStrip");
       const badge = document.getElementById("roomParticipantsBadge");
       if (!activeRoomCode) {
@@ -13117,11 +13187,12 @@
         roomPresenceMap.set(roomSessionId, getMyRoomProfile(false));
       }
 
-      // Aktive Sessions + bekannte Namen aus bisherigen Nachrichten zusammenführen
-      const byKey = new Map();
+      // Nur tatsächlich aktuell anwesende Sessions anzeigen (keine verlassenen Personen aus alten Nachrichten)
+      const list = [];
       for (const [sid, val] of roomPresenceMap.entries()) {
         const prof = typeof val === "object" ? val : { sessionId: sid, name: "Gast", pronouns: "", lang: "", typing: false };
-        byKey.set(sid, {
+        list.push({
+          sessionId: sid,
           name: prof.name || "Anonym",
           pronouns: prof.pronouns || "",
           lang: prof.lang || "",
@@ -13129,20 +13200,8 @@
           typing: !!prof.typing && sid !== roomSessionId
         });
       }
-      msgs.forEach((m) => {
-        const k = m.sessionId || (m.sender ? "name:" + m.sender.toLowerCase() : "");
-        if (k && !byKey.has(k)) {
-          byKey.set(k, {
-            name: m.sender || "Anonym",
-            pronouns: m.pronouns || "",
-            lang: m.lang || "",
-            isMe: false,
-            typing: false
-          });
-        }
-      });
+      list.sort((a, b) => (a.isMe === b.isMe ? a.name.localeCompare(b.name) : (a.isMe ? -1 : 1)));
 
-      const list = Array.from(byKey.values());
       const activeCount = Math.max(list.length, 1);
       if (badge) {
         badge.classList.remove("hidden");
@@ -13154,6 +13213,9 @@
       list.slice(0, 24).forEach((p) => {
         const chip = document.createElement("span");
         chip.className = "room-p-bubble" + (p.isMe ? " is-me" : "");
+        const col = getRoomPersonColor(activeRoomCode, p.sessionId, p.name);
+        chip.style.setProperty("--p-dk", col.dk);
+        chip.style.setProperty("--p-lt", col.lt);
         const initials = (p.name || "?").trim().slice(0, 2).toUpperCase();
         const pronTag = p.pronouns ? ` <span class="room-pron-tag">(${escapeHtml(p.pronouns)})</span>` : "";
         const langTag = p.lang ? ` · ${escapeHtml(p.lang.toUpperCase())}` : "";
@@ -13174,8 +13236,11 @@
     function leaveRoom() {
       if (!activeRoomCode) return;
       const oldCode = activeRoomCode;
+      if (roomChannel) {
+        try { roomChannel.postMessage({ type: "leave", sessionId: roomSessionId }); } catch (_) {}
+      }
       if (isSupabaseConfigured()) {
-        supabaseDeleteRoomPresence(oldCode, roomSessionId, false);
+        supabaseDeleteRoomPresence(oldCode, roomSessionId, true);
       }
       activeRoomCode = "";
       roomLastRenderSig = "";
@@ -13213,8 +13278,20 @@
     }
 
     window.addEventListener("pagehide", () => {
+      if (activeRoomCode && roomChannel) {
+        try { roomChannel.postMessage({ type: "leave", sessionId: roomSessionId }); } catch (_) {}
+      }
       if (activeRoomCode && isSupabaseConfigured()) {
         supabaseDeleteRoomPresence(activeRoomCode, roomSessionId, true);
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && activeRoomCode) {
+        broadcastRoomPresence(false, true);
+        if (document.getElementById("view-room")?.classList.contains("active")) {
+          renderRoomFeed();
+        }
       }
     });
 
@@ -13284,7 +13361,7 @@
         }
 
         // 3. Teilnehmenden-Anwesenheit & 3-Punkte-Schreibanzeige übernehmen
-        const myProf = roomPresenceMap.get(roomSessionId) || getMyRoomProfile(false);
+        const myProf = { ...(roomPresenceMap.get(roomSessionId) || getMyRoomProfile(false)), ts: Date.now() };
         roomPresenceMap.clear();
         roomPresenceMap.set(roomSessionId, myProf);
         remotePresence.forEach((p) => {
@@ -13407,8 +13484,13 @@
         const hasTrans = m.lang !== myLang;
         const div = document.createElement("div");
         div.className = "room-msg" + (isProto ? " is-protocol" : "") + (isMine ? " is-mine" : "") + (hasTrans ? " has-trans" : "");
+        const pCol = getRoomPersonColor(activeRoomCode, m.sessionId, m.sender);
+        div.style.setProperty("--p-dk", pCol.dk);
+        div.style.setProperty("--p-lt", pCol.lt);
         const timeStr = m.ts ? new Date(m.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
-        const senderTag = m.sender ? ` · ${escapeHtml(m.sender)}` : "";
+        const senderTag = m.sender
+          ? ` · <span class="room-sender-badge"><span class="room-sender-dot" aria-hidden="true"></span>${escapeHtml(m.sender)}</span>`
+          : ` · <span class="room-sender-badge"><span class="room-sender-dot" aria-hidden="true"></span>Anonym</span>`;
         const meBadge = isMine ? `<span class="room-me-pill">Du</span>` : "";
         const pronTag = m.pronouns ? ` <span class="room-pron-tag">(${escapeHtml(m.pronouns)})</span>` : "";
         const roleTag = isProto ? "📋 Protokoll" : "💬 Chat";
@@ -13586,6 +13668,13 @@
             const prof = data.profile || { sessionId: data.sessionId, name: "Gast", lang: "", typing: false, ts: Date.now() };
             if (prof.sessionId) roomPresenceMap.set(prof.sessionId, { ...prof, ts: Date.now() });
             renderRoomParticipantsStrip();
+            return;
+          }
+          if (data.type === "leave") {
+            if (data.sessionId && data.sessionId !== roomSessionId) {
+              roomPresenceMap.delete(data.sessionId);
+              renderRoomParticipantsStrip();
+            }
             return;
           }
           if (data.type === "agenda") {
