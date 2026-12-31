@@ -8116,6 +8116,177 @@ header.scrolled .brand-icon { width: 32px; height: 32px; border-radius: 10px; }
  background: #ff4f00;
  transition: width 0.16s ease;
  }
+ 
+ /* =========================================================================
+ V14.31: FEEDBACK-REITER & STRUKTURIERTER FRAGEBOGEN
+ (0 % MILCHGLAS, 100 % DECKEND, MOBILE-FIRST, KI-AUSLESBAR)
+ ========================================================================= */
+ .settings-tabs {
+ flex-wrap: wrap;
+ }
+ .fb-summary-bar {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px;
+ flex-wrap: wrap;
+ padding: 9px 12px;
+ border-radius: 13px;
+ background: var(--surface-2);
+ border: 1px solid var(--border);
+ font-size: 0.82rem;
+ }
+ .fb-cat-grid {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 7px;
+ }
+ .fb-cat-btn {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ padding: 7px 12px;
+ border-radius: 999px;
+ font-size: 0.8rem;
+ font-weight: 700;
+ background: var(--surface-2);
+ border: 1.5px solid var(--border);
+ color: var(--text);
+ cursor: pointer;
+ }
+ .fb-cat-btn:hover {
+ border-color: var(--teal);
+ }
+ .fb-cat-btn.selected {
+ background: var(--teal);
+ border-color: var(--teal);
+ color: #061820;
+ }
+ .fb-questions-wrap {
+ display: flex;
+ flex-direction: column;
+ gap: 10px;
+ }
+ .fb-q-group {
+ padding: 11px 12px;
+ border-radius: 14px;
+ background: var(--surface-2);
+ border: 1px solid var(--border);
+ border-inline-start: 4px solid var(--teal);
+ display: flex;
+ flex-direction: column;
+ gap: 10px;
+ }
+ .fb-q-group-title {
+ font-size: 0.82rem;
+ font-weight: 800;
+ color: var(--teal);
+ text-transform: uppercase;
+ letter-spacing: 0.03em;
+ }
+ .fb-q-item {
+ display: flex;
+ flex-direction: column;
+ gap: 6px;
+ }
+ .fb-q-label {
+ font-size: 0.84rem;
+ font-weight: 700;
+ color: var(--text);
+ margin: 0;
+ }
+ .fb-opt-row {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 6px;
+ }
+ .fb-opt-btn {
+ padding: 5px 11px;
+ border-radius: 999px;
+ font-size: 0.78rem;
+ font-weight: 700;
+ background: var(--bg);
+ border: 1px solid var(--border);
+ color: var(--text);
+ cursor: pointer;
+ }
+ .fb-opt-btn:hover {
+ border-color: var(--teal);
+ }
+ .fb-opt-btn.selected {
+ background: var(--teal);
+ border-color: var(--teal);
+ color: #061820;
+ }
+ .fb-field-box {
+ padding: 11px 12px;
+ border-radius: 14px;
+ background: var(--surface-2);
+ border: 1px solid var(--border);
+ display: flex;
+ flex-direction: column;
+ gap: 7px;
+ }
+ .fb-char-row {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px;
+ font-size: 0.75rem;
+ color: var(--muted);
+ }
+ .fb-disclaimer {
+ padding: 10px 12px;
+ border-radius: 13px;
+ background: var(--surface-2);
+ border: 1px solid var(--gold);
+ border-inline-start: 4px solid var(--gold);
+ font-size: 0.8rem;
+ line-height: 1.44;
+ display: flex;
+ flex-direction: column;
+ gap: 6px;
+ }
+ .fb-details {
+ border-top: 1px dashed var(--border);
+ padding-top: 6px;
+ }
+ .fb-details summary {
+ cursor: pointer;
+ font-weight: 700;
+ color: var(--sky);
+ font-size: 0.79rem;
+ user-select: none;
+ }
+ .fb-details-body {
+ margin-top: 6px;
+ font-size: 0.79rem;
+ color: var(--muted);
+ line-height: 1.45;
+ }
+ .fb-action-row {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 8px;
+ }
+ @media (max-width: 480px) {
+ .fb-action-row {
+ grid-template-columns: 1fr;
+ }
+ }
+ .fb-thanks-box {
+ padding: 12px 13px;
+ border-radius: 14px;
+ background: var(--bg);
+ border: 1.5px solid var(--ok);
+ border-inline-start: 4px solid var(--ok);
+ font-size: 0.83rem;
+ line-height: 1.48;
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
+ }
+
  </style>
 </head>
 <body>
@@ -9029,6 +9200,7 @@ header.scrolled .brand-icon { width: 32px; height: 32px; border-radius: 10px; }
  <strong>Kontakt &amp; deine Datenschutz-Rechte (Schweiz revDSG / EU-DSGVO)</strong>
  <span>MerhaBlah ist ein privates, nicht-kommerzielles Projekt. Du hast jederzeit das Recht auf Auskunft und Löschung. Alle lokalen Daten kannst du direkt in den Einstellungen unter <em>„Werkseinstellungen“</em> selbst löschen. Für Fragen, Feedback oder Datenschutz-Anliegen nutze den geschützten Projekt-Kontakt (Spam-Bot-Schutz per Klick):</span>
  <div class="contact-shield-reveal-row" data-contact-slot="guidelines">
+ <button type="button" class="primary" id="guidelinesOpenFeedbackBtn" style="padding:6px 12px;font-size:0.8rem;">Feedback-Formular öffnen</button>
  <button type="button" class="teal contact-reveal-btn" id="guidelinesRevealEmailBtn" style="padding:6px 12px;font-size:0.8rem;">Kontakt-E-Mail anzeigen</button>
  </div>
  </div>
@@ -9079,7 +9251,7 @@ header.scrolled .brand-icon { width: 32px; height: 32px; border-radius: 10px; }
  </div>
  </div>
 
- <div class="settings-tabs"><button type="button" class="settings-tab-btn active" id="stabGeneral" data-i18n="stabGeneral">Allgemein</button><button type="button" class="settings-tab-btn" id="stabApi" data-i18n="stabApi">Schnittstellen &amp; Datenschutz</button></div>
+ <div class="settings-tabs"><button type="button" class="settings-tab-btn active" id="stabGeneral" data-i18n="stabGeneral">Allgemein</button><button type="button" class="settings-tab-btn" id="stabApi" data-i18n="stabApi">Schnittstellen &amp; Datenschutz</button><button type="button" class="settings-tab-btn" id="stabFeedback">Feedback</button></div>
  <div id="spanel-general" style="display:flex;flex-direction:column;gap:12px;">
  <div>
  <label for="modalNativeLang" data-i18n="labelUiLang">Muttersprache / App-Sprache</label>
@@ -9370,7 +9542,65 @@ header.scrolled .brand-icon { width: 32px; height: 32px; border-radius: 10px; }
  </div>
  </div>
 
- <div class="settings-sticky-footer" id="settingsFooterBar">
+ <div id="spanel-feedback" class="hidden" style="display:flex;flex-direction:column;gap:11px;">
+ <div class="fb-summary-bar">
+ <div>
+ <strong style="display:block;font-size:0.88rem;color:var(--text);">Feedback zu MerhaBlah</strong>
+ <span class="small" id="fbMetaSummary">Wähle einen oder mehrere Bereiche aus — es erscheinen nur die passenden Fragen.</span>
+ </div>
+ <span class="badge ok" id="fbDurationBadge">ca. 1 Min.</span>
+ </div>
+
+ <div class="fb-field-box">
+ <strong style="font-size:0.82rem;color:var(--text);">1. Worum geht es? (Mehrfachwahl möglich)</strong>
+ <div class="fb-cat-grid" id="fbCatGrid" role="group" aria-label="Feedback-Bereiche"></div>
+ </div>
+
+ <div class="fb-questions-wrap" id="fbQuestionsContainer"></div>
+
+ <div class="fb-field-box">
+ <label for="fbCommentInput" style="font-size:0.82rem;font-weight:700;color:var(--text);margin:0;">Freier Kommentar (optional)</label>
+ <textarea id="fbCommentInput" rows="4" maxlength="256" placeholder="Was lief gut, was hat gestört oder was wünschst du dir? (Enter = neue Zeile)" style="min-height:86px;resize:vertical;"></textarea>
+ <div class="fb-char-row">
+ <span>Enter = neue Zeile · Absenden nur per Knopf</span>
+ <span id="fbCharCounter">0 / 256 Zeichen</span>
+ </div>
+ </div>
+
+ <div class="fb-field-box">
+ <label for="fbContactInput" style="font-size:0.82rem;font-weight:700;color:var(--text);margin:0;">Kontakt für Rückmeldung oder Partnerschaft (optional)</label>
+ <input type="text" id="fbContactInput" maxlength="120" placeholder="Optional: Name, Organisation oder Kontaktweg (leer lassen für anonymes Feedback)" autocomplete="off" />
+ </div>
+
+ <div class="fb-disclaimer">
+ <div><strong>Hinweis:</strong> Bitte gib <strong>keine sensiblen persönlichen Daten</strong> ein (keine Adresse, Ausweisnummer oder Gesundheitsdaten). Beim Versand über dein Mailprogramm ist deine Absender-Adresse sichtbar.</div>
+ <details class="fb-details" id="fbDisclaimerDetails">
+ <summary>Mehr zu Dauer, Datenschutz &amp; Auswertung</summary>
+ <div class="fb-details-body">
+ <div id="fbDurationDetail" style="margin-bottom:5px;">Dauer: je nach Auswahl ca. 1–2 Minuten (nur die von dir gewählten Bereiche).</div>
+ <div>Alle Angaben sind freiwillig. Deine Rückmeldungen werden <strong>anonymisiert ausgewertet</strong>, <strong>ausschließlich für die Weiterentwicklung von MerhaBlah</strong> genutzt und <strong>auf keinen Fall an Dritte weitergegeben</strong>.</div>
+ </div>
+ </details>
+ </div>
+
+ <div class="fb-action-row">
+ <button type="button" class="primary" id="fbSendMailBtn">In Mail-App öffnen</button>
+ <button type="button" class="teal" id="fbCopyTextBtn">Text kopieren</button>
+ </div>
+ <div class="row between" style="gap:8px;">
+ <span class="small" style="font-size:0.75rem;">Kein Mailprogramm eingerichtet? Nutze „Text kopieren“ und füge den Text in dein Webmail ein.</span>
+ <button type="button" id="fbResetBtn" style="padding:5px 10px;font-size:0.76rem;flex-shrink:0;">Leeren</button>
+ </div>
+
+ <div class="fb-thanks-box hidden" id="fbThanksBox" role="status" aria-live="polite">
+ <div id="fbThanksBody" style="white-space:pre-line;"></div>
+ <div class="row" style="gap:7px;">
+ <button type="button" class="teal" id="fbCopyAddrBtn" style="padding:5px 10px;font-size:0.76rem;">Projekt-Adresse kopieren</button>
+ </div>
+ </div>
+ </div>
+
+  <div class="settings-sticky-footer" id="settingsFooterBar">
  <span class="settings-dirty-dot hidden" id="settingsDirtyIndicator">Ungespeicherte Änderungen</span>
  <div class="row" style="margin-inline-start:auto;">
  <button type="button" id="discardSettingsBtn" class="hidden">Verwerfen</button>
@@ -12014,18 +12244,10 @@ const EXTRA_I18N = {
  document.getElementById("deleteCardBtn").addEventListener("click", deleteCurrentCard);
 
  // Settings Tabs & Modal
- document.getElementById("stabGeneral").addEventListener("click", () => {
- document.getElementById("stabGeneral").classList.add("active");
- document.getElementById("stabApi").classList.remove("active");
- document.getElementById("spanel-general").classList.remove("hidden");
- document.getElementById("spanel-api").classList.add("hidden");
- });
- document.getElementById("stabApi").addEventListener("click", () => {
- document.getElementById("stabApi").classList.add("active");
- document.getElementById("stabGeneral").classList.remove("active");
- document.getElementById("spanel-api").classList.remove("hidden");
- document.getElementById("spanel-general").classList.add("hidden");
- });
+ document.getElementById("stabGeneral").addEventListener("click", () => switchSettingsTab("general"));
+ document.getElementById("stabApi").addEventListener("click", () => switchSettingsTab("api"));
+ document.getElementById("stabFeedback")?.addEventListener("click", () => switchSettingsTab("feedback"));
+ document.getElementById("guidelinesOpenFeedbackBtn")?.addEventListener("click", () => openSettings("feedback"));
  document.getElementById("openSettingsBtn").addEventListener("click", () => {
  toggleBookmarkMenu(false);
  openSettings();
@@ -17540,12 +17762,23 @@ ${clean}`;
  lastTranslation = "";
  }
 
+ function switchSettingsTab(tabName) {
+ const tab = (tabName === "api" || tabName === "feedback") ? tabName : "general";
+ document.getElementById("stabGeneral")?.classList.toggle("active", tab === "general");
+ document.getElementById("stabApi")?.classList.toggle("active", tab === "api");
+ document.getElementById("stabFeedback")?.classList.toggle("active", tab === "feedback");
+ document.getElementById("spanel-general")?.classList.toggle("hidden", tab !== "general");
+ document.getElementById("spanel-api")?.classList.toggle("hidden", tab !== "api");
+ document.getElementById("spanel-feedback")?.classList.toggle("hidden", tab !== "feedback");
+ document.getElementById("settingsFooterBar")?.classList.toggle("hidden", tab === "feedback");
+ if (tab === "feedback" && typeof renderFeedbackForm === "function") {
+ renderFeedbackForm();
+ }
+ }
+
  function openSettings(initialTab) {
- const openApiTab = typeof initialTab === "string" && initialTab === "api";
- document.getElementById("stabGeneral")?.classList.toggle("active", !openApiTab);
- document.getElementById("stabApi")?.classList.toggle("active", openApiTab);
- document.getElementById("spanel-general")?.classList.toggle("hidden", openApiTab);
- document.getElementById("spanel-api")?.classList.toggle("hidden", !openApiTab);
+ const tab = (initialTab === "api" || initialTab === "feedback") ? initialTab : "general";
+ switchSettingsTab(tab);
  syncPrivacyControlUI();
  document.getElementById("modalNativeLang").value = AppState.appLang;
  const pdEl = document.getElementById("pullDownEnabledToggle");
@@ -22113,7 +22346,288 @@ ${clean}`;
  renderDashboard();
  }
 
+
+ // =========================================================================
+ // V14.31: STRUKTURIERTER FEEDBACK-FRAGEBOGEN (KI-AUSLESBAR, SPAM-GESCHÜTZT)
+ // =========================================================================
+ const FEEDBACK_CATEGORIES = [
+ {
+ id: "everyday",
+ label: "Alltag & Verständlichkeit",
+ questions: [
+ { id: "ev_find", label: "War alles leicht zu finden?", type: "single", options: ["Ja", "Teilweise", "Nein"] },
+ { id: "ev_clear", label: "Waren die Texte und Symbole klar verständlich?", type: "single", options: ["Ja", "Teilweise", "Nein"] },
+ { id: "ev_area", label: "Welchen Bereich hast du genutzt? (Mehrfachwahl)", type: "multi", options: ["Dashboard", "Fast Bubbles", "Übersetzer", "Tandem", "Gruppe", "Lernen"] }
+ ]
+ },
+ {
+ id: "meeting",
+ label: "Gruppengespräch & Protokoll",
+ questions: [
+ { id: "mt_chat", label: "Hat das gemeinsame Schreiben und Übersetzen gut geklappt?", type: "single", options: ["Ja", "Teilweise", "Nein"] },
+ { id: "mt_ui", label: "War die Bedienung im Meeting übersichtlich genug?", type: "single", options: ["Ja", "Teilweise", "Nein"] },
+ { id: "mt_pdf", label: "Hast du den Protokoll-Export genutzt?", type: "single", options: ["Ja, hilfreich", "Ja, aber kompliziert", "Nein"] }
+ ]
+ },
+ {
+ id: "languages",
+ label: "Sprachen & Übersetzung",
+ questions: [
+ { id: "lg_pair", label: "Welche Sprache(n) hast du genutzt?", type: "text", placeholder: "z. B. Deutsch ↔ Darija" },
+ { id: "lg_qual", label: "Wie war die Qualität der Übersetzung?", type: "single", options: ["Gut", "Okay", "Unverständlich"] },
+ { id: "lg_miss", label: "Fehlt dir eine Sprache oder ein Dialekt?", type: "single", options: ["Ja", "Nein"] }
+ ]
+ },
+ {
+ id: "tech",
+ label: "Technik & Fehler",
+ questions: [
+ { id: "tc_dev", label: "Auf welchem Gerät ist das Problem passiert?", type: "single", options: ["iPhone", "Android-Handy", "Tablet", "Computer"] },
+ { id: "tc_what", label: "Was ist passiert?", type: "multi", options: ["App langsam", "Absturz", "Darstellung verschoben", "Ton oder Mikrofon", "Anderes"] },
+ { id: "tc_rep", label: "Lässt sich der Fehler wiederholen?", type: "single", options: ["Immer", "Manchmal", "Einmalig"] }
+ ]
+ },
+ {
+ id: "idea",
+ label: "Idee oder Partnerschaft",
+ questions: [
+ { id: "id_topic", label: "Worum geht es?", type: "multi", options: ["Neue Funktion", "Design-Idee", "Einsatz in Verein, Schule oder Gemeinde", "Sonstiges"] },
+ { id: "id_reply", label: "Möchtest du eine Rückmeldung?", type: "single", options: ["Ja, Kontakt steht unten", "Nein, nur als Impuls"] }
+ ]
+ }
+ ];
+
+ const fbSelectedCats = new Set(["everyday"]);
+ const fbAnswers = {};
+
+ function updateFeedbackMetaSummary() {
+ const metaEl = document.getElementById("fbMetaSummary");
+ const badgeEl = document.getElementById("fbDurationBadge");
+ const detailEl = document.getElementById("fbDurationDetail");
+ const selectedList = FEEDBACK_CATEGORIES.filter((c) => fbSelectedCats.has(c.id));
+ const qCount = selectedList.reduce((sum, c) => sum + c.questions.length, 0);
+ if (!selectedList.length) {
+ if (metaEl) metaEl.textContent = "Wähle mindestens einen Bereich aus (oder schreibe direkt einen kurzen Kommentar).";
+ if (badgeEl) badgeEl.textContent = "unter 1 Min.";
+ if (detailEl) detailEl.textContent = "Aktuell kein Fragen-Bereich gewählt — nur Kommentarfeld (unter 1 Minute).";
+ return;
+ }
+ const mins = qCount <= 4 ? "ca. 1 Min." : (qCount <= 8 ? "ca. 1–2 Min." : "ca. 2–3 Min.");
+ if (metaEl) metaEl.textContent = `${selectedList.length} ${selectedList.length === 1 ? "Bereich" : "Bereiche"} gewählt · ${qCount} kurze Fragen`;
+ if (badgeEl) badgeEl.textContent = mins;
+ if (detailEl) detailEl.textContent = `Aktuelle Auswahl: ${selectedList.length} ${selectedList.length === 1 ? "Bereich" : "Bereiche"} mit ${qCount} kurzen Fragen (${mins}).`;
+ }
+
+ function renderFeedbackForm() {
+ const catGrid = document.getElementById("fbCatGrid");
+ const qWrap = document.getElementById("fbQuestionsContainer");
+ if (!catGrid || !qWrap) return;
+
+ catGrid.innerHTML = "";
+ FEEDBACK_CATEGORIES.forEach((cat) => {
+ const btn = document.createElement("button");
+ btn.type = "button";
+ const isSel = fbSelectedCats.has(cat.id);
+ btn.className = "fb-cat-btn" + (isSel ? " selected" : "");
+ btn.setAttribute("aria-pressed", isSel ? "true" : "false");
+ btn.textContent = (isSel ? "✓ " : "") + cat.label;
+ btn.addEventListener("click", () => {
+ if (fbSelectedCats.has(cat.id)) fbSelectedCats.delete(cat.id);
+ else fbSelectedCats.add(cat.id);
+ renderFeedbackForm();
+ });
+ catGrid.appendChild(btn);
+ });
+
+ qWrap.innerHTML = "";
+ FEEDBACK_CATEGORIES.filter((c) => fbSelectedCats.has(c.id)).forEach((cat) => {
+ const grp = document.createElement("div");
+ grp.className = "fb-q-group";
+ const title = document.createElement("div");
+ title.className = "fb-q-group-title";
+ title.textContent = cat.label;
+ grp.appendChild(title);
+
+ cat.questions.forEach((q) => {
+ const item = document.createElement("div");
+ item.className = "fb-q-item";
+ const lbl = document.createElement("label");
+ lbl.className = "fb-q-label";
+ lbl.textContent = q.label;
+ item.appendChild(lbl);
+
+ if (q.type === "text") {
+ const inp = document.createElement("input");
+ inp.type = "text";
+ inp.maxLength = 80;
+ inp.placeholder = q.placeholder || "";
+ inp.value = typeof fbAnswers[q.id] === "string" ? fbAnswers[q.id] : "";
+ inp.addEventListener("input", (e) => {
+ fbAnswers[q.id] = e.target.value.trim().slice(0, 80);
+ });
+ item.appendChild(inp);
+ } else {
+ const row = document.createElement("div");
+ row.className = "fb-opt-row";
+ q.options.forEach((opt) => {
+ const b = document.createElement("button");
+ b.type = "button";
+ const curVal = fbAnswers[q.id];
+ const isAct = q.type === "multi"
+ ? (Array.isArray(curVal) && curVal.includes(opt))
+ : (curVal === opt);
+ b.className = "fb-opt-btn" + (isAct ? " selected" : "");
+ b.setAttribute("aria-pressed", isAct ? "true" : "false");
+ b.textContent = opt;
+ b.addEventListener("click", () => {
+ if (q.type === "multi") {
+ const arr = Array.isArray(fbAnswers[q.id]) ? [...fbAnswers[q.id]] : [];
+ const idx = arr.indexOf(opt);
+ if (idx >= 0) arr.splice(idx, 1);
+ else arr.push(opt);
+ fbAnswers[q.id] = arr;
+ } else {
+ fbAnswers[q.id] = (fbAnswers[q.id] === opt) ? "" : opt;
+ }
+ renderFeedbackForm();
+ });
+ row.appendChild(b);
+ });
+ item.appendChild(row);
+ }
+ grp.appendChild(item);
+ });
+
+ qWrap.appendChild(grp);
+ });
+
+ updateFeedbackMetaSummary();
+ }
+
+ function buildStructuredFeedbackPayload() {
+ const selectedCats = FEEDBACK_CATEGORIES.filter((c) => fbSelectedCats.has(c.id));
+ const comment = (document.getElementById("fbCommentInput")?.value || "").trim().slice(0, 256);
+ const contact = (document.getElementById("fbContactInput")?.value || "").trim().slice(0, 120);
+ const dateIso = new Date().toISOString().slice(0, 10);
+ const catLabels = selectedCats.map((c) => c.label);
+
+ const lines = [
+ "=== MERHABLAH FEEDBACK ===",
+ "Version: v14.31",
+ `Datum: ${dateIso}`,
+ `App-Sprache: ${AppState.appLang || "de"}`,
+ `Bereiche: ${catLabels.length ? catLabels.join(", ") : "Allgemein"}`,
+ ""
+ ];
+
+ let answeredAny = false;
+ selectedCats.forEach((cat) => {
+ lines.push(`[${cat.label}]`);
+ cat.questions.forEach((q) => {
+ const val = fbAnswers[q.id];
+ let out = "";
+ if (Array.isArray(val) && val.length) out = val.join(", ");
+ else if (typeof val === "string" && val.trim()) out = val.trim();
+ if (out) answeredAny = true;
+ lines.push(`- ${q.label}: ${out || "(offen)"}`);
+ });
+ lines.push("");
+ });
+
+ lines.push("[Kommentar]");
+ lines.push(comment || "(kein Kommentar)");
+ lines.push("");
+ lines.push("[Kontakt (optional)]");
+ lines.push(contact || "(anonym / keine Angabe)");
+ lines.push("=== ENDE ===");
+
+ const subjectCats = catLabels.length ? catLabels.slice(0, 2).join(" & ") : "Allgemein";
+ const subject = `MerhaBlah Feedback: ${subjectCats}`;
+ return {
+ subject,
+ body: lines.join("\n"),
+ hasContent: answeredAny || Boolean(comment) || Boolean(contact)
+ };
+ }
+
+ function showFeedbackThanksBox() {
+ const box = document.getElementById("fbThanksBox");
+ const body = document.getElementById("fbThanksBody");
+ if (!box || !body) return;
+ const sigName = String.fromCharCode(83, 97, 109);
+ body.textContent =
+ "Danke für deine Nachricht und dein Interesse an MerhaBlah!\n\n" +
+ "MerhaBlah ist aktuell ein 1-Personen-Projekt aus freiwilligem Engagement und wird immer dann weiterentwickelt, wenn Zeit dafür da ist. " +
+ "Deshalb kann eine persönliche Antwort manchmal etwas dauern — dein Feedback geht aber nicht verloren, sondern fließt in die nächsten Verbesserungen ein und hilft allen, die die App nutzen.\n\n" +
+ `Herzlich,\n${sigName} [they/them]`;
+ box.classList.remove("hidden");
+ try { box.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
+ }
+
+ function initFeedbackForm() {
+ const commentInp = document.getElementById("fbCommentInput");
+ const counterEl = document.getElementById("fbCharCounter");
+ commentInp?.addEventListener("input", () => {
+ const len = (commentInp.value || "").length;
+ if (counterEl) counterEl.textContent = `${len} / 256 Zeichen`;
+ });
+
+ document.getElementById("fbSendMailBtn")?.addEventListener("click", () => {
+ const payload = buildStructuredFeedbackPayload();
+ if (!payload.hasContent) {
+ showAppToast("Bitte beantworte mindestens eine Frage oder schreibe einen kurzen Kommentar.");
+ return;
+ }
+ const addr = getProtectedContactEmail();
+ const href = "mai" + "lto:" + addr + "?subject=" + encodeURIComponent(payload.subject) + "&body=" + encodeURIComponent(payload.body);
+ showFeedbackThanksBox();
+ window.location.href = href;
+ });
+
+ document.getElementById("fbCopyTextBtn")?.addEventListener("click", async () => {
+ const payload = buildStructuredFeedbackPayload();
+ if (!payload.hasContent) {
+ showAppToast("Bitte beantworte mindestens eine Frage oder schreibe einen kurzen Kommentar.");
+ return;
+ }
+ const fullText = `${payload.subject}\n\n${payload.body}`;
+ try {
+ await navigator.clipboard?.writeText(fullText);
+ showAppToast("Feedback-Text kopiert ✓");
+ } catch (_) {
+ showAppToast("Kopieren nicht möglich — bitte über Mail-App öffnen.");
+ }
+ showFeedbackThanksBox();
+ });
+
+ document.getElementById("fbCopyAddrBtn")?.addEventListener("click", async () => {
+ const addr = getProtectedContactEmail();
+ try {
+ await navigator.clipboard?.writeText(addr);
+ showAppToast("Projekt-Adresse kopiert ✓");
+ } catch (_) {
+ showAppToast(addr);
+ }
+ });
+
+ document.getElementById("fbResetBtn")?.addEventListener("click", () => {
+ fbSelectedCats.clear();
+ fbSelectedCats.add("everyday");
+ Object.keys(fbAnswers).forEach((k) => delete fbAnswers[k]);
+ if (commentInp) commentInp.value = "";
+ if (counterEl) counterEl.textContent = "0 / 256 Zeichen";
+ const cInp = document.getElementById("fbContactInput");
+ if (cInp) cInp.value = "";
+ document.getElementById("fbThanksBox")?.classList.add("hidden");
+ renderFeedbackForm();
+ showAppToast("Formular geleert.");
+ });
+
+ renderFeedbackForm();
+ }
+
  init();
+ initFeedbackForm();
  bindGameEvents();
  bindBackupEvents();
  initAudioControls();
