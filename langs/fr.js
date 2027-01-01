@@ -492,8 +492,16 @@ window.MERHABLAH_LANGS.fr = {
       "dashStatKnownLbl": "Cartes acquises",
       "labelDesignLook": "Style & Couleur préférée",
       "lookPop": "Néo-Pop (Ludique)",
-      "lookDirect": "Direct & Précis"
-    },
+      "lookDirect": "Direct & Précis",
+    "apiTestBtn": "Tester la connexion",
+    "apiTestRunning": "Test en cours…",
+    "apiTestOk": "Connexion réussie",
+    "apiTestMissing": "Veuillez d’abord saisir une clé ou une URL.",
+    "apiTestOffline": "La traduction en ligne est désactivée dans Confidentialité.",
+    "apiErrBadKey": "Clé invalide ou bloquée (vérifier dans ⚙️).",
+    "apiErrRateLimit": "Limite atteinte – patientez ou passez à MyMemory.",
+    "apiErrServer": "Serveur inaccessible – vérifiez l’URL ou le réseau."
+  },
   "phrases": {
     "cat1": "Réponses directes, réactions & quantités",
     "p1": "Oui, avec grand plaisir !",

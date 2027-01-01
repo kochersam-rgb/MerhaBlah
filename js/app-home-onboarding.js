@@ -605,12 +605,18 @@
 
  row.classList.remove("hidden");
  outEl.textContent = t("statusTranslating");
+ const phonEl = document.getElementById("dashQuickPhon");
+ if (phonEl) { phonEl.textContent = ""; phonEl.classList.add("hidden"); }
  if (goBtn) goBtn.disabled = true;
 
  try {
  const res = await translateCore(txt, src, tgt, false);
  outEl.dir = LANG_META[tgt]?.dir || "ltr";
  outEl.textContent = res.text;
+ if (phonEl && res.phon) {
+ phonEl.textContent = "🗣️ " + res.phon;
+ phonEl.classList.remove("hidden");
+ }
  dashLastQuickPair = { src, tgt, srcText: txt, tgtText: res.text };
  recordTranslationHistory(txt, res.text, src, tgt, "dashboard");
  } catch (err) {
@@ -1291,11 +1297,31 @@
 
  // Kombi-Schnellübersetzer Events (Enter = Übersetzen, Shift+Enter = Neue Zeile)
  const qtInp = document.getElementById("dashQuickInput");
+ qtInp?.addEventListener("focus", () => {
+ // v15.4: Bei erneutem Klick ins Eingabefeld Eingabe leeren (alte Übersetzung bleibt bis zum nächsten Übersetzen!)
+ if (dashLastQuickPair && qtInp.value.trim()) {
+ qtInp.value = "";
+ }
+ });
  qtInp?.addEventListener("keydown", (e) => {
  if (e.isComposing) return;
  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); runDashQuickTranslate(); }
  });
  document.getElementById("dashQuickGoBtn")?.addEventListener("click", runDashQuickTranslate);
+ document.getElementById("dashQuickSpeakBtn")?.addEventListener("click", () => {
+ if (!dashLastQuickPair?.tgtText || typeof speakText !== "function") return;
+ speakText(dashLastQuickPair.tgtText, dashLastQuickPair.tgt);
+ });
+ document.getElementById("dashQuickClearBtn")?.addEventListener("click", () => {
+ if (qtInp) { qtInp.value = ""; qtInp.focus(); }
+ const rowEl = document.getElementById("dashQuickResultRow");
+ const outEl = document.getElementById("dashQuickOutput");
+ const phEl = document.getElementById("dashQuickPhon");
+ if (rowEl) rowEl.classList.add("hidden");
+ if (outEl) outEl.textContent = "";
+ if (phEl) { phEl.textContent = ""; phEl.classList.add("hidden"); }
+ dashLastQuickPair = null;
+ });
  document.getElementById("dashQuickTgtSelect")?.addEventListener("change", (e) => {
  AppState.set({ defaultTargetLang: e.target.value }, { origin: "dashQuickTgt" });
  if (qtInp?.value.trim()) runDashQuickTranslate();

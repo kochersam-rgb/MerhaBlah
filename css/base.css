@@ -3924,6 +3924,38 @@ html[data-design-look][data-theme="dark"] button:not(.primary):not(.active):not(
   color: var(--text);
 }
 
+/* v15.4: Wort-Sprint Mobil/Tablet-Bugfix (.dash-sprint-card darf .dash-desktop-only nie überschreiben!) */
+.dash-sprint-state {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  position: relative;
+  z-index: 1;
+}
+.dash-sprint-state.hidden {
+  display: none !important;
+}
+@media (max-width: 859px) {
+  .dash-sprint-card.dash-desktop-only:not(.is-mobile-open) {
+    display: none !important;
+  }
+  .dash-sprint-card.dash-desktop-only.is-mobile-open {
+    display: flex !important;
+  }
+}
+.dash-qt-out-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dash-qt-phon {
+  font-size: 0.84rem;
+  color: var(--mb-ac2-text);
+  font-weight: 600;
+}
+
 body.lite-mode .toast-banner,
 body.lite-mode .card,
 body.lite-mode .modal,

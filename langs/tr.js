@@ -492,8 +492,16 @@ window.MERHABLAH_LANGS.tr = {
       "dashStatKnownLbl": "Öğrenilen kart",
       "labelDesignLook": "Tasarım Stili & Favori Renk",
       "lookPop": "Neo-Pop (Eğlenceli)",
-      "lookDirect": "Sade & Net"
-    },
+      "lookDirect": "Sade & Net",
+    "apiTestBtn": "Bağlantıyı test et",
+    "apiTestRunning": "Bağlantı test ediliyor…",
+    "apiTestOk": "Bağlantı çalışıyor",
+    "apiTestMissing": "Lütfen önce anahtar veya URL girin.",
+    "apiTestOffline": "Çevrimiçi çeviri Gizlilik ayarlarında kapalı.",
+    "apiErrBadKey": "Anahtar geçersiz veya engelli (⚙️ içinden kontrol et).",
+    "apiErrRateLimit": "Limit doldu – biraz bekle veya MyMemory’ye geç.",
+    "apiErrServer": "Sunucuya ulaşılamıyor – URL veya bağlantıyı kontrol et."
+  },
   "phrases": {
     "cat1": "Hızlı Cevaplar, Tepkiler & Miktarlar",
     "p1": "Evet, memnuniyetle!",

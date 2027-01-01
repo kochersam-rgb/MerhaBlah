@@ -492,8 +492,16 @@ window.MERHABLAH_LANGS.ary = {
       "dashStatKnownLbl": "بطاقات حافظهم",
       "labelDesignLook": "الديزاين واللون المفضل",
       "lookPop": "نيو-بوب (مرح)",
-      "lookDirect": "مباشر وواضح"
-    },
+      "lookDirect": "مباشر وواضح",
+    "apiTestBtn": "جرّب الاتصال",
+    "apiTestRunning": "كنجرّب الاتصال…",
+    "apiTestOk": "الاتصال خدام مزيان",
+    "apiTestMissing": "عافاك دخل المفتاح ولا الرابط أولاً.",
+    "apiTestOffline": "الترجمة أونلاين طافية فإعدادات الخصوصية.",
+    "apiErrBadKey": "المفتاح ما خدامش ولا محظور (شوف فـ ⚙️).",
+    "apiErrRateLimit": "وصلتي للحد – تسنّى شوية ولا بدّل لـ MyMemory.",
+    "apiErrServer": "السيرفر ما كيجاوبش – تحقق من الرابط ولا الكونيكسيون."
+  },
   "phrases": {
     "cat1": "أجوبة سريعة، ردود فعل وكميات",
     "p1": "إيه، بكل فرح!",

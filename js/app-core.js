@@ -2018,6 +2018,12 @@ const EXTRA_I18N = {
  toggleProviderFields();
  updateSettingsDirtyUI();
  });
+ document.getElementById("testGeminiConnBtn")?.addEventListener("click", () => {
+ if (typeof testApiConnection === "function") testApiConnection("gemini");
+ });
+ document.getElementById("testLibreConnBtn")?.addEventListener("click", () => {
+ if (typeof testApiConnection === "function") testApiConnection("libretranslate");
+ });
  const applyDesignLook = (look) => {
  const val = look === "direct" ? "direct" : "pop";
  document.documentElement.setAttribute("data-design-look", val);
@@ -3029,6 +3035,7 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
  activity: getDailyActivity(),
  customDialogNodes: getCustomDialogNodes(),
  threads: JSON.parse(localStorage.getItem("merhablah_threads_v1") || "null"),
+ sprintBest: Number(localStorage.getItem("merhablah_v14_sprint_best") || 0),
  rooms
  }
  };
@@ -3084,6 +3091,9 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
  }
  if (d.threads && Array.isArray(d.threads.threads)) {
  localStorage.setItem("merhablah_threads_v1", JSON.stringify(d.threads));
+ }
+ if (typeof d.sprintBest === "number" && d.sprintBest > 0) {
+ localStorage.setItem("merhablah_v14_sprint_best", String(Math.floor(d.sprintBest)));
  }
  if (d.rooms && typeof d.rooms === "object") {
  Object.entries(d.rooms).forEach(([k, val]) => {
@@ -3177,7 +3187,12 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
  // --- SETTINGS: Quick-Card Sprachen (6A) ---
  function getQuickCardLangs() {
  if (Array.isArray(settings.quickCardLangs) && settings.quickCardLangs.length) {
- return settings.quickCardLangs.filter((c) => AppState.isValidLang(c));
+ const list = settings.quickCardLangs.filter((c) => AppState.isValidLang(c));
+ // v15.4: Globale Haupt-Fremdsprache immer automatisch mitführen
+ if (AppState.isValidLang(AppState.defaultTargetLang) && !list.includes(AppState.defaultTargetLang)) {
+ return [AppState.defaultTargetLang, ...list];
+ }
+ return list;
  }
  return Array.from(new Set([AppState.defaultTargetLang, AppState.sourceLang]));
  }

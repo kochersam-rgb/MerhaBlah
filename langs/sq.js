@@ -598,8 +598,16 @@ window.MERHABLAH_LANGS.sq = {
       "dashStatKnownLbl": "Karta të mësuara",
       "labelDesignLook": "Stili & Ngjyra e preferuar",
       "lookPop": "Neo-Pop (Gjallë)",
-      "lookDirect": "Direkt & i qartë"
-    },
+      "lookDirect": "Direkt & i qartë",
+    "apiTestBtn": "Testo lidhjen",
+    "apiTestRunning": "Duke testuar lidhjen…",
+    "apiTestOk": "Lidhja funksionon",
+    "apiTestMissing": "Ju lutemi shkruani më parë çelësin ose URL-në.",
+    "apiTestOffline": "Përkthimi online është çaktivizuar te Privatësia.",
+    "apiErrBadKey": "Çelësi është i pavlefshëm ose i bllokuar (kontrollo te ⚙️).",
+    "apiErrRateLimit": "Limiti u arrit – prit pak ose kalo te MyMemory.",
+    "apiErrServer": "Serveri nuk arrihet – kontrollo URL-në ose rrjetin."
+  },
   "phrases": {
     "cat1": "Përgjigje direkte, reagime & sasi",
     "p1": "Po, me shumë kënaqësi!",

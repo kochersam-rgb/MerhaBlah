@@ -492,8 +492,16 @@ window.MERHABLAH_LANGS.en = {
       "dashStatKnownLbl": "Cards learned",
       "labelDesignLook": "Design Style & Favorite Color",
       "lookPop": "Neo-Pop (Playful)",
-      "lookDirect": "Direct & Crisp"
-    },
+      "lookDirect": "Direct & Crisp",
+    "apiTestBtn": "Test connection",
+    "apiTestRunning": "Testing connection…",
+    "apiTestOk": "Connection works",
+    "apiTestMissing": "Please enter a key or URL first.",
+    "apiTestOffline": "Online translation is disabled in Privacy settings.",
+    "apiErrBadKey": "Key invalid or blocked (please check in ⚙️).",
+    "apiErrRateLimit": "Rate limit reached – wait briefly or switch to MyMemory.",
+    "apiErrServer": "Server unreachable – check URL or connection."
+  },
   "phrases": {
     "cat1": "Quick Replies, Reactions & Quantities",
     "p1": "Yes, gladly!",

@@ -598,8 +598,16 @@ window.MERHABLAH_LANGS.bks = {
       "dashStatKnownLbl": "Naučene kartice",
       "labelDesignLook": "Stil dizajna i omiljena boja",
       "lookPop": "Neo-Pop (Razigrano)",
-      "lookDirect": "Direktno i jasno"
-    },
+      "lookDirect": "Direktno i jasno",
+    "apiTestBtn": "Testiraj vezu",
+    "apiTestRunning": "Testiranje veze…",
+    "apiTestOk": "Veza radi",
+    "apiTestMissing": "Molimo prvo unesite ključ ili URL.",
+    "apiTestOffline": "Online prevod je isključen u postavkama privatnosti.",
+    "apiErrBadKey": "Ključ nije važeći ili je blokiran (provjeri u ⚙️).",
+    "apiErrRateLimit": "Limit dostignut – sačekaj malo ili prebaci na MyMemory.",
+    "apiErrServer": "Server nije dostupan – provjeri URL ili vezu."
+  },
   "phrases": {
     "cat1": "Direktni odgovori, reakcije & količine",
     "p1": "Da, vrlo rado!",

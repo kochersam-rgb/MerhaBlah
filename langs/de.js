@@ -492,8 +492,16 @@ window.MERHABLAH_LANGS.de = {
       "dashStatKnownLbl": "Gelernte Karten",
       "labelDesignLook": "Design-Stil & Lieblingsfarbe",
       "lookPop": "Neo-Pop (Verspielt)",
-      "lookDirect": "Direkt & Präzise"
-    },
+      "lookDirect": "Direkt & Präzise",
+    "apiTestBtn": "Verbindung testen",
+    "apiTestRunning": "Teste Verbindung…",
+    "apiTestOk": "Verbindung klappt",
+    "apiTestMissing": "Bitte zuerst Schlüssel oder URL eintragen.",
+    "apiTestOffline": "Online-Übersetzung ist in Datenschutz deaktiviert.",
+    "apiErrBadKey": "Schlüssel ungültig oder gesperrt (bitte in ⚙️ prüfen).",
+    "apiErrRateLimit": "Limit erreicht – kurz warten oder auf MyMemory wechseln.",
+    "apiErrServer": "Server nicht erreichbar – URL oder Verbindung prüfen."
+  },
   "phrases": {
     "cat1": "Direktantworten, Reaktionen & Mengen",
     "p1": "Ja, sehr gerne!",

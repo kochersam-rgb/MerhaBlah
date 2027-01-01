@@ -598,8 +598,16 @@ window.MERHABLAH_LANGS.ar = {
       "dashStatKnownLbl": "بطاقات متقنة",
       "labelDesignLook": "نمط التصميم واللون المفضل",
       "lookPop": "نيو-بوب (مرح)",
-      "lookDirect": "مباشر وواضح"
-    },
+      "lookDirect": "مباشر وواضح",
+    "apiTestBtn": "اختبار الاتصال",
+    "apiTestRunning": "جارٍ اختبار الاتصال…",
+    "apiTestOk": "الاتصال يعمل",
+    "apiTestMissing": "يرجى إدخال المفتاح أو الرابط أولاً.",
+    "apiTestOffline": "الترجمة عبر الإنترنت متوقفة في إعدادات الخصوصية.",
+    "apiErrBadKey": "المفتاح غير صالح أو محظور (تحقق في ⚙️).",
+    "apiErrRateLimit": "تم بلوغ الحد – انتظر قليلاً أو بدّل إلى MyMemory.",
+    "apiErrServer": "تعذر الوصول للخادم – تحقق من الرابط أو الاتصال."
+  },
   "phrases": {
     "cat1": "ردود مباشرة، تفاعلات وكميات",
     "p1": "نعم، بكل سرور!",

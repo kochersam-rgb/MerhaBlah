@@ -492,8 +492,16 @@ window.MERHABLAH_LANGS.ku = {
       "dashStatKnownLbl": "Kartên fêrbûyî",
       "labelDesignLook": "Şêwaza Sêwiranê & Rengê Bijare",
       "lookPop": "Neo-Pop (Zindî)",
-      "lookDirect": "Rast & Zelal"
-    },
+      "lookDirect": "Rast & Zelal",
+    "apiTestBtn": "Girêdanê biceribîne",
+    "apiTestRunning": "Girêdan tê ceribandin…",
+    "apiTestOk": "Girêdan dixebite",
+    "apiTestMissing": "Ji kerema xwe pêşî mifte an URL binivîse.",
+    "apiTestOffline": "Wergera serhêl di Nepenîtiyê de girtî ye.",
+    "apiErrBadKey": "Mifte nederbasdar e (ji kerema xwe di ⚙️ de kontrol bike).",
+    "apiErrRateLimit": "Sînor tijî bû – hinekî bisekine an derbasî MyMemory bibe.",
+    "apiErrServer": "Server nayê gihîştin – URL an înternetê kontrol bike."
+  },
   "phrases": {
     "cat1": "Bersivên rasterast, bertek & hejmar",
     "p1": "Erê, bi kêfxweşî!",

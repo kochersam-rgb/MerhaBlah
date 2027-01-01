@@ -598,8 +598,16 @@ window.MERHABLAH_LANGS.ti = {
       "dashStatKnownLbl": "ዝተማህርካዮም ካርድታት",
       "labelDesignLook": "ቅርጺ ዲዛይንን ዝፈተኻዮ ሕብርን",
       "lookPop": "ኒዮ-ፖፕ",
-      "lookDirect": "ቀጥታዊን ንጹርን"
-    },
+      "lookDirect": "ቀጥታዊን ንጹርን",
+    "apiTestBtn": "ርክብ ፈትን",
+    "apiTestRunning": "ርክብ ይፍተን ኣሎ…",
+    "apiTestOk": "ርክብ ይሰርሕ ኣሎ",
+    "apiTestMissing": "በጃኻ መጀመርታ መፍትሕ ወይ URL ኣእቱ።",
+    "apiTestOffline": "ኦንላይን ትርጉም ኣብ ምስጢራውነት ተዓጽዩ ኣሎ።",
+    "apiErrBadKey": "መፍትሕ ዘይቅቡል እዩ (ኣብ ⚙️ ርአ)።",
+    "apiErrRateLimit": "ደረት በጺሑ – ቁሩብ ተጸበ ወይ ናብ MyMemory ቀይር።",
+    "apiErrServer": "ሰርቨር ኣይርከብን – URL ወይ ኢንተርነት ርአ።"
+  },
   "phrases": {
     "cat1": "ቀጥታዊ መልስታት፣ ግብረ-መልስታትን መጠንን",
     "p1": "እወ፣ ብሓጎስ!",

@@ -469,6 +469,113 @@
  return null;
  }
 
+ function normalizeLibreTranslateUrl(rawUrl) {
+ const trimmed = String(rawUrl || "").trim().replace(/\/+$/, "");
+ if (!trimmed) return "";
+ if (/\/translate$/i.test(trimmed)) return trimmed;
+ return trimmed + "/translate";
+ }
+
+ function formatApiHttpError(providerLabel, status) {
+ if (status === 400 || status === 401 || status === 403) {
+ return `${providerLabel}: ${t("apiErrBadKey")}`;
+ }
+ if (status === 429) {
+ return `${providerLabel}: ${t("apiErrRateLimit")}`;
+ }
+ if (status === 404 || status >= 500) {
+ return `${providerLabel}: ${t("apiErrServer")}`;
+ }
+ return `${providerLabel} (${status})`;
+ }
+
+ async function callGeminiEndpoint(key, prompt, expectJson) {
+ const models = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
+ let lastStatus = 0;
+ for (let i = 0; i < models.length; i++) {
+ const model = models[i];
+ const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+ const bodyObj = { contents: [{ parts: [{ text: prompt }] }] };
+ if (expectJson) bodyObj.generationConfig = { responseMimeType: "application/json" };
+ const res = await fetchWithTimeout(url, {
+ method: "POST",
+ headers: {
+ "Content-Type": "application/json",
+ "x-goog-api-key": key
+ },
+ body: JSON.stringify(bodyObj)
+ }, 9000);
+ if (res.ok) {
+ const data = await res.json();
+ return data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+ }
+ lastStatus = res.status;
+ if ((res.status === 404 || res.status === 503) && i < models.length - 1) {
+ continue;
+ }
+ throw new Error(formatApiHttpError("Gemini", res.status));
+ }
+ throw new Error(formatApiHttpError("Gemini", lastStatus || 503));
+ }
+
+ function parseGeminiJsonSafe(rawText) {
+ const cleaned = String(rawText || "").trim()
+ .replace(/^```(?:json)?\s*/i, "")
+ .replace(/\s*```$/i, "")
+ .trim();
+ try {
+ const parsed = JSON.parse(cleaned || "{}");
+ return {
+ translation: typeof parsed.translation === "string" ? parsed.translation.trim() : "",
+ replies: Array.isArray(parsed.replies) ? parsed.replies.slice(0, 3) : []
+ };
+ } catch {
+ return { translation: cleaned, replies: [] };
+ }
+ }
+
+ async function testApiConnection(provider) {
+ const statusEl = document.getElementById(provider === "gemini" ? "geminiTestStatus" : "libreTestStatus");
+ if (!statusEl) return;
+ if (!isOnlineTranslateAllowed()) {
+ statusEl.textContent = "⚠️ " + t("apiTestOffline");
+ return;
+ }
+ statusEl.textContent = "⏳ " + t("apiTestRunning");
+ try {
+ if (provider === "gemini") {
+ const key = (document.getElementById("gmKey")?.value || "").trim();
+ if (!key) {
+ statusEl.textContent = "⚠️ " + t("apiTestMissing");
+ return;
+ }
+ const out = (await callGeminiEndpoint(key, "Übersetze nur dieses Wort ins Englische: Hallo", false)).trim();
+ statusEl.textContent = `✓ ${t("apiTestOk")} (${out || "OK"})`;
+ return;
+ }
+ const rawUrl = (document.getElementById("ltUrl")?.value || "").trim();
+ const url = normalizeLibreTranslateUrl(rawUrl);
+ if (!url) {
+ statusEl.textContent = "⚠️ " + t("apiTestMissing");
+ return;
+ }
+ const ltKey = (document.getElementById("ltKey")?.value || "").trim();
+ const payload = { q: "Hallo", source: "de", target: "en", format: "text" };
+ if (ltKey) payload.api_key = ltKey;
+ const res = await fetchWithTimeout(url, {
+ method: "POST",
+ headers: { "Content-Type": "application/json" },
+ body: JSON.stringify(payload)
+ }, 7500);
+ if (!res.ok) throw new Error(formatApiHttpError("LibreTranslate", res.status));
+ const data = await res.json();
+ statusEl.textContent = `✓ ${t("apiTestOk")} (${(data.translatedText || "OK").trim()})`;
+ } catch (err) {
+ const msg = err?.name === "AbortError" ? t("apiErrServer") : (err?.message || t("apiErrServer"));
+ statusEl.textContent = "✕ " + msg;
+ }
+ }
+
  async function translateCore(text, src, tgt, withReplies = false) {
  const clean = text.trim();
  if (!clean) return { text: "", source: "–", phon: "", replies: [] };
@@ -487,8 +594,7 @@
 
  const tryOnline = async () => {
  if (settings.provider === "gemini") {
- if (!settings.gmKey) throw new Error("Kein Gemini API-Key hinterlegt (Einstellungen).");
- const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(settings.gmKey)}`;
+ if (!settings.gmKey) throw new Error("Gemini: " + t("apiTestMissing"));
  const srcName = LANG_META[src].geminiName;
  const tgtName = LANG_META[tgt].geminiName;
  const darijaNote = (src === "ary" || tgt === "ary")
@@ -504,37 +610,20 @@ Antworte ausschließlich als valides JSON:
 
 Text: ${clean}`;
 
- const res = await fetchWithTimeout(url, {
- method: "POST",
- headers: { "Content-Type": "application/json" },
- body: JSON.stringify({
- contents: [{ parts: [{ text: prompt }] }],
- generationConfig: { responseMimeType: "application/json" }
- })
- }, 9000);
- if (!res.ok) throw new Error(`Gemini (${res.status})`);
- const data = await res.json();
- const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
- const parsed = JSON.parse(raw);
+ const raw = await callGeminiEndpoint(settings.gmKey, prompt, true);
+ const parsed = parseGeminiJsonSafe(raw);
  return {
  text: parsed.translation || "",
  source: "Gemini Smart-Tandem",
  phon: "",
- replies: Array.isArray(parsed.replies) ? parsed.replies.slice(0, 3) : []
+ replies: parsed.replies
  };
  }
 
  const prompt = `Übersetze den folgenden Text präzise und natürlich von ${srcName} nach ${tgtName}.${darijaNote} Gib NUR die reine Übersetzung ohne Erklärung zurück:
 
 ${clean}`;
- const res = await fetchWithTimeout(url, {
- method: "POST",
- headers: { "Content-Type": "application/json" },
- body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
- }, 9000);
- if (!res.ok) throw new Error(`Gemini (${res.status})`);
- const data = await res.json();
- const out = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
+ const out = (await callGeminiEndpoint(settings.gmKey, prompt, false)).trim();
  return { text: out, source: "Gemini API", phon: "", replies: [] };
  }
 
@@ -543,15 +632,16 @@ ${clean}`;
  if (ltUnsupported.has(src) || ltUnsupported.has(tgt)) {
  throw new Error("LibreTranslate unterstützt diese Sprache nicht (bitte MyMemory oder Gemini wählen).");
  }
- if (!settings.ltUrl) throw new Error("LibreTranslate URL fehlt (Einstellungen).");
+ const ltUrl = normalizeLibreTranslateUrl(settings.ltUrl);
+ if (!ltUrl) throw new Error("LibreTranslate: " + t("apiTestMissing"));
  const payload = { q: clean, source: LANG_META[src].lt, target: LANG_META[tgt].lt, format: "text" };
  if (settings.ltKey) payload.api_key = settings.ltKey;
- const res = await fetchWithTimeout(settings.ltUrl, {
+ const res = await fetchWithTimeout(ltUrl, {
  method: "POST",
  headers: { "Content-Type": "application/json" },
  body: JSON.stringify(payload)
  }, 7500);
- if (!res.ok) throw new Error(`LibreTranslate (${res.status})`);
+ if (!res.ok) throw new Error(formatApiHttpError("LibreTranslate", res.status));
  const data = await res.json();
  return { text: data.translatedText || "", source: "LibreTranslate", phon: "", replies: [] };
  }

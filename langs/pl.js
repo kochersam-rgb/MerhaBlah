@@ -598,8 +598,16 @@ window.MERHABLAH_LANGS.pl = {
       "dashStatKnownLbl": "Opanowane fiszki",
       "labelDesignLook": "Styl i ulubiony kolor",
       "lookPop": "Neo-Pop (Żywy)",
-      "lookDirect": "Prosty i wyrazisty"
-    },
+      "lookDirect": "Prosty i wyrazisty",
+    "apiTestBtn": "Testuj połączenie",
+    "apiTestRunning": "Testowanie połączenia…",
+    "apiTestOk": "Połączenie działa",
+    "apiTestMissing": "Najpierw wpisz klucz lub adres URL.",
+    "apiTestOffline": "Tłumaczenie online jest wyłączone w Prywatności.",
+    "apiErrBadKey": "Klucz nieprawidłowy lub zablokowany (sprawdź w ⚙️).",
+    "apiErrRateLimit": "Osiągnięto limit – poczekaj chwilę lub przełącz na MyMemory.",
+    "apiErrServer": "Serwer niedostępny – sprawdź URL lub połączenie."
+  },
   "phrases": {
     "cat1": "Szybkie odpowiedzi, reakcje i ilości",
     "p1": "Tak, bardzo chętnie!",
