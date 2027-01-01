@@ -2082,12 +2082,17 @@
  window.addEventListener("pointerup", endPanDrag);
  window.addEventListener("pointercancel", endPanDrag);
 
- // 2-Finger Trackpad / Mausrad Panning innerhalb der 2D-Arena
+ // 2-Finger Trackpad / Mausrad Panning innerhalb der 2D-Arena (+ am unteren Rand weiter nach oben wischen schließt Overlay)
  arena?.addEventListener("wheel", (e) => {
  e.preventDefault();
+ const prevPanY = panY;
  panX = Math.max(-maxPanX, Math.min(maxPanX, panX - e.deltaX * 0.85));
  panY = Math.max(-maxPanY, Math.min(maxPanY, panY - e.deltaY * 0.85));
  if (typeof window.wakeCloudAnimation === "function") window.wakeCloudAnimation(false);
+ // Wenn bereits am unteren Rand der Bubble-Wolke und 2 Finger bewusst nach oben wischen (deltaY > 0):
+ if (e.deltaY > 10 && Math.abs(e.deltaY) > Math.abs(e.deltaX) * 1.35 && prevPanY <= -maxPanY + 2 && panY <= -maxPanY + 2) {
+ if (typeof window.feedOverlayCloseWheel === "function") window.feedOverlayCloseWheel(e.deltaY);
+ }
  }, { passive: false });
 
  // Filtersuche im Overlay (v14.35: ✕-Button schließt Suchleiste sauber)
@@ -2766,23 +2771,39 @@
  }
  }, true);
 
- // --- FEHLERTOLERANTE 2-STUFEN PULL-DOWN-GESTE (FAST BUBBLES + BEWUSSTES SEITE-NEU-LADEN AB ~55 %) ---
+ // --- VERFEINERTE 2-ZONEN PULL-DOWN-GESTE (OBEN 35 %: BUBBLES + RELOAD | UNTEN 65 %: NUR BUBBLES) ---
  let pullStartY = null;
  let pullStartX = null;
  let pullStartTime = 0;
  let pullPeakDy = 0;
  let pullStage = 0; // 0 = aus, 1 = Fast Bubbles, 2 = Seite neu laden
+ let pullAllowRefresh = false;
 
- const PULL_MIN_SHOW = 20;
- const PULL_TRIGGER_PX = 95;
- const PULL_MIN_MS = 100;
- const getRefreshThresholdPx = () => Math.max(260, Math.round((window.innerHeight || 720) * 0.55));
+ const PULL_MIN_SHOW = 18;
+ const PULL_TRIGGER_TOP_PX = 86;
+ const PULL_TRIGGER_LOWER_PX = 68;
+ const PULL_MIN_TOP_MS = 70;
+ const PULL_MIN_LOWER_MS = 50;
+ const getRefreshThresholdPx = () => Math.max(250, Math.round((window.innerHeight || 720) * 0.55));
+
+ const hasScrolledAncestor = (el) => {
+ let node = el;
+ while (node && node !== document.body && node !== document.documentElement) {
+ if (node.scrollHeight > node.clientHeight + 4 && node.scrollTop > 4) {
+ const ov = window.getComputedStyle?.(node)?.overflowY;
+ if (ov === "auto" || ov === "scroll") return true;
+ }
+ node = node.parentElement;
+ }
+ return false;
+ };
 
  const resetPullUI = () => {
  indicator?.classList.remove("visible", "armed", "is-refresh-armed");
  if (progressFill) progressFill.style.width = "0%";
  pullStage = 0;
  pullPeakDy = 0;
+ pullAllowRefresh = false;
  };
 
  window.addEventListener("touchstart", (e) => {
@@ -2790,6 +2811,7 @@
  const modalOpen = !document.getElementById("onboardingModal")?.classList.contains("hidden") ||
  !document.getElementById("settingsModal")?.classList.contains("hidden") ||
  !document.getElementById("bookmarkPanel")?.classList.contains("hidden") ||
+ !document.getElementById("fullscreenShowCard")?.classList.contains("hidden") ||
  document.body.classList.contains("room-focus-active");
  // Edge-Guard: im geöffneten Fast-Bubbles-Overlay äußerste 28 px links/rechts blockieren (gegen Browser-Zurück/Vor)
  if (overlayOpen && e.touches?.length) {
@@ -2804,17 +2826,21 @@
  if (!touch) return;
  const startY = touch.clientY;
  const startX = touch.clientX;
- // Sichere Innenzone: nicht in OS-Rändern (oben >= 44px, links/rechts >= 32px) und nicht in Textfeldern
- const inSafeZone = startY >= 44 && startX >= 32 && startX <= (window.innerWidth - 32);
+ const vh = window.innerHeight || 720;
+ // Sichere Innenzone: nicht in OS-Rändern (oben >= 36px, links/rechts >= 28px) und nicht in Textfeldern
+ const inSafeZone = startY >= 36 && startX >= 28 && startX <= (window.innerWidth - 28);
  const inEditable = !!e.target?.closest("input, textarea, select, [contenteditable]");
- if (window.scrollY <= 2 && inSafeZone && !inEditable) {
+ if (window.scrollY <= 12 && !hasScrolledAncestor(e.target) && inSafeZone && !inEditable) {
  pullStartY = startY;
  pullStartX = startX;
  pullStartTime = performance.now();
  pullPeakDy = 0;
  pullStage = 0;
+ // Oberes Drittel (~35 %): Fast Bubbles + tiefes Neu-Laden | Untere ~65 %: NUR Fast Bubbles!
+ pullAllowRefresh = startY <= vh * 0.35;
  } else {
  pullStartY = null;
+ pullAllowRefresh = false;
  }
  }, { passive: false });
 
@@ -2826,24 +2852,27 @@
  const dx = Math.abs(curX - pullStartX);
  const elapsed = performance.now() - pullStartTime;
 
- if (dy > 10 && dy > dx * 0.75 && window.scrollY <= 2) {
+ if (dy > 8 && dy > dx * 0.65 && window.scrollY <= 12) {
  // Verhindert den weißen Browser-Rubberband-Streifen oben
  if (e.cancelable) e.preventDefault();
  pullPeakDy = Math.max(pullPeakDy, dy);
- const effectiveDy = Math.max(dy, pullPeakDy * 0.85);
+ const effectiveDy = Math.max(dy, pullPeakDy * 0.88);
 
  if (effectiveDy > PULL_MIN_SHOW) {
+ const triggerPx = pullAllowRefresh ? PULL_TRIGGER_TOP_PX : PULL_TRIGGER_LOWER_PX;
+ const minMs = pullAllowRefresh ? PULL_MIN_TOP_MS : PULL_MIN_LOWER_MS;
  const refreshPx = getRefreshThresholdPx();
- const pct = Math.min(100, Math.round(((effectiveDy - PULL_MIN_SHOW) / (refreshPx - PULL_MIN_SHOW)) * 100));
+ const barDenom = pullAllowRefresh ? (refreshPx - PULL_MIN_SHOW) : (triggerPx - PULL_MIN_SHOW);
+ const pct = Math.min(100, Math.round(((effectiveDy - PULL_MIN_SHOW) / Math.max(20, barDenom)) * 100));
  indicator?.classList.add("visible");
  if (progressFill) progressFill.style.width = `${pct}%`;
 
- if (dy >= refreshPx && elapsed >= 260) {
+ if (pullAllowRefresh && dy >= refreshPx && elapsed >= 240) {
  if (pullStage !== 2) triggerHaptic([14, 35, 22]);
  pullStage = 2;
  indicator?.classList.add("armed", "is-refresh-armed");
  if (indicatorText) indicatorText.textContent = "↻ Loslassen zum Neu-Laden";
- } else if (effectiveDy >= PULL_TRIGGER_PX && elapsed >= PULL_MIN_MS) {
+ } else if (effectiveDy >= triggerPx && elapsed >= minMs) {
  if (pullStage === 0) triggerHaptic(12);
  pullStage = 1;
  indicator?.classList.add("armed");
@@ -2855,8 +2884,10 @@
  if (indicatorText) indicatorText.textContent = "↓ Weiterziehen…";
  }
  }
- } else if (dy < 6) {
+ } else if (dy < 4) {
+ const keepAllow = pullAllowRefresh;
  resetPullUI();
+ pullAllowRefresh = keepAllow;
  }
  }, { passive: false });
 
@@ -2872,17 +2903,73 @@
  }
  }, { passive: true });
 
- // Desktop-Ergänzung: Bewusstes Wheel-Up-Overscroll bei scrollY <= 2
+ // Desktop-Ergänzung: 2-Finger-Wisch nach unten öffnet Fast Bubbles; 2-Finger-Wisch nach oben schließt sie wieder
  let wheelPullAccum = 0;
  let wheelResetTimer = null;
+ let wheelCloseAccum = 0;
+ let wheelCloseResetTimer = null;
+
+ const resetCloseWheelFeedback = () => {
+ wheelCloseAccum = 0;
+ if (overlay && !overlay.classList.contains("hidden")) {
+ overlay.style.transition = "";
+ overlay.style.transform = "";
+ }
+ };
+
+ window.feedOverlayCloseWheel = function(deltaY) {
+ const overlayOpen = !overlay?.classList.contains("hidden");
+ const showCardOpen = !document.getElementById("fullscreenShowCard")?.classList.contains("hidden");
+ const customOpen = !document.getElementById("customDialogPhraseModal")?.classList.contains("hidden");
+ if (!overlayOpen || showCardOpen || customOpen) return;
+ wheelCloseAccum += Math.max(0, deltaY);
+ const pullUpPx = Math.min(72, Math.round(wheelCloseAccum * 0.28));
+ if (overlay && !(typeof window.isLiteModeActive === "function" && window.isLiteModeActive())) {
+ overlay.style.transition = "none";
+ overlay.style.transform = `translateY(-${pullUpPx}px)`;
+ }
+ clearTimeout(wheelCloseResetTimer);
+ wheelCloseResetTimer = setTimeout(() => {
+ if (overlay && !overlay.classList.contains("hidden")) {
+ overlay.style.transition = "transform 0.22s ease";
+ overlay.style.transform = "";
+ }
+ wheelCloseAccum = 0;
+ }, 360);
+ if (wheelCloseAccum >= 210) {
+ clearTimeout(wheelCloseResetTimer);
+ wheelCloseAccum = 0;
+ if (overlay) {
+ overlay.style.transition = "";
+ overlay.style.transform = "";
+ }
+ closeDialogGraphOverlay();
+ }
+ };
+
  window.addEventListener("wheel", (e) => {
  const overlayOpen = !overlay?.classList.contains("hidden");
  const modalOpen = !document.getElementById("onboardingModal")?.classList.contains("hidden") ||
  !document.getElementById("settingsModal")?.classList.contains("hidden") ||
  !document.getElementById("bookmarkPanel")?.classList.contains("hidden") ||
+ !document.getElementById("fullscreenShowCard")?.classList.contains("hidden") ||
+ !document.getElementById("customDialogPhraseModal")?.classList.contains("hidden") ||
  document.body.classList.contains("room-focus-active");
- if (overlayOpen || modalOpen || settings.pullDownEnabled === false) return;
- if (window.scrollY <= 2 && e.deltaY < -18) {
+ if (modalOpen) return;
+
+ if (overlayOpen) {
+ // Innerhalb scrollbarer Pop-outs, des Übersetzer-Kastens oder der Arena (die ihr eigenes Wheel-Panning hat) nicht doppelt zählen
+ if (e.target?.closest("#dialogCloudArena, #dialogActiveCard, #cloudThreadPopout, #cloudNumpadPopout")) return;
+ if (e.deltaY > 10 && Math.abs(e.deltaY) > Math.abs(e.deltaX) * 1.2) {
+ window.feedOverlayCloseWheel(e.deltaY);
+ } else if (e.deltaY < -6 && wheelCloseAccum > 0) {
+ resetCloseWheelFeedback();
+ }
+ return;
+ }
+
+ if (settings.pullDownEnabled === false) return;
+ if (window.scrollY <= 4 && e.deltaY < -18) {
  wheelPullAccum += Math.abs(e.deltaY);
  const pct = Math.min(100, Math.round((wheelPullAccum / 240) * 100));
  indicator?.classList.add("visible");

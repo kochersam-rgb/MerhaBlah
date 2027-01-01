@@ -1,9 +1,9 @@
 // =========================================================================
-// MERHABLAH v14.38 — js/app-threads.js
+// MERHABLAH v14.40 — js/app-threads.js
 // Dialog-Faden (Spickzettel/Sequenzen für Arzt, Amt, Einkauf & Alltag):
-// Mehrere Fäden verwalten, Touch/Maus Drag & Drop, gelbes Pop-out über den
-// Bubbles (nummeriert + erster Satz), glattes Finger-Wecker-Rollrad im Vollbild
-// & sicherer Speichern-Rücksprung
+// Mehrere Fäden verwalten (einzeilig scrollbar), Touch/Maus Drag & Drop,
+// gelbes Pop-out über den Bubbles, natives Scroll-Snap-Rollrad im Vollbild
+// mit Haptik/Einrast-Leuchten & sicherer „Speichern & schließen“-Rücksprung
 // =========================================================================
 
 const THREADS_STORAGE_KEY = "merhablah_threads_v1";
@@ -301,67 +301,37 @@ function openThreadEditorFromOverlay(threadId) {
 }
 window.openThreadEditorFromOverlay = openThreadEditorFromOverlay;
 
-// --- VOLLBILD-VORZEIGEKARTE MIT SMOOTH iPHONE-WECKER-ROLLRAD ---
+// --- VOLLBILD-VORZEIGEKARTE MIT NATIVEM SCROLL-SNAP-ROLLRAD (WECKER-EFEKT + HAPTIK/IMPULS) ---
 let showCardWheelItems = null;
 let showCardWheelIndex = 0;
 let showCardWheelTitle = "";
 let showCardWheelThreadId = null;
+let wheelRafId = null;
+let wheelSuppressSnapFeedback = false;
+let wheelScrolledAt = 0;
+let wheelLensPulseTimer = null;
 
-function renderShowCardWheelFrame() {
-  const el = document.getElementById("fullscreenShowCard");
-  const headerBar = document.getElementById("showCardWheelHeader");
-  const titleEl = document.getElementById("showCardWheelTitle");
-  const counterEl = document.getElementById("showCardWheelCounter");
-  const prevSlot = document.getElementById("showCardWheelPrev");
-  const nextSlot = document.getElementById("showCardWheelNext");
-  const tag = document.getElementById("showCardLangTag");
-  const main = document.getElementById("showCardMainText");
-  const pronEl = document.getElementById("showCardPronText");
-  const sub = document.getElementById("showCardSubText");
+function triggerWheelSnapFeedback() {
+  try {
+    if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+      navigator.vibrate(10);
+    }
+  } catch (_) {}
+  const lens = document.getElementById("showCardWheelLens");
+  if (!lens) return;
+  const lite = typeof window.isLiteModeActive === "function" && window.isLiteModeActive();
+  if (lite) return;
+  lens.classList.remove("is-snap-pulse");
+  void lens.offsetWidth;
+  lens.classList.add("is-snap-pulse");
+  clearTimeout(wheelLensPulseTimer);
+  wheelLensPulseTimer = setTimeout(() => lens.classList.remove("is-snap-pulse"), 260);
+}
+
+function bindShowCardWheelActions(cur) {
   const spk = document.getElementById("showCardSpeakBtn");
   const cpy = document.getElementById("showCardCopyBtn");
-  if (!el || !main) return;
-
-  const hasItems = Array.isArray(showCardWheelItems) && showCardWheelItems.length > 0;
-  const hasWheel = hasItems && showCardWheelItems.length > 1;
-  el.classList.toggle("is-wheel-mode", hasWheel);
-  headerBar?.classList.toggle("hidden", !hasItems);
-
-  if (!hasItems) {
-    if (prevSlot) { prevSlot.textContent = ""; prevSlot.classList.add("hidden"); }
-    if (nextSlot) { nextSlot.textContent = ""; nextSlot.classList.add("hidden"); }
-    return;
-  }
-
-  showCardWheelIndex = Math.max(0, Math.min(showCardWheelItems.length - 1, showCardWheelIndex));
-  const cur = showCardWheelItems[showCardWheelIndex];
-  const prev = showCardWheelIndex > 0 ? showCardWheelItems[showCardWheelIndex - 1] : null;
-  const next = showCardWheelIndex < showCardWheelItems.length - 1 ? showCardWheelItems[showCardWheelIndex + 1] : null;
-
-  if (titleEl) titleEl.textContent = showCardWheelTitle || "Mein Faden";
-  if (counterEl) counterEl.textContent = `${showCardWheelIndex + 1} / ${showCardWheelItems.length}`;
-  if (tag) tag.textContent = LANG_META[cur.langCode]?.name || cur.langCode;
-  main.dir = LANG_META[cur.langCode]?.dir || "ltr";
-  main.textContent = cur.tgtText || cur.srcText || "–";
-  if (pronEl) {
-    pronEl.dir = "ltr";
-    pronEl.textContent = cur.pronText ? `🗣️ ${cur.pronText}` : "";
-  }
-  if (sub) sub.textContent = cur.srcText || "";
-
-  if (prevSlot) {
-    prevSlot.classList.toggle("hidden", !hasWheel);
-    prevSlot.classList.toggle("is-empty", !prev);
-    prevSlot.textContent = prev ? (prev.tgtText || prev.srcText) : "";
-    prevSlot.dir = prev ? (LANG_META[prev.langCode]?.dir || "ltr") : "ltr";
-  }
-  if (nextSlot) {
-    nextSlot.classList.toggle("hidden", !hasWheel);
-    nextSlot.classList.toggle("is-empty", !next);
-    nextSlot.textContent = next ? (next.tgtText || next.srcText) : "";
-    nextSlot.dir = next ? (LANG_META[next.langCode]?.dir || "ltr") : "ltr";
-  }
-
+  if (!cur) return;
   if (spk) {
     const canSpk = typeof canSpeakLang === "function" && canSpeakLang(cur.langCode);
     spk.classList.toggle("hidden", !canSpk);
@@ -376,25 +346,146 @@ function renderShowCardWheelFrame() {
   }
 }
 
+function syncWheelReelPadding() {
+  const reel = document.getElementById("showCardWheelReel");
+  if (!reel || reel.classList.contains("hidden")) return;
+  const h = reel.clientHeight || window.innerHeight * 0.62;
+  const pad = Math.max(48, Math.round(h * 0.36));
+  reel.style.paddingTop = `${pad}px`;
+  reel.style.paddingBottom = `${pad}px`;
+}
+
+function updateWheelReelVisuals(allowFeedback) {
+  const reel = document.getElementById("showCardWheelReel");
+  if (!reel || !Array.isArray(showCardWheelItems) || !showCardWheelItems.length) return;
+  const slots = reel.querySelectorAll(".showcard-reel-slot");
+  if (!slots.length) return;
+
+  const reelRect = reel.getBoundingClientRect();
+  const reelCenter = reelRect.top + reelRect.height * 0.5;
+  const falloff = Math.max(120, reelRect.height * 0.42);
+  const lite = typeof window.isLiteModeActive === "function" && window.isLiteModeActive();
+
+  let closestIdx = showCardWheelIndex;
+  let minDist = Infinity;
+
+  slots.forEach((slot, idx) => {
+    const r = slot.getBoundingClientRect();
+    const slotCenter = r.top + r.height * 0.5;
+    const dist = Math.abs(slotCenter - reelCenter);
+    if (dist < minDist) {
+      minDist = dist;
+      closestIdx = idx;
+    }
+    if (!lite) {
+      const norm = Math.min(1.25, dist / falloff);
+      const scale = Math.max(0.75, 1 - norm * 0.23);
+      const opacity = Math.max(0.18, 1 - norm * 0.78);
+      slot.style.transform = `scale(${scale.toFixed(3)})`;
+      slot.style.opacity = opacity.toFixed(3);
+    } else {
+      slot.style.transform = "";
+      slot.style.opacity = "";
+    }
+  });
+
+  slots.forEach((slot, idx) => {
+    slot.classList.toggle("is-centered", idx === closestIdx);
+    slot.setAttribute("aria-selected", idx === closestIdx ? "true" : "false");
+  });
+
+  if (closestIdx !== showCardWheelIndex) {
+    showCardWheelIndex = closestIdx;
+    const counterEl = document.getElementById("showCardWheelCounter");
+    if (counterEl) counterEl.textContent = `${showCardWheelIndex + 1} / ${showCardWheelItems.length}`;
+    const cur = showCardWheelItems[showCardWheelIndex];
+    bindShowCardWheelActions(cur);
+    if (allowFeedback && !wheelSuppressSnapFeedback) {
+      triggerWheelSnapFeedback();
+    }
+  }
+}
+
+function scrollWheelReelToIndex(idx, smooth = true) {
+  const reel = document.getElementById("showCardWheelReel");
+  if (!reel || !Array.isArray(showCardWheelItems) || !showCardWheelItems.length) return;
+  const clamped = Math.max(0, Math.min(showCardWheelItems.length - 1, idx));
+  const slot = reel.querySelector(`.showcard-reel-slot[data-wheel-idx="${clamped}"]`);
+  if (!slot) return;
+  const lite = typeof window.isLiteModeActive === "function" && window.isLiteModeActive();
+  const targetTop = slot.offsetTop + slot.offsetHeight * 0.5 - reel.clientHeight * 0.5;
+  reel.scrollTo({
+    top: Math.max(0, targetTop),
+    behavior: (smooth && !lite) ? "smooth" : "auto"
+  });
+}
+
+function buildShowCardWheelReel() {
+  const el = document.getElementById("fullscreenShowCard");
+  const headerBar = document.getElementById("showCardWheelHeader");
+  const titleEl = document.getElementById("showCardWheelTitle");
+  const counterEl = document.getElementById("showCardWheelCounter");
+  const reel = document.getElementById("showCardWheelReel");
+  const lens = document.getElementById("showCardWheelLens");
+  const singleStage = document.getElementById("showCardSingleStage");
+  if (!el || !reel) return;
+
+  const hasItems = Array.isArray(showCardWheelItems) && showCardWheelItems.length > 0;
+  const hasWheel = hasItems && showCardWheelItems.length > 1;
+  el.classList.toggle("is-wheel-mode", hasItems);
+  el.classList.toggle("is-multi-wheel", hasWheel);
+  headerBar?.classList.toggle("hidden", !hasItems);
+  lens?.classList.toggle("hidden", !hasItems);
+  reel.classList.toggle("hidden", !hasItems);
+  singleStage?.classList.toggle("hidden", hasItems);
+
+  if (!hasItems) {
+    reel.innerHTML = "";
+    return;
+  }
+
+  showCardWheelIndex = Math.max(0, Math.min(showCardWheelItems.length - 1, showCardWheelIndex));
+  if (titleEl) titleEl.textContent = showCardWheelTitle || "Mein Faden";
+  if (counterEl) counterEl.textContent = `${showCardWheelIndex + 1} / ${showCardWheelItems.length}`;
+
+  reel.innerHTML = "";
+  showCardWheelItems.forEach((item, idx) => {
+    const slot = document.createElement("div");
+    slot.className = "showcard-reel-slot" + (idx === showCardWheelIndex ? " is-centered" : "");
+    slot.dataset.wheelIdx = String(idx);
+    slot.setAttribute("role", "option");
+    slot.setAttribute("aria-selected", idx === showCardWheelIndex ? "true" : "false");
+
+    const langName = LANG_META[item.langCode]?.name || item.langCode || "–";
+    const dir = LANG_META[item.langCode]?.dir || "ltr";
+
+    slot.innerHTML =
+      `<span class="showcard-lang-tag">${escapeHtml(langName)}</span>` +
+      `<div class="showcard-main-text" dir="${dir}">${escapeHtml(item.tgtText || item.srcText || "–")}</div>` +
+      (item.pronText ? `<div class="showcard-pronunciation" dir="ltr">🗣️ ${escapeHtml(item.pronText)}</div>` : "") +
+      (item.srcText ? `<div class="showcard-sub-text">${escapeHtml(item.srcText)}</div>` : "");
+
+    slot.addEventListener("click", (ev) => {
+      if (Date.now() - wheelScrolledAt < 200) {
+        ev.stopPropagation();
+        return;
+      }
+      if (idx !== showCardWheelIndex) {
+        ev.stopPropagation();
+        scrollWheelReelToIndex(idx, true);
+      }
+    });
+    reel.appendChild(slot);
+  });
+
+  bindShowCardWheelActions(showCardWheelItems[showCardWheelIndex]);
+}
+
 function stepShowCardWheel(delta) {
   if (!Array.isArray(showCardWheelItems) || showCardWheelItems.length < 2) return;
   const nextIdx = Math.max(0, Math.min(showCardWheelItems.length - 1, showCardWheelIndex + delta));
   if (nextIdx === showCardWheelIndex) return;
-  showCardWheelIndex = nextIdx;
-  const stage = document.getElementById("showCardWheelStage");
-  if (stage) {
-    stage.style.transition = "";
-    stage.style.transform = "";
-    const lite = typeof window.isLiteModeActive === "function" && window.isLiteModeActive();
-    if (!lite) {
-      stage.classList.remove("roll-up", "roll-down");
-      void stage.offsetWidth;
-      stage.classList.add(delta > 0 ? "roll-up" : "roll-down");
-      clearTimeout(stage._rollTimer);
-      stage._rollTimer = setTimeout(() => stage.classList.remove("roll-up", "roll-down"), 300);
-    }
-  }
-  renderShowCardWheelFrame();
+  scrollWheelReelToIndex(nextIdx, true);
 }
 
 function openThreadWheelShowCard(threadObj, startIndex = 0) {
@@ -409,8 +500,17 @@ function openThreadWheelShowCard(threadObj, startIndex = 0) {
   showCardWheelThreadId = th.id;
   showCardWheelItems = th.items.map((it) => getThreadItemDisplay(it));
   showCardWheelIndex = Math.max(0, Math.min(showCardWheelItems.length - 1, startIndex));
-  renderShowCardWheelFrame();
+
+  wheelSuppressSnapFeedback = true;
+  buildShowCardWheelReel();
   el.classList.remove("hidden");
+
+  requestAnimationFrame(() => {
+    syncWheelReelPadding();
+    scrollWheelReelToIndex(showCardWheelIndex, false);
+    updateWheelReelVisuals(false);
+    setTimeout(() => { wheelSuppressSnapFeedback = false; }, 160);
+  });
 }
 window.openThreadWheelShowCard = openThreadWheelShowCard;
 
@@ -419,16 +519,18 @@ window.resetShowCardWheelState = function() {
   showCardWheelIndex = 0;
   showCardWheelTitle = "";
   showCardWheelThreadId = null;
+  wheelSuppressSnapFeedback = false;
+  if (wheelRafId) { cancelAnimationFrame(wheelRafId); wheelRafId = null; }
   const el = document.getElementById("fullscreenShowCard");
-  el?.classList.remove("is-wheel-mode");
+  el?.classList.remove("is-wheel-mode", "is-multi-wheel");
   document.getElementById("showCardWheelHeader")?.classList.add("hidden");
-  document.getElementById("showCardWheelPrev")?.classList.add("hidden");
-  document.getElementById("showCardWheelNext")?.classList.add("hidden");
-  const stage = document.getElementById("showCardWheelStage");
-  if (stage) {
-    stage.style.transition = "";
-    stage.style.transform = "";
+  document.getElementById("showCardWheelLens")?.classList.add("hidden");
+  const reel = document.getElementById("showCardWheelReel");
+  if (reel) {
+    reel.classList.add("hidden");
+    reel.innerHTML = "";
   }
+  document.getElementById("showCardSingleStage")?.classList.remove("hidden");
 };
 
 // --- RENDERING: DIALOG-FADEN (#view-threads) + TOUCH/MAUS DRAG & DROP ---
@@ -461,6 +563,12 @@ function renderThreadsChipsOnly() {
     showAppToast("Neuer Faden angelegt ✓");
   });
   bar.appendChild(addChip);
+
+  // Aktiven Faden-Chip sanft im horizontalen Streifen zentrieren
+  const activeChip = bar.querySelector(".thread-select-chip.active");
+  if (activeChip && typeof activeChip.scrollIntoView === "function") {
+    try { activeChip.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" }); } catch (_) {}
+  }
 }
 
 function attachThreadDragHandle(handleEl, rowEl, itemIdx, listEl) {
@@ -774,75 +882,32 @@ function initThreadsFeature() {
     openThreadEditorFromOverlay(showCardWheelThreadId || getActiveThread()?.id);
   });
 
-  // Vollbild-Vorzeigekarte: Smooth Finger-Rollrad (folgt direkt dem Finger + schnappt weich ein)
+  // Vollbild-Vorzeigekarte: Natives Scroll-Snap-Rollrad (flüssiges Momentum + mittiges Einrasten + Haptik)
   const scEl = document.getElementById("fullscreenShowCard");
-  const stageEl = document.getElementById("showCardWheelStage");
-  let scTouchStartY = null;
-  let scCurDy = 0;
-  let scDragged = false;
-  let scWheelLock = 0;
+  const reelEl = document.getElementById("showCardWheelReel");
 
-  const isLite = () => typeof window.isLiteModeActive === "function" && window.isLiteModeActive();
-
-  scEl?.addEventListener("touchstart", (e) => {
-    if (!Array.isArray(showCardWheelItems) || showCardWheelItems.length < 2) return;
-    scTouchStartY = e.touches[0]?.clientY ?? null;
-    scCurDy = 0;
-    scDragged = false;
-    if (stageEl && !isLite()) stageEl.style.transition = "none";
+  reelEl?.addEventListener("scroll", () => {
+    wheelScrolledAt = Date.now();
+    if (wheelRafId) return;
+    wheelRafId = requestAnimationFrame(() => {
+      wheelRafId = null;
+      updateWheelReelVisuals(true);
+    });
   }, { passive: true });
 
-  scEl?.addEventListener("touchmove", (e) => {
-    if (scTouchStartY === null) return;
-    const y = e.touches[0]?.clientY ?? scTouchStartY;
-    const dy = y - scTouchStartY;
-    if (Math.abs(dy) > 8) scDragged = true;
-    scCurDy = dy;
-    if (stageEl && !isLite()) {
-      const clamped = Math.max(-110, Math.min(110, dy * 0.58));
-      stageEl.style.transform = `translate3d(0, ${clamped.toFixed(1)}px, 0)`;
-    }
-  }, { passive: true });
+  window.addEventListener("resize", () => {
+    if (!scEl || scEl.classList.contains("hidden") || !Array.isArray(showCardWheelItems) || !showCardWheelItems.length) return;
+    wheelSuppressSnapFeedback = true;
+    syncWheelReelPadding();
+    scrollWheelReelToIndex(showCardWheelIndex, false);
+    updateWheelReelVisuals(false);
+    setTimeout(() => { wheelSuppressSnapFeedback = false; }, 140);
+  });
 
-  scEl?.addEventListener("touchend", () => {
-    if (scTouchStartY === null) return;
-    const dy = scCurDy;
-    scTouchStartY = null;
-    scCurDy = 0;
-    if (Math.abs(dy) >= 44) {
-      stepShowCardWheel(dy < 0 ? 1 : -1);
-    } else if (stageEl) {
-      stageEl.style.transition = isLite() ? "none" : "transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)";
-      stageEl.style.transform = "";
-    }
-  }, { passive: true });
-
-  scEl?.addEventListener("wheel", (e) => {
-    if (!Array.isArray(showCardWheelItems) || showCardWheelItems.length < 2) return;
-    const now = Date.now();
-    if (now - scWheelLock < 180) return;
-    if (Math.abs(e.deltaY) > 12) {
-      e.preventDefault();
-      scWheelLock = now;
-      stepShowCardWheel(e.deltaY > 0 ? 1 : -1);
-    }
-  }, { passive: false });
-
-  // Klick auf leeren Hintergrund schließt; Klick auf Vorschau rollt; Klick auf Titel öffnet Editor
+  // Klick nach Scroll-Bewegung schließt nicht aus Versehen; Klick auf Titel/Buttons wird nicht abgefangen
   scEl?.addEventListener("click", (e) => {
-    if (scDragged) {
-      scDragged = false;
+    if (Date.now() - wheelScrolledAt < 220) {
       e.stopImmediatePropagation();
-      return;
-    }
-    if (e.target.closest("#showCardWheelPrev")) {
-      e.stopImmediatePropagation();
-      stepShowCardWheel(-1);
-      return;
-    }
-    if (e.target.closest("#showCardWheelNext")) {
-      e.stopImmediatePropagation();
-      stepShowCardWheel(1);
       return;
     }
     if (e.target.closest("#showCardWheelTitleBtn, .showcard-actions button")) {

@@ -8,7 +8,7 @@
  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
  <link rel="manifest" href="./site.webmanifest" />
- <title>MerhaBlah v14.39 — 16-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
+ <title>MerhaBlah v14.40 — 16-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/modules.css" />
   <link rel="stylesheet" href="./css/bubbles.css" />
@@ -923,7 +923,7 @@
  </button>
  </div>
 
- <button type="button" class="primary thread-save-btn" id="threadSaveReturnBtn">Speichern</button>
+ <button type="button" class="primary thread-save-btn" id="threadSaveReturnBtn">Speichern &amp; schließen</button>
 
  <div class="thread-empty-hint hidden" id="threadEmptyHint">
  <strong>Dieser Faden ist noch leer.</strong>
@@ -1512,7 +1512,7 @@
  </div>
  </div>
 
- <!-- VOLLBILD-VORZEIGEKARTE (ZUM HINHALTEN IM ALLTAG + SMOOTH iPHONE-WECKER-ROLLRAD FÜR FÄDEN) -->
+ <!-- VOLLBILD-VORZEIGEKARTE (ZUM HINHALTEN IM ALLTAG + NATIVES SCROLL-SNAP-ROLLRAD FÜR FÄDEN) -->
  <div class="showcard-backdrop hidden" id="fullscreenShowCard" role="dialog" aria-modal="true" aria-label="Vorzeigekarte">
  <div class="showcard-wheel-header hidden" id="showCardWheelHeader">
  <button type="button" class="showcard-wheel-title-btn" id="showCardWheelTitleBtn" title="Faden bearbeiten" aria-label="Faden bearbeiten">
@@ -1521,15 +1521,15 @@
  </button>
  <span class="showcard-wheel-counter" id="showCardWheelCounter">1 / 1</span>
  </div>
- <div class="showcard-wheel-stage" id="showCardWheelStage">
- <div class="showcard-wheel-preview prev hidden" id="showCardWheelPrev" role="button" tabindex="0" aria-label="Vorheriger Satz"></div>
- <div class="showcard-wheel-active" id="showCardWheelActive">
+ <div class="showcard-wheel-viewport" id="showCardWheelViewport">
+ <div class="showcard-wheel-lens hidden" id="showCardWheelLens" aria-hidden="true"></div>
+ <div class="showcard-wheel-reel hidden" id="showCardWheelReel" role="listbox" aria-label="Sätze im Dialog-Faden"></div>
+ <div class="showcard-single-stage" id="showCardSingleStage">
  <span class="showcard-lang-tag" id="showCardLangTag">–</span>
  <div class="showcard-main-text" id="showCardMainText">–</div>
  <div class="showcard-pronunciation" id="showCardPronText" dir="ltr"></div>
  <div class="showcard-sub-text" id="showCardSubText">–</div>
  </div>
- <div class="showcard-wheel-preview next hidden" id="showCardWheelNext" role="button" tabindex="0" aria-label="Nächster Satz"></div>
  </div>
  <div class="showcard-actions">
  <button type="button" class="teal btn-ico-wrap hidden" id="showCardSpeakBtn">
