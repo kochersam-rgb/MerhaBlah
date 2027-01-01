@@ -586,7 +586,16 @@ window.MERHABLAH_LANGS.uk = {
       "fbOpt_org": "Використання у школі, громаді чи організації",
       "fbOpt_misc": "Інше",
       "fbOpt_replyYes": "Так, контакт нижче",
-      "fbOpt_replyNo": "Ні, лише ідея"
+      "fbOpt_replyNo": "Ні, лише ідея",
+      "infoHideEmailBtn": "Сховати контактний e-mail",
+      "contactEmailCopied": "E-mail скопійовано ✓",
+      "tandemTurnPh": "Пишіть тут (перемикається після надсилання)…",
+      "learnBadgeCardsFmt": "{n} карток",
+      "learnBadgeKnownFmt": "{n} вивчено",
+      "dashStatLangsLbl": "Використані мови",
+      "dashStatCustomLbl": "Власні фрази",
+      "dashStatThreadsLbl": "Ланцюжки",
+      "dashStatKnownLbl": "Вивчені картки"
     },
   "phrases": {
     "cat1": "Швидкі відповіді, реакції та кількість",

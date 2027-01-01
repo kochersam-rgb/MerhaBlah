@@ -480,7 +480,16 @@ window.MERHABLAH_LANGS.ku = {
       "fbOpt_org": "Bikaranîn li komele, dibistan an şaredariyê",
       "fbOpt_misc": "Din",
       "fbOpt_replyYes": "Erê, têkilî li jêr e",
-      "fbOpt_replyNo": "Na, tenê pêşniyar"
+      "fbOpt_replyNo": "Na, tenê pêşniyar",
+      "infoHideEmailBtn": "E-nameya têkiliyê veşêre",
+      "contactEmailCopied": "E-name hat kopîkirin ✓",
+      "tandemTurnPh": "Li vir binivîse (piştî şandinê diguhere)…",
+      "learnBadgeCardsFmt": "{n} kart",
+      "learnBadgeKnownFmt": "{n} fêrbûyî",
+      "dashStatLangsLbl": "Zimanên bikarhatî",
+      "dashStatCustomLbl": "Hevokên te",
+      "dashStatThreadsLbl": "Rêber",
+      "dashStatKnownLbl": "Kartên fêrbûyî"
     },
   "phrases": {
     "cat1": "Bersivên rasterast, bertek & hejmar",

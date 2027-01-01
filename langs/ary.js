@@ -480,7 +480,16 @@ window.MERHABLAH_LANGS.ary = {
       "fbOpt_org": "استعمال فجمعية ولا مدرسة",
       "fbOpt_misc": "أخرى",
       "fbOpt_replyYes": "إيه، التواصل لتحت",
-      "fbOpt_replyNo": "لا، غير فكرة"
+      "fbOpt_replyNo": "لا، غير فكرة",
+      "infoHideEmailBtn": "خبّي إيميل التواصل",
+      "contactEmailCopied": "تكوبا الإيميل ✓",
+      "tandemTurnPh": "كتب هنا (كيتبدل من بعد الإرسال)…",
+      "learnBadgeCardsFmt": "{n} بطاقات",
+      "learnBadgeKnownFmt": "{n} حافظهم",
+      "dashStatLangsLbl": "لغات مستعملين",
+      "dashStatCustomLbl": "جمل ديالك",
+      "dashStatThreadsLbl": "ليستات",
+      "dashStatKnownLbl": "بطاقات حافظهم"
     },
   "phrases": {
     "cat1": "أجوبة سريعة، ردود فعل وكميات",

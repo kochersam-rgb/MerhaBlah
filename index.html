@@ -8,7 +8,7 @@
  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
  <link rel="manifest" href="./site.webmanifest" />
- <title>MerhaBlah v14.52 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
+ <title>MerhaBlah v14.53 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/modules.css" />
   <link rel="stylesheet" href="./css/bubbles.css" />
@@ -275,9 +275,11 @@
  <div class="dash-spark-bars" id="dashSparkBars"></div>
  </div>
 
- <div class="dash-lang-mix hidden" id="dashLangMixWrap">
- <span class="small" data-i18n="dashLangMix">Sprachen-Mix</span>
- <div id="dashLangMixList" style="display:flex;flex-direction:column;gap:6px;"></div>
+ <div class="dash-stats-mini-grid" id="dashLangMixWrap">
+ <div class="dash-stat-tile"><strong id="dashStatLangs">0</strong><span data-i18n="dashStatLangsLbl">Sprachen genutzt</span></div>
+ <div class="dash-stat-tile"><strong id="dashStatCustom">0</strong><span data-i18n="dashStatCustomLbl">Eigene Sätze</span></div>
+ <div class="dash-stat-tile"><strong id="dashStatThreads">0</strong><span data-i18n="dashStatThreadsLbl">Dialog-Fäden</span></div>
+ <div class="dash-stat-tile"><strong id="dashStatKnown">0</strong><span data-i18n="dashStatKnownLbl">Gelernte Karten</span></div>
  </div>
  </div>
 
@@ -768,7 +770,7 @@
  </button>
  <div class="deck-stats">
  <span class="badge" id="deckCountBadge">0 Karten</span>
- <span class="badge ok" id="deckKnownBadge">0 sitzt</span>
+ <span class="badge ok" id="deckKnownBadge">0 gelernt</span>
  </div>
  </div>
 

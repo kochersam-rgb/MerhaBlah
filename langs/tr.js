@@ -480,7 +480,16 @@ window.MERHABLAH_LANGS.tr = {
       "fbOpt_org": "Dernek, okul veya belediyede kullanım",
       "fbOpt_misc": "Diğer",
       "fbOpt_replyYes": "Evet, iletişim aşağıda",
-      "fbOpt_replyNo": "Hayır, sadece öneri"
+      "fbOpt_replyNo": "Hayır, sadece öneri",
+      "infoHideEmailBtn": "İletişim e-postasını gizle",
+      "contactEmailCopied": "İletişim e-postası kopyalandı ✓",
+      "tandemTurnPh": "Buraya yaz (gönderince değişir)…",
+      "learnBadgeCardsFmt": "{n} kart",
+      "learnBadgeKnownFmt": "{n} öğrenildi",
+      "dashStatLangsLbl": "Kullanılan dil",
+      "dashStatCustomLbl": "Kendi cümlelerin",
+      "dashStatThreadsLbl": "Konuşma listesi",
+      "dashStatKnownLbl": "Öğrenilen kart"
     },
   "phrases": {
     "cat1": "Hızlı Cevaplar, Tepkiler & Miktarlar",

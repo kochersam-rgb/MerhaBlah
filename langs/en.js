@@ -480,7 +480,16 @@ window.MERHABLAH_LANGS.en = {
       "fbOpt_org": "Use in club, school or community",
       "fbOpt_misc": "Other",
       "fbOpt_replyYes": "Yes, contact below",
-      "fbOpt_replyNo": "No, just an idea"
+      "fbOpt_replyNo": "No, just an idea",
+      "infoHideEmailBtn": "Hide contact email",
+      "contactEmailCopied": "Contact email copied ✓",
+      "tandemTurnPh": "Type here (switches after sending)…",
+      "learnBadgeCardsFmt": "{n} cards",
+      "learnBadgeKnownFmt": "{n} learned",
+      "dashStatLangsLbl": "Languages used",
+      "dashStatCustomLbl": "Own phrases",
+      "dashStatThreadsLbl": "Threads",
+      "dashStatKnownLbl": "Cards learned"
     },
   "phrases": {
     "cat1": "Quick Replies, Reactions & Quantities",

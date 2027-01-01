@@ -354,8 +354,8 @@ window.MERHABLAH_LANGS.de = {
       "sprintBest": "Best",
       "sprintDoneFmt": "Geschafft! {ok} / {tot} richtig.",
       "sprintTooFew": "Zu wenig Offline-Sätze für dieses Sprachpaar.",
-      "dashKnownShortFmt": "{k} / {t} sitzen",
-      "dashKnownLongFmt": "{k} von {t} Karten sitzen",
+      "dashKnownShortFmt": "{k} / {t} gelernt",
+      "dashKnownLongFmt": "{k} von {t} Karten gelernt",
       "dashActionsFmt": "{n} Aktionen",
       "dashHistoryEmpty": "Noch keine Einträge. Übersetze oben direkt los – deine letzten Sätze erscheinen hier.",
       "privLocalBanner": "MerhaBlah sammelt keine Daten. Kein Konto, keine Werbung, kein Tracking. Alles bleibt lokal auf deinem Gerät. Einzige Ausnahme: Der Online-Gruppenchat speichert Nachrichten maximal 24 Stunden und löscht sie danach automatisch. Du kannst jeden Online-Dienst oder alle zusammen jederzeit in den Einstellungen ausschalten.",
@@ -480,7 +480,16 @@ window.MERHABLAH_LANGS.de = {
       "fbOpt_org": "Einsatz in Verein, Schule oder Gemeinde",
       "fbOpt_misc": "Sonstiges",
       "fbOpt_replyYes": "Ja, Kontakt steht unten",
-      "fbOpt_replyNo": "Nein, nur als Impuls"
+      "fbOpt_replyNo": "Nein, nur als Impuls",
+      "infoHideEmailBtn": "Kontakt-E-Mail ausblenden",
+      "contactEmailCopied": "Kontakt-E-Mail kopiert ✓",
+      "tandemTurnPh": "Eingabe (wechselt nach dem Senden)…",
+      "learnBadgeCardsFmt": "{n} Karten",
+      "learnBadgeKnownFmt": "{n} gelernt",
+      "dashStatLangsLbl": "Sprachen genutzt",
+      "dashStatCustomLbl": "Eigene Sätze",
+      "dashStatThreadsLbl": "Dialog-Fäden",
+      "dashStatKnownLbl": "Gelernte Karten"
     },
   "phrases": {
     "cat1": "Direktantworten, Reaktionen & Mengen",

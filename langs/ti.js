@@ -586,7 +586,16 @@ window.MERHABLAH_LANGS.ti = {
       "fbOpt_org": "ኣብ ማሕበር፣ ቤት ትምህርቲ ወይ ምምሕዳር",
       "fbOpt_misc": "ካልእ",
       "fbOpt_replyYes": "እወ፣ ርክብ ኣብ ታሕቲ",
-      "fbOpt_replyNo": "ኣይፋል፣ ሓሳብ ጥራይ"
+      "fbOpt_replyNo": "ኣይፋል፣ ሓሳብ ጥራይ",
+      "infoHideEmailBtn": "ኢመይል ርክብ ሕባእ",
+      "contactEmailCopied": "ኢመይል ተቐዲሑ ✓",
+      "tandemTurnPh": "ኣብዚ ጽሓፍ (ድሕሪ ምልኣኽ ይቕየር)…",
+      "learnBadgeCardsFmt": "{n} ካርድታት",
+      "learnBadgeKnownFmt": "{n} ዝተማህርካዮም",
+      "dashStatLangsLbl": "ዝተጠቐምካሎም ቋንቋታት",
+      "dashStatCustomLbl": "ናይ ባዕልኻ ሓረጋት",
+      "dashStatThreadsLbl": "መምርሒታት",
+      "dashStatKnownLbl": "ዝተማህርካዮም ካርድታት"
     },
   "phrases": {
     "cat1": "ቀጥታዊ መልስታት፣ ግብረ-መልስታትን መጠንን",

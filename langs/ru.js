@@ -586,7 +586,16 @@ window.MERHABLAH_LANGS.ru = {
       "fbOpt_org": "Использование в школе, общине или организации",
       "fbOpt_misc": "Другое",
       "fbOpt_replyYes": "Да, контакт ниже",
-      "fbOpt_replyNo": "Нет, просто идея"
+      "fbOpt_replyNo": "Нет, просто идея",
+      "infoHideEmailBtn": "Скрыть контактный e-mail",
+      "contactEmailCopied": "E-mail скопирован ✓",
+      "tandemTurnPh": "Пишите здесь (переключается после отправки)…",
+      "learnBadgeCardsFmt": "{n} карточек",
+      "learnBadgeKnownFmt": "{n} выучено",
+      "dashStatLangsLbl": "Использованные языки",
+      "dashStatCustomLbl": "Свои фразы",
+      "dashStatThreadsLbl": "Цепочки",
+      "dashStatKnownLbl": "Выученные карточки"
     },
   "phrases": {
     "cat1": "Быстрые ответы, реакции и количество",

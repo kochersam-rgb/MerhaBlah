@@ -1094,31 +1094,27 @@
  if (weekTotalEl) weekTotalEl.textContent = t("dashActionsFmt").replace("{n}", sumWeek);
  }
 
- // Sprachen-Mix aus lokalem Verlauf
+ // 4 klare lokale Kennzahlen statt schwer lesbarem Sprachen-Mix
  const history = getTranslationHistory();
- const mixWrap = document.getElementById("dashLangMixWrap");
- const mixList = document.getElementById("dashLangMixList");
- if (mixWrap && mixList) {
- const counts = {};
- history.forEach((h) => {
- if (h.tgtLang) counts[h.tgtLang] = (counts[h.tgtLang] || 0) + 1;
- });
- const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 3);
- if (top.length) {
- mixWrap.classList.remove("hidden");
- mixList.innerHTML = "";
- const topMax = top[0][1];
- top.forEach(([code, cnt]) => {
- const w = Math.max(14, Math.round((cnt / topMax) * 100));
- const row = document.createElement("div");
- row.className = "dash-mix-row";
- row.innerHTML = `<span class="dash-mix-code">${code.toUpperCase()}</span><div class="dash-mix-bar-wrap"><div class="dash-mix-bar" style="width:${w}%;"></div></div><span class="small">${cnt}</span>`;
- mixList.appendChild(row);
- });
- } else {
- mixWrap.classList.add("hidden");
- }
- }
+ const langSet = new Set(history.map((h) => h.tgtLang).filter(Boolean));
+ if (AppState.defaultTargetLang) langSet.add(AppState.defaultTargetLang);
+ let customNodeCnt = 0;
+ try {
+ const cnMap = JSON.parse(localStorage.getItem("merhablah_v14_custom_dialog_nodes") || "{}");
+ Object.values(cnMap).forEach((arr) => { if (Array.isArray(arr)) customNodeCnt += arr.length; });
+ } catch (_) {}
+ const ownCnt = customNodeCnt + (typeof getCustomPhrases === "function" ? getCustomPhrases().length : 0);
+ let threadCnt = 0;
+ try {
+ const thRaw = JSON.parse(localStorage.getItem("merhablah_threads_v1") || "null");
+ if (Array.isArray(thRaw?.threads)) threadCnt = thRaw.threads.length;
+ } catch (_) {}
+ const totalKnownAll = Object.values(learnSt).filter((v) => v === "known").length;
+ const setTxt = (id, val) => { const e = document.getElementById(id); if (e) e.textContent = String(val); };
+ setTxt("dashStatLangs", langSet.size);
+ setTxt("dashStatCustom", ownCnt);
+ setTxt("dashStatThreads", threadCnt);
+ setTxt("dashStatKnown", totalKnownAll);
 
  // Satz des Tages
  renderDailyPhrase();

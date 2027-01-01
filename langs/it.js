@@ -586,7 +586,16 @@ window.MERHABLAH_LANGS.it = {
       "fbOpt_org": "Uso in associazione, scuola o comune",
       "fbOpt_misc": "Altro",
       "fbOpt_replyYes": "Sì, contatto sotto",
-      "fbOpt_replyNo": "No, solo un'idea"
+      "fbOpt_replyNo": "No, solo un'idea",
+      "infoHideEmailBtn": "Nascondi e-mail di contatto",
+      "contactEmailCopied": "E-mail copiata ✓",
+      "tandemTurnPh": "Scrivi qui (cambia dopo l'invio)…",
+      "learnBadgeCardsFmt": "{n} schede",
+      "learnBadgeKnownFmt": "{n} imparate",
+      "dashStatLangsLbl": "Lingue usate",
+      "dashStatCustomLbl": "Frasi personali",
+      "dashStatThreadsLbl": "Fili di dialogo",
+      "dashStatKnownLbl": "Schede imparate"
     },
   "phrases": {
     "cat1": "Risposte rapide, reazioni & quantità",

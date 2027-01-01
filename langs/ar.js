@@ -586,7 +586,16 @@ window.MERHABLAH_LANGS.ar = {
       "fbOpt_org": "استخدام في جمعية أو مدرسة أو بلدية",
       "fbOpt_misc": "أخرى",
       "fbOpt_replyYes": "نعم، بيانات التواصل أدناه",
-      "fbOpt_replyNo": "لا، مجرد فكرة"
+      "fbOpt_replyNo": "لا، مجرد فكرة",
+      "infoHideEmailBtn": "إخفاء بريد التواصل",
+      "contactEmailCopied": "تم نسخ البريد الإلكتروني ✓",
+      "tandemTurnPh": "اكتب هنا (يتبدل بعد الإرسال)…",
+      "learnBadgeCardsFmt": "{n} بطاقات",
+      "learnBadgeKnownFmt": "{n} متقنة",
+      "dashStatLangsLbl": "لغات مستخدمة",
+      "dashStatCustomLbl": "جمل خاصة",
+      "dashStatThreadsLbl": "أدلة حوار",
+      "dashStatKnownLbl": "بطاقات متقنة"
     },
   "phrases": {
     "cat1": "ردود مباشرة، تفاعلات وكميات",

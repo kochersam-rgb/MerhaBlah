@@ -586,7 +586,16 @@ window.MERHABLAH_LANGS.sq = {
       "fbOpt_org": "Përdorim në shoqatë, shkollë ose komunë",
       "fbOpt_misc": "Tjetër",
       "fbOpt_replyYes": "Po, kontakti poshtë",
-      "fbOpt_replyNo": "Jo, vetëm ide"
+      "fbOpt_replyNo": "Jo, vetëm ide",
+      "infoHideEmailBtn": "Fshih e-mailin e kontaktit",
+      "contactEmailCopied": "E-maili u kopjua ✓",
+      "tandemTurnPh": "Shkruaj këtu (ndërrohet pas dërgimit)…",
+      "learnBadgeCardsFmt": "{n} karta",
+      "learnBadgeKnownFmt": "{n} të mësuara",
+      "dashStatLangsLbl": "Gjuhë të përdorura",
+      "dashStatCustomLbl": "Fjalitë e tua",
+      "dashStatThreadsLbl": "Udhëzues",
+      "dashStatKnownLbl": "Karta të mësuara"
     },
   "phrases": {
     "cat1": "Përgjigje direkte, reagime & sasi",

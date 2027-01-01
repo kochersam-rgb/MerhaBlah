@@ -586,7 +586,16 @@ window.MERHABLAH_LANGS.ta = {
       "fbOpt_org": "சங்கம், பள்ளி அல்லது சமூகத்தில் பயன்பாடு",
       "fbOpt_misc": "மற்றவை",
       "fbOpt_replyYes": "ஆம், தொடர்பு கீழே",
-      "fbOpt_replyNo": "இல்லை, யோசனை மட்டும்"
+      "fbOpt_replyNo": "இல்லை, யோசனை மட்டும்",
+      "infoHideEmailBtn": "தொடர்பு மின்னஞ்சலை மறை",
+      "contactEmailCopied": "மின்னஞ்சல் நகலெடுக்கப்பட்டது ✓",
+      "tandemTurnPh": "இங்கே எழுதவும் (அனுப்பியதும் மாறும்)…",
+      "learnBadgeCardsFmt": "{n} அட்டைகள்",
+      "learnBadgeKnownFmt": "{n} கற்றவை",
+      "dashStatLangsLbl": "பயன்படுத்திய மொழிகள்",
+      "dashStatCustomLbl": "சொந்த வாக்கியங்கள்",
+      "dashStatThreadsLbl": "வழிகாட்டிகள்",
+      "dashStatKnownLbl": "கற்ற அட்டைகள்"
     },
   "phrases": {
     "cat1": "நேரடிப் பதில்கள், எதிர்வினைகள் & அளவுகள்",

@@ -2752,14 +2752,48 @@ header.scrolled .brand-icon { width: 32px; height: 32px; border-radius: 10px; }
  }
 
 
-/* v14.32: Info- & Einstellungs-Kontakt: E-Mail sauber neben/unter Buttons ein- & ausblendbar */
+/* v14.53: Aufgeräumte Kontakt-Reihe + 4 klare Dashboard-Kennzahlen */
 .contact-email-revealed-wrap {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 8px;
   width: 100%;
-  margin-top: 4px;
+  margin-top: 6px;
+}
+.contact-email-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.contact-email-actions button {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+.dash-stats-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 6px;
+}
+.dash-stat-tile {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dash-stat-tile strong {
+  font-size: 1.25rem;
+  line-height: 1.1;
+  color: var(--text);
+}
+.dash-stat-tile span {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.2;
 }
 
 /* v14.33: 3-Stufen-Leichtmodus-Schalter & globale Performance-Regeln für ältere Geräte */

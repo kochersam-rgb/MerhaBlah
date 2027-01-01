@@ -586,7 +586,16 @@ window.MERHABLAH_LANGS.bks = {
       "fbOpt_org": "Korištenje u udruženju, školi ili opštini",
       "fbOpt_misc": "Ostalo",
       "fbOpt_replyYes": "Da, kontakt je ispod",
-      "fbOpt_replyNo": "Ne, samo prijedlog"
+      "fbOpt_replyNo": "Ne, samo prijedlog",
+      "infoHideEmailBtn": "Sakrij kontakt e-mail",
+      "contactEmailCopied": "E-mail kopiran ✓",
+      "tandemTurnPh": "Piši ovdje (mijenja se nakon slanja)…",
+      "learnBadgeCardsFmt": "{n} kartica",
+      "learnBadgeKnownFmt": "{n} naučeno",
+      "dashStatLangsLbl": "Korišteni jezici",
+      "dashStatCustomLbl": "Vlastite rečenice",
+      "dashStatThreadsLbl": "Vodiči",
+      "dashStatKnownLbl": "Naučene kartice"
     },
   "phrases": {
     "cat1": "Direktni odgovori, reakcije & količine",

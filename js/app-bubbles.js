@@ -2497,7 +2497,11 @@
  const stat = document.getElementById("numpadFloatingStatus");
  if (!pop) return;
  const open = typeof forceOpen === "boolean" ? forceOpen : !pop.classList.contains("is-open");
- if (open) layoutNumpadRadial();
+ if (open) {
+ if (typeof window.toggleCloudThreadPopout === "function") window.toggleCloudThreadPopout(false);
+ if (typeof window.setDialogSearchOpen === "function") window.setDialogSearchOpen(false);
+ layoutNumpadRadial();
+ }
  window.isNumpadPopoutOpen = open;
  if (typeof window.wakeCloudAnimation === "function") window.wakeCloudAnimation(true);
  pop.classList.toggle("is-open", open);

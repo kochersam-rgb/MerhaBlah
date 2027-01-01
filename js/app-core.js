@@ -2274,7 +2274,7 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
   if (existing) {
     existing.remove();
     if (triggerBtn) {
-      triggerBtn.textContent = "Kontakt-E-Mail anzeigen";
+      triggerBtn.textContent = t("infoShowEmailBtn");
       triggerBtn.setAttribute("aria-expanded", "false");
     }
     return;
@@ -2288,15 +2288,17 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
   pill.className = "contact-email-pill";
   pill.textContent = addr;
 
+  const actions = document.createElement("div");
+  actions.className = "contact-email-actions";
+
   const copyBtn = document.createElement("button");
   copyBtn.type = "button";
   copyBtn.className = "teal";
-  copyBtn.style.cssText = "padding:6px 11px;font-size:0.78rem;";
-  copyBtn.textContent = "Kopieren";
+  copyBtn.textContent = t("btnCopy");
   copyBtn.addEventListener("click", async () => {
     try {
       await navigator.clipboard?.writeText(addr);
-      showAppToast("Kontakt-E-Mail kopiert ✓");
+      showAppToast(t("contactEmailCopied"));
     } catch (_) {
       showAppToast(addr);
     }
@@ -2304,26 +2306,19 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
 
   const mailBtn = document.createElement("button");
   mailBtn.type = "button";
-  mailBtn.style.cssText = "padding:6px 11px;font-size:0.78rem;";
-  mailBtn.textContent = "Mail-App öffnen";
+  mailBtn.textContent = t("fbOpenMailBtn");
   mailBtn.addEventListener("click", () => {
     window.location.href = "mai" + "lto:" + addr + "?subject=MerhaBlah%20Kontakt";
   });
 
-  const hideBtn = document.createElement("button");
-  hideBtn.type = "button";
-  hideBtn.style.cssText = "padding:6px 10px;font-size:0.78rem;";
-  hideBtn.textContent = "✕ Ausblenden";
-  hideBtn.addEventListener("click", () => toggleProtectedContactEmail(slotEl, triggerBtn));
-
+  actions.appendChild(copyBtn);
+  actions.appendChild(mailBtn);
   wrap.appendChild(pill);
-  wrap.appendChild(copyBtn);
-  wrap.appendChild(mailBtn);
-  wrap.appendChild(hideBtn);
+  wrap.appendChild(actions);
   slotEl.appendChild(wrap);
 
   if (triggerBtn) {
-    triggerBtn.textContent = "Kontakt-E-Mail ausblenden";
+    triggerBtn.textContent = t("infoHideEmailBtn");
     triggerBtn.setAttribute("aria-expanded", "true");
   }
 }

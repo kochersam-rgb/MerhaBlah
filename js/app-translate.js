@@ -74,16 +74,24 @@
  if (!wrap || !partner) return;
  wrap.style.flexDirection = "";
  wrap.style.flexWrap = "";
+ const turnHintTxt = t("tandemTurnPh");
+ const meInp = document.getElementById("meInput");
+ const pInp = document.getElementById("partnerInput");
  if (tandemMode === "180") {
  partner.classList.add("partner");
  wrap.classList.add("mode-180");
  wrap.classList.remove("mode-side", "is-swapped");
  if (hint) hint.textContent = "";
+ if (meInp) meInp.placeholder = t("tandemInputPlaceholder");
+ if (pInp) pInp.placeholder = t("tandemInputPlaceholder");
  } else {
  partner.classList.remove("partner");
  wrap.classList.add("mode-side");
  wrap.classList.remove("mode-180");
  wrap.classList.toggle("is-swapped", tandemSwapped);
+ if (hint) hint.textContent = "";
+ if (meInp) meInp.placeholder = turnHintTxt;
+ if (pInp) pInp.placeholder = t("tandemInputPlaceholder");
  if (hint) hint.textContent = "Eingabefeld wechselt nach jedem Senden";
  }
  setTandemActiveTurn(tandemActiveTurn, false);
@@ -244,9 +252,9 @@
  const st = getLearnStatus();
  updateLearnDeckSummaryLabel();
  const all = getLearnDeckPool().filter((p) => p[tgt] && p[ui]);
- document.getElementById("deckKnownBadge").textContent = `${all.filter((p) => st[p.id] === "known").length} sitzt`;
+ document.getElementById("deckKnownBadge").textContent = t("learnBadgeKnownFmt").replace("{n}", all.filter((p) => st[p.id] === "known").length);
  const filtered = all.filter((p) => (deckFilter === "known" ? st[p.id] === "known" : st[p.id] !== "known"));
- document.getElementById("deckCountBadge").textContent = `${filtered.length} Karten`;
+ document.getElementById("deckCountBadge").textContent = t("learnBadgeCardsFmt").replace("{n}", filtered.length);
  return filtered;
  }
  function renderFlashcard() {
@@ -781,8 +789,12 @@ ${clean}`;
  document.getElementById("gamePartnerSub").dir = LANG_META[src]?.dir || "ltr";
  document.getElementById("gamePartnerSub").textContent = second[src] || second.de;
 
- document.getElementById("gameRoleBadge").textContent = `Deine Seite · ${LANG_META[src]?.name || src}`;
- document.getElementById("gameTopicTag").textContent = `${item.lvl} · ${item.topic}`;
+ const GAME_CAT_KEYS = { meet: "gameCatMeet", daily: "gameCatDaily", work: "gameCatWork", health: "gameCatHealth", joy: "gameCatJoy", culture: "gameCatCulture" };
+ const topicDisplay = (AppState.appLang === "de") ? item.topic : (t(GAME_CAT_KEYS[item.cat]) || item.topic);
+ const srcNative = window.MERHABLAH_REGISTRY?.languages?.find((l) => l.code === src)?.native || LANG_META[src]?.name || src;
+ const tgtNative = window.MERHABLAH_REGISTRY?.languages?.find((l) => l.code === tgt)?.native || LANG_META[tgt]?.name || tgt;
+ document.getElementById("gameRoleBadge").textContent = `${t("badgeMe")} · ${srcNative}`;
+ document.getElementById("gameTopicTag").textContent = `${item.lvl} · ${topicDisplay}`;
  document.getElementById("gamePromptMain").dir = LANG_META[src]?.dir || "ltr";
  document.getElementById("gamePromptMain").textContent = first[src] || first.de;
  document.getElementById("gamePromptSub").dir = LANG_META[tgt]?.dir || "ltr";
@@ -793,10 +805,11 @@ ${clean}`;
  mainCard?.classList.remove("game-half-me");
  answerWrap?.classList.remove("hidden");
 
- document.getElementById("gameRoleBadge").textContent = gameSwapRoles
- ? `Sprecher B · ${LANG_META[tgt]?.name || tgt}`
- : `Sprecher A · ${LANG_META[tgt]?.name || tgt}`;
- document.getElementById("gameTopicTag").textContent = `${item.lvl} · ${item.topic}`;
+ const GAME_CAT_KEYS = { meet: "gameCatMeet", daily: "gameCatDaily", work: "gameCatWork", health: "gameCatHealth", joy: "gameCatJoy", culture: "gameCatCulture" };
+ const topicDisplay = (AppState.appLang === "de") ? item.topic : (t(GAME_CAT_KEYS[item.cat]) || item.topic);
+ const tgtNative = window.MERHABLAH_REGISTRY?.languages?.find((l) => l.code === tgt)?.native || LANG_META[tgt]?.name || tgt;
+ document.getElementById("gameRoleBadge").textContent = `${gameSwapRoles ? "B" : "A"} · ${tgtNative}`;
+ document.getElementById("gameTopicTag").textContent = `${item.lvl} · ${topicDisplay}`;
  document.getElementById("gamePromptMain").dir = LANG_META[tgt]?.dir || "ltr";
  document.getElementById("gamePromptMain").textContent = first[tgt] || first.de;
  document.getElementById("gamePromptSub").dir = LANG_META[src]?.dir || "ltr";
