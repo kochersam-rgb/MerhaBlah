@@ -606,7 +606,11 @@ window.MERHABLAH_LANGS.ti = {
     "apiTestOffline": "ኦንላይን ትርጉም ኣብ ምስጢራውነት ተዓጽዩ ኣሎ።",
     "apiErrBadKey": "መፍትሕ ዘይቅቡል እዩ (ኣብ ⚙️ ርአ)።",
     "apiErrRateLimit": "ደረት በጺሑ – ቁሩብ ተጸበ ወይ ናብ MyMemory ቀይር።",
-    "apiErrServer": "ሰርቨር ኣይርከብን – URL ወይ ኢንተርነት ርአ።"
+    "apiErrServer": "ሰርቨር ኣይርከብን – URL ወይ ኢንተርነት ርአ።",
+    "apiGmGuideTitle": "Gemini ከመይ ትሰርዖ (~3 ደቒቕ፣ ብነጻ)",
+    "apiGmGuideBody": "ንጉጅለታትን ኣኼባታትን ኣብ ሓደ Wi-Fi ኣዝዩ ጠቓሚ እዩ፡ 1. ብነጻ ናይ Google ኣካውንት → aistudio.google.com → “Get API key” (ካርድ ኣየድልን)። 2. መፍትሕ ኣብ ላዕሊ ኣእቱ። መዘኻኸሪ (18+)፡ ኣብ ነጻ ደረጃ Google ንምምሕያሽ ክጥቀመሉ ይኽእል — ምስጢራዊ ሓበሬታ ኣይተእቱ።",
+    "apiLtGuideTitle": "LibreTranslate ከመይ ትሰርዖ (~15–30 ደቒቕ፣ ንማሕበራት/IT)",
+    "apiLtGuideBody": "ብዘይ Google ክፉት ምንጪ፡ ናይ ገዛእ ርእሶም ሰርቨር ንዘለዎም ማሕበራትን ኣብያተ ትምህርትን ምቹእ እዩ። 1. ሰርቨር LibreTranslate ጀምር ወይ URL ካብ ጉጅለ ሕተት። 2. URL ኣብ ላዕሊ ኣእቲኻ ርክብ ፈትን።"
   },
   "phrases": {
     "cat1": "ቀጥታዊ መልስታት፣ ግብረ-መልስታትን መጠንን",

@@ -500,7 +500,11 @@ window.MERHABLAH_LANGS.tr = {
     "apiTestOffline": "Çevrimiçi çeviri Gizlilik ayarlarında kapalı.",
     "apiErrBadKey": "Anahtar geçersiz veya engelli (⚙️ içinden kontrol et).",
     "apiErrRateLimit": "Limit doldu – biraz bekle veya MyMemory’ye geç.",
-    "apiErrServer": "Sunucuya ulaşılamıyor – URL veya bağlantıyı kontrol et."
+    "apiErrServer": "Sunucuya ulaşılamıyor – URL veya bağlantıyı kontrol et.",
+    "apiGmGuideTitle": "Gemini nasıl kurulur (~3 dk, ücretsiz)",
+    "apiGmGuideBody": "Aynı Wi-Fi’deki gruplar ve toplantılar için ideal: 1. Ücretsiz Google hesabıyla aistudio.google.com → “Get API key” (kredi kartı veya Pro abonelik gerekmez). 2. Anahtarı yukarı yapıştır. Not (18+): Ücretsiz planda Google metinleri iyileştirme için kullanabilir — hassas veri girme.",
+    "apiLtGuideTitle": "LibreTranslate nasıl kurulur (~15–30 dk, dernek/BT)",
+    "apiLtGuideBody": "Google’sız açık kaynak: Kendi sunucusu olan dernekler ve okullar için ideal. 1. Kendi LibreTranslate sunucunu başlat (örn. Docker) veya ekipten adresi al. 2. URL’yi yukarı yaz (MerhaBlah “/translate” ekler) ve bağlantıyı test et."
   },
   "phrases": {
     "cat1": "Hızlı Cevaplar, Tepkiler & Miktarlar",

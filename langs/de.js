@@ -500,7 +500,11 @@ window.MERHABLAH_LANGS.de = {
     "apiTestOffline": "Online-Übersetzung ist in Datenschutz deaktiviert.",
     "apiErrBadKey": "Schlüssel ungültig oder gesperrt (bitte in ⚙️ prüfen).",
     "apiErrRateLimit": "Limit erreicht – kurz warten oder auf MyMemory wechseln.",
-    "apiErrServer": "Server nicht erreichbar – URL oder Verbindung prüfen."
+    "apiErrServer": "Server nicht erreichbar – URL oder Verbindung prüfen.",
+    "apiGmGuideTitle": "So richtest du Gemini ein (ca. 3 Min., gratis)",
+    "apiGmGuideBody": "Praktisch für Gruppen & Sitzungen im selben WLAN: 1. Kostenloses Google-Konto öffnen → aistudio.google.com → „Get API key“ (keine Kreditkarte, kein Pro-Abo nötig). 2. Schlüssel kopieren und oben einfügen. Hinweis (ab 18 J.): In der Gratis-Stufe kann Google Eingaben zur Verbesserung nutzen — keine sensiblen Daten eintippen.",
+    "apiLtGuideTitle": "So richtest du LibreTranslate ein (ca. 15–30 Min., für Vereine/IT)",
+    "apiLtGuideBody": "Open-Source ohne Google: Ideal für Vereine, Schulen oder Gemeinden mit eigenem Server. 1. Eigenen LibreTranslate-Server starten (z. B. per Docker) oder Server-Adresse vom Team erfragen. 2. URL oben eintragen (MerhaBlah ergänzt „/translate“ automatisch) und auf „Verbindung testen“ tippen."
   },
   "phrases": {
     "cat1": "Direktantworten, Reaktionen & Mengen",

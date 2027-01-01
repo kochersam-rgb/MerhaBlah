@@ -8,7 +8,7 @@
  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
  <link rel="manifest" href="./site.webmanifest" />
- <title>MerhaBlah v15.4 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
+ <title>MerhaBlah v15.5 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/modules.css" />
   <link rel="stylesheet" href="./css/bubbles.css" />
@@ -220,13 +220,6 @@
  <div class="dash-threads-list" id="dashThreadsList"></div>
  </div>
 
- <!-- KOMPAKTE MOBILE FORTSCHRITTSZEILE + WORT-SPRINT TRIGGER -->
- <div class="dash-mobile-progress-bar dash-mobile-only">
- <span style="white-space:nowrap;font-weight:700;font-size:0.86rem;" id="dashMobileProgressText">0 / 0 sitzen</span>
- <div class="dash-mini-track"><div class="dash-mini-fill" id="dashMobileProgressFill"></div></div>
- <button type="button" class="teal" id="dashMobileSprintToggle" data-i18n="dashWordSprint" style="padding:5px 12px;font-size:0.82rem;border-radius:999px;">Wort-Sprint</button>
- </div>
-
  <!-- LETZTE ÜBERSETZUNGEN (KLAR GERAHMT + TRENNLINIEN + COPY-BUTTON) -->
  <div class="dash-soft-surface">
  <div class="row between">
@@ -295,14 +288,13 @@
  <span class="small" style="font-size:0.9rem;" id="dashDailySource">–</span>
  </div>
 
- <!-- WORT-SPRINT MINI-BLITZQUIZ (DESKTOP IMMER SICHTBAR, MOBIL PER TOGGLE AUFFALTBAR) -->
- <div class="dash-sprint-card dash-desktop-only" id="dashSprintBlock">
+ <!-- WORT-SPRINT MINI-BLITZQUIZ (v15.5: AUF HANDY, TABLET & DESKTOP IMMER VOLL SICHTBAR) -->
+ <div class="dash-sprint-card" id="dashSprintBlock">
  <div class="sprint-bg-rings" aria-hidden="true"></div>
  <div class="row between" style="position:relative;z-index:1;gap:8px;">
  <span class="dash-section-label" data-i18n="dashSprintTitle">Wort-Sprint · 10 Karten</span>
  <div class="row" style="gap:8px;align-items:center;">
  <span class="small" style="font-weight:700;" id="dashSprintScore">Runde: 0/10 · Best: 0</span>
- <button type="button" class="sprint-mobile-close-btn" id="dashSprintMobileCloseBtn" aria-label="Wort-Sprint schließen" title="Wort-Sprint schließen">✕</button>
  </div>
  </div>
 
@@ -1132,6 +1124,10 @@
  <button type="button" id="testGeminiConnBtn" data-i18n="apiTestBtn" style="padding:6px 12px;font-size:0.82rem;">Verbindung testen</button>
  <span class="small" id="geminiTestStatus" aria-live="polite"></span>
  </div>
+ <details class="api-setup-details">
+ <summary data-i18n="apiGmGuideTitle">So richtest du Gemini ein (ca. 3 Min., gratis)</summary>
+ <p class="small" data-i18n="apiGmGuideBody">Praktisch für Gruppen &amp; Sitzungen im selben WLAN: 1. Kostenloses Google-Konto öffnen → aistudio.google.com → „Get API key“ (keine Kreditkarte, kein Pro-Abo nötig). 2. Schlüssel kopieren und oben einfügen. Hinweis (ab 18 J.): In der Gratis-Stufe kann Google Eingaben zur Verbesserung nutzen — keine sensiblen Daten eintippen.</p>
+ </details>
  </div>
 
  <div id="fields-libre" class="hidden">
@@ -1143,6 +1139,10 @@
  <button type="button" id="testLibreConnBtn" data-i18n="apiTestBtn" style="padding:6px 12px;font-size:0.82rem;">Verbindung testen</button>
  <span class="small" id="libreTestStatus" aria-live="polite"></span>
  </div>
+ <details class="api-setup-details">
+ <summary data-i18n="apiLtGuideTitle">So richtest du LibreTranslate ein (ca. 15–30 Min., für Vereine/IT)</summary>
+ <p class="small" data-i18n="apiLtGuideBody">Open-Source ohne Google: Ideal für Vereine, Schulen oder Gemeinden mit eigenem Server. 1. Eigenen LibreTranslate-Server starten (z. B. per Docker) oder Server-Adresse vom Team erfragen. 2. URL oben eintragen (MerhaBlah ergänzt „/translate“ automatisch) und auf „Verbindung testen“ tippen.</p>
+ </details>
  </div>
 
  <div class="usecase-box" style="display:flex;flex-direction:column;gap:8px;">

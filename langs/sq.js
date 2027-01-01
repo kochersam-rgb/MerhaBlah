@@ -606,7 +606,11 @@ window.MERHABLAH_LANGS.sq = {
     "apiTestOffline": "Përkthimi online është çaktivizuar te Privatësia.",
     "apiErrBadKey": "Çelësi është i pavlefshëm ose i bllokuar (kontrollo te ⚙️).",
     "apiErrRateLimit": "Limiti u arrit – prit pak ose kalo te MyMemory.",
-    "apiErrServer": "Serveri nuk arrihet – kontrollo URL-në ose rrjetin."
+    "apiErrServer": "Serveri nuk arrihet – kontrollo URL-në ose rrjetin.",
+    "apiGmGuideTitle": "Si të konfigurosh Gemini (~3 min, falas)",
+    "apiGmGuideBody": "Shumë praktik për grupe dhe takime në të njëjtin Wi-Fi: 1. Llogari falas Google → aistudio.google.com → “Get API key” (pa kartë krediti). 2. Ngjit çelësin më lart. Shënim (18+): në planin falas Google mund t’i përdorë tekstet për përmirësim — mos shkruaj të dhëna të ndjeshme.",
+    "apiLtGuideTitle": "Si të konfigurosh LibreTranslate (~15–30 min, shoqata/IT)",
+    "apiLtGuideBody": "Open-source pa Google: ideal për shoqata ose shkolla me serverin e tyre. 1. Nis serverin LibreTranslate ose pyet ekipin për URL-në. 2. Shkruaj URL-në më lart dhe testo lidhjen."
   },
   "phrases": {
     "cat1": "Përgjigje direkte, reagime & sasi",

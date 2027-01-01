@@ -606,7 +606,11 @@ window.MERHABLAH_LANGS.pt = {
     "apiTestOffline": "A tradução online está desativada na Privacidade.",
     "apiErrBadKey": "Chave inválida ou bloqueada (verifica em ⚙️).",
     "apiErrRateLimit": "Limite atingido – aguarda ou muda para MyMemory.",
-    "apiErrServer": "Servidor indisponível – verifica o URL ou a rede."
+    "apiErrServer": "Servidor indisponível – verifica o URL ou a rede.",
+    "apiGmGuideTitle": "Como configurar o Gemini (~3 min, grátis)",
+    "apiGmGuideBody": "Útil para grupos e reuniões no mesmo Wi-Fi: 1. Conta Google gratuita → aistudio.google.com → “Get API key” (sem cartão nem plano Pro). 2. Cola a chave acima. Nota (18+): no plano gratuito a Google pode usar textos para melhorar modelos — não introduzas dados sensíveis.",
+    "apiLtGuideTitle": "Como configurar o LibreTranslate (~15–30 min, associações/TI)",
+    "apiLtGuideBody": "Open-source sem Google: ideal para associações ou escolas com servidor próprio. 1. Inicia um servidor LibreTranslate (ex. Docker) ou pede o endereço à equipa. 2. Cola o URL acima e testa a ligação."
   },
   "phrases": {
     "cat1": "Respostas rápidas, reações e quantidades",
