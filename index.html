@@ -8,7 +8,7 @@
  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
  <link rel="manifest" href="./site.webmanifest" />
- <title>MerhaBlah v14.33 — 16-Sprachen Übersetzer, Schnellwahl, Tandem &amp; Gruppenraum</title>
+ <title>MerhaBlah v14.34 — 16-Sprachen Übersetzer, Schnellwahl, Tandem &amp; Gruppenraum</title>
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/modules.css" />
   <link rel="stylesheet" href="./css/bubbles.css" />
@@ -1342,12 +1342,12 @@
  <!-- FULLPAGE 2D-FISHEYE DIALOG-GRAPH OVERLAY (SWIPE-UP TO CLOSE) -->
  <div class="dialog-overlay hidden" id="dialogGraphOverlay" role="dialog" aria-modal="true" aria-label="Gesprächshilfe für den Alltag">
  <div class="dialog-overlay-inner" id="dialogOverlayInner">
- <div class="row between">
+ <div class="row between dialog-overlay-top-row">
  <strong style="font-size:1.02rem;" id="dialogOverlayHeading">Gesprächshilfe für den Alltag</strong>
  <div class="row" style="gap:6px;">
  <button type="button" class="hidden" id="dialogToCatsBtn" style="padding:6px 11px;font-size:0.82rem;" data-i18n="dialogBackCats">← Kategorien</button>
  <button type="button" class="dialog-plus-btn hidden" id="dialogAddCustomBtn" title="Eigenen Satz hinzufügen" aria-label="Eigenen Satz hinzufügen">+</button>
- <button type="button" id="dialogManageFavBtn" style="padding:6px 11px;font-size:0.82rem;" data-i18n="dialogFavBtn">Favoriten</button>
+ <button type="button" id="dialogManageFavBtn" style="padding:6px 11px;font-size:0.82rem;" title="Angepinnte Schnellwahl-Sätze anzeigen" data-i18n="dialogFavBtn">Gepinnt</button>
  </div>
  </div>
 
@@ -1358,26 +1358,34 @@
  <button type="button" class="icon-only-btn sm hidden" id="dialogFilterClearBtn" aria-label="Filter leeren">✕</button>
  </div>
 
+ <!-- 2D FISHEYE PANNING ARENA (v14.34: Schwebende 1-Fenster-Übersetzungskarte liegt als eigene Ebene DARÜBER) -->
+ <div class="dialog-cloud-arena" id="dialogCloudArena">
  <div class="dialog-active-card hidden" id="dialogActiveCard">
- <div class="row between">
- <button type="button" class="hidden" id="dialogBackBtn" style="padding:5px 11px;font-size:0.8rem;" data-i18n="dialogBackStep">← Schritt zurück</button>
- <div class="row" style="gap:6px;">
- <span class="small" style="font-size:0.74rem;">Antippen = Groß anzeigen</span>
- <button type="button" id="dialogCopyAgainBtn" style="padding:5px 10px;font-size:0.8rem;" data-i18n="dialogCopyBtn">Kopieren</button>
- <button type="button" id="dialogPinBtn" style="padding:5px 10px;font-size:0.8rem;" data-i18n="dialogPinBtn">Anpinnen</button>
+ <div class="dialog-card-actions" aria-label="Aktionen für aktuellen Satz">
+ <button type="button" class="dialog-card-icon-btn" id="dialogCopyAgainBtn" title="Übersetzung kopieren" aria-label="Übersetzung kopieren">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+ </button>
+ <button type="button" class="dialog-card-icon-btn" id="dialogPinBtn" title="Satz anpinnen" aria-label="Satz anpinnen">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+ </button>
+ <button type="button" class="dialog-card-icon-btn dialog-card-mobile-action" id="dialogCardAddBtn" title="Eigenen Satz hinzufügen" aria-label="Eigenen Satz hinzufügen">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+ </button>
+ <button type="button" class="dialog-card-icon-btn dialog-card-mobile-action" id="dialogCardFavBtn" title="Angepinnte Schnellwahl-Sätze anzeigen" aria-label="Angepinnte Schnellwahl-Sätze anzeigen">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+ </button>
+ <button type="button" class="dialog-card-icon-btn" id="dialogCardCloseBtn" title="Übersetzung ausblenden" aria-label="Übersetzung ausblenden">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+ </button>
  </div>
- </div>
- <div class="dialog-source-edit-wrap" title="Satz direkt anpassen oder ergänzen">
+ <div class="dialog-ml-grid" id="dialogMultiLangGrid"></div>
+ <div class="dialog-source-edit-wrap" title="Eigener Ausgangssatz (antippen zum Anpassen)">
  <input type="text" class="dialog-source-input" id="dialogActiveSourceText" aria-label="Eigener Satz (anpassbar)" placeholder="Satz ergänzen…" />
  <button type="button" class="icon-only-btn sm" id="dialogRetranslateBtn" title="Übersetzung aktualisieren" aria-label="Übersetzung aktualisieren">
  <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
  </button>
  </div>
- <div class="dialog-ml-grid" id="dialogMultiLangGrid"></div>
  </div>
-
- <!-- 2D FISHEYE PANNING ARENA -->
- <div class="dialog-cloud-arena" id="dialogCloudArena">
  <div class="cloud-edge-wave left" id="cloudEdgeWaveLeft" aria-hidden="true"></div>
  <div class="cloud-edge-wave right" id="cloudEdgeWaveRight" aria-hidden="true"></div>
  <div class="cloud-edge-cue left" id="cloudEdgeCueLeft" aria-hidden="true">‹</div>

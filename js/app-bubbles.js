@@ -756,7 +756,7 @@
  currentTemplateVal = undefined;
  currentCustomText = null;
  currentCustomFollowups = [];
- document.getElementById("dialogActiveCard")?.classList.add("hidden");
+ setDialogActiveCardVisible(false);
  renderDialogOverlayView();
  return;
  }
@@ -764,7 +764,7 @@
  dialogForwardStack.push(captureDialogSnapshot());
  cloudLevel = 0;
  activeCategoryObj = null;
- document.getElementById("dialogActiveCard")?.classList.add("hidden");
+ setDialogActiveCardVisible(false);
  renderDialogOverlayView();
  }
  }
@@ -797,7 +797,7 @@
  if (fInp) fInp.value = "";
  document.getElementById("dialogFilterClearBtn")?.classList.add("hidden");
  document.getElementById("dialogManageFavBtn")?.classList.remove("active");
- document.getElementById("dialogActiveCard")?.classList.add("hidden");
+ setDialogActiveCardVisible(false);
  renderDialogOverlayView();
  }
 
@@ -813,12 +813,20 @@
  return getQuickOwnPhrases().some((x) => (currentPhraseId && x.phraseId === currentPhraseId) || x.de === txtDe);
  }
 
+ function setDialogActiveCardVisible(show) {
+ const card = document.getElementById("dialogActiveCard");
+ const ov = document.getElementById("dialogGraphOverlay");
+ if (card) card.classList.toggle("hidden", !show);
+ if (ov) ov.classList.toggle("has-active-card", !!show);
+ }
+
  function updateDialogPinButtonState() {
  const btn = document.getElementById("dialogPinBtn");
  if (!btn) return;
  const pinned = isCurrentPhrasePinned();
  btn.classList.toggle("active", pinned);
- btn.textContent = pinned ? "Angepinnt ✓" : t("dialogPinBtn");
+ btn.setAttribute("aria-pressed", pinned ? "true" : "false");
+ btn.title = pinned ? "Angepinnt (erneut tippen zum Lösen)" : "Satz anpinnen";
  }
 
  // =========================================================================
@@ -1312,31 +1320,33 @@
  const card = document.getElementById("dialogActiveCard");
  const srcTextEl = document.getElementById("dialogActiveSourceText");
  const gridEl = document.getElementById("dialogMultiLangGrid");
- const backBtn = document.getElementById("dialogBackBtn");
  if (!card || !srcTextEl || !gridEl) return;
 
  if (!currentPhraseId && !currentCustomText) {
- card.classList.add("hidden");
+ setDialogActiveCardVisible(false);
  return;
  }
 
  const uiLang = AppState.appLang;
  const heroTxt = getCurrentActiveText(uiLang);
- card.classList.remove("hidden");
+ setDialogActiveCardVisible(true);
  srcTextEl.dir = LANG_META[uiLang]?.dir || "ltr";
  if (document.activeElement !== srcTextEl) {
  srcTextEl.value = heroTxt;
  }
- backBtn?.classList.toggle("hidden", dialogHistoryStack.length === 0);
  updateDialogPinButtonState();
+ document.getElementById("dialogCardFavBtn")?.classList.toggle("active", showOnlyPinnedInOverlay);
 
  const displayLangs = getQuickCardLangs();
+ // v14.34: Zielsprache zuerst & prominent (eigene Muttersprache steht bereits ruhig ganz unten im Eingabefeld)
+ const targetOnlyLangs = displayLangs.filter((c) => c !== uiLang);
+ const finalLangs = targetOnlyLangs.length ? targetOnlyLangs : displayLangs;
  gridEl.innerHTML = "";
 
- displayLangs.forEach((lCode) => {
+ finalLangs.forEach((lCode, idx) => {
  const translated = getCurrentActiveText(lCode);
  const box = document.createElement("div");
- box.className = "ml-item";
+ box.className = "ml-item" + (idx === 0 ? " is-primary-target" : "");
  box.dir = LANG_META[lCode]?.dir || "ltr";
  box.title = "Antippen für Vollbild-Vorzeigekarte";
 
@@ -1344,8 +1354,8 @@
  txtWrap.className = "ml-item-text";
  const initialPron = (currentCustomText && lCode !== uiLang) ? "" : buildFastBubblePronunciation(translated, lCode);
  txtWrap.innerHTML =
- `<span class="small">${escapeHtml(LANG_META[lCode]?.name || lCode)}</span>` +
- `<strong>${escapeHtml(translated)}</strong>` +
+ `<span class="ml-lang-tag">${escapeHtml(LANG_META[lCode]?.name || lCode)}</span>` +
+ `<strong class="ml-target-main">${escapeHtml(translated)}</strong>` +
  `<span class="ml-pronunciation" dir="ltr">${initialPron ? escapeHtml("🗣️ " + initialPron) : ""}</span>`;
  box.appendChild(txtWrap);
 
@@ -1467,7 +1477,7 @@
  toCatsBtn?.classList.remove("hidden");
  addCustomBtn?.classList.add("hidden");
  if (heading) heading.textContent = `Filter: „${dialogFilterQuery.trim()}“`;
- document.getElementById("dialogActiveCard")?.classList.add("hidden");
+ setDialogActiveCardVisible(false);
 
  const matches = [];
  const uiPhrases = window.MERHABLAH_LANGS?.[uiLang]?.phrases || {};
@@ -1581,7 +1591,7 @@
  quadBg?.classList.remove("hidden");
  toCatsBtn?.classList.add("hidden");
  addCustomBtn?.classList.add("hidden");
- document.getElementById("dialogActiveCard")?.classList.add("hidden");
+ setDialogActiveCardVisible(false);
  if (heading) heading.textContent = "Gesprächshilfe für den Alltag";
 
  tree.forEach((cat) => {
@@ -1617,7 +1627,7 @@
 
  // STUFE 1: EINSTIEGSSÄTZE DER KATEGORIE + EIGENE SÄTZE (GOLDENE UMRANDUNG)
  if (cloudLevel === 1) {
- document.getElementById("dialogActiveCard")?.classList.add("hidden");
+ setDialogActiveCardVisible(false);
 
  // Eigene Sätze in dieser Kategorie zuerst mit goldener Umrandung einbinden
  const customNodes = getCustomDialogNodes()[activeCategoryObj.id] || [];
@@ -2400,6 +2410,25 @@
  } catch (_) {}
  });
 
+ document.getElementById("dialogActiveCard")?.addEventListener("pointerdown", (ev) => {
+ ev.stopPropagation();
+ });
+ document.getElementById("dialogCardCloseBtn")?.addEventListener("click", (ev) => {
+ ev.stopPropagation();
+ setDialogActiveCardVisible(false);
+ });
+ document.getElementById("dialogCardAddBtn")?.addEventListener("click", (ev) => {
+ ev.stopPropagation();
+ openCustomModal();
+ });
+ document.getElementById("dialogCardFavBtn")?.addEventListener("click", (ev) => {
+ ev.stopPropagation();
+ showOnlyPinnedInOverlay = !showOnlyPinnedInOverlay;
+ document.getElementById("dialogManageFavBtn")?.classList.toggle("active", showOnlyPinnedInOverlay);
+ document.getElementById("dialogCardFavBtn")?.classList.toggle("active", showOnlyPinnedInOverlay);
+ if (showOnlyPinnedInOverlay) setDialogActiveCardVisible(false);
+ renderDialogOverlayView();
+ });
  document.getElementById("dialogManageFavBtn")?.addEventListener("click", () => {
  const pinned = getQuickOwnPhrases();
  if (!pinned.length && !showOnlyPinnedInOverlay) {
