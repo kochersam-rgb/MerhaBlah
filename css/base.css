@@ -2922,22 +2922,21 @@ body::-webkit-scrollbar,
   box-shadow: 0 0 0 2px var(--surface), 0 0 0 4.5px var(--text);
 }
 
-/* 6 KNALLIGE, UNGEDUNKELTE LIEBLINGSFARBEN + ABGESTIMMTE KOMPLEMENTÄR-/PARTNERFARBEN (v15.0)
-   --mb-ac / --mb-ac-ink / --mb-ac-text: Hauptfarbe (Buttons, Tabs, Fortschritt, Badges)
-   --mb-ac2 / --mb-ac2-ink / --mb-ac2-text: Komplementär-Partnerfarbe (Fäden, Pins, Einheiten, Zweit-Akzente) */
-html[data-accent="lime"]   { --mb-ac: #d2f84a; --mb-ac-ink: #111111; --mb-ac-text: #d2f84a; --mb-ac2: #6d4aff; --mb-ac2-ink: #ffffff; --mb-ac2-text: #a992ff; }
-html[data-accent="mint"]   { --mb-ac: #2ef2a5; --mb-ac-ink: #071e15; --mb-ac-text: #2ef2a5; --mb-ac2: #ff5c38; --mb-ac2-ink: #ffffff; --mb-ac2-text: #ff8266; }
-html[data-accent="coral"]  { --mb-ac: #ff5c38; --mb-ac-ink: #ffffff; --mb-ac-text: #ff7a5c; --mb-ac2: #3b6bff; --mb-ac2-ink: #ffffff; --mb-ac2-text: #85a6ff; }
+/* 6 KNALLIGE, UNGEDUNKELTE LIEBLINGSFARBEN + ABGESTIMMTE KOMPLEMENTÄR-/PARTNERFARBEN (v15.1)
+   Dark-Mode hebt dunkle Partnerfarben (Violett/Blau) automatisch auf leuchtende Töne an! */
+html[data-accent="lime"]   { --mb-ac: #d2f84a; --mb-ac-ink: #111111; --mb-ac-text: #d2f84a; --mb-ac2: #a78bfa; --mb-ac2-ink: #120b24; --mb-ac2-text: #c4b5fd; }
+html[data-accent="mint"]   { --mb-ac: #2ef2a5; --mb-ac-ink: #071e15; --mb-ac-text: #2ef2a5; --mb-ac2: #ff6b4a; --mb-ac2-ink: #ffffff; --mb-ac2-text: #ff8c73; }
+html[data-accent="coral"]  { --mb-ac: #ff5c38; --mb-ac-ink: #ffffff; --mb-ac-text: #ff7a5c; --mb-ac2: #6e93ff; --mb-ac2-ink: #08122b; --mb-ac2-text: #93b0ff; }
 html[data-accent="blue"]   { --mb-ac: #6b7cff; --mb-ac-ink: #ffffff; --mb-ac-text: #94a2ff; --mb-ac2: #ffe135; --mb-ac2-ink: #111111; --mb-ac2-text: #ffe135; }
-html[data-accent="yellow"] { --mb-ac: #ffe135; --mb-ac-ink: #111111; --mb-ac-text: #ffe135; --mb-ac2: #ff4fa3; --mb-ac2-ink: #ffffff; --mb-ac2-text: #ff7ab9; }
+html[data-accent="yellow"] { --mb-ac: #ffe135; --mb-ac-ink: #111111; --mb-ac-text: #ffe135; --mb-ac2: #ff5cad; --mb-ac2-ink: #ffffff; --mb-ac2-text: #ff85c2; }
 html[data-accent="pink"]   { --mb-ac: #ff4fa3; --mb-ac-ink: #ffffff; --mb-ac-text: #ff7ab9; --mb-ac2: #2ef2a5; --mb-ac2-ink: #071e15; --mb-ac2-text: #2ef2a5; }
 
-html[data-theme="light"][data-accent="lime"]   { --mb-ac-text: #3f6212; --mb-ac2-text: #5230e0; }
-html[data-theme="light"][data-accent="mint"]   { --mb-ac-text: #047857; --mb-ac2-text: #c93314; }
-html[data-theme="light"][data-accent="coral"]  { --mb-ac-text: #c93314; --mb-ac2-text: #234cd1; }
-html[data-theme="light"][data-accent="blue"]   { --mb-ac-text: #3246d6; --mb-ac2-text: #8c5a00; }
-html[data-theme="light"][data-accent="yellow"] { --mb-ac-text: #8c5a00; --mb-ac2-text: #bd1869; }
-html[data-theme="light"][data-accent="pink"]   { --mb-ac-text: #bd1869; --mb-ac2-text: #047857; }
+html[data-theme="light"][data-accent="lime"]   { --mb-ac-text: #3f6212; --mb-ac2: #6d4aff; --mb-ac2-ink: #ffffff; --mb-ac2-text: #5230e0; }
+html[data-theme="light"][data-accent="mint"]   { --mb-ac-text: #047857; --mb-ac2: #ff5c38; --mb-ac2-ink: #ffffff; --mb-ac2-text: #c93314; }
+html[data-theme="light"][data-accent="coral"]  { --mb-ac-text: #c93314; --mb-ac2: #3b6bff; --mb-ac2-ink: #ffffff; --mb-ac2-text: #234cd1; }
+html[data-theme="light"][data-accent="blue"]   { --mb-ac-text: #3246d6; --mb-ac2: #ffe135; --mb-ac2-ink: #111111; --mb-ac2-text: #8c5a00; }
+html[data-theme="light"][data-accent="yellow"] { --mb-ac-text: #8c5a00; --mb-ac2: #ff4fa3; --mb-ac2-ink: #ffffff; --mb-ac2-text: #bd1869; }
+html[data-theme="light"][data-accent="pink"]   { --mb-ac-text: #bd1869; --mb-ac2: #2ef2a5; --mb-ac2-ink: #071e15; --mb-ac2-text: #047857; }
 
 /* v15.0: WURZEL-KOPPLUNG — ersetzt Alt-Orange, Alt-Türkis, Alt-Blau & Alt-Gelb app-weit! */
 html[data-accent] {
@@ -3100,13 +3099,25 @@ html[data-design-look] .pulldown-indicator.armed {
   color: var(--bg);
   border-color: var(--mb-ac);
 }
-html[data-design-look="pop"] .bottom-nav-inner {
-  background: var(--surface);
-  border-top: 2px solid var(--border);
+/* v15.1: Durchgehende Bottom-Nav-Leiste (kein schwebender Balken mehr auf .bottom-nav-inner!) */
+html[data-design-look] .bottom-nav-inner {
+  background: transparent;
+  border-top: none;
 }
-html[data-design-look="direct"] .bottom-nav-inner {
+html[data-design-look="pop"][data-theme="light"] .bottom-nav-v14 {
   background: var(--surface);
-  border-top: 1.5px solid var(--border);
+  border-top: 2px solid var(--mb-line-strong);
+  box-shadow: none;
+}
+html[data-design-look="pop"][data-theme="dark"] .bottom-nav-v14 {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  box-shadow: none;
+}
+html[data-design-look="direct"] .bottom-nav-v14 {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  box-shadow: none;
 }
 html[data-design-look] .bn-btn.active .bn-roll-layer.primary,
 html[data-design-look] .bn-btn:hover .bn-roll-layer.hover {
@@ -3866,6 +3877,51 @@ html[data-design-look] .cloud-float-chip.pinned {
 }
 html[data-design-look] .freq-dot {
   background: var(--mb-ac);
+}
+
+/* =========================================================================
+   v15.1: EP-133 / KO-2 LED-PUNKT FÜR DASHBOARD-KACHELN + KEIN OLIVEGRÜN IM DARK-MODE
+   ========================================================================= */
+@keyframes epLedPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.86); }
+}
+html[data-design-look] .dash-qs-card::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mb-ac);
+  border: 1.5px solid var(--mb-line-strong);
+  z-index: 3;
+  animation: epLedPulse 2.8s ease-in-out infinite;
+}
+html[data-design-look][data-theme="dark"] .dash-qs-card::after {
+  border-color: rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 6px var(--mb-ac);
+}
+body.lite-mode .dash-qs-card::after {
+  animation: none !important;
+  box-shadow: none !important;
+}
+
+/* Dark-Mode: klare, deckende Flächen statt matschigem Olivegrün bei Hover & Auswahl */
+html[data-design-look][data-theme="dark"] .dash-qs-card:hover {
+  background: var(--surface-2);
+  border-color: var(--mb-ac);
+}
+html[data-design-look][data-theme="dark"] .onb-usecase-btn.selected,
+html[data-design-look][data-theme="dark"] .onb-theme-card.selected {
+  background: var(--surface-2);
+  border-color: var(--mb-ac);
+}
+html[data-design-look][data-theme="dark"] button:not(.primary):not(.active):not(.bn-menu-center):not(.accent-swatch-btn):not(.proto-color-swatch):not(.bubble-chip):hover {
+  background: var(--surface-2);
+  border-color: var(--mb-ac);
+  color: var(--text);
 }
 
 body.lite-mode .toast-banner,

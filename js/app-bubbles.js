@@ -94,7 +94,7 @@
  arena.style.setProperty("--arena-accent-2", th.c2);
  }
  if (card) {
- card.style.borderColor = th.c1;
+ card.style.borderColor = "";
  }
  }
 
