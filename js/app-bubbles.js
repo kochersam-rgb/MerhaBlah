@@ -686,7 +686,11 @@
  const canBack = canDialogNavigateBack();
  const canFwd = canDialogNavigateForward();
  if (backBtn) backBtn.disabled = !canBack;
- if (catsBtn) catsBtn.disabled = atRoot;
+ if (catsBtn) {
+ // v14.35: Nie HTML-disabled setzen, damit Nach-oben-Ziehen zum Schließen auf JEDER Ebene funktioniert!
+ catsBtn.disabled = false;
+ catsBtn.classList.toggle("is-at-root", atRoot);
+ }
  if (fwdBtn) fwdBtn.disabled = !canFwd;
 
  // 1A: Dezente Rand-Pfeile nur anzeigen, wenn Schritt tatsächlich möglich ist
@@ -730,7 +734,7 @@
  dialogFilterQuery = "";
  const fInp = document.getElementById("dialogFilterInput");
  if (fInp) fInp.value = "";
- document.getElementById("dialogFilterClearBtn")?.classList.add("hidden");
+ setDialogSearchOpen(false);
  renderDialogOverlayView();
  return;
  }
@@ -795,7 +799,7 @@
  dialogFilterQuery = "";
  const fInp = document.getElementById("dialogFilterInput");
  if (fInp) fInp.value = "";
- document.getElementById("dialogFilterClearBtn")?.classList.add("hidden");
+ setDialogSearchOpen(false);
  document.getElementById("dialogManageFavBtn")?.classList.remove("active");
  setDialogActiveCardVisible(false);
  renderDialogOverlayView();
@@ -1316,10 +1320,34 @@
  }
  }
 
+ let primaryCardSpeakLang = null;
+ let primaryCardSpeakTextGetter = null;
+
+ function setDialogSearchOpen(open) {
+ const bar = document.getElementById("dialogFilterBar");
+ const btn = document.getElementById("cloudSearchToggleBtn");
+ const inp = document.getElementById("dialogFilterInput");
+ if (!bar) return;
+ const shouldOpen = typeof open === "boolean" ? open : bar.classList.contains("hidden");
+ bar.classList.toggle("hidden", !shouldOpen);
+ btn?.classList.toggle("active", shouldOpen);
+ btn?.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+ if (shouldOpen) {
+ if (typeof toggleNumpadPopout === "function" && window.isNumpadPopoutOpen) toggleNumpadPopout(false);
+ setTimeout(() => inp?.focus(), 40);
+ } else if (inp && dialogFilterQuery) {
+ inp.value = "";
+ dialogFilterQuery = "";
+ renderDialogOverlayView();
+ }
+ }
+ window.setDialogSearchOpen = setDialogSearchOpen;
+
  function renderActiveDialogCard() {
  const card = document.getElementById("dialogActiveCard");
  const srcTextEl = document.getElementById("dialogActiveSourceText");
  const gridEl = document.getElementById("dialogMultiLangGrid");
+ const topSpeakBtn = document.getElementById("dialogCardSpeakBtn");
  if (!card || !srcTextEl || !gridEl) return;
 
  if (!currentPhraseId && !currentCustomText) {
@@ -1338,10 +1366,13 @@
  document.getElementById("dialogCardFavBtn")?.classList.toggle("active", showOnlyPinnedInOverlay);
 
  const displayLangs = getQuickCardLangs();
- // v14.34: Zielsprache zuerst & prominent (eigene Muttersprache steht bereits ruhig ganz unten im Eingabefeld)
+ // v14.34/v14.35: Zielsprache zuerst & prominent (eigene Muttersprache steht ruhig ganz unten)
  const targetOnlyLangs = displayLangs.filter((c) => c !== uiLang);
  const finalLangs = targetOnlyLangs.length ? targetOnlyLangs : displayLangs;
  gridEl.innerHTML = "";
+ primaryCardSpeakLang = null;
+ primaryCardSpeakTextGetter = null;
+ topSpeakBtn?.classList.add("hidden");
 
  finalLangs.forEach((lCode, idx) => {
  const translated = getCurrentActiveText(lCode);
@@ -1373,6 +1404,12 @@
  box.addEventListener("click", openShow);
 
  if (canSpeakLang(lCode)) {
+ if (idx === 0 && topSpeakBtn) {
+ // v14.35: Haupt-Vorlese-Knopf prominent oben links in der Kopfzeile!
+ primaryCardSpeakLang = lCode;
+ primaryCardSpeakTextGetter = () => txtWrap.querySelector("strong")?.textContent || translated;
+ topSpeakBtn.classList.remove("hidden");
+ } else {
  const spkBtn = document.createElement("button");
  spkBtn.type = "button";
  spkBtn.className = "audio-icon-btn compact";
@@ -1385,6 +1422,7 @@
  speakText(curVal, lCode);
  });
  box.appendChild(spkBtn);
+ }
  }
 
  if (currentCustomText && lCode !== uiLang) {
@@ -1513,7 +1551,7 @@
  dialogFilterQuery = "";
  const fInp = document.getElementById("dialogFilterInput");
  if (fInp) fInp.value = "";
- document.getElementById("dialogFilterClearBtn")?.classList.add("hidden");
+ setDialogSearchOpen(false);
  activeCategoryObj = m.cat;
  if (m.type === "cat") {
  cloudLevel = 1;
@@ -1854,20 +1892,11 @@
  if (typeof window.wakeCloudAnimation === "function") window.wakeCloudAnimation(false);
  }, { passive: false });
 
- // Filtersuche im Overlay
+ // Filtersuche im Overlay (v14.35: ✕-Button schließt Suchleiste sauber)
  const filterInp = document.getElementById("dialogFilterInput");
- const filterClr = document.getElementById("dialogFilterClearBtn");
  filterInp?.addEventListener("input", (e) => {
  dialogFilterQuery = e.target.value;
- filterClr?.classList.toggle("hidden", !dialogFilterQuery.trim());
  renderDialogOverlayView();
- });
- filterClr?.addEventListener("click", () => {
- dialogFilterQuery = "";
- if (filterInp) filterInp.value = "";
- filterClr.classList.add("hidden");
- renderDialogOverlayView();
- filterInp?.focus();
  });
 
  // Vollbild-Vorzeigekarte schließen per Klick
@@ -2329,10 +2358,24 @@
  ev.stopPropagation();
  toggleNumpadPopout(false);
  });
- ["cloudNumpadPopout", "cloudNumpadMiniBtn", "numpadFloatingStatus"].forEach((id) => {
+ ["cloudNumpadPopout", "cloudNumpadMiniBtn", "numpadFloatingStatus", "cloudSearchToggleBtn", "dialogFilterBar"].forEach((id) => {
  document.getElementById(id)?.addEventListener("pointerdown", (ev) => {
  ev.stopPropagation();
  });
+ });
+ document.getElementById("cloudSearchToggleBtn")?.addEventListener("click", (ev) => {
+ ev.stopPropagation();
+ setDialogSearchOpen();
+ });
+ document.getElementById("dialogFilterClearBtn")?.addEventListener("click", (ev) => {
+ ev.stopPropagation();
+ setDialogSearchOpen(false);
+ });
+ document.getElementById("dialogCardSpeakBtn")?.addEventListener("click", (ev) => {
+ ev.stopPropagation();
+ if (primaryCardSpeakLang && typeof primaryCardSpeakTextGetter === "function") {
+ speakText(primaryCardSpeakTextGetter(), primaryCardSpeakLang);
+ }
  });
 
  // 1A: Expliziter Tap ins leere Bubble-Feld: links = Zurück, rechts = Vorwärts (+ sanfte Rand-Lichtwelle)
@@ -2340,7 +2383,7 @@
  if (panMovedDist > 8) return; // Keine Navigation nach Pan-/Streichgeste
  const pop = document.getElementById("cloudNumpadPopout");
  if (pop && pop.classList.contains("is-open")) return;
- if (ev.target.closest(".cloud-bubble, button, input, textarea, .cloud-semi-nav, #cloudNumpadPopout, #cloudNumpadMiniBtn")) return;
+ if (ev.target.closest(".cloud-bubble, button, input, textarea, .cloud-semi-nav, #cloudNumpadPopout, #cloudNumpadMiniBtn, #cloudSearchToggleBtn, #dialogActiveCard")) return;
  const arenaEl = document.getElementById("dialogCloudArena");
  if (!arenaEl) return;
  const rect = arenaEl.getBoundingClientRect();
@@ -2449,39 +2492,85 @@
  toggleBookmarkMenu();
  });
 
- // --- SWIPE-UP ZUM SCHLIESSEN DES OVERLAYS (UNTERER HANDLE) ---
+ // --- SWIPE-UP ZUM SCHLIESSEN DES OVERLAYS (UNTERER HANDLE + DOPPELFUNKTION AUF ⊞-BUTTON) ---
  const closeHandle = document.getElementById("dialogSwipeCloseHandle");
- let closeSwipeStartY = null;
- let closeSwipeDy = 0;
+ const semiCatsBtn = document.getElementById("semiNavCatsBtn");
+ let semiCatsDraggedUp = false;
 
- closeHandle?.addEventListener("touchstart", (e) => {
- closeSwipeStartY = e.touches[0]?.clientY ?? null;
- closeSwipeDy = 0;
- }, { passive: true });
- closeHandle?.addEventListener("touchmove", (e) => {
- if (closeSwipeStartY === null || !overlay) return;
- const dy = (e.touches[0]?.clientY ?? closeSwipeStartY) - closeSwipeStartY;
- if (dy < -10) {
- closeSwipeDy = dy;
+ const bindSwipeUpClose = (targetEl, isCatsDoubleBtn) => {
+ if (!targetEl) return;
+ let startY = null;
+ let lastDy = 0;
+
+ const onStart = (clientY) => {
+ startY = clientY;
+ lastDy = 0;
+ if (isCatsDoubleBtn) semiCatsDraggedUp = false;
+ };
+ const onMove = (clientY) => {
+ if (startY === null || !overlay) return;
+ const dy = clientY - startY;
+ if (dy < -12) {
+ lastDy = dy;
+ if (isCatsDoubleBtn) semiCatsDraggedUp = true;
  const damped = Math.max(-220, dy * 0.72);
  overlay.style.transition = "none";
  overlay.style.transform = `translateY(${damped}px)`;
  overlay.style.opacity = String(Math.max(0.4, 1 + damped / 360));
  }
- }, { passive: true });
- closeHandle?.addEventListener("touchend", () => {
- if (closeSwipeStartY === null || !overlay) return;
+ };
+ const onEnd = () => {
+ if (startY === null || !overlay) return;
  overlay.style.transition = "";
- if (closeSwipeDy <= -70) {
+ if (lastDy <= -65) {
  closeDialogGraphOverlay();
- } else {
+ } else if (lastDy < 0) {
  overlay.style.transform = "";
  overlay.style.opacity = "";
  }
- closeSwipeStartY = null;
- closeSwipeDy = 0;
+ startY = null;
+ lastDy = 0;
+ };
+
+ targetEl.addEventListener("touchstart", (e) => {
+ onStart(e.touches[0]?.clientY ?? null);
  }, { passive: true });
+ targetEl.addEventListener("touchmove", (e) => {
+ if (startY === null) return;
+ onMove(e.touches[0]?.clientY ?? startY);
+ }, { passive: true });
+ targetEl.addEventListener("touchend", onEnd, { passive: true });
+ targetEl.addEventListener("touchcancel", onEnd, { passive: true });
+
+ // Auch für Maus/Trackpad auf Tablet & Desktop
+ targetEl.addEventListener("pointerdown", (e) => {
+ if (e.pointerType === "touch") return;
+ onStart(e.clientY);
+ const moveFn = (ev) => onMove(ev.clientY);
+ const upFn = () => {
+ window.removeEventListener("pointermove", moveFn);
+ window.removeEventListener("pointerup", upFn);
+ window.removeEventListener("pointercancel", upFn);
+ onEnd();
+ };
+ window.addEventListener("pointermove", moveFn);
+ window.addEventListener("pointerup", upFn);
+ window.addEventListener("pointercancel", upFn);
+ });
+ };
+
+ bindSwipeUpClose(closeHandle, false);
+ bindSwipeUpClose(semiCatsBtn, true);
  closeHandle?.addEventListener("click", closeDialogGraphOverlay);
+ semiCatsBtn?.addEventListener("click", (e) => {
+ if (semiCatsDraggedUp) {
+ e.preventDefault();
+ e.stopImmediatePropagation();
+ semiCatsDraggedUp = false;
+ } else if (semiCatsBtn.classList.contains("is-at-root")) {
+ e.stopImmediatePropagation();
+ }
+ }, true);
 
  // --- FEHLERTOLERANTE PULL-DOWN-GESTE (OHNE WEISSEN STREIFEN OBEN) ---
  let pullStartY = null;

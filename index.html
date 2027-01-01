@@ -8,7 +8,7 @@
  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
  <link rel="manifest" href="./site.webmanifest" />
- <title>MerhaBlah v14.34 — 16-Sprachen Übersetzer, Schnellwahl, Tandem &amp; Gruppenraum</title>
+ <title>MerhaBlah v14.35 — 16-Sprachen Übersetzer, Schnellwahl, Tandem &amp; Gruppenraum</title>
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/modules.css" />
   <link rel="stylesheet" href="./css/bubbles.css" />
@@ -1345,23 +1345,31 @@
  <div class="row between dialog-overlay-top-row">
  <strong style="font-size:1.02rem;" id="dialogOverlayHeading">Gesprächshilfe für den Alltag</strong>
  <div class="row" style="gap:6px;">
- <button type="button" class="hidden" id="dialogToCatsBtn" style="padding:6px 11px;font-size:0.82rem;" data-i18n="dialogBackCats">← Kategorien</button>
- <button type="button" class="dialog-plus-btn hidden" id="dialogAddCustomBtn" title="Eigenen Satz hinzufügen" aria-label="Eigenen Satz hinzufügen">+</button>
- <button type="button" id="dialogManageFavBtn" style="padding:6px 11px;font-size:0.82rem;" title="Angepinnte Schnellwahl-Sätze anzeigen" data-i18n="dialogFavBtn">Gepinnt</button>
+ <button type="button" class="hidden dialog-tocats-btn" id="dialogToCatsBtn" style="padding:6px 11px;font-size:0.82rem;" data-i18n="dialogBackCats">← Kategorien</button>
+ <button type="button" class="dialog-plus-btn hidden" id="dialogAddCustomBtn" title="Eigenen Satz hinzufügen" aria-label="Eigenen Satz hinzufügen">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+ </button>
+ <button type="button" class="dialog-fav-icon-btn" id="dialogManageFavBtn" title="Angepinnte Schnellwahl-Sätze anzeigen" aria-label="Angepinnte Schnellwahl-Sätze anzeigen">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+ </button>
  </div>
  </div>
 
- <!-- FILTERSUCHE OBEN MIT GROßZÜGIGEM SPACING -->
- <div class="dialog-filter-bar">
+ <!-- FILTERSUCHE (v14.35: auf allen Ebenen per runder Lupe unten links ein-/ausblendbar) -->
+ <div class="dialog-filter-bar hidden" id="dialogFilterBar">
  <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--muted);width:16px;height:16px;"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
  <input type="search" id="dialogFilterInput" placeholder="Kategorien &amp; Alltagssätze filtern…" autocomplete="off" />
- <button type="button" class="icon-only-btn sm hidden" id="dialogFilterClearBtn" aria-label="Filter leeren">✕</button>
+ <button type="button" class="icon-only-btn sm" id="dialogFilterClearBtn" aria-label="Suche schließen">✕</button>
  </div>
 
- <!-- 2D FISHEYE PANNING ARENA (v14.34: Schwebende 1-Fenster-Übersetzungskarte liegt als eigene Ebene DARÜBER) -->
+ <!-- 2D FISHEYE PANNING ARENA (v14.35: Schwebende 1-Fenster-Karte + Lupe links + 123 rechts) -->
  <div class="dialog-cloud-arena" id="dialogCloudArena">
  <div class="dialog-active-card hidden" id="dialogActiveCard">
- <div class="dialog-card-actions" aria-label="Aktionen für aktuellen Satz">
+ <div class="dialog-card-toolbar" aria-label="Aktionen für aktuellen Satz">
+ <button type="button" class="dialog-card-speak-btn hidden" id="dialogCardSpeakBtn" title="Übersetzung vorlesen" aria-label="Übersetzung vorlesen">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.8a9 9 0 0 1 0 12.4"/></svg>
+ </button>
+ <div class="dialog-card-actions">
  <button type="button" class="dialog-card-icon-btn" id="dialogCopyAgainBtn" title="Übersetzung kopieren" aria-label="Übersetzung kopieren">
  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
  </button>
@@ -1378,6 +1386,7 @@
  <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
  </button>
  </div>
+ </div>
  <div class="dialog-ml-grid" id="dialogMultiLangGrid"></div>
  <div class="dialog-source-edit-wrap" title="Eigener Ausgangssatz (antippen zum Anpassen)">
  <input type="text" class="dialog-source-input" id="dialogActiveSourceText" aria-label="Eigener Satz (anpassbar)" placeholder="Satz ergänzen…" />
@@ -1393,16 +1402,19 @@
  <div class="cloud-quadrant-bg" id="cloudQuadrantBg" aria-hidden="true">
  <div class="cloud-axis-h"></div>
  <div class="cloud-axis-v"></div>
- <span class="cloud-q-label tl">Sofort &amp; Verständigung</span>
- <span class="cloud-q-label tr">Unterwegs &amp; Draußen</span>
- <span class="cloud-q-label bl">Zuhause &amp; Miteinander</span>
- <span class="cloud-q-label br">Termine &amp; Ämter</span>
+ <span class="cloud-q-label tl">Sofort</span>
+ <span class="cloud-q-label tr">Unterwegs</span>
+ <span class="cloud-q-label bl">Alltag</span>
+ <span class="cloud-q-label br">Termine</span>
  </div>
  <div class="cloud-canvas" id="cloudCanvas"></div>
  <div class="numpad-floating-status" id="numpadFloatingStatus" aria-live="polite">
  <span id="numpadPreviewText">Zahlen &amp; Mengen</span>
  <button type="button" class="numpad-done-btn" id="numpadDoneBtn">✓</button>
  </div>
+ <button type="button" class="cloud-search-mini-btn" id="cloudSearchToggleBtn" title="Kategorien &amp; Sätze suchen" aria-label="Suche öffnen" aria-expanded="false">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+ </button>
  <button type="button" class="cloud-numpad-mini-btn" id="cloudNumpadMiniBtn" title="Zahlen &amp; Mengen anhängen" aria-label="Zahlen und Mengen öffnen">123</button>
  <div class="numpad-radial-stage" id="cloudNumpadPopout" role="dialog" aria-label="Zahlen und Mengenangaben" aria-hidden="true">
  <div id="numpadRadialUnits"></div>
@@ -1416,7 +1428,7 @@
  <button type="button" class="semi-nav-btn" id="semiNavBackBtn" title="Eine Ebene zurück" aria-label="Eine Ebene zurück" disabled>
  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
  </button>
- <button type="button" class="semi-nav-btn" id="semiNavCatsBtn" title="Alle Kategorien" aria-label="Alle Kategorien" disabled>
+ <button type="button" class="semi-nav-btn is-at-root" id="semiNavCatsBtn" title="Alle Kategorien (Tippen) · Schließen (Nach oben ziehen)" aria-label="Alle Kategorien oder nach oben ziehen zum Schließen">
  <svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>
  </button>
  <button type="button" class="semi-nav-btn" id="semiNavFwdBtn" title="Eine Ebene tiefer" aria-label="Eine Ebene tiefer" disabled>
