@@ -489,7 +489,10 @@ window.MERHABLAH_LANGS.de = {
       "dashStatLangsLbl": "Sprachen genutzt",
       "dashStatCustomLbl": "Eigene Sätze",
       "dashStatThreadsLbl": "Dialog-Fäden",
-      "dashStatKnownLbl": "Gelernte Karten"
+      "dashStatKnownLbl": "Gelernte Karten",
+      "labelDesignLook": "Design-Stil & Lieblingsfarbe",
+      "lookPop": "Neo-Pop (Verspielt)",
+      "lookDirect": "Direkt & Präzise"
     },
   "phrases": {
     "cat1": "Direktantworten, Reaktionen & Mengen",

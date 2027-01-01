@@ -1319,6 +1319,10 @@ const EXTRA_I18N = {
  });
 
  applyTheme(settings.theme || "dark");
+ document.documentElement.setAttribute("data-design-look", settings.designLook === "direct" ? "direct" : "pop");
+ document.documentElement.setAttribute("data-accent", ["lime", "mint", "coral", "blue", "yellow", "pink"].includes(settings.accentColor) ? settings.accentColor : "lime");
+ document.querySelectorAll(".design-look-btn").forEach((b) => b.classList.toggle("active", b.dataset.look === (settings.designLook === "direct" ? "direct" : "pop")));
+ document.querySelectorAll(".accent-swatch-btn").forEach((b) => b.classList.toggle("active", b.dataset.accent === (settings.accentColor || "lime")));
  applyUILanguage(AppState.appLang, false);
  syncAllLanguageControls();
  updateTandemLabels();
@@ -2014,6 +2018,38 @@ const EXTRA_I18N = {
  toggleProviderFields();
  updateSettingsDirtyUI();
  });
+ const applyDesignLook = (look) => {
+ const val = look === "direct" ? "direct" : "pop";
+ document.documentElement.setAttribute("data-design-look", val);
+ document.querySelectorAll(".design-look-btn").forEach((b) => {
+ b.classList.toggle("active", b.dataset.look === val);
+ });
+ };
+ const applyAccentColor = (ac) => {
+ const allowed = ["lime", "mint", "coral", "blue", "yellow", "pink"];
+ const val = allowed.includes(ac) ? ac : "lime";
+ document.documentElement.setAttribute("data-accent", val);
+ document.querySelectorAll(".accent-swatch-btn").forEach((b) => {
+ b.classList.toggle("active", b.dataset.accent === val);
+ });
+ };
+ applyDesignLook(settings.designLook || "pop");
+ applyAccentColor(settings.accentColor || "lime");
+ document.querySelectorAll(".design-look-btn").forEach((btn) => {
+ btn.addEventListener("click", () => {
+ settings.designLook = btn.dataset.look === "direct" ? "direct" : "pop";
+ applyDesignLook(settings.designLook);
+ persistSettings();
+ });
+ });
+ document.querySelectorAll(".accent-swatch-btn").forEach((btn) => {
+ btn.addEventListener("click", () => {
+ settings.accentColor = btn.dataset.accent || "lime";
+ applyAccentColor(settings.accentColor);
+ persistSettings();
+ });
+ });
+
  const applyUiScale = (val) => {
  const num = Number(val) || 1;
  document.documentElement.style.setProperty("--ui-scale", String(num));
@@ -2250,6 +2286,9 @@ const EXTRA_I18N = {
  function applyTheme(theme) {
  const activeTheme = theme === "light" ? "light" : "dark";
  document.documentElement.setAttribute("data-theme", activeTheme);
+ document.querySelectorAll(".brand-logo-img").forEach((img) => {
+ img.src = activeTheme === "light" ? "./logo-light.png" : "./logo-dark.png";
+ });
  const svg = activeTheme === "dark"
  ? '<svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
  : '<svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
@@ -3059,6 +3098,10 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
  AppState.set({ appLang: d.settings.uiLang }, { origin: "backupImport", force: true });
  }
  applyTheme(settings.theme || "dark");
+ document.documentElement.setAttribute("data-design-look", settings.designLook === "direct" ? "direct" : "pop");
+ document.documentElement.setAttribute("data-accent", ["lime", "mint", "coral", "blue", "yellow", "pink"].includes(settings.accentColor) ? settings.accentColor : "lime");
+ document.querySelectorAll(".design-look-btn").forEach((b) => b.classList.toggle("active", b.dataset.look === (settings.designLook === "direct" ? "direct" : "pop")));
+ document.querySelectorAll(".accent-swatch-btn").forEach((b) => b.classList.toggle("active", b.dataset.accent === (settings.accentColor || "lime")));
  applyUILanguage(AppState.appLang, false);
  openSettings();
  if (st) st.textContent = `✅ Backup erfolgreich wiederhergestellt (${parsed.exportedAt ? parsed.exportedAt.slice(0, 10) : "OK"}).`;

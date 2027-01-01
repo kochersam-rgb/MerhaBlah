@@ -595,7 +595,10 @@ window.MERHABLAH_LANGS.it = {
       "dashStatLangsLbl": "Lingue usate",
       "dashStatCustomLbl": "Frasi personali",
       "dashStatThreadsLbl": "Fili di dialogo",
-      "dashStatKnownLbl": "Schede imparate"
+      "dashStatKnownLbl": "Schede imparate",
+      "labelDesignLook": "Stile & Colore preferito",
+      "lookPop": "Neo-Pop (Giocoso)",
+      "lookDirect": "Diretto & Nitido"
     },
   "phrases": {
     "cat1": "Risposte rapide, reazioni & quantità",

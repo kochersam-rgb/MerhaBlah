@@ -595,7 +595,10 @@ window.MERHABLAH_LANGS.bks = {
       "dashStatLangsLbl": "Korišteni jezici",
       "dashStatCustomLbl": "Vlastite rečenice",
       "dashStatThreadsLbl": "Vodiči",
-      "dashStatKnownLbl": "Naučene kartice"
+      "dashStatKnownLbl": "Naučene kartice",
+      "labelDesignLook": "Stil dizajna i omiljena boja",
+      "lookPop": "Neo-Pop (Razigrano)",
+      "lookDirect": "Direktno i jasno"
     },
   "phrases": {
     "cat1": "Direktni odgovori, reakcije & količine",

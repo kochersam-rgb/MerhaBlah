@@ -489,7 +489,10 @@ window.MERHABLAH_LANGS.fr = {
       "dashStatLangsLbl": "Langues utilisées",
       "dashStatCustomLbl": "Phrases perso",
       "dashStatThreadsLbl": "Fils de dialogue",
-      "dashStatKnownLbl": "Cartes acquises"
+      "dashStatKnownLbl": "Cartes acquises",
+      "labelDesignLook": "Style & Couleur préférée",
+      "lookPop": "Néo-Pop (Ludique)",
+      "lookDirect": "Direct & Précis"
     },
   "phrases": {
     "cat1": "Réponses directes, réactions & quantités",

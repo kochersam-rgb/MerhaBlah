@@ -489,7 +489,10 @@ window.MERHABLAH_LANGS.en = {
       "dashStatLangsLbl": "Languages used",
       "dashStatCustomLbl": "Own phrases",
       "dashStatThreadsLbl": "Threads",
-      "dashStatKnownLbl": "Cards learned"
+      "dashStatKnownLbl": "Cards learned",
+      "labelDesignLook": "Design Style & Favorite Color",
+      "lookPop": "Neo-Pop (Playful)",
+      "lookDirect": "Direct & Crisp"
     },
   "phrases": {
     "cat1": "Quick Replies, Reactions & Quantities",

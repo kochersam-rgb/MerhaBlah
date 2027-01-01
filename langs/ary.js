@@ -489,7 +489,10 @@ window.MERHABLAH_LANGS.ary = {
       "dashStatLangsLbl": "لغات مستعملين",
       "dashStatCustomLbl": "جمل ديالك",
       "dashStatThreadsLbl": "ليستات",
-      "dashStatKnownLbl": "بطاقات حافظهم"
+      "dashStatKnownLbl": "بطاقات حافظهم",
+      "labelDesignLook": "الديزاين واللون المفضل",
+      "lookPop": "نيو-بوب (مرح)",
+      "lookDirect": "مباشر وواضح"
     },
   "phrases": {
     "cat1": "أجوبة سريعة، ردود فعل وكميات",

@@ -595,7 +595,10 @@ window.MERHABLAH_LANGS.sq = {
       "dashStatLangsLbl": "Gjuhë të përdorura",
       "dashStatCustomLbl": "Fjalitë e tua",
       "dashStatThreadsLbl": "Udhëzues",
-      "dashStatKnownLbl": "Karta të mësuara"
+      "dashStatKnownLbl": "Karta të mësuara",
+      "labelDesignLook": "Stili & Ngjyra e preferuar",
+      "lookPop": "Neo-Pop (Gjallë)",
+      "lookDirect": "Direkt & i qartë"
     },
   "phrases": {
     "cat1": "Përgjigje direkte, reagime & sasi",

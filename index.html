@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" dir="ltr" data-theme="dark">
+<html lang="de" dir="ltr" data-theme="dark" data-design-look="pop" data-accent="lime">
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
@@ -8,7 +8,7 @@
  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
  <link rel="manifest" href="./site.webmanifest" />
- <title>MerhaBlah v14.53 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
+ <title>MerhaBlah v14.54 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/modules.css" />
   <link rel="stylesheet" href="./css/bubbles.css" />
@@ -19,12 +19,7 @@
  <header id="mainHeader">
  <div class="header-controls" id="bookmarkMenuRoot">
  <div class="brand-wrap" id="brandHomeBtn" style="border-inline-end:none;padding-inline-end:4px;">
- <div class="brand-icon" aria-hidden="true">
- <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
- <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
- <path d="M8 9h8"/><path d="M8 13h5"/>
- </svg>
- </div>
+ <img class="brand-logo-img" src="./logo-dark.png" alt="MerhaBlah" />
  <span class="brand-title" style="font-weight:900;letter-spacing:-0.3px;">MerhaBlah</span>
  </div>
 
@@ -53,12 +48,7 @@
  <div class="launcher-sheet">
  <div class="row between">
  <div class="row">
- <div class="brand-icon" aria-hidden="true" style="width:30px;height:30px;border-radius:9px;">
- <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
- <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
- <path d="M8 9h8"/><path d="M8 13h5"/>
- </svg>
- </div>
+ <img class="brand-logo-img sm" src="./logo-dark.png" alt="MerhaBlah" />
  <strong style="font-size:1.08rem;">MerhaBlah</strong>
  </div>
  <button type="button" class="icon-pill" id="closeLauncherBtn" aria-label="Schließen">✕</button>
@@ -151,12 +141,7 @@
  </svg>
  <div class="home-clean-top">
  <div class="row">
- <div class="brand-icon" aria-hidden="true" style="width:32px;height:32px;border-radius:10px;">
- <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
- <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
- <path d="M8 9h8"/><path d="M8 13h5"/>
- </svg>
- </div>
+ <img class="brand-logo-img sm" src="./logo-dark.png" alt="MerhaBlah" />
  <strong style="font-size:1.12rem;letter-spacing:-0.3px;">MerhaBlah</strong>
  </div>
  <button type="button" class="home-lang-pill" id="homeLangPairBtn" data-jump="translate" style="padding:6px 14px;font-size:0.86rem;">
@@ -1053,6 +1038,22 @@
  <label style="margin:0;" data-i18n="quickCardLangsLabel">Angezeigte Sprachen auf der Schnellwahl-Vorzeigekarte</label>
  <p class="small" data-i18n="quickCardLangsHint">Wähle aus, welche Sprachen standardmäßig in der kompakten Schnellwahl-Karte erscheinen.</p>
  <div class="quick-lang-chips" id="quickCardLangChips"></div>
+ </div>
+
+ <div class="usecase-box" style="display:flex;flex-direction:column;gap:8px;">
+ <label style="margin:0;" data-i18n="labelDesignLook">Design-Stil &amp; Lieblingsfarbe</label>
+ <div class="design-look-segmented" id="designLookSegmented" dir="ltr" role="group" aria-label="Design-Stil">
+ <button type="button" class="design-look-btn active" data-look="pop" data-i18n="lookPop">Neo-Pop (Verspielt)</button>
+ <button type="button" class="design-look-btn" data-look="direct" data-i18n="lookDirect">Direkt &amp; Präzise</button>
+ </div>
+ <div class="accent-swatch-row" id="accentSwatchRow" role="group" aria-label="Lieblingsfarbe">
+ <button type="button" class="accent-swatch-btn active" data-accent="lime" style="background:#d2f84a;" aria-label="Acid-Lime" title="Acid-Lime"></button>
+ <button type="button" class="accent-swatch-btn" data-accent="mint" style="background:#2ef2a5;" aria-label="Neo-Mint" title="Neo-Mint"></button>
+ <button type="button" class="accent-swatch-btn" data-accent="coral" style="background:#ff5c38;" aria-label="Koralle" title="Koralle"></button>
+ <button type="button" class="accent-swatch-btn" data-accent="blue" style="background:#6b7cff;" aria-label="Blau" title="Blau"></button>
+ <button type="button" class="accent-swatch-btn" data-accent="yellow" style="background:#ffe135;" aria-label="Sonnengelb" title="Sonnengelb"></button>
+ <button type="button" class="accent-swatch-btn" data-accent="pink" style="background:#ff4fa3;" aria-label="Pop-Pink" title="Pop-Pink"></button>
+ </div>
  </div>
 
  <div class="usecase-box" style="display:flex;flex-direction:column;gap:7px;">

@@ -2863,4 +2863,193 @@ body::-webkit-scrollbar,
   height: 0;
 }
 
+/* =========================================================================
+   v14.54: DESIGN-SYSTEM (LOOK B: NEO-POP STANDARD + LOOK A: DIREKT + 6 FARBEN)
+   + RANDLOSES LOGO + STARKER LIGHT-MODUS-KONTRAST (0 % MILCHGLAS)
+   ========================================================================= */
+.brand-logo-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+  border: 1.5px solid var(--border);
+}
+.brand-logo-img.sm {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+
+.design-look-segmented {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+.design-look-btn {
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+}
+.design-look-btn.active {
+  background: var(--mb-ac, var(--accent));
+  color: var(--mb-ac-ink, #111111);
+  border-color: var(--mb-line-strong, var(--text));
+}
+.accent-swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 2px;
+}
+.accent-swatch-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2.5px solid var(--mb-line-strong, var(--border));
+  padding: 0;
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+.accent-swatch-btn.active {
+  transform: scale(1.16);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4.5px var(--text);
+}
+
+/* 6 KNALLIGE, UNGEDUNKELTE LIEBLINGSFARBEN (auch im Light-Modus 100 % satt!) */
+html[data-accent="lime"]   { --mb-ac: #d2f84a; --mb-ac-ink: #111111; }
+html[data-accent="mint"]   { --mb-ac: #2ef2a5; --mb-ac-ink: #071e15; }
+html[data-accent="coral"]  { --mb-ac: #ff5c38; --mb-ac-ink: #ffffff; }
+html[data-accent="blue"]   { --mb-ac: #6b7cff; --mb-ac-ink: #ffffff; }
+html[data-accent="yellow"] { --mb-ac: #ffe135; --mb-ac-ink: #111111; }
+html[data-accent="pink"]   { --mb-ac: #ff4fa3; --mb-ac-ink: #ffffff; }
+
+/* LOOK B: NEO-POP (STANDARD · Brainy Pop × Neo-Brutalism) */
+html[data-design-look="pop"][data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f5f8;
+  --text: #111111;
+  --muted: #4b5563;
+  --border: #1f2937;
+  --mb-line-strong: #111111;
+  --radius: 20px;
+}
+html[data-design-look="pop"][data-theme="light"] body {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 17, 0.042) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.042) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+html[data-design-look="pop"][data-theme="dark"] {
+  --bg: #101319;
+  --surface: #181d26;
+  --surface-2: #222937;
+  --text: #f8fafc;
+  --muted: #9eaabf;
+  --border: #3d485e;
+  --mb-line-strong: #f8fafc;
+  --radius: 20px;
+}
+html[data-design-look="pop"][data-theme="dark"] body {
+  background-color: #101319;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+html[data-design-look="pop"] .card,
+html[data-design-look="pop"] .modal,
+html[data-design-look="pop"] .dash-soft-surface {
+  border-width: 2px;
+  border-color: var(--border);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.22);
+}
+html[data-design-look="pop"][data-theme="light"] .card,
+html[data-design-look="pop"][data-theme="light"] .modal,
+html[data-design-look="pop"][data-theme="light"] .dash-soft-surface {
+  box-shadow: 4px 4px 0 #111111;
+}
+html[data-design-look="pop"] button.primary {
+  background: var(--mb-ac);
+  color: var(--mb-ac-ink);
+  border: 2px solid var(--mb-line-strong);
+  font-weight: 850;
+  box-shadow: 3px 3px 0 var(--mb-line-strong);
+}
+html[data-design-look="pop"] button.primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* LOOK A: DIREKT & PRÄZISE (Orenji / Industrial · knallige Akzente!) */
+html[data-design-look="direct"][data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --surface-2: #eef0f4;
+  --text: #111316;
+  --muted: #4b5563;
+  --border: #9aa3b2;
+  --mb-line-strong: #111316;
+  --radius: 8px;
+}
+html[data-design-look="direct"][data-theme="dark"] {
+  --bg: #0f1114;
+  --surface: #171a1f;
+  --surface-2: #21252c;
+  --text: #f5f7fa;
+  --muted: #98a2b3;
+  --border: #323844;
+  --mb-line-strong: #f5f7fa;
+  --radius: 8px;
+}
+html[data-design-look="direct"] .card,
+html[data-design-look="direct"] .modal,
+html[data-design-look="direct"] .dash-soft-surface {
+  border-radius: 8px;
+  box-shadow: none;
+  border-width: 1.5px;
+}
+html[data-design-look="direct"] button.primary {
+  background: var(--mb-ac);
+  color: var(--mb-ac-ink);
+  border: 1.5px solid var(--mb-line-strong);
+  border-radius: 6px;
+  font-weight: 850;
+}
+
+/* LIGHT-MODUS KONTRAST-BOOST: Introkarte 5 Kreise, Checkboxen & Formularfelder */
+html[data-theme="light"] .onb-uc-check,
+html[data-theme="light"] .usecase-card .uc-check,
+html[data-theme="light"] .onb-usecase-card .onb-uc-radio {
+  border: 2.5px solid #111111;
+  background: #ffffff;
+}
+html[data-theme="light"] .onb-usecase-card,
+html[data-theme="light"] .setting-toggle-row,
+html[data-theme="light"] .proto-section-box,
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea {
+  border-color: #64748b;
+}
+html[data-theme="light"] input[type="checkbox"],
+html[data-theme="light"] input[type="radio"] {
+  accent-color: #111111;
+  outline: 1.5px solid #334155;
+  outline-offset: -1px;
+}
+body.lite-mode .card,
+body.lite-mode .modal,
+body.lite-mode button.primary {
+  box-shadow: none;
+}
+
 

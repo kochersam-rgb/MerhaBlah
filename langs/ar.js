@@ -595,7 +595,10 @@ window.MERHABLAH_LANGS.ar = {
       "dashStatLangsLbl": "لغات مستخدمة",
       "dashStatCustomLbl": "جمل خاصة",
       "dashStatThreadsLbl": "أدلة حوار",
-      "dashStatKnownLbl": "بطاقات متقنة"
+      "dashStatKnownLbl": "بطاقات متقنة",
+      "labelDesignLook": "نمط التصميم واللون المفضل",
+      "lookPop": "نيو-بوب (مرح)",
+      "lookDirect": "مباشر وواضح"
     },
   "phrases": {
     "cat1": "ردود مباشرة، تفاعلات وكميات",

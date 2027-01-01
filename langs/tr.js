@@ -489,7 +489,10 @@ window.MERHABLAH_LANGS.tr = {
       "dashStatLangsLbl": "Kullanılan dil",
       "dashStatCustomLbl": "Kendi cümlelerin",
       "dashStatThreadsLbl": "Konuşma listesi",
-      "dashStatKnownLbl": "Öğrenilen kart"
+      "dashStatKnownLbl": "Öğrenilen kart",
+      "labelDesignLook": "Tasarım Stili & Favori Renk",
+      "lookPop": "Neo-Pop (Eğlenceli)",
+      "lookDirect": "Sade & Net"
     },
   "phrases": {
     "cat1": "Hızlı Cevaplar, Tepkiler & Miktarlar",

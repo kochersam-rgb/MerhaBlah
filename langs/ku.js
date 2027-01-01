@@ -489,7 +489,10 @@ window.MERHABLAH_LANGS.ku = {
       "dashStatLangsLbl": "Zimanên bikarhatî",
       "dashStatCustomLbl": "Hevokên te",
       "dashStatThreadsLbl": "Rêber",
-      "dashStatKnownLbl": "Kartên fêrbûyî"
+      "dashStatKnownLbl": "Kartên fêrbûyî",
+      "labelDesignLook": "Şêwaza Sêwiranê & Rengê Bijare",
+      "lookPop": "Neo-Pop (Zindî)",
+      "lookDirect": "Rast & Zelal"
     },
   "phrases": {
     "cat1": "Bersivên rasterast, bertek & hejmar",

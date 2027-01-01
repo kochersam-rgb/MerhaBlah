@@ -595,7 +595,10 @@ window.MERHABLAH_LANGS.ta = {
       "dashStatLangsLbl": "பயன்படுத்திய மொழிகள்",
       "dashStatCustomLbl": "சொந்த வாக்கியங்கள்",
       "dashStatThreadsLbl": "வழிகாட்டிகள்",
-      "dashStatKnownLbl": "கற்ற அட்டைகள்"
+      "dashStatKnownLbl": "கற்ற அட்டைகள்",
+      "labelDesignLook": "வடிவமைப்பு & விருப்ப நிறம்",
+      "lookPop": "நியோ-பாப்",
+      "lookDirect": "தெளிவானது"
     },
   "phrases": {
     "cat1": "நேரடிப் பதில்கள், எதிர்வினைகள் & அளவுகள்",

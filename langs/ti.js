@@ -595,7 +595,10 @@ window.MERHABLAH_LANGS.ti = {
       "dashStatLangsLbl": "ዝተጠቐምካሎም ቋንቋታት",
       "dashStatCustomLbl": "ናይ ባዕልኻ ሓረጋት",
       "dashStatThreadsLbl": "መምርሒታት",
-      "dashStatKnownLbl": "ዝተማህርካዮም ካርድታት"
+      "dashStatKnownLbl": "ዝተማህርካዮም ካርድታት",
+      "labelDesignLook": "ቅርጺ ዲዛይንን ዝፈተኻዮ ሕብርን",
+      "lookPop": "ኒዮ-ፖፕ",
+      "lookDirect": "ቀጥታዊን ንጹርን"
     },
   "phrases": {
     "cat1": "ቀጥታዊ መልስታት፣ ግብረ-መልስታትን መጠንን",

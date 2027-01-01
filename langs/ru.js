@@ -595,7 +595,10 @@ window.MERHABLAH_LANGS.ru = {
       "dashStatLangsLbl": "Использованные языки",
       "dashStatCustomLbl": "Свои фразы",
       "dashStatThreadsLbl": "Цепочки",
-      "dashStatKnownLbl": "Выученные карточки"
+      "dashStatKnownLbl": "Выученные карточки",
+      "labelDesignLook": "Стиль дизайна и любимый цвет",
+      "lookPop": "Нео-Поп (Яркий)",
+      "lookDirect": "Чёткий и прямой"
     },
   "phrases": {
     "cat1": "Быстрые ответы, реакции и количество",

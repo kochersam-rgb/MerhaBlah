@@ -595,7 +595,10 @@ window.MERHABLAH_LANGS.uk = {
       "dashStatLangsLbl": "Використані мови",
       "dashStatCustomLbl": "Власні фрази",
       "dashStatThreadsLbl": "Ланцюжки",
-      "dashStatKnownLbl": "Вивчені картки"
+      "dashStatKnownLbl": "Вивчені картки",
+      "labelDesignLook": "Стиль дизайну та улюблений колір",
+      "lookPop": "Нео-Поп (Яскравий)",
+      "lookDirect": "Чіткий і прямий"
     },
   "phrases": {
     "cat1": "Швидкі відповіді, реакції та кількість",

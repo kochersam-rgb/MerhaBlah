@@ -595,7 +595,10 @@ window.MERHABLAH_LANGS.pl = {
       "dashStatLangsLbl": "Użyte języki",
       "dashStatCustomLbl": "Własne zdania",
       "dashStatThreadsLbl": "Wątki",
-      "dashStatKnownLbl": "Opanowane fiszki"
+      "dashStatKnownLbl": "Opanowane fiszki",
+      "labelDesignLook": "Styl i ulubiony kolor",
+      "lookPop": "Neo-Pop (Żywy)",
+      "lookDirect": "Prosty i wyrazisty"
     },
   "phrases": {
     "cat1": "Szybkie odpowiedzi, reakcje i ilości",
