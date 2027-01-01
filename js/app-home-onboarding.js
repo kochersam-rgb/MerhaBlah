@@ -449,22 +449,32 @@
 
  const card = document.getElementById("onboardingCard");
  const onbModal = document.getElementById("onboardingModal");
- // Tastatur-Schutz auf Tablets & Smartphones: Karte fährt beim Tippen nach oben, Buttons bleiben sichtbar
- card?.addEventListener("focusin", (e) => {
- if (e.target.matches("input, textarea")) {
- onbModal?.classList.add("is-input-focused");
- setTimeout(() => {
- try { e.target.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (_) {}
- }, 180);
- }
- });
- card?.addEventListener("focusout", () => {
- setTimeout(() => {
- if (!card.contains(document.activeElement) || !document.activeElement?.matches("input, textarea")) {
+ // Tastatur-Schutz nur bei echter Bildschirmtastatur / niedrigem Fenster (Desktop bleibt mittig!)
+ const syncOnbKbState = () => {
+ if (!onbModal || onbModal.classList.contains("hidden")) {
  onbModal?.classList.remove("is-input-focused");
+ return;
  }
- }, 120);
+ const ae = document.activeElement;
+ const isEditing = !!(ae && card?.contains(ae) && ae.matches("input, textarea"));
+ const vv = window.visualViewport;
+ const softKbOpen = !!(vv && vv.height < window.innerHeight * 0.82);
+ const shortWin = window.innerHeight < 620;
+ const touchSmall = window.matchMedia && window.matchMedia("(pointer: coarse)").matches && window.innerWidth <= 1024;
+ const shouldLift = isEditing && (softKbOpen || shortWin || touchSmall);
+ onbModal.classList.toggle("is-input-focused", shouldLift);
+ if (shouldLift && ae) {
+ setTimeout(() => {
+ try { ae.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (_) {}
+ }, 140);
+ }
+ };
+ card?.addEventListener("focusin", (e) => {
+ if (e.target.matches("input, textarea")) setTimeout(syncOnbKbState, 60);
  });
+ card?.addEventListener("focusout", () => setTimeout(syncOnbKbState, 120));
+ if (window.visualViewport) window.visualViewport.addEventListener("resize", syncOnbKbState);
+ window.addEventListener("resize", syncOnbKbState);
  let startX = null;
  card?.addEventListener("touchstart", (e) => {
  if (e.target.closest("input, textarea, .onb-lang-grid, .onb-wheel-wrap")) { startX = null; return; }

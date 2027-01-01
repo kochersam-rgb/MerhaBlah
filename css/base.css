@@ -2805,12 +2805,14 @@ body.lite-mode .modal {
   border-radius: 0 0 var(--radius) var(--radius);
   z-index: 3;
 }
-#onboardingModal.is-input-focused {
-  align-items: flex-start;
-  padding-top: max(12px, env(safe-area-inset-top, 0px));
-}
-#onboardingModal.is-input-focused #onboardingCard {
-  max-height: 62dvh;
+@media (max-width: 1024px), (max-height: 620px) {
+  #onboardingModal.is-input-focused {
+    align-items: flex-start;
+    padding-top: max(12px, env(safe-area-inset-top, 0px));
+  }
+  #onboardingModal.is-input-focused #onboardingCard {
+    max-height: 62dvh;
+  }
 }
 
 html,
