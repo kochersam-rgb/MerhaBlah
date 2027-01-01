@@ -82,7 +82,7 @@
  catObj.nodes.forEach((n) => {
  if (n.id && freq[n.id]) sum += Number(freq[n.id]) || 0;
  });
- return 1 + Math.min(0.15, sum * 0.015);
+ return 1 + Math.min(0.05, sum * 0.008);
  }
 
  function applyArenaTheme(catId) {
@@ -112,13 +112,14 @@
  const jy = randJitter(i + 19, 18);
  const realW = Math.max(els[i]?.offsetWidth || orbSize, 128);
  const realH = Math.max(els[i]?.offsetHeight || orbSize, 128);
+ const orbW = Math.min(1.07, (th.w || 1) * getCategoryUsageBoost(cat));
  if (typeof th.gx === "number" && typeof th.gy === "number" && (th.gx !== 0 || th.gy !== 0)) {
- // v14.36: kompakterer Start-Abstand (0.72), damit Quadranten erhalten bleiben, aber eng & organisch ineinandergreifen
- positions.push({ x: th.gx * 0.72 + jx, y: th.gy * 0.72 + jy, w: realW, h: realH, weight: (th.w || 1) * getCategoryUsageBoost(cat) });
+ // v14.36/v14.38: kompakterer Start-Abstand (0.72), echtes Gewicht gedeckelt auf max. 1.07x
+ positions.push({ x: th.gx * 0.72 + jx, y: th.gy * 0.72 + jy, w: realW, h: realH, weight: orbW });
  } else {
  const ang = i * 2.39996;
  const rad = 96 + Math.sqrt(i) * 64;
- positions.push({ x: Math.cos(ang) * rad + jx, y: Math.sin(ang) * rad + jy, w: realW, h: realH, weight: 1 });
+ positions.push({ x: Math.cos(ang) * rad + jx, y: Math.sin(ang) * rad + jy, w: realW, h: realH, weight: orbW });
  }
  });
  } else {
@@ -167,7 +168,7 @@
  const dx = b.x - a.x;
  const dy = b.y - a.y;
  const dist = Math.hypot(dx, dy) || 0.001;
- const minDist = (a.w * 0.5 + b.w * 0.5) + orbGap;
+ const minDist = ((a.w * (a.weight || 1)) * 0.5 + (b.w * (b.weight || 1)) * 0.5) + orbGap;
  if (dist < minDist) {
  moved = true;
  const push = (minDist - dist) * 0.52;
@@ -474,23 +475,39 @@
  }
  }
 
- // 3. Überlappungen verhindern
+ // 3. Überlappungen verhindern (v14.38: 2 ruhige radiale Kreis-Durchläufe für Orbs -> 0 Überlappung & 0 iPhone-Ruckeln!)
+ for (let pass = 0; pass < 2; pass++) {
  for (let i = 0; i < framePos.length; i++) {
  for (let j = i + 1; j < framePos.length; j++) {
  const A = framePos[i], B = framePos[j];
- const minDX = (A.b.w * A.scale + B.b.w * B.scale) * 0.5 + 7;
- const minDY = (A.b.h * A.scale + B.b.h * B.scale) * 0.5 + 7;
+ if (A.b.isOrb && B.b.isOrb) {
+ const dx = B.sx - A.sx;
+ const dy = B.sy - A.sy;
+ const dist = Math.hypot(dx, dy) || 0.001;
+ const minDist = (A.b.w * A.scale + B.b.w * B.scale) * 0.5 + 10;
+ if (dist < minDist) {
+ const push = (minDist - dist) * 0.5;
+ const nx = dx / dist;
+ const ny = dy / dist;
+ A.sx -= nx * push; A.sy -= ny * push;
+ B.sx += nx * push; B.sy += ny * push;
+ }
+ } else {
+ const minDX = (A.b.w * A.scale + B.b.w * B.scale) * 0.5 + 9;
+ const minDY = (A.b.h * A.scale + B.b.h * B.scale) * 0.5 + 9;
  const dx = B.sx - A.sx;
  const dy = B.sy - A.sy;
  const ovX = minDX - Math.abs(dx);
  const ovY = minDY - Math.abs(dy);
  if (ovX > 0 && ovY > 0) {
  if (ovX < ovY) {
- const p = (ovX * 0.52) * (dx >= 0 ? 1 : -1);
+ const p = (ovX * 0.5) * (dx >= 0 ? 1 : -1);
  A.sx -= p; B.sx += p;
  } else {
- const p = (ovY * 0.52) * (dy >= 0 ? 1 : -1);
+ const p = (ovY * 0.5) * (dy >= 0 ? 1 : -1);
  A.sy -= p; B.sy += p;
+ }
+ }
  }
  }
  }
@@ -891,8 +908,8 @@
  card.classList.toggle("is-pinned-in-thread", pinned);
  }
  if (pill && pillTxt) {
- pill.classList.toggle("hidden", count === 0);
- pillTxt.textContent = `${th?.name || "Faden"} · ${count}`;
+ document.getElementById("dialogCardThreadRow")?.classList.toggle("hidden", count === 0);
+ pillTxt.textContent = `${th?.name || "Mein Faden"} · ${count}`;
  }
  }
 
@@ -2451,13 +2468,14 @@
  ev.stopPropagation();
  toggleNumpadPopout(false);
  });
- ["cloudNumpadPopout", "cloudNumpadMiniBtn", "numpadFloatingStatus", "cloudSearchToggleBtn", "dialogFilterBar"].forEach((id) => {
+ ["cloudNumpadPopout", "cloudNumpadMiniBtn", "numpadFloatingStatus", "cloudSearchToggleBtn", "cloudThreadMiniBtn", "cloudThreadPopout", "dialogFilterBar"].forEach((id) => {
  document.getElementById(id)?.addEventListener("pointerdown", (ev) => {
  ev.stopPropagation();
  });
  });
  document.getElementById("cloudSearchToggleBtn")?.addEventListener("click", (ev) => {
  ev.stopPropagation();
+ if (typeof window.toggleCloudThreadPopout === "function") window.toggleCloudThreadPopout(false);
  setDialogSearchOpen();
  });
  document.getElementById("dialogFilterClearBtn")?.addEventListener("click", (ev) => {
@@ -2476,7 +2494,7 @@
  if (panMovedDist > 8) return; // Keine Navigation nach Pan-/Streichgeste
  const pop = document.getElementById("cloudNumpadPopout");
  if (pop && pop.classList.contains("is-open")) return;
- if (ev.target.closest(".cloud-bubble, button, input, textarea, .cloud-semi-nav, #cloudNumpadPopout, #cloudNumpadMiniBtn, #cloudSearchToggleBtn, #dialogActiveCard")) return;
+ if (ev.target.closest(".cloud-bubble, button, input, textarea, .cloud-semi-nav, #cloudNumpadPopout, #cloudNumpadMiniBtn, #cloudSearchToggleBtn, #cloudThreadMiniBtn, #cloudThreadPopout, #dialogActiveCard")) return;
  const arenaEl = document.getElementById("dialogCloudArena");
  if (!arenaEl) return;
  const rect = arenaEl.getBoundingClientRect();

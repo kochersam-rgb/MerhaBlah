@@ -883,25 +883,35 @@
  }
 
  /* =========================================================================
-    V14.37: FADEN-ANSICHT (#view-threads) & DASHBOARD-FÄDEN-KARTE
+    V14.37 / V14.38: DIALOG-FADEN (#view-threads) KOMPAKT + DRAG & DROP
     ========================================================================= */
  .threads-shell {
  display: flex;
  flex-direction: column;
- gap: 14px;
+ gap: 11px;
+ }
+ .threads-head-compact {
+ display: flex;
+ flex-direction: column;
+ gap: 2px;
+ }
+ .threads-subcopy {
+ margin: 0;
+ line-height: 1.32;
  }
  .threads-chips-bar {
  display: flex;
  flex-wrap: wrap;
- gap: 8px;
+ align-items: center;
+ gap: 6px;
  }
  .thread-select-chip {
  display: inline-flex;
  align-items: center;
- gap: 7px;
- padding: 7px 12px;
+ gap: 6px;
+ padding: 5px 11px;
  border-radius: 999px;
- font-size: 0.84rem;
+ font-size: 0.8rem;
  font-weight: 700;
  background: var(--surface-2);
  border: 1.5px solid var(--border);
@@ -913,39 +923,85 @@
  border-color: #fbbf24;
  color: #151206;
  }
- .thread-chip-count {
- min-width: 20px;
- height: 20px;
- padding: 0 6px;
+ .thread-add-chip {
+ display: inline-flex;
+ align-items: center;
+ padding: 5px 10px;
  border-radius: 999px;
- font-size: 0.72rem;
+ font-size: 0.78rem;
+ font-weight: 700;
+ background: transparent;
+ border: 1.5px dashed var(--border);
+ color: var(--muted);
+ cursor: pointer;
+ }
+ .thread-add-chip:hover {
+ border-color: var(--teal);
+ color: var(--text);
+ }
+ .thread-chip-count {
+ min-width: 18px;
+ height: 18px;
+ padding: 0 5px;
+ border-radius: 999px;
+ font-size: 0.7rem;
  font-weight: 900;
  display: inline-flex;
  align-items: center;
  justify-content: center;
  background: rgba(0, 0, 0, 0.2);
  }
- .thread-editor-header {
+ .thread-title-row {
  display: flex;
- flex-wrap: wrap;
  align-items: center;
- justify-content: space-between;
- gap: 10px;
- padding: 10px 12px;
- border-radius: 14px;
- background: var(--surface-2);
- border: 1px solid var(--border);
+ gap: 8px;
  }
  .thread-name-input {
- flex: 1 1 200px;
+ flex: 1;
  min-width: 0;
  font-size: 1rem;
  font-weight: 800;
- padding: 7px 10px;
- border-radius: 10px;
+ padding: 9px 12px;
+ border-radius: 12px;
+ }
+ .thread-trash-btn {
+ width: 42px;
+ height: 42px;
+ padding: 0;
+ border-radius: 12px;
+ flex-shrink: 0;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ background: rgba(239, 68, 68, 0.14);
+ border: 1.5px solid rgba(239, 68, 68, 0.55);
+ color: #ef4444;
+ cursor: pointer;
+ }
+ .thread-trash-btn:hover {
+ background: #ef4444;
+ color: #ffffff;
+ border-color: #ef4444;
+ }
+ .thread-trash-btn svg {
+ width: 19px;
+ height: 19px;
+ stroke: currentColor;
+ fill: none;
+ stroke-width: 2;
+ stroke-linecap: round;
+ stroke-linejoin: round;
+ display: block;
+ }
+ .thread-save-btn {
+ width: 100%;
+ padding: 10px 16px;
+ font-size: 0.92rem;
+ font-weight: 800;
+ border-radius: 12px;
  }
  .thread-empty-hint {
- padding: 18px 14px;
+ padding: 16px 14px;
  border-radius: 14px;
  background: var(--surface-2);
  border: 1.5px dashed var(--border);
@@ -959,19 +1015,53 @@
  .thread-item-card {
  display: flex;
  align-items: center;
- gap: 10px;
- padding: 11px 12px;
+ gap: 9px;
+ padding: 10px 11px;
  border-radius: 14px;
  background: var(--surface-2);
  border: 1.5px solid var(--border);
+ position: relative;
+ transition: border-color 0.14s ease, box-shadow 0.14s ease;
+ }
+ .thread-item-card.is-dragging {
+ z-index: 20;
+ border-color: #f59e0b;
+ box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+ opacity: 0.96;
+ }
+ .thread-item-card.drop-above {
+ border-top: 3px solid var(--teal);
+ }
+ .thread-item-card.drop-below {
+ border-bottom: 3px solid var(--teal);
+ }
+ .thread-drag-handle {
+ width: 28px;
+ height: 36px;
+ padding: 0;
+ border: none;
+ background: transparent;
+ color: var(--muted);
+ font-size: 1.05rem;
+ letter-spacing: -1px;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ cursor: grab;
+ touch-action: none;
+ flex-shrink: 0;
+ }
+ .thread-drag-handle:active {
+ cursor: grabbing;
+ color: var(--gold);
  }
  .thread-item-num {
- width: 26px;
- height: 26px;
+ width: 24px;
+ height: 24px;
  border-radius: 50%;
  background: rgba(245, 158, 11, 0.18);
  color: var(--gold);
- font-size: 0.78rem;
+ font-size: 0.76rem;
  font-weight: 900;
  display: inline-flex;
  align-items: center;
@@ -987,9 +1077,9 @@
  cursor: pointer;
  }
  .thread-item-tgt {
- font-size: 1.05rem;
+ font-size: 1.04rem;
  font-weight: 800;
- line-height: 1.28;
+ line-height: 1.26;
  color: var(--text);
  word-break: break-word;
  }
@@ -1008,15 +1098,41 @@
  gap: 4px;
  flex-shrink: 0;
  }
- .thread-quick-add-row {
+ .thread-quick-add-box {
  display: flex;
+ flex-direction: column;
  gap: 8px;
- flex-wrap: wrap;
- padding-top: 4px;
+ padding-top: 6px;
+ border-top: 1px solid var(--border);
  }
- .thread-quick-add-row input {
- flex: 1 1 200px;
+ .thread-quick-add-box input {
+ width: 100%;
  min-width: 0;
+ }
+ .thread-add-actions {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 8px;
+ }
+ .thread-add-btn {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 7px;
+ padding: 9px 12px;
+ font-size: 0.85rem;
+ font-weight: 800;
+ border-radius: 12px;
+ }
+ .thread-add-btn svg {
+ width: 17px;
+ height: 17px;
+ stroke: currentColor;
+ fill: none;
+ stroke-width: 2.2;
+ stroke-linecap: round;
+ stroke-linejoin: round;
+ flex-shrink: 0;
  }
  .dash-threads-list {
  display: flex;
@@ -1046,15 +1162,6 @@
  overflow: hidden;
  text-overflow: ellipsis;
  white-space: nowrap;
- }
- @media (max-width: 640px) {
- .thread-item-card {
- flex-wrap: wrap;
- }
- .thread-item-ctrls {
- width: 100%;
- justify-content: flex-end;
- }
  }
 
 

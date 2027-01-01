@@ -1902,7 +1902,7 @@
  }
 
  /* =========================================================================
-    V14.37: FADEN-PIN-MARKER, RAHMENFARBE & iPHONE-WECKER-ROLLRAD IM VOLLBILD
+    V14.37 / V14.38: FADEN-PIN-MARKER, GELBES POPOUT ÜBER LUPE & SMOOTH ROLLRAD
     ========================================================================= */
  .dialog-cloud-arena > .dialog-active-card.is-pinned-in-thread {
  border-color: #f59e0b !important;
@@ -1934,18 +1934,24 @@
  line-height: 1;
  pointer-events: none;
  }
+ .dialog-card-thread-row {
+ display: flex;
+ align-items: center;
+ justify-content: flex-start;
+ margin-top: -2px;
+ }
  .dialog-thread-pill {
  display: inline-flex;
  align-items: center;
  gap: 5px;
- padding: 5px 10px;
+ padding: 3px 10px;
  border-radius: 999px;
- font-size: 0.76rem;
+ font-size: 0.74rem;
  font-weight: 800;
  background: rgba(245, 158, 11, 0.16);
  border: 1.5px solid #f59e0b;
  color: #fbbf24;
- max-width: 150px;
+ max-width: 100%;
  overflow: hidden;
  text-overflow: ellipsis;
  white-space: nowrap;
@@ -1961,10 +1967,176 @@
  color: #151206;
  }
 
- /* Vollbild-Vorzeigekarte: iPhone-Wecker-Rollrad für Fäden */
+ /* Gelber runder Faden-Schnellzugriff-Button über der Lupe (spiegelt im Linkshänder*innen-Modus!) */
+ .cloud-thread-mini-btn {
+ position: absolute;
+ left: 12px;
+ right: auto;
+ bottom: 76px;
+ z-index: 38;
+ width: 54px;
+ height: 54px;
+ border-radius: 50%;
+ padding: 0;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ background: #f59e0b;
+ border: 2px solid #fde68a;
+ color: #151206;
+ box-shadow: 0 8px 20px rgba(245, 158, 11, 0.36);
+ cursor: pointer;
+ transition: transform 0.2s ease, filter 0.2s ease;
+ }
+ .cloud-thread-mini-btn svg {
+ width: 22px;
+ height: 22px;
+ stroke: currentColor;
+ fill: none;
+ stroke-width: 2.2;
+ stroke-linecap: round;
+ stroke-linejoin: round;
+ display: block;
+ }
+ .cloud-thread-mini-btn:hover {
+ transform: scale(1.08);
+ filter: brightness(1.06);
+ }
+ .cloud-thread-mini-btn.active {
+ background: #fbbf24;
+ border-color: #ffffff;
+ }
+ .thread-mini-badge {
+ position: absolute;
+ top: -4px;
+ right: -4px;
+ min-width: 20px;
+ height: 20px;
+ padding: 0 5px;
+ border-radius: 999px;
+ background: #0f172a;
+ border: 1.5px solid #fde68a;
+ color: #fde68a;
+ font-size: 0.7rem;
+ font-weight: 900;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ line-height: 1;
+ pointer-events: none;
+ }
+ .dialog-cloud-arena.numpad-left-handed .cloud-thread-mini-btn {
+ left: auto;
+ right: 12px;
+ }
+ .cloud-thread-popout {
+ position: absolute;
+ left: 12px;
+ right: auto;
+ bottom: 138px;
+ z-index: 39;
+ width: min(300px, calc(100% - 24px));
+ max-height: 56%;
+ overflow-y: auto;
+ padding: 9px;
+ border-radius: 18px;
+ background: #1c1910;
+ border: 2px solid #f59e0b;
+ box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52);
+ animation: numpadPopIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+ }
+ [data-theme="light"] .cloud-thread-popout {
+ background: #fffbeb;
+ border-color: #d97706;
+ box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
+ }
+ .dialog-cloud-arena.numpad-left-handed .cloud-thread-popout {
+ left: auto;
+ right: 12px;
+ }
+ .cloud-thread-popout-list {
+ display: flex;
+ flex-direction: column;
+ gap: 6px;
+ }
+ .cloud-thread-pop-item {
+ width: 100%;
+ text-align: left;
+ display: flex;
+ align-items: center;
+ gap: 9px;
+ padding: 8px 10px;
+ border-radius: 12px;
+ background: #f59e0b;
+ border: 1.5px solid #fde68a;
+ color: #151206;
+ cursor: pointer;
+ }
+ .cloud-thread-pop-item:hover {
+ filter: brightness(1.06);
+ }
+ .cloud-thread-pop-item.is-active {
+ box-shadow: 0 0 0 2px #ffffff;
+ }
+ .cloud-thread-pop-num {
+ width: 24px;
+ height: 24px;
+ border-radius: 50%;
+ background: rgba(21, 18, 6, 0.16);
+ color: #151206;
+ font-size: 0.78rem;
+ font-weight: 900;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ flex-shrink: 0;
+ }
+ .cloud-thread-pop-text {
+ display: flex;
+ flex-direction: column;
+ gap: 1px;
+ min-width: 0;
+ flex: 1;
+ }
+ .cloud-thread-pop-text strong {
+ font-size: 0.86rem;
+ font-weight: 900;
+ line-height: 1.2;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ white-space: nowrap;
+ }
+ .cloud-thread-pop-meta {
+ font-size: 0.72rem;
+ font-weight: 700;
+ opacity: 0.78;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ white-space: nowrap;
+ }
+ .cloud-thread-pop-footer-btn {
+ width: 100%;
+ padding: 7px 10px;
+ border-radius: 10px;
+ font-size: 0.78rem;
+ font-weight: 800;
+ background: rgba(245, 158, 11, 0.16);
+ border: 1px dashed #f59e0b;
+ color: #fbbf24;
+ cursor: pointer;
+ }
+ [data-theme="light"] .cloud-thread-pop-footer-btn {
+ color: #92400e;
+ }
+
+ /* Vollbild-Vorzeigekarte: Smooth iPhone-Wecker-Rollrad (0 Scrollbalken, Portrait + Landscape) */
+ .showcard-backdrop {
+ overflow: hidden;
+ touch-action: none;
+ }
  .showcard-wheel-header {
  position: fixed;
- top: max(14px, env(safe-area-inset-top));
+ top: max(12px, env(safe-area-inset-top));
  left: 16px;
  right: 16px;
  max-width: 720px;
@@ -1973,20 +2145,39 @@
  align-items: center;
  justify-content: space-between;
  gap: 10px;
- padding: 8px 12px;
+ padding: 6px 12px;
  border-radius: 14px;
  background: var(--surface);
  border: 1px solid var(--border);
  cursor: default;
  z-index: 3;
  }
- .showcard-wheel-title {
- font-size: 0.88rem;
- font-weight: 800;
+ .showcard-wheel-title-btn {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ padding: 4px 8px;
+ margin: -4px -8px;
+ border: none;
+ background: transparent;
  color: var(--gold);
+ font-size: 0.9rem;
+ font-weight: 800;
+ cursor: pointer;
+ min-width: 0;
+ }
+ .showcard-wheel-title-btn:hover {
+ text-decoration: underline;
+ }
+ .showcard-wheel-title {
  overflow: hidden;
  text-overflow: ellipsis;
  white-space: nowrap;
+ }
+ .showcard-wheel-edit-ico {
+ font-size: 0.8rem;
+ opacity: 0.75;
+ flex-shrink: 0;
  }
  .showcard-wheel-counter {
  font-size: 0.8rem;
@@ -2002,16 +2193,17 @@
  flex-direction: column;
  align-items: center;
  justify-content: center;
- gap: 14px;
+ gap: 12px;
  flex: 1;
  min-height: 0;
- padding: 54px 0 8px;
+ padding: 50px 0 6px;
+ will-change: transform;
  }
  .showcard-wheel-active {
  display: flex;
  flex-direction: column;
  align-items: center;
- gap: 14px;
+ gap: 12px;
  width: 100%;
  padding: 14px 8px;
  border-radius: 20px;
@@ -2022,24 +2214,24 @@
  }
  .showcard-wheel-preview {
  max-width: 620px;
- font-size: clamp(1rem, 3.2vw, 1.45rem);
+ font-size: clamp(0.98rem, 3vw, 1.4rem);
  font-weight: 700;
- line-height: 1.28;
+ line-height: 1.25;
  color: var(--text);
  opacity: 0.22;
- transform: scale(0.84) perspective(460px) rotateX(18deg);
- transition: opacity 0.18s ease, transform 0.18s ease;
+ transform: scale(0.84) perspective(460px) rotateX(20deg);
+ transition: opacity 0.22s ease, transform 0.22s ease;
  display: -webkit-box;
  -webkit-line-clamp: 2;
  -webkit-box-orient: vertical;
  overflow: hidden;
- min-height: 1.5em;
+ min-height: 1.4em;
  cursor: pointer;
  user-select: none;
  padding: 4px 12px;
  }
  .showcard-wheel-preview.next {
- transform: scale(0.84) perspective(460px) rotateX(-18deg);
+ transform: scale(0.84) perspective(460px) rotateX(-20deg);
  }
  .showcard-wheel-preview:hover {
  opacity: 0.45;
@@ -2049,28 +2241,52 @@
  pointer-events: none;
  }
  @keyframes wheelRollUp {
- 0% { transform: translateY(16px); opacity: 0.72; }
- 100% { transform: translateY(0); opacity: 1; }
+ 0% { transform: translateY(38px) scale(0.88); opacity: 0.45; }
+ 100% { transform: translateY(0) scale(1); opacity: 1; }
  }
  @keyframes wheelRollDown {
- 0% { transform: translateY(-16px); opacity: 0.72; }
- 100% { transform: translateY(0); opacity: 1; }
+ 0% { transform: translateY(-38px) scale(0.88); opacity: 0.45; }
+ 100% { transform: translateY(0) scale(1); opacity: 1; }
  }
  .showcard-wheel-stage.roll-up .showcard-wheel-active {
- animation: wheelRollUp 0.2s ease-out;
+ animation: wheelRollUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
  }
  .showcard-wheel-stage.roll-down .showcard-wheel-active {
- animation: wheelRollDown 0.2s ease-out;
+ animation: wheelRollDown 0.28s cubic-bezier(0.22, 1, 0.36, 1);
  }
- .showcard-wheel-nav {
- display: flex;
- gap: 10px;
+ /* Landscape Smartphone (gedrehtes Handy: ~360-430px Höhe -> alles passt ohne Scrollbalken!) */
+ @media (max-height: 500px) {
+ .showcard-backdrop {
+ padding: 10px 20px;
+ gap: 8px;
  }
- .showcard-wheel-nav button {
- padding: 7px 14px;
- font-size: 0.82rem;
- font-weight: 700;
- border-radius: 12px;
+ .showcard-wheel-header {
+ top: 6px;
+ padding: 4px 10px;
+ }
+ .showcard-wheel-stage {
+ padding: 34px 0 2px;
+ gap: 6px;
+ }
+ .showcard-wheel-active {
+ padding: 6px 8px;
+ gap: 5px;
+ }
+ .showcard-main-text {
+ font-size: clamp(1.35rem, 4.4vh, 2.2rem);
+ line-height: 1.18;
+ }
+ .showcard-pronunciation {
+ font-size: clamp(0.86rem, 2.6vh, 1.05rem);
+ }
+ .showcard-sub-text {
+ font-size: 0.88rem;
+ }
+ .showcard-wheel-preview {
+ -webkit-line-clamp: 1;
+ font-size: 0.9rem;
+ min-height: 1.2em;
+ }
  }
  body.lite-mode .showcard-wheel-preview,
  body.lite-mode .showcard-wheel-preview.next {
@@ -2078,8 +2294,13 @@
  transition: none;
  }
  body.lite-mode .showcard-wheel-stage.roll-up .showcard-wheel-active,
- body.lite-mode .showcard-wheel-stage.roll-down .showcard-wheel-active {
+ body.lite-mode .showcard-wheel-stage.roll-down .showcard-wheel-active,
+ body.lite-mode .cloud-thread-popout {
  animation: none;
+ }
+ body.lite-mode .cloud-thread-mini-btn {
+ box-shadow: 0 3px 8px rgba(0, 0, 0, 0.24);
+ transition: none;
  }
  body.lite-mode .dialog-cloud-arena > .dialog-active-card {
  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);

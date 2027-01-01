@@ -1,13 +1,19 @@
 // =========================================================================
-// MERHABLAH v14.37 — js/app-threads.js
-// Gesprächs-„Faden“ (Spickzettel/Sequenzen für Arzt, Amt, Einkauf & Alltag):
-// Mehrere Fäden verwalten, Sätze/Zahlen aus Fast Bubbles anpinnen,
-// Vollbild-Vorzeigekarte mit iPhone-Wecker-Rollrad & Dashboard-Verknüpfung
+// MERHABLAH v14.38 — js/app-threads.js
+// Dialog-Faden (Spickzettel/Sequenzen für Arzt, Amt, Einkauf & Alltag):
+// Mehrere Fäden verwalten, Touch/Maus Drag & Drop, gelbes Pop-out über den
+// Bubbles (nummeriert + erster Satz), glattes Finger-Wecker-Rollrad im Vollbild
+// & sicherer Speichern-Rücksprung
 // =========================================================================
 
 const THREADS_STORAGE_KEY = "merhablah_threads_v1";
 
 let mbThreadsState = null;
+let threadReturnContext = "home";
+
+window.setThreadReturnContext = function(ctx) {
+  if (ctx) threadReturnContext = ctx;
+};
 
 function createDefaultThread(name = "Mein Faden") {
   const now = Date.now();
@@ -75,7 +81,7 @@ function createNewThread(name) {
   const st = loadThreadsState();
   const cleanName = String(name || "").trim().slice(0, 60) || `Faden ${st.threads.length + 1}`;
   const th = createDefaultThread(cleanName);
-  st.threads.unshift(th);
+  st.threads.push(th);
   st.activeId = th.id;
   persistThreadsState();
   refreshAllThreadUI();
@@ -91,6 +97,8 @@ function renameActiveThread(newName) {
   persistThreadsState();
   renderThreadsChipsOnly();
   renderDashboardThreadsCard();
+  renderCloudThreadPopout();
+  if (typeof updateDialogPinButtonState === "function") updateDialogPinButtonState();
 }
 
 function deleteThreadById(id) {
@@ -98,7 +106,6 @@ function deleteThreadById(id) {
   const idx = st.threads.findIndex((t) => t.id === id);
   if (idx < 0) return;
   if (st.threads.length === 1) {
-    // Letzten Faden einfach leeren statt komplett zu löschen
     st.threads[0].items = [];
     st.threads[0].name = "Mein Faden";
     st.threads[0].updatedAt = Date.now();
@@ -155,18 +162,20 @@ function toggleItemInActiveThread(candidate) {
 }
 window.toggleItemInActiveThread = toggleItemInActiveThread;
 
-function moveThreadItem(itemId, dir) {
+function reorderThreadItemByIndex(fromIdx, toIdx) {
   const th = getActiveThread();
-  if (!th) return;
-  const idx = th.items.findIndex((x) => x.id === itemId);
-  const next = idx + dir;
-  if (idx < 0 || next < 0 || next >= th.items.length) return;
-  const [moved] = th.items.splice(idx, 1);
-  th.items.splice(next, 0, moved);
+  if (!th) return false;
+  if (fromIdx < 0 || toIdx < 0 || fromIdx >= th.items.length || toIdx >= th.items.length || fromIdx === toIdx) {
+    return false;
+  }
+  const [moved] = th.items.splice(fromIdx, 1);
+  th.items.splice(toIdx, 0, moved);
   th.updatedAt = Date.now();
   persistThreadsState();
   refreshAllThreadUI();
+  return true;
 }
+window.reorderThreadItemByIndex = reorderThreadItemByIndex;
 
 function removeThreadItem(itemId) {
   const th = getActiveThread();
@@ -201,10 +210,102 @@ function getThreadItemDisplay(item) {
 }
 window.getThreadItemDisplay = getThreadItemDisplay;
 
-// --- VOLLBILD-VORZEIGEKARTE MIT iPHONE-WECKER-ROLLRAD ---
+// --- GELBES FADEN-POPOUT ÜBER DEM BUBBLE-FELD (ÜBER DER LUPE) ---
+function renderCloudThreadPopout() {
+  const listEl = document.getElementById("cloudThreadPopoutList");
+  const badgeEl = document.getElementById("cloudThreadMiniBadge");
+  const st = loadThreadsState();
+  const nonEmptyCount = st.threads.filter((t) => t.items.length > 0).length;
+  const totalItems = st.threads.reduce((s, t) => s + t.items.length, 0);
+
+  if (badgeEl) {
+    badgeEl.textContent = String(nonEmptyCount || totalItems);
+    badgeEl.classList.toggle("hidden", totalItems === 0);
+  }
+  if (!listEl) return;
+  listEl.innerHTML = "";
+
+  // In Erfassungs-Reihenfolge (älteste zuerst = 1, 2, 3...)
+  const ordered = [...st.threads].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+  ordered.forEach((th, idx) => {
+    const row = document.createElement("button");
+    row.type = "button";
+    row.className = "cloud-thread-pop-item" + (th.id === st.activeId ? " is-active" : "");
+
+    const firstItem = th.items[0] ? getThreadItemDisplay(th.items[0]) : null;
+    const previewTxt = firstItem
+      ? (firstItem.srcText || firstItem.tgtText)
+      : (th.name || "Leer – tippen zum Bearbeiten");
+
+    row.innerHTML =
+      `<span class="cloud-thread-pop-num">${idx + 1}</span>` +
+      `<span class="cloud-thread-pop-text">` +
+      `<strong>${escapeHtml(previewTxt)}</strong>` +
+      `<span class="cloud-thread-pop-meta">${escapeHtml(th.name)} · ${th.items.length} ${th.items.length === 1 ? "Satz" : "Sätze"}</span>` +
+      `</span>`;
+
+    row.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      setActiveThreadById(th.id);
+      toggleCloudThreadPopout(false);
+      if (th.items.length > 0) {
+        openThreadWheelShowCard(th, 0);
+      } else {
+        openThreadEditorFromOverlay(th.id);
+      }
+    });
+    listEl.appendChild(row);
+  });
+
+  const editRow = document.createElement("button");
+  editRow.type = "button";
+  editRow.className = "cloud-thread-pop-footer-btn";
+  editRow.textContent = "✎ Fäden verwalten / neu";
+  editRow.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    toggleCloudThreadPopout(false);
+    openThreadEditorFromOverlay(getActiveThread()?.id);
+  });
+  listEl.appendChild(editRow);
+}
+
+function toggleCloudThreadPopout(forceOpen) {
+  const pop = document.getElementById("cloudThreadPopout");
+  const btn = document.getElementById("cloudThreadMiniBtn");
+  if (!pop) return;
+  const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : pop.classList.contains("hidden");
+  if (shouldOpen) {
+    if (typeof toggleNumpadPopout === "function" && window.isNumpadPopoutOpen) toggleNumpadPopout(false);
+    if (typeof window.setDialogSearchOpen === "function") window.setDialogSearchOpen(false);
+    renderCloudThreadPopout();
+  }
+  pop.classList.toggle("hidden", !shouldOpen);
+  btn?.classList.toggle("active", shouldOpen);
+  btn?.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+}
+window.toggleCloudThreadPopout = toggleCloudThreadPopout;
+
+function openThreadEditorFromOverlay(threadId) {
+  const ovOpen = !document.getElementById("dialogGraphOverlay")?.classList.contains("hidden");
+  if (threadId) setActiveThreadById(threadId);
+  if (typeof closeFullscreenShowCard === "function") closeFullscreenShowCard();
+  if (ovOpen && typeof closeDialogGraphOverlay === "function") {
+    closeDialogGraphOverlay();
+    threadReturnContext = "fast-bubbles";
+  } else {
+    const curTab = document.querySelector("section.view.active")?.id?.replace(/^view-/, "") || "home";
+    threadReturnContext = curTab !== "threads" ? curTab : "home";
+  }
+  switchTab("threads");
+}
+window.openThreadEditorFromOverlay = openThreadEditorFromOverlay;
+
+// --- VOLLBILD-VORZEIGEKARTE MIT SMOOTH iPHONE-WECKER-ROLLRAD ---
 let showCardWheelItems = null;
 let showCardWheelIndex = 0;
 let showCardWheelTitle = "";
+let showCardWheelThreadId = null;
 
 function renderShowCardWheelFrame() {
   const el = document.getElementById("fullscreenShowCard");
@@ -213,8 +314,6 @@ function renderShowCardWheelFrame() {
   const counterEl = document.getElementById("showCardWheelCounter");
   const prevSlot = document.getElementById("showCardWheelPrev");
   const nextSlot = document.getElementById("showCardWheelNext");
-  const navRow = document.getElementById("showCardWheelNav");
-  const hintEl = document.getElementById("showCardCloseHint");
   const tag = document.getElementById("showCardLangTag");
   const main = document.getElementById("showCardMainText");
   const pronEl = document.getElementById("showCardPronText");
@@ -223,15 +322,14 @@ function renderShowCardWheelFrame() {
   const cpy = document.getElementById("showCardCopyBtn");
   if (!el || !main) return;
 
-  const hasWheel = Array.isArray(showCardWheelItems) && showCardWheelItems.length > 1;
+  const hasItems = Array.isArray(showCardWheelItems) && showCardWheelItems.length > 0;
+  const hasWheel = hasItems && showCardWheelItems.length > 1;
   el.classList.toggle("is-wheel-mode", hasWheel);
-  headerBar?.classList.toggle("hidden", !Array.isArray(showCardWheelItems) || showCardWheelItems.length === 0);
-  navRow?.classList.toggle("hidden", !hasWheel);
+  headerBar?.classList.toggle("hidden", !hasItems);
 
-  if (!Array.isArray(showCardWheelItems) || !showCardWheelItems.length) {
+  if (!hasItems) {
     if (prevSlot) { prevSlot.textContent = ""; prevSlot.classList.add("hidden"); }
     if (nextSlot) { nextSlot.textContent = ""; nextSlot.classList.add("hidden"); }
-    if (hintEl) hintEl.textContent = "Antippen zum Schließen";
     return;
   }
 
@@ -240,12 +338,15 @@ function renderShowCardWheelFrame() {
   const prev = showCardWheelIndex > 0 ? showCardWheelItems[showCardWheelIndex - 1] : null;
   const next = showCardWheelIndex < showCardWheelItems.length - 1 ? showCardWheelItems[showCardWheelIndex + 1] : null;
 
-  if (titleEl) titleEl.textContent = showCardWheelTitle || "Faden";
+  if (titleEl) titleEl.textContent = showCardWheelTitle || "Mein Faden";
   if (counterEl) counterEl.textContent = `${showCardWheelIndex + 1} / ${showCardWheelItems.length}`;
   if (tag) tag.textContent = LANG_META[cur.langCode]?.name || cur.langCode;
   main.dir = LANG_META[cur.langCode]?.dir || "ltr";
   main.textContent = cur.tgtText || cur.srcText || "–";
-  if (pronEl) pronEl.textContent = cur.pronText ? `🗣️ ${cur.pronText}` : "";
+  if (pronEl) {
+    pronEl.dir = "ltr";
+    pronEl.textContent = cur.pronText ? `🗣️ ${cur.pronText}` : "";
+  }
   if (sub) sub.textContent = cur.srcText || "";
 
   if (prevSlot) {
@@ -260,12 +361,6 @@ function renderShowCardWheelFrame() {
     nextSlot.textContent = next ? (next.tgtText || next.srcText) : "";
     nextSlot.dir = next ? (LANG_META[next.langCode]?.dir || "ltr") : "ltr";
   }
-
-  const prevBtn = document.getElementById("showCardPrevBtn");
-  const nextBtn = document.getElementById("showCardNextBtn");
-  if (prevBtn) prevBtn.disabled = !prev;
-  if (nextBtn) nextBtn.disabled = !next;
-  if (hintEl) hintEl.textContent = hasWheel ? "↕ Hoch/Runter rollen · ✕ zum Schließen" : "Antippen zum Schließen";
 
   if (spk) {
     const canSpk = typeof canSpeakLang === "function" && canSpeakLang(cur.langCode);
@@ -287,12 +382,17 @@ function stepShowCardWheel(delta) {
   if (nextIdx === showCardWheelIndex) return;
   showCardWheelIndex = nextIdx;
   const stage = document.getElementById("showCardWheelStage");
-  if (stage && !(typeof window.isLiteModeActive === "function" && window.isLiteModeActive())) {
-    stage.classList.remove("roll-up", "roll-down");
-    void stage.offsetWidth;
-    stage.classList.add(delta > 0 ? "roll-up" : "roll-down");
-    clearTimeout(stage._rollTimer);
-    stage._rollTimer = setTimeout(() => stage.classList.remove("roll-up", "roll-down"), 220);
+  if (stage) {
+    stage.style.transition = "";
+    stage.style.transform = "";
+    const lite = typeof window.isLiteModeActive === "function" && window.isLiteModeActive();
+    if (!lite) {
+      stage.classList.remove("roll-up", "roll-down");
+      void stage.offsetWidth;
+      stage.classList.add(delta > 0 ? "roll-up" : "roll-down");
+      clearTimeout(stage._rollTimer);
+      stage._rollTimer = setTimeout(() => stage.classList.remove("roll-up", "roll-down"), 300);
+    }
   }
   renderShowCardWheelFrame();
 }
@@ -305,7 +405,8 @@ function openThreadWheelShowCard(threadObj, startIndex = 0) {
   }
   const el = document.getElementById("fullscreenShowCard");
   if (!el) return;
-  showCardWheelTitle = th.name || "Faden";
+  showCardWheelTitle = th.name || "Mein Faden";
+  showCardWheelThreadId = th.id;
   showCardWheelItems = th.items.map((it) => getThreadItemDisplay(it));
   showCardWheelIndex = Math.max(0, Math.min(showCardWheelItems.length - 1, startIndex));
   renderShowCardWheelFrame();
@@ -317,47 +418,117 @@ window.resetShowCardWheelState = function() {
   showCardWheelItems = null;
   showCardWheelIndex = 0;
   showCardWheelTitle = "";
+  showCardWheelThreadId = null;
   const el = document.getElementById("fullscreenShowCard");
   el?.classList.remove("is-wheel-mode");
   document.getElementById("showCardWheelHeader")?.classList.add("hidden");
   document.getElementById("showCardWheelPrev")?.classList.add("hidden");
   document.getElementById("showCardWheelNext")?.classList.add("hidden");
-  document.getElementById("showCardWheelNav")?.classList.add("hidden");
-  const hintEl = document.getElementById("showCardCloseHint");
-  if (hintEl) hintEl.textContent = "Antippen zum Schließen";
+  const stage = document.getElementById("showCardWheelStage");
+  if (stage) {
+    stage.style.transition = "";
+    stage.style.transform = "";
+  }
 };
 
-// --- RENDERING: FADEN-ANSICHT (#view-threads) & DASHBOARD-KARTE ---
+// --- RENDERING: DIALOG-FADEN (#view-threads) + TOUCH/MAUS DRAG & DROP ---
 function renderThreadsChipsOnly() {
   const bar = document.getElementById("threadsChipsBar");
   if (!bar) return;
   const st = loadThreadsState();
   bar.innerHTML = "";
-  st.threads.forEach((th) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "thread-select-chip" + (th.id === st.activeId ? " active" : "");
-    btn.innerHTML = `<span>${escapeHtml(th.name)}</span><span class="thread-chip-count">${th.items.length}</span>`;
-    btn.addEventListener("click", () => setActiveThreadById(th.id));
-    bar.appendChild(btn);
+
+  // Kompakte Auswahl-Pills nur wenn > 1 Faden existiert + dezenter „+ Neu“-Chip zum Anlegen weiterer Fäden
+  if (st.threads.length > 1) {
+    st.threads.forEach((th, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "thread-select-chip" + (th.id === st.activeId ? " active" : "");
+      btn.innerHTML = `<span>${idx + 1}. ${escapeHtml(th.name)}</span><span class="thread-chip-count">${th.items.length}</span>`;
+      btn.addEventListener("click", () => setActiveThreadById(th.id));
+      bar.appendChild(btn);
+    });
+  }
+
+  const addChip = document.createElement("button");
+  addChip.type = "button";
+  addChip.className = "thread-add-chip";
+  addChip.textContent = "+ Weiterer Faden";
+  addChip.addEventListener("click", () => {
+    const th = createNewThread();
+    const inp = document.getElementById("threadNameInput");
+    if (inp) { inp.value = th.name; inp.focus(); inp.select(); }
+    showAppToast("Neuer Faden angelegt ✓");
+  });
+  bar.appendChild(addChip);
+}
+
+function attachThreadDragHandle(handleEl, rowEl, itemIdx, listEl) {
+  handleEl.addEventListener("pointerdown", (ev) => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    const cards = Array.from(listEl.querySelectorAll(".thread-item-card"));
+    if (cards.length < 2) return;
+
+    const startY = ev.clientY;
+    let targetIdx = itemIdx;
+    rowEl.classList.add("is-dragging");
+    try { handleEl.setPointerCapture(ev.pointerId); } catch (_) {}
+
+    const onMove = (me) => {
+      const dy = me.clientY - startY;
+      rowEl.style.transform = `translateY(${dy}px)`;
+      cards.forEach((c) => c.classList.remove("drop-above", "drop-below"));
+
+      let bestIdx = itemIdx;
+      for (let i = 0; i < cards.length; i++) {
+        if (i === itemIdx) continue;
+        const r = cards[i].getBoundingClientRect();
+        const mid = r.top + r.height * 0.5;
+        if (me.clientY < mid && i < bestIdx) bestIdx = i;
+        else if (me.clientY > mid && i > bestIdx) bestIdx = i;
+      }
+      // Präzise Bestimmung des Ziel-Index anhand der Kartenmitten
+      const centers = cards.map((c) => {
+        const r = c.getBoundingClientRect();
+        return r.top + r.height * 0.5;
+      });
+      let calcIdx = 0;
+      for (let i = 0; i < centers.length; i++) {
+        if (i === itemIdx) continue;
+        if (me.clientY > centers[i]) calcIdx++;
+      }
+      targetIdx = Math.max(0, Math.min(cards.length - 1, calcIdx));
+      if (targetIdx !== itemIdx && cards[targetIdx]) {
+        cards[targetIdx].classList.add(targetIdx < itemIdx ? "drop-above" : "drop-below");
+      }
+    };
+
+    const onUp = () => {
+      handleEl.removeEventListener("pointermove", onMove);
+      handleEl.removeEventListener("pointerup", onUp);
+      handleEl.removeEventListener("pointercancel", onUp);
+      rowEl.classList.remove("is-dragging");
+      rowEl.style.transform = "";
+      cards.forEach((c) => c.classList.remove("drop-above", "drop-below"));
+      if (targetIdx !== itemIdx) {
+        reorderThreadItemByIndex(itemIdx, targetIdx);
+      }
+    };
+
+    handleEl.addEventListener("pointermove", onMove);
+    handleEl.addEventListener("pointerup", onUp);
+    handleEl.addEventListener("pointercancel", onUp);
   });
 }
 
 function renderThreadsView() {
-  const st = loadThreadsState();
   const th = getActiveThread();
   renderThreadsChipsOnly();
 
   const nameInp = document.getElementById("threadNameInput");
   if (nameInp && document.activeElement !== nameInp) {
     nameInp.value = th.name || "Mein Faden";
-  }
-  const playBtn = document.getElementById("threadPlayWheelBtn");
-  if (playBtn) {
-    playBtn.disabled = th.items.length === 0;
-    playBtn.textContent = th.items.length > 1
-      ? `▶ Groß zeigen (${th.items.length} im Rollrad)`
-      : (th.items.length === 1 ? "▶ Groß zeigen" : "▶ Groß zeigen");
   }
 
   const listEl = document.getElementById("threadItemsList");
@@ -376,6 +547,14 @@ function renderThreadsView() {
     const row = document.createElement("div");
     row.className = "thread-item-card";
 
+    const dragHandle = document.createElement("button");
+    dragHandle.type = "button";
+    dragHandle.className = "thread-drag-handle";
+    dragHandle.title = "Ziehen zum Umsortieren";
+    dragHandle.setAttribute("aria-label", "Satz ziehen zum Umsortieren");
+    dragHandle.innerHTML = `<span aria-hidden="true">⋮⋮</span>`;
+    attachThreadDragHandle(dragHandle, row, idx, listEl);
+
     const num = document.createElement("span");
     num.className = "thread-item-num";
     num.textContent = String(idx + 1);
@@ -385,7 +564,7 @@ function renderThreadsView() {
     body.title = "Antippen für Vollbild-Rollrad ab diesem Satz";
     body.innerHTML =
       `<strong class="thread-item-tgt" dir="${LANG_META[disp.langCode]?.dir || "ltr"}">${escapeHtml(disp.tgtText || disp.srcText)}</strong>` +
-      (disp.pronText ? `<span class="thread-item-pron">🗣️ ${escapeHtml(disp.pronText)}</span>` : "") +
+      (disp.pronText ? `<span class="thread-item-pron" dir="ltr">🗣️ ${escapeHtml(disp.pronText)}</span>` : "") +
       (disp.srcText ? `<span class="thread-item-src">${escapeHtml(disp.srcText)}</span>` : "");
     body.addEventListener("click", () => openThreadWheelShowCard(th, idx));
 
@@ -403,24 +582,6 @@ function renderThreadsView() {
       ctrls.appendChild(spk);
     }
 
-    const upBtn = document.createElement("button");
-    upBtn.type = "button";
-    upBtn.className = "icon-only-btn sm";
-    upBtn.title = "Nach oben";
-    upBtn.setAttribute("aria-label", "Nach oben verschieben");
-    upBtn.textContent = "↑";
-    upBtn.disabled = idx === 0;
-    upBtn.addEventListener("click", (e) => { e.stopPropagation(); moveThreadItem(item.id, -1); });
-
-    const dnBtn = document.createElement("button");
-    dnBtn.type = "button";
-    dnBtn.className = "icon-only-btn sm";
-    dnBtn.title = "Nach unten";
-    dnBtn.setAttribute("aria-label", "Nach unten verschieben");
-    dnBtn.textContent = "↓";
-    dnBtn.disabled = idx === th.items.length - 1;
-    dnBtn.addEventListener("click", (e) => { e.stopPropagation(); moveThreadItem(item.id, 1); });
-
     const delBtn = document.createElement("button");
     delBtn.type = "button";
     delBtn.className = "icon-only-btn sm";
@@ -429,10 +590,9 @@ function renderThreadsView() {
     delBtn.textContent = "✕";
     delBtn.addEventListener("click", (e) => { e.stopPropagation(); removeThreadItem(item.id); });
 
-    ctrls.appendChild(upBtn);
-    ctrls.appendChild(dnBtn);
     ctrls.appendChild(delBtn);
 
+    row.appendChild(dragHandle);
     row.appendChild(num);
     row.appendChild(body);
     row.appendChild(ctrls);
@@ -449,7 +609,7 @@ function renderDashboardThreadsCard() {
   listEl.innerHTML = "";
 
   if (!nonEmpty.length) {
-    listEl.innerHTML = `<span class="small" style="opacity:0.8;">Noch keine Sätze auf einem Faden. Tippe in Fast Bubbles auf <strong>📌</strong>, um Sätze für Arzt, Amt oder Einkauf zu sammeln.</span>`;
+    listEl.innerHTML = `<span class="small" style="opacity:0.8;">Noch keine Sätze auf einem Faden. Tippe in der Schnellwahl auf <strong>📌</strong>, um Sätze für Arzt, Amt oder Einkauf zu sammeln.</span>`;
     return;
   }
 
@@ -462,6 +622,7 @@ function renderDashboardThreadsCard() {
     info.innerHTML = `<strong>${escapeHtml(th.name)}</strong><span class="small">${th.items.length} ${th.items.length === 1 ? "Satz" : "Sätze"}</span>`;
     info.addEventListener("click", () => {
       setActiveThreadById(th.id);
+      threadReturnContext = "home";
       switchTab("threads");
     });
 
@@ -484,6 +645,7 @@ function renderDashboardThreadsCard() {
     edit.setAttribute("aria-label", "Faden bearbeiten");
     edit.addEventListener("click", () => {
       setActiveThreadById(th.id);
+      threadReturnContext = "home";
       switchTab("threads");
     });
 
@@ -499,6 +661,7 @@ window.renderDashboardThreadsCard = renderDashboardThreadsCard;
 function refreshAllThreadUI() {
   renderThreadsView();
   renderDashboardThreadsCard();
+  renderCloudThreadPopout();
   if (typeof updateDialogPinButtonState === "function") updateDialogPinButtonState();
 }
 window.refreshAllThreadUI = refreshAllThreadUI;
@@ -506,19 +669,23 @@ window.refreshAllThreadUI = refreshAllThreadUI;
 function initThreadsFeature() {
   loadThreadsState();
 
-  document.getElementById("threadNewBtn")?.addEventListener("click", () => {
-    const th = createNewThread();
-    const inp = document.getElementById("threadNameInput");
-    if (inp) { inp.value = th.name; inp.focus(); inp.select(); }
-    showAppToast("Neuer Faden angelegt ✓");
-  });
-
   document.getElementById("threadNameInput")?.addEventListener("input", (e) => {
     renameActiveThread(e.target.value);
   });
 
-  document.getElementById("threadPlayWheelBtn")?.addEventListener("click", () => {
-    openThreadWheelShowCard(getActiveThread(), 0);
+  document.getElementById("threadSaveReturnBtn")?.addEventListener("click", () => {
+    const inp = document.getElementById("threadNameInput");
+    if (inp) renameActiveThread(inp.value);
+    persistThreadsState();
+    showAppToast("Dialog-Faden gespeichert ✓");
+    if (threadReturnContext === "fast-bubbles") {
+      switchTab("home");
+      if (typeof openDialogGraphOverlay === "function") openDialogGraphOverlay();
+    } else if (threadReturnContext && threadReturnContext !== "threads") {
+      switchTab(threadReturnContext);
+    } else {
+      switchTab("home");
+    }
   });
 
   document.getElementById("threadCollectBubblesBtn")?.addEventListener("click", () => {
@@ -529,7 +696,19 @@ function initThreadsFeature() {
     const th = getActiveThread();
     if (!th) return;
     deleteThreadById(th.id);
-    showAppToast("Faden aktualisiert.");
+    showAppToast("Faden gelöscht / geleert.");
+  });
+
+  // Gelber Faden-Schnellzugriff über der Lupe
+  document.getElementById("cloudThreadMiniBtn")?.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    toggleCloudThreadPopout();
+  });
+  document.getElementById("dialogCloudArena")?.addEventListener("pointerdown", (ev) => {
+    const pop = document.getElementById("cloudThreadPopout");
+    if (!pop || pop.classList.contains("hidden")) return;
+    if (ev.target.closest("#cloudThreadPopout, #cloudThreadMiniBtn")) return;
+    toggleCloudThreadPopout(false);
   });
 
   const quickInp = document.getElementById("threadQuickAddInput");
@@ -564,33 +743,58 @@ function initThreadsFeature() {
     if (e.key === "Enter") { e.preventDefault(); doQuickAdd(); }
   });
 
-  document.getElementById("dashOpenThreadsBtn")?.addEventListener("click", () => switchTab("threads"));
+  document.getElementById("dashOpenThreadsBtn")?.addEventListener("click", () => {
+    threadReturnContext = "home";
+    switchTab("threads");
+  });
 
-  // Vollbild-Vorzeigekarte: Rollrad-Gesten (Touch, Mausrad, Buttons, Tastatur)
+  // Klick auf gelben Faden-Titel oben im Rollrad -> direkt in den Bearbeitungsmodus!
+  document.getElementById("showCardWheelTitleBtn")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    openThreadEditorFromOverlay(showCardWheelThreadId || getActiveThread()?.id);
+  });
+
+  // Vollbild-Vorzeigekarte: Smooth Finger-Rollrad (folgt direkt dem Finger + schnappt weich ein)
   const scEl = document.getElementById("fullscreenShowCard");
+  const stageEl = document.getElementById("showCardWheelStage");
   let scTouchStartY = null;
+  let scCurDy = 0;
   let scDragged = false;
   let scWheelLock = 0;
+
+  const isLite = () => typeof window.isLiteModeActive === "function" && window.isLiteModeActive();
 
   scEl?.addEventListener("touchstart", (e) => {
     if (!Array.isArray(showCardWheelItems) || showCardWheelItems.length < 2) return;
     scTouchStartY = e.touches[0]?.clientY ?? null;
+    scCurDy = 0;
     scDragged = false;
+    if (stageEl && !isLite()) stageEl.style.transition = "none";
   }, { passive: true });
 
   scEl?.addEventListener("touchmove", (e) => {
     if (scTouchStartY === null) return;
     const y = e.touches[0]?.clientY ?? scTouchStartY;
     const dy = y - scTouchStartY;
-    if (Math.abs(dy) >= 42) {
-      scDragged = true;
-      stepShowCardWheel(dy < 0 ? 1 : -1);
-      scTouchStartY = y;
+    if (Math.abs(dy) > 8) scDragged = true;
+    scCurDy = dy;
+    if (stageEl && !isLite()) {
+      const clamped = Math.max(-110, Math.min(110, dy * 0.58));
+      stageEl.style.transform = `translate3d(0, ${clamped.toFixed(1)}px, 0)`;
     }
   }, { passive: true });
 
   scEl?.addEventListener("touchend", () => {
+    if (scTouchStartY === null) return;
+    const dy = scCurDy;
     scTouchStartY = null;
+    scCurDy = 0;
+    if (Math.abs(dy) >= 44) {
+      stepShowCardWheel(dy < 0 ? 1 : -1);
+    } else if (stageEl) {
+      stageEl.style.transition = isLite() ? "none" : "transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)";
+      stageEl.style.transform = "";
+    }
   }, { passive: true });
 
   scEl?.addEventListener("wheel", (e) => {
@@ -604,7 +808,7 @@ function initThreadsFeature() {
     }
   }, { passive: false });
 
-  // Klick auf Hintergrund schließt nur, wenn gerade nicht gerollt wurde
+  // Klick auf leeren Hintergrund schließt; Klick auf Vorschau rollt; Klick auf Titel öffnet Editor
   scEl?.addEventListener("click", (e) => {
     if (scDragged) {
       scDragged = false;
@@ -621,14 +825,10 @@ function initThreadsFeature() {
       stepShowCardWheel(1);
       return;
     }
-    if (e.target.closest("#showCardWheelNav, #showCardWheelHeader")) {
-      e.stopImmediatePropagation();
+    if (e.target.closest("#showCardWheelTitleBtn, .showcard-actions button")) {
+      return;
     }
   }, true);
-
-  document.getElementById("showCardPrevBtn")?.addEventListener("click", (e) => { e.stopPropagation(); stepShowCardWheel(-1); });
-  document.getElementById("showCardNextBtn")?.addEventListener("click", (e) => { e.stopPropagation(); stepShowCardWheel(1); });
-  document.getElementById("showCardCloseBtn")?.addEventListener("click", (e) => { e.stopPropagation(); closeFullscreenShowCard(); });
 
   window.addEventListener("keydown", (e) => {
     if (!scEl || scEl.classList.contains("hidden")) return;

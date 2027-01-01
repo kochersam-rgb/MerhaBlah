@@ -2503,6 +2503,10 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
  }
 
  function switchTab(tabName) {
+ const curActive = document.querySelector("section.view.active")?.id?.replace(/^view-/, "") || "home";
+ if (tabName === "threads" && curActive && curActive !== "threads" && typeof window.setThreadReturnContext === "function") {
+ window.setThreadReturnContext(curActive);
+ }
  if (tabName !== "room" && typeof exitRoomFocusMode === "function") {
  exitRoomFocusMode(false);
  }

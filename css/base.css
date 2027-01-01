@@ -2759,3 +2759,19 @@ body.lite-mode .modal {
   transition-duration: 0.01ms !important;
 }
 
+/* v14.38: App-weites Ausblenden störender Browser-Scrollbalken (Echt-App-Gefühl auf iPhone, Tablet & Desktop) */
+html,
+body,
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+
