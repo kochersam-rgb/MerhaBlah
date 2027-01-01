@@ -1,0 +1,885 @@
+/* =========================================================================
+   MERHABLAH v14.32 — css/modules.css
+   Live-Übersetzer, Tandem Talk, Icebreaker, Doom-Learning, Tandem-Spiel
+   & Feedback-Reiter (0 % Milchglas)
+   ========================================================================= */
+
+ /* 180° Tandem Splitscreen */
+ .tandem-wrap {
+ display: flex;
+ flex-direction: column;
+ gap: 14px;
+ min-height: calc(100dvh - 185px);
+ }
+ .tandem-half {
+ flex: 1;
+ background: var(--surface);
+ border: 2px solid var(--border);
+ border-radius: 20px;
+ padding: 16px;
+ box-shadow: var(--shadow);
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ gap: 10px;
+ }
+ .tandem-half.partner {
+ transform: rotate(180deg);
+ border-color: rgba(45, 212, 191, 0.45);
+ background: linear-gradient(180deg, rgba(45, 212, 191, 0.06), transparent 45%), var(--surface);
+ }
+ .tandem-half.me {
+ border-color: rgba(255, 107, 74, 0.45);
+ background: linear-gradient(180deg, rgba(255, 107, 74, 0.06), transparent 45%), var(--surface);
+ }
+ .tandem-text { font-size: 1.24rem; font-weight: 700; line-height: 1.38; }
+ .tandem-sub { font-size: 0.86rem; color: var(--muted); }
+
+ .reply-chips {
+ display: flex;
+ gap: 6px;
+ flex-wrap: wrap;
+ margin-top: 6px;
+ }
+ .reply-chip {
+ font-size: 0.8rem;
+ padding: 6px 11px;
+ border-radius: 999px;
+ background: rgba(56, 189, 248, 0.14);
+ border: 1px solid rgba(56, 189, 248, 0.45);
+ color: var(--sky);
+ }
+ .reply-chip:hover {
+ background: rgba(56, 189, 248, 0.24);
+ border-color: var(--sky);
+ }
+
+
+ /* TANDEM INFO POPOVER & SPLIT */
+ .tandem-toolbar {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ flex-wrap: wrap;
+ }
+ .info-popover-box {
+ background: var(--surface-2);
+ border: 1px solid var(--sky);
+ border-radius: 14px;
+ padding: 11px 14px;
+ font-size: 0.84rem;
+ color: var(--text);
+ }
+
+ /* VEREINFACHTE, STABILE DOOM-LEARNING KARTE */
+ .card-stage { min-height: 270px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+ .flashcard {
+ width: 100%; max-width: 560px; min-height: 250px;
+ background: var(--surface); border: 2px solid var(--border); border-radius: 22px;
+ padding: 24px 20px; box-shadow: var(--shadow);
+ display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+ cursor: pointer; transform-style: flat;
+ transition: transform 0.18s ease, opacity 0.18s ease, border-color 0.18s ease;
+ }
+ .flashcard.showing-back {
+ border-color: var(--teal);
+ background: linear-gradient(145deg, rgba(45,212,191,0.12), transparent 60%), var(--surface);
+ }
+ .flashcard.slide-left { transform: translateX(-28px); opacity: 0.25; }
+ .flashcard.slide-right { transform: translateX(28px); opacity: 0.25; }
+ .scenario-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 8px; }
+ .scenario-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 15px; padding: 13px 14px; }
+
+
+
+ /* V11: TANDEM-SPIEL (EIGENES GOLD/VIOLETT-FARBSCHEMA) */
+ .game-shell {
+ background: linear-gradient(150deg, rgba(251,191,36,0.14), rgba(168,85,247,0.14) 60%, var(--surface)), var(--surface);
+ border: 1px solid rgba(251,191,36,0.45);
+ border-top: 4px solid var(--gold);
+ border-radius: 22px;
+ padding: 18px;
+ box-shadow: var(--shadow);
+ display: flex;
+ flex-direction: column;
+ gap: 14px;
+ }
+ .game-controls {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+ gap: 10px;
+ }
+ .game-stage {
+ background: var(--bg);
+ border: 2px solid rgba(168,85,247,0.45);
+ border-radius: 20px;
+ padding: 18px;
+ display: flex;
+ flex-direction: column;
+ gap: 12px;
+ }
+ .game-role-pill {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ padding: 4px 12px;
+ border-radius: 999px;
+ font-size: 0.8rem;
+ font-weight: 800;
+ background: rgba(251,191,36,0.18);
+ color: var(--gold);
+ border: 1px solid rgba(251,191,36,0.45);
+ }
+ .game-prompt-box {
+ background: var(--surface);
+ border: 1px solid var(--border);
+ border-radius: 16px;
+ padding: 14px 16px;
+ }
+ .game-line-main { font-size: 1.32rem; font-weight: 800; line-height: 1.38; }
+ .game-line-sub { font-size: 0.94rem; color: var(--teal); margin-top: 4px; }
+ .game-answer-box {
+ background: rgba(168,85,247,0.10);
+ border: 1px dashed rgba(168,85,247,0.5);
+ border-radius: 14px;
+ padding: 12px 14px;
+ }
+ .game-actions {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 10px;
+ justify-content: space-between;
+ align-items: center;
+ }
+ button.game-next {
+ background: linear-gradient(135deg, var(--gold), #a855f7);
+ border: none;
+ color: #0b0d14;
+ font-weight: 900;
+ padding: 11px 22px;
+ font-size: 0.98rem;
+ }
+
+
+ /* 180° Tandem-Spiel Erweiterung (symmetrischer Split-Screen) */
+ .game-stage.split-180 {
+ gap: 14px;
+ border-color: var(--gold);
+ min-height: 420px;
+ justify-content: space-between;
+ }
+ .game-partner-half {
+ transform: rotate(180deg);
+ background: linear-gradient(180deg, rgba(45, 212, 191, 0.08), transparent 55%), var(--surface);
+ border: 2px solid var(--teal);
+ border-radius: 16px;
+ padding: 14px 16px;
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
+ }
+ .game-half-me {
+ background: linear-gradient(180deg, rgba(251, 191, 36, 0.08), transparent 55%), var(--surface);
+ border: 2px solid var(--gold);
+ border-radius: 16px;
+ padding: 14px 16px;
+ }
+ .game-split-divider {
+ display: none;
+ align-items: center;
+ justify-content: center;
+ gap: 8px;
+ font-size: 0.76rem;
+ font-weight: 700;
+ color: var(--muted);
+ border-top: 1px dashed var(--border);
+ padding-top: 6px;
+ }
+ .game-stage.split-180 .game-split-divider {
+ display: flex;
+ }
+
+
+ /* =========================================================================
+ V14.11: VIEWPORT-LOCKED TANDEM & LIVE-ÜBERSETZER, 1-ROW TOOLBARS,
+ SIDE-SWAP HANDLE, ICEBREAKER POP-UP & ONBOARDING PRIVACY CARD
+ ========================================================================= */
+ body.view-locked-split {
+ height: 100dvh;
+ overflow: hidden;
+ }
+ body.view-locked-split main {
+ height: 100dvh;
+ margin: 0 auto;
+ padding: 10px 12px calc(68px + env(safe-area-inset-bottom, 0px));
+ gap: 8px;
+ overflow: hidden;
+ }
+ body.view-locked-split #globalLangBar {
+ padding: 7px 10px;
+ gap: 7px;
+ flex-shrink: 0;
+ }
+ body.view-locked-split #globalLangBar select {
+ padding: 7px 10px;
+ font-size: 0.88rem;
+ }
+ body.view-locked-split #globalLangBar #swapLangBtn {
+ padding: 6px 10px;
+ font-size: 0.92rem;
+ }
+ body.view-locked-split #view-tandem.active,
+ body.view-locked-split #view-translate.active {
+ flex: 1;
+ min-height: 0;
+ gap: 8px;
+ overflow: hidden;
+ }
+
+ /* Kompakte 1-Zeilen-Toolbar im Tandem Talk */
+ .tandem-toolbar-bar {
+ display: flex;
+ align-items: center;
+ flex-wrap: nowrap;
+ gap: 6px;
+ background: var(--surface);
+ border: 1px solid var(--border);
+ border-radius: 16px;
+ padding: 6px 8px;
+ box-shadow: var(--shadow);
+ flex-shrink: 0;
+ overflow: hidden;
+ }
+ .tandem-toolbar-group {
+ display: flex;
+ align-items: center;
+ flex-wrap: nowrap;
+ gap: 6px;
+ min-width: 0;
+ }
+ .tandem-toolbar-btn {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 6px;
+ height: 36px;
+ padding: 0 12px;
+ font-size: 0.84rem;
+ white-space: nowrap;
+ border-radius: 11px;
+ flex-shrink: 0;
+ }
+ .tandem-toolbar-btn.ice-grad {
+ background: linear-gradient(135deg, var(--teal), var(--sky));
+ border-color: transparent;
+ color: #06121a;
+ font-weight: 800;
+ }
+ .tandem-toolbar-btn.ice-grad:hover {
+ filter: brightness(1.06);
+ }
+ .tandem-turn-hint {
+ font-size: 0.78rem;
+ color: var(--muted);
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ margin-inline-start: 6px;
+ min-width: 0;
+ }
+ .tandem-toolbar-divider {
+ width: 1px;
+ height: 22px;
+ background: var(--border);
+ margin-inline-start: auto;
+ margin-inline-end: 2px;
+ flex-shrink: 0;
+ }
+ #tandemInfoToggleBtn {
+ height: 34px;
+ min-width: 34px;
+ padding: 0 9px;
+ border-radius: 10px;
+ flex-shrink: 0;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ }
+ #tandemInfoBox {
+ flex-shrink: 0;
+ }
+
+ /* Fixiertes Tandem Splitscreen-Layout (1A + 2A + Side-Swap) */
+ #view-tandem .tandem-wrap {
+ flex: 1;
+ min-height: 0 !important;
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
+ position: relative;
+ overflow: hidden;
+ }
+ #view-tandem .tandem-half {
+ flex: 1 1 0%;
+ min-height: 0;
+ min-width: 0;
+ padding: 11px 13px;
+ gap: 8px;
+ overflow: hidden;
+ transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+ }
+ #view-tandem .tandem-card-header {
+ flex-shrink: 0;
+ user-select: none;
+ }
+ #view-tandem .tandem-wrap.mode-side .tandem-card-header {
+ cursor: grab;
+ }
+ #view-tandem .tandem-wrap.mode-side .tandem-card-header:active {
+ cursor: grabbing;
+ }
+ #view-tandem .tandem-half.is-dragging {
+ opacity: 0.85;
+ border-style: dashed;
+ box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+ }
+ .tandem-body-scroll {
+ flex: 1 1 auto;
+ min-height: 0;
+ overflow-y: auto;
+ overscroll-behavior: contain;
+ display: flex;
+ flex-direction: column;
+ gap: 5px;
+ padding-inline-end: 2px;
+ }
+ #view-tandem .tandem-text {
+ font-size: 1.15rem;
+ font-weight: 700;
+ line-height: 1.38;
+ word-break: break-word;
+ }
+ #view-tandem .tandem-sub:empty {
+ display: none;
+ }
+ #view-tandem .input-with-mic {
+ flex-shrink: 0;
+ margin-top: auto;
+ }
+ #view-tandem .input-with-mic input {
+ padding: 9px 11px;
+ font-size: 0.92rem;
+ }
+ #view-tandem .input-with-mic button[id^="send"] {
+ padding: 9px 14px;
+ white-space: nowrap;
+ flex-shrink: 0;
+ }
+
+ /* Modus Nebeneinander (Standard): Desktop links/rechts, Handy 0° übereinander */
+ #view-tandem .tandem-wrap.mode-side #cardMe { order: 1; }
+ #view-tandem .tandem-wrap.mode-side #tandemSwapSidesBtn { order: 2; }
+ #view-tandem .tandem-wrap.mode-side #cardPartner { order: 3; }
+
+ #view-tandem .tandem-wrap.mode-side.is-swapped #cardPartner { order: 1; }
+ #view-tandem .tandem-wrap.mode-side.is-swapped #tandemSwapSidesBtn { order: 2; }
+ #view-tandem .tandem-wrap.mode-side.is-swapped #cardMe { order: 3; }
+
+ /* Modus 180°: Partner oben gedreht, Ich unten normal */
+ #view-tandem .tandem-wrap.mode-180 { flex-direction: column; }
+ #view-tandem .tandem-wrap.mode-180 #cardPartner { order: 1; }
+ #view-tandem .tandem-wrap.mode-180 #cardMe { order: 2; }
+ #view-tandem .tandem-wrap.mode-180 #tandemSwapSidesBtn { display: none; }
+
+ /* Dezenter Swap-Handle zwischen den Karten (Klick oder Ziehen) */
+ .tandem-swap-handle {
+ flex-shrink: 0;
+ align-self: center;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 4px;
+ height: 24px;
+ min-width: 60px;
+ padding: 0 10px;
+ border-radius: 999px;
+ background: var(--surface-2);
+ border: 1px solid var(--border);
+ color: var(--muted);
+ cursor: pointer;
+ transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+ }
+ .tandem-swap-handle:hover {
+ border-color: var(--sky);
+ color: var(--text);
+ background: var(--surface);
+ }
+ .tandem-swap-handle:active {
+ transform: scale(0.95);
+ }
+ .tandem-swap-handle svg {
+ width: 14px;
+ height: 14px;
+ stroke: currentColor;
+ fill: none;
+ stroke-width: 2;
+ stroke-linecap: round;
+ stroke-linejoin: round;
+ }
+ @media (min-width: 720px) {
+ #view-tandem .tandem-wrap.mode-side {
+ flex-direction: row;
+ align-items: stretch;
+ }
+ #view-tandem .tandem-wrap.mode-side .tandem-swap-handle {
+ width: 28px;
+ min-width: 28px;
+ height: 64px;
+ padding: 0;
+ }
+ }
+
+ /* Aktives Eingabefeld-Highlight (2A) */
+ #view-tandem .tandem-half.me.turn-active {
+ border-color: var(--accent);
+ box-shadow: 0 0 0 2px rgba(255, 107, 74, 0.25), var(--shadow);
+ }
+ #view-tandem .tandem-half.partner-card.turn-active {
+ border-color: var(--teal);
+ box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.25), var(--shadow);
+ }
+ .icon-only-btn.star-saved {
+ border-color: var(--gold) !important;
+ color: var(--gold) !important;
+ }
+ .icon-only-btn.star-saved svg {
+ fill: var(--gold);
+ }
+
+ /* Icebreaker Pop-up Overlay */
+ .icebreaker-modal-card {
+ max-width: 460px;
+ gap: 14px;
+ border-top: 3px solid var(--teal);
+ }
+ .icebreaker-q-primary {
+ font-size: 1.14rem;
+ font-weight: 750;
+ line-height: 1.42;
+ color: var(--text);
+ }
+ .icebreaker-q-divider {
+ height: 1px;
+ background: var(--border);
+ width: 100%;
+ }
+ .icebreaker-q-secondary {
+ font-size: 0.98rem;
+ line-height: 1.44;
+ color: var(--teal);
+ font-weight: 600;
+ }
+ .icebreaker-lang-tag {
+ font-size: 0.74rem;
+ text-transform: uppercase;
+ letter-spacing: 0.05em;
+ color: var(--muted);
+ font-weight: 700;
+ margin-bottom: 3px;
+ }
+ .icebreaker-modal-actions {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px;
+ flex-wrap: wrap;
+ padding-top: 4px;
+ }
+ .icebreaker-modal-actions button {
+ font-size: 0.84rem;
+ padding: 8px 13px;
+ border-radius: 12px;
+ }
+
+ /* Fixiertes Viewport-Layout im Solo Live-Übersetzer (#view-translate) */
+ #view-translate .quick-float-bar {
+ flex-wrap: nowrap;
+ gap: 6px;
+ flex-shrink: 0;
+ overflow-x: auto;
+ scrollbar-width: none;
+ }
+ #view-translate .quick-float-bar::-webkit-scrollbar { display: none; }
+ #view-translate .quick-cloud {
+ max-height: 112px;
+ overflow-y: auto;
+ flex-shrink: 0;
+ padding: 10px 12px;
+ }
+ .translate-split-cards {
+ flex: 1;
+ min-height: 0;
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
+ overflow: hidden;
+ }
+ .translate-card {
+ flex: 1 1 0%;
+ min-height: 0;
+ padding: 11px 13px;
+ gap: 8px;
+ overflow: hidden;
+ }
+ .translate-card-bar {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 6px;
+ flex-wrap: nowrap;
+ flex-shrink: 0;
+ }
+ .translate-card-actions {
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ flex-wrap: nowrap;
+ flex-shrink: 0;
+ }
+ .translate-card textarea#inputText {
+ flex: 1 1 auto;
+ min-height: 0;
+ height: 100%;
+ resize: none;
+ overflow-y: auto;
+ overscroll-behavior: contain;
+ padding: 10px 12px;
+ }
+ .translate-card .output-box {
+ flex: 1 1 auto;
+ min-height: 0;
+ overflow-y: auto;
+ overscroll-behavior: contain;
+ padding: 11px 13px;
+ font-size: 1.08rem;
+ }
+ .translate-card .phonetic:empty {
+ display: none;
+ }
+ .translate-card .phonetic {
+ flex-shrink: 0;
+ }
+
+ /* Mobile 1-Zeilen-Icon-Modus (<= 640px) für Tandem & Übersetzer */
+ @media (max-width: 640px) {
+ .tandem-mode-label,
+ .tandem-turn-hint,
+ .mobile-hide-label {
+ display: none !important;
+ }
+ .tandem-toolbar-bar {
+ padding: 5px 6px;
+ gap: 5px;
+ }
+ .tandem-toolbar-btn {
+ min-width: 40px;
+ height: 34px;
+ padding: 0 10px;
+ }
+ #view-translate .float-pill-btn {
+ height: 34px;
+ min-width: 42px;
+ padding: 0 12px;
+ justify-content: center;
+ }
+ #view-translate .translate-card-actions .btn-ico-wrap,
+ #view-translate #clearLiveBtn {
+ height: 34px;
+ min-width: 36px;
+ padding: 0 9px;
+ justify-content: center;
+ }
+ #view-translate .translate-input-hint {
+ display: none;
+ }
+ #view-tandem .tandem-half {
+ padding: 9px 11px;
+ gap: 6px;
+ }
+ #view-tandem .tandem-text {
+ font-size: 1.04rem;
+ }
+ body.view-locked-split main {
+ padding: 8px 9px calc(66px + env(safe-area-inset-bottom, 0px));
+ gap: 6px;
+ }
+ }
+
+
+ /* =========================================================================
+ V14.12: DOOM-LEARNING 15-KATEGORIEN-LERNSTAPEL-AUSWAHL
+ ========================================================================= */
+ .learn-deck-picker-bar {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px;
+ flex-wrap: wrap;
+ padding-top: 8px;
+ border-top: 1px solid var(--border);
+ }
+ .learn-deck-toggle-btn {
+ display: inline-flex;
+ align-items: center;
+ gap: 7px;
+ padding: 6px 12px;
+ border-radius: 999px;
+ font-size: 0.83rem;
+ background: var(--surface-2);
+ border: 1px solid var(--border);
+ color: var(--text);
+ }
+ .learn-deck-toggle-btn.open {
+ border-color: var(--teal);
+ color: var(--teal);
+ }
+ .learn-deck-drawer {
+ display: flex;
+ flex-direction: column;
+ gap: 10px;
+ padding: 12px;
+ border-radius: 14px;
+ background: var(--bg);
+ border: 1px solid var(--border);
+ animation: fadeIn 0.16s ease;
+ }
+ .learn-deck-drawer-head {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px;
+ flex-wrap: wrap;
+ }
+ .learn-deck-chips {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 6px;
+ max-height: 210px;
+ overflow-y: auto;
+ padding: 2px;
+ }
+ .learn-deck-chip {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ padding: 6px 11px;
+ border-radius: 999px;
+ font-size: 0.8rem;
+ background: var(--surface);
+ border: 1px solid var(--border);
+ color: var(--muted);
+ cursor: pointer;
+ transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+ }
+ .learn-deck-chip:hover {
+ border-color: var(--sky);
+ color: var(--text);
+ }
+ .learn-deck-chip.selected {
+ background: rgba(45, 212, 191, 0.14);
+ border-color: var(--teal);
+ color: var(--text);
+ font-weight: 700;
+ }
+ .learn-deck-chip .chip-cnt {
+ font-size: 0.72rem;
+ padding: 1px 6px;
+ border-radius: 999px;
+ background: var(--surface-2);
+ color: var(--muted);
+ font-weight: 600;
+ }
+ .learn-deck-chip.selected .chip-cnt {
+ background: rgba(45, 212, 191, 0.22);
+ color: var(--teal);
+ }
+ .flashcard-cat-tag {
+ font-size: 0.74rem;
+ color: var(--muted);
+ text-align: center;
+ min-height: 1rem;
+ }
+
+
+ /* =========================================================================
+ V14.31: FEEDBACK-REITER & STRUKTURIERTER FRAGEBOGEN
+ (0 % MILCHGLAS, 100 % DECKEND, MOBILE-FIRST, KI-AUSLESBAR)
+ ========================================================================= */
+ .settings-tabs {
+ flex-wrap: wrap;
+ }
+ .fb-summary-bar {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px;
+ flex-wrap: wrap;
+ padding: 9px 12px;
+ border-radius: 13px;
+ background: var(--surface-2);
+ border: 1px solid var(--border);
+ font-size: 0.82rem;
+ }
+ .fb-cat-grid {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 7px;
+ }
+ .fb-cat-btn {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ padding: 7px 12px;
+ border-radius: 999px;
+ font-size: 0.8rem;
+ font-weight: 700;
+ background: var(--surface-2);
+ border: 1.5px solid var(--border);
+ color: var(--text);
+ cursor: pointer;
+ }
+ .fb-cat-btn:hover {
+ border-color: var(--teal);
+ }
+ .fb-cat-btn.selected {
+ background: var(--teal);
+ border-color: var(--teal);
+ color: #061820;
+ }
+ .fb-questions-wrap {
+ display: flex;
+ flex-direction: column;
+ gap: 10px;
+ }
+ .fb-q-group {
+ padding: 11px 12px;
+ border-radius: 14px;
+ background: var(--surface-2);
+ border: 1px solid var(--border);
+ border-inline-start: 4px solid var(--teal);
+ display: flex;
+ flex-direction: column;
+ gap: 10px;
+ }
+ .fb-q-group-title {
+ font-size: 0.82rem;
+ font-weight: 800;
+ color: var(--teal);
+ text-transform: uppercase;
+ letter-spacing: 0.03em;
+ }
+ .fb-q-item {
+ display: flex;
+ flex-direction: column;
+ gap: 6px;
+ }
+ .fb-q-label {
+ font-size: 0.84rem;
+ font-weight: 700;
+ color: var(--text);
+ margin: 0;
+ }
+ .fb-opt-row {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 6px;
+ }
+ .fb-opt-btn {
+ padding: 5px 11px;
+ border-radius: 999px;
+ font-size: 0.78rem;
+ font-weight: 700;
+ background: var(--bg);
+ border: 1px solid var(--border);
+ color: var(--text);
+ cursor: pointer;
+ }
+ .fb-opt-btn:hover {
+ border-color: var(--teal);
+ }
+ .fb-opt-btn.selected {
+ background: var(--teal);
+ border-color: var(--teal);
+ color: #061820;
+ }
+ .fb-field-box {
+ padding: 11px 12px;
+ border-radius: 14px;
+ background: var(--surface-2);
+ border: 1px solid var(--border);
+ display: flex;
+ flex-direction: column;
+ gap: 7px;
+ }
+ .fb-char-row {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px;
+ font-size: 0.75rem;
+ color: var(--muted);
+ }
+ .fb-disclaimer {
+ padding: 10px 12px;
+ border-radius: 13px;
+ background: var(--surface-2);
+ border: 1px solid var(--gold);
+ border-inline-start: 4px solid var(--gold);
+ font-size: 0.8rem;
+ line-height: 1.44;
+ display: flex;
+ flex-direction: column;
+ gap: 6px;
+ }
+ .fb-details {
+ border-top: 1px dashed var(--border);
+ padding-top: 6px;
+ }
+ .fb-details summary {
+ cursor: pointer;
+ font-weight: 700;
+ color: var(--sky);
+ font-size: 0.79rem;
+ user-select: none;
+ }
+ .fb-details-body {
+ margin-top: 6px;
+ font-size: 0.79rem;
+ color: var(--muted);
+ line-height: 1.45;
+ }
+ .fb-action-row {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 8px;
+ }
+ @media (max-width: 480px) {
+ .fb-action-row {
+ grid-template-columns: 1fr;
+ }
+ }
+ .fb-thanks-box {
+ padding: 12px 13px;
+ border-radius: 14px;
+ background: var(--bg);
+ border: 1.5px solid var(--ok);
+ border-inline-start: 4px solid var(--ok);
+ font-size: 0.83rem;
+ line-height: 1.48;
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
+ }
+
+
