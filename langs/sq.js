@@ -610,7 +610,8 @@ window.MERHABLAH_LANGS.sq = {
     "apiGmGuideTitle": "Si të konfigurosh Gemini (~3 min, falas)",
     "apiGmGuideBody": "Shumë praktik për grupe dhe takime në të njëjtin Wi-Fi: 1. Llogari falas Google → aistudio.google.com → “Get API key” (pa kartë krediti). 2. Ngjit çelësin më lart. Shënim (18+): në planin falas Google mund t’i përdorë tekstet për përmirësim — mos shkruaj të dhëna të ndjeshme.",
     "apiLtGuideTitle": "Si të konfigurosh LibreTranslate (~15–30 min, shoqata/IT)",
-    "apiLtGuideBody": "Open-source pa Google: ideal për shoqata ose shkolla me serverin e tyre. 1. Nis serverin LibreTranslate ose pyet ekipin për URL-në. 2. Shkruaj URL-në më lart dhe testo lidhjen."
+    "apiLtGuideBody": "Open-source pa Google: ideal për shoqata ose shkolla me serverin e tyre. 1. Nis serverin LibreTranslate ose pyet ekipin për URL-në. 2. Shkruaj URL-në më lart dhe testo lidhjen.",
+    "accQuickControls": "Zgjedhja e shpejtë, kontrollet & audio"
   },
   "phrases": {
     "cat1": "Përgjigje direkte, reagime & sasi",

@@ -610,7 +610,8 @@ window.MERHABLAH_LANGS.bks = {
     "apiGmGuideTitle": "Kako podesiti Gemini (~3 min, besplatno)",
     "apiGmGuideBody": "Praktično za grupe i sastanke na istom Wi-Fi-ju: 1. Besplatni Google nalog → aistudio.google.com → “Get API key” (bez kartice ili Pro pretplate). 2. Zalijepi ključ iznad. Napomena (18+): na besplatnom planu Google može koristiti tekstove za poboljšanje — ne unosi osjetljive podatke.",
     "apiLtGuideTitle": "Kako podesiti LibreTranslate (~15–30 min, za udruženja/IT)",
-    "apiLtGuideBody": "Open-source bez Googlea: idealno za udruženja ili škole s vlastitim serverom. 1. Pokreni LibreTranslate server (npr. Docker) ili traži adresu od tima. 2. Unesi URL iznad i testiraj vezu."
+    "apiLtGuideBody": "Open-source bez Googlea: idealno za udruženja ili škole s vlastitim serverom. 1. Pokreni LibreTranslate server (npr. Docker) ili traži adresu od tima. 2. Unesi URL iznad i testiraj vezu.",
+    "accQuickControls": "Brzi izbor, kontrole i zvuk"
   },
   "phrases": {
     "cat1": "Direktni odgovori, reakcije & količine",

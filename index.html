@@ -8,7 +8,7 @@
  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
  <link rel="manifest" href="./site.webmanifest" />
- <title>MerhaBlah v15.5 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
+ <title>MerhaBlah v15.6 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/modules.css" />
   <link rel="stylesheet" href="./css/bubbles.css" />
@@ -939,21 +939,36 @@
 
  <!-- VIEW 4: INFO & ALLTAGSBEISPIELE -->
  <section id="view-guidelines" class="view">
- <div class="card card-teal-top">
- <h2 data-i18n="examplesTitle">So nutzt du MerhaBlah im Alltag</h2>
- <div class="scenario-grid" id="scenarioGrid"></div>
- </div>
- <div class="card card-sky-top">
- <div class="row between" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;">
- <h2 data-i18n="guideTitle" style="margin:0;">Schnittstellen &amp; Datenschutz</h2>
+ <div class="row between info-top-nav-row">
+ <button type="button" id="infoBackBtn" data-i18n="onbPrev" style="padding:6px 13px;font-size:0.84rem;">← Zurück</button>
  <button type="button" class="teal" id="guidelinesOpenPrivacyBtn" data-i18n="infoOpenPrivacyBtn" style="padding:6px 12px;font-size:0.8rem;">Datenschutz-Schalter öffnen</button>
  </div>
- <div class="privacy-local-banner" style="margin-bottom:10px;" data-i18n="privLocalBanner">
+
+ <div class="card card-sky-top">
+ <h2 data-i18n="guideTitle" style="margin:0 0 8px;">Schnittstellen &amp; Datenschutz</h2>
+ <div class="privacy-local-banner" data-i18n="privLocalBanner">
  MerhaBlah sammelt keine Daten. Kein Konto, keine Werbung, kein Tracking. Alles bleibt lokal auf deinem Gerät. Einzige Ausnahme: Der Online-Gruppenchat speichert Nachrichten maximal 24 Stunden und löscht sie danach automatisch. Du kannst jeden Online-Dienst oder alle zusammen jederzeit in den Einstellungen ausschalten.
  </div>
+ </div>
+
+ <details class="mb-acc">
+ <summary><span data-i18n="examplesTitle">So nutzt du MerhaBlah im Alltag</span></summary>
+ <div class="mb-acc-body">
+ <div class="scenario-grid" id="scenarioGrid"></div>
+ </div>
+ </details>
+
+ <details class="mb-acc">
+ <summary><span data-i18n="privSvcHeading">Genutzte Dienste, Risiken &amp; offizielle Bedingungen (AGB)</span></summary>
+ <div class="mb-acc-body">
  <ul id="guideList" class="privacy-service-list"></ul>
- <div class="contact-shield-box" style="margin-top:12px;">
- <strong data-i18n="contactRightsTitle">Kontakt &amp; deine Datenschutz-Rechte (Schweiz revDSG / EU-DSGVO)</strong>
+ </div>
+ </details>
+
+ <details class="mb-acc">
+ <summary><span data-i18n="contactRightsTitle">Kontakt &amp; deine Datenschutz-Rechte (Schweiz revDSG / EU-DSGVO)</span></summary>
+ <div class="mb-acc-body">
+ <div class="contact-shield-box">
  <span data-i18n="contactRightsText">MerhaBlah ist ein privates, nicht-kommerzielles Projekt. Du hast jederzeit das Recht auf Auskunft und Löschung. Alle lokalen Daten kannst du direkt in den Einstellungen unter „Werkseinstellungen“ selbst löschen. Für Fragen, Feedback oder Datenschutz-Anliegen nutze den geschützten Projekt-Kontakt (Spam-Bot-Schutz per Klick):</span>
  <div class="contact-shield-reveal-row" data-contact-slot="guidelines">
  <button type="button" class="primary" id="guidelinesOpenFeedbackBtn" data-i18n="infoOpenFeedbackBtn" style="padding:6px 12px;font-size:0.8rem;">Feedback-Formular öffnen</button>
@@ -961,6 +976,7 @@
  </div>
  </div>
  </div>
+ </details>
  </section>
  </main>
 
@@ -1033,12 +1049,6 @@
  </select>
  </div>
 
- <div class="usecase-box" style="display:flex;flex-direction:column;gap:6px;">
- <label style="margin:0;" data-i18n="quickCardLangsLabel">Angezeigte Sprachen auf der Schnellwahl-Vorzeigekarte</label>
- <p class="small" data-i18n="quickCardLangsHint">Wähle aus, welche Sprachen standardmäßig in der kompakten Schnellwahl-Karte erscheinen.</p>
- <div class="quick-lang-chips" id="quickCardLangChips"></div>
- </div>
-
  <div class="usecase-box" style="display:flex;flex-direction:column;gap:8px;">
  <label style="margin:0;" data-i18n="labelDesignLook">Design-Stil &amp; Lieblingsfarbe</label>
  <div class="design-look-segmented" id="designLookSegmented" dir="ltr" role="group" aria-label="Design-Stil">
@@ -1064,6 +1074,15 @@
  <button type="button" class="font-scale-btn" data-scale="1.08">L</button>
  <button type="button" class="font-scale-btn" data-scale="1.16">XL</button>
  </div>
+ </div>
+
+ <details class="mb-acc">
+ <summary><span data-i18n="accQuickControls">Schnellwahl, Bedienung &amp; Audio</span></summary>
+ <div class="mb-acc-body">
+ <div class="usecase-box" style="display:flex;flex-direction:column;gap:6px;">
+ <label style="margin:0;" data-i18n="quickCardLangsLabel">Angezeigte Sprachen auf der Schnellwahl-Vorzeigekarte</label>
+ <p class="small" data-i18n="quickCardLangsHint">Wähle aus, welche Sprachen standardmäßig in der kompakten Schnellwahl-Karte erscheinen.</p>
+ <div class="quick-lang-chips" id="quickCardLangChips"></div>
  </div>
 
  <div class="usecase-box" style="display:flex;flex-direction:column;gap:7px;">
@@ -1100,9 +1119,13 @@
  </div>
  <button type="button" id="settingsOpenAudioHelpBtn" data-i18n="btnCheck" style="padding:6px 11px;font-size:0.8rem;flex-shrink:0;">Prüfen</button>
  </div>
+ </div>
+ </details>
 
+ <details class="mb-acc">
+ <summary><span data-i18n="labelEngine">Übersetzungs-Engine</span></summary>
+ <div class="mb-acc-body">
  <div>
- <label for="providerSelect" data-i18n="labelEngine">Übersetzungs-Engine</label>
  <select id="providerSelect">
  <option value="mymemory" data-i18n="optMyMemory">MyMemory (Plug &amp; Play · Kein Key nötig · inkl. Kurdisch &amp; Darija)</option>
  <option value="gemini" data-i18n="optGemini">Google Gemini API (Smart-Modus + Tandem-Antwortvorschläge)</option>
@@ -1144,9 +1167,12 @@
  <p class="small" data-i18n="apiLtGuideBody">Open-Source ohne Google: Ideal für Vereine, Schulen oder Gemeinden mit eigenem Server. 1. Eigenen LibreTranslate-Server starten (z. B. per Docker) oder Server-Adresse vom Team erfragen. 2. URL oben eintragen (MerhaBlah ergänzt „/translate“ automatisch) und auf „Verbindung testen“ tippen.</p>
  </details>
  </div>
+ </div>
+ </details>
 
- <div class="usecase-box" style="display:flex;flex-direction:column;gap:8px;">
- <strong style="font-size:0.9rem;" data-i18n="backupTitle">💾 Backup &amp; Wiederherstellung (JSON)</strong>
+ <details class="mb-acc">
+ <summary><span data-i18n="backupTitle">💾 Backup &amp; Wiederherstellung (JSON)</span></summary>
+ <div class="mb-acc-body">
  <p class="small" data-i18n="backupHint">Sichert Einstellungen, Doom-Learning-Karten, Lernstatus, eigene Schnellwahl (⚡) und Raum-Verläufe in einer portablen JSON-Datei (Supabase-kompatibel).</p>
  <div class="row">
  <button type="button" class="teal" id="exportBackupBtn" data-i18n="btnExportBackup">⬇️ Backup exportieren</button>
@@ -1155,12 +1181,11 @@
  </div>
  <span class="small" id="backupStatusText"></span>
  </div>
+ </details>
 
- <div class="usecase-box" style="display:flex;flex-direction:column;gap:8px;">
- <div class="row between">
- <strong style="font-size:0.9rem;" data-i18n="sbTitle">Supabase Live-Sync (Gruppengespräch)</strong>
- <span class="badge ok" id="supabaseStatusPill">EU-Standard bereit</span>
- </div>
+ <details class="mb-acc">
+ <summary class="mb-acc-summary-between"><span data-i18n="sbTitle">Supabase Live-Sync (Gruppengespräch)</span><span class="badge ok" id="supabaseStatusPill">EU-Standard bereit</span></summary>
+ <div class="mb-acc-body">
  <p class="small" id="sbServerHintText" data-i18n="sbHint">Der kostenlose MerhaBlah-EU-Server (Frankfurt, 24h-Auto-Löschung) ist sofort startklar. Optional kannst du unten einen eigenen Server eintragen (nur öffentlichen Publishable/Anon-Key, niemals den Secret-Key) oder nur lokal arbeiten.</p>
  <div class="row" style="gap:6px;">
  <button type="button" class="teal" id="sbUseDefaultBtn" data-i18n="sbUseDefaultBtn" style="padding:5px 10px;font-size:0.78rem;">EU-Standard nutzen</button>
@@ -1171,14 +1196,17 @@
  <label for="sbAnonInput" data-i18n="sbAnonLbl">Eigener Publishable / Anon Key (optional)</label>
  <input type="password" id="sbAnonInput" data-i18n-placeholder="sbAnonPh" placeholder="sb_publishable_… (leer = EU-Standard)" />
  </div>
+ </details>
 
+ <details class="mb-acc">
+ <summary><span data-i18n="aboutTitle">ℹ️ About the App · Über MerhaBlah</span></summary>
+ <div class="mb-acc-body">
  <div class="row between">
  <span class="small" data-i18n="replayOnboardingLabel">Kurze Einführung erneut ansehen:</span>
  <button type="button" id="replayOnboardingBtn" style="padding:6px 12px;font-size:0.82rem;" data-i18n="btnReplayOnboarding">👋 Einführung starten</button>
  </div>
-
  <section class="about-app-box" aria-labelledby="aboutAppHeading">
- <h3 id="aboutAppHeading" data-i18n="aboutTitle">ℹ️ About the App · Über MerhaBlah</h3>
+ <h3 id="aboutAppHeading" class="hidden" data-i18n="aboutTitle">ℹ️ About the App · Über MerhaBlah</h3>
  <div class="about-app-slogan" id="aboutAppSlogan">Sprachen verbinden mit MerhaBlah</div>
  <p class="small" data-i18n="heroSub">
  Dein kostenloser Begleiter für 16 Sprachen (inkl. Kurmancî, Darija, Tigrinya, Tamil, Ukrainisch u. v. m.) – einfach öffnen, offline nutzen, im Tandem reden oder gemeinsam in der Gruppe.
@@ -1206,11 +1234,13 @@
  </li>
  </ul>
  </section>
+ </div>
+ </details>
 
- <!-- GEFAHRENZONE: KLARE TRENNUNG ZWISCHEN TEIL-LÖSCHUNG & WERKSEINSTELLUNGEN -->
+ <details class="mb-acc mb-acc-danger">
+ <summary><span id="dangerZoneHeading" data-i18n="dangerTitle">Daten löschen &amp; Zurücksetzen</span></summary>
+ <div class="mb-acc-body">
  <section class="danger-zone-box" aria-labelledby="dangerZoneHeading">
- <strong id="dangerZoneHeading" data-i18n="dangerTitle" style="font-size:0.94rem;color:var(--danger);">Daten löschen &amp; Zurücksetzen</strong>
-
  <div class="danger-item">
  <strong style="font-size:0.86rem;" data-i18n="danger1Title">1. Eigene Sätze &amp; Favoriten leeren</strong>
  <p class="small" data-i18n="danger1Desc">Löscht nur deine selbst gespeicherten Lernkarten (Doom-Learning) und eigene Schnellwahl-Favoriten. Spracheinstellungen, API-Keys, Gruppenräume und alle eingebauten 17-Sprachen-Vorlagen bleiben erhalten.</p>
@@ -1229,6 +1259,8 @@
  </div>
  </div>
  </section>
+ </div>
+ </details>
 
  </div>
  <div id="spanel-api" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
@@ -1277,7 +1309,9 @@
 
  <div class="privacy-warn-banner" data-i18n="privWarnBanner">Wichtige Regel für deine Sicherheit: Gib bei Online-Diensten keine sensiblen persönlichen Daten ein (keine Namen, Adressen, Ausweisnummern, Passwörter, Asyl- oder Gesundheitsdaten).</div>
 
- <strong style="font-size:0.88rem;margin-top:2px;" data-i18n="privSvcHeading">Genutzte Dienste, Risiken &amp; offizielle Bedingungen (AGB)</strong>
+ <details class="mb-acc">
+ <summary><span data-i18n="privSvcHeading">Genutzte Dienste, Risiken &amp; offizielle Bedingungen (AGB)</span></summary>
+ <div class="mb-acc-body">
  <ul class="privacy-service-list" id="settingsPrivacyServiceList">
  <li>
  <strong data-i18n="privSvc1Title">1. MyMemory (Standard-Übersetzer · Translated S.r.l., Italien)</strong><br />
@@ -1323,14 +1357,20 @@
  <span data-i18n="privSvc6Body">Beim Diktieren über das Mikrofon-Symbol sendet dein Browser (z. B. Chrome, Safari oder Edge) die Sprachaufnahme je nach Gerät an Google, Apple oder Microsoft. Das Vorlesen nutzt meist lokale Stimmen direkt auf deinem Gerät.</span>
  </li>
  </ul>
+ </div>
+ </details>
 
+ <details class="mb-acc">
+ <summary><span data-i18n="contactRightsTitle">Kontakt &amp; deine Datenschutz-Rechte (Schweiz revDSG / EU-DSGVO)</span></summary>
+ <div class="mb-acc-body">
  <div class="contact-shield-box">
- <strong data-i18n="contactRightsTitle">Kontakt &amp; deine Datenschutz-Rechte (Schweiz revDSG / EU-DSGVO)</strong>
  <span data-i18n="contactRightsText">MerhaBlah ist ein privates, nicht-kommerzielles Projekt. Du hast jederzeit das Recht auf Auskunft und Löschung. Alle lokalen Daten kannst du direkt in den Einstellungen unter „Werkseinstellungen“ selbst löschen. Für Fragen, Feedback oder Datenschutz-Anliegen nutze den geschützten Projekt-Kontakt (Spam-Bot-Schutz per Klick):</span>
  <div class="contact-shield-reveal-row" data-contact-slot="settings">
  <button type="button" class="teal contact-reveal-btn" id="settingsRevealEmailBtn" data-i18n="infoShowEmailBtn" aria-expanded="false" style="padding:6px 12px;font-size:0.8rem;">Kontakt-E-Mail anzeigen</button>
  </div>
  </div>
+ </div>
+ </details>
  </div>
 
  <div id="spanel-feedback" class="hidden" style="display:flex;flex-direction:column;gap:11px;">

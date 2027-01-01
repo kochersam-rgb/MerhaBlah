@@ -504,7 +504,8 @@ window.MERHABLAH_LANGS.tr = {
     "apiGmGuideTitle": "Gemini nasıl kurulur (~3 dk, ücretsiz)",
     "apiGmGuideBody": "Aynı Wi-Fi’deki gruplar ve toplantılar için ideal: 1. Ücretsiz Google hesabıyla aistudio.google.com → “Get API key” (kredi kartı veya Pro abonelik gerekmez). 2. Anahtarı yukarı yapıştır. Not (18+): Ücretsiz planda Google metinleri iyileştirme için kullanabilir — hassas veri girme.",
     "apiLtGuideTitle": "LibreTranslate nasıl kurulur (~15–30 dk, dernek/BT)",
-    "apiLtGuideBody": "Google’sız açık kaynak: Kendi sunucusu olan dernekler ve okullar için ideal. 1. Kendi LibreTranslate sunucunu başlat (örn. Docker) veya ekipten adresi al. 2. URL’yi yukarı yaz (MerhaBlah “/translate” ekler) ve bağlantıyı test et."
+    "apiLtGuideBody": "Google’sız açık kaynak: Kendi sunucusu olan dernekler ve okullar için ideal. 1. Kendi LibreTranslate sunucunu başlat (örn. Docker) veya ekipten adresi al. 2. URL’yi yukarı yaz (MerhaBlah “/translate” ekler) ve bağlantıyı test et.",
+    "accQuickControls": "Hızlı Seçim, Kontroller & Ses"
   },
   "phrases": {
     "cat1": "Hızlı Cevaplar, Tepkiler & Miktarlar",

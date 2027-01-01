@@ -2110,6 +2110,15 @@ const EXTRA_I18N = {
  document.getElementById("guidelinesOpenPrivacyBtn")?.addEventListener("click", () => {
  openSettings("api");
  });
+ document.getElementById("infoBackBtn")?.addEventListener("click", () => {
+ switchTab("home");
+ });
+ document.getElementById("view-guidelines")?.addEventListener("click", (e) => {
+ // Desktop/große Displays: Klick direkt auf den freien Rand neben den Info-Karten führt zurück
+ if (e.target === e.currentTarget && window.innerWidth >= 860) {
+ switchTab("home");
+ }
+ });
  document.getElementById("privacyOfflineOnlyToggle")?.addEventListener("change", (e) => {
  settings.offlineOnlyMode = !!e.target.checked;
  persistSettings();

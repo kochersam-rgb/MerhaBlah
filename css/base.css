@@ -3983,6 +3983,74 @@ html[data-design-look="direct"] .api-setup-details {
   margin: 7px 0 2px;
   line-height: 1.45;
 }
+/* v15.6: Aufgeräumte Klapp-Sektionen (Akkordeon) für Einstellungen & Info-Bereich */
+.info-top-nav-row {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mb-acc {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+html[data-design-look="pop"][data-theme="light"] .mb-acc {
+  border-color: var(--mb-line-strong);
+  box-shadow: 3px 3px 0 var(--mb-line-strong);
+}
+html[data-design-look="direct"] .mb-acc {
+  border-width: 1.5px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+.mb-acc > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  user-select: none;
+}
+.mb-acc > summary::-webkit-details-marker {
+  display: none;
+}
+.mb-acc > summary::after {
+  content: "▾";
+  font-size: 0.95rem;
+  color: var(--muted);
+  transition: transform 0.16s ease;
+  flex-shrink: 0;
+}
+.mb-acc[open] > summary::after {
+  transform: rotate(180deg);
+}
+.mb-acc[open] > summary {
+  border-bottom: 1.5px solid var(--border);
+  background: var(--surface-2);
+}
+.mb-acc-summary-between {
+  flex-wrap: wrap;
+}
+.mb-acc-body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.mb-acc-danger {
+  border-color: #ef4444 !important;
+}
+.mb-acc-danger > summary {
+  color: #ef4444;
+}
+body.lite-mode .mb-acc {
+  box-shadow: none !important;
+}
 
 body.lite-mode .toast-banner,
 body.lite-mode .card,

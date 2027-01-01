@@ -504,7 +504,8 @@ window.MERHABLAH_LANGS.en = {
     "apiGmGuideTitle": "How to set up Gemini (~3 min, free)",
     "apiGmGuideBody": "Great for groups & meetings on shared Wi-Fi: 1. Open a free Google account → aistudio.google.com → “Get API key” (no credit card or Pro plan needed). 2. Copy and paste the key above. Note (18+): On the free tier Google may use inputs to improve models — do not enter sensitive personal data.",
     "apiLtGuideTitle": "How to set up LibreTranslate (~15–30 min, for teams/IT)",
-    "apiLtGuideBody": "Open-source without Google: Ideal for associations, schools or municipalities with their own server. 1. Start your own LibreTranslate server (e.g. via Docker) or ask your team for the URL. 2. Paste the URL above (MerhaBlah adds “/translate” automatically) and tap “Test connection”."
+    "apiLtGuideBody": "Open-source without Google: Ideal for associations, schools or municipalities with their own server. 1. Start your own LibreTranslate server (e.g. via Docker) or ask your team for the URL. 2. Paste the URL above (MerhaBlah adds “/translate” automatically) and tap “Test connection”.",
+    "accQuickControls": "Quick-Pick, Controls & Audio"
   },
   "phrases": {
     "cat1": "Quick Replies, Reactions & Quantities",

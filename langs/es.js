@@ -610,7 +610,8 @@ window.MERHABLAH_LANGS.es = {
     "apiGmGuideTitle": "Cómo configurar Gemini (~3 min, gratis)",
     "apiGmGuideBody": "Muy útil para grupos y reuniones en el mismo Wi-Fi: 1. Cuenta gratuita de Google → aistudio.google.com → “Get API key” (sin tarjeta ni plan Pro). 2. Pega la clave arriba. Aviso (18+): en el plan gratuito Google puede usar los textos para mejorar modelos — no introduzcas datos sensibles.",
     "apiLtGuideTitle": "Cómo configurar LibreTranslate (~15–30 min, asociaciones/IT)",
-    "apiLtGuideBody": "Código abierto sin Google: ideal para asociaciones o escuelas con servidor propio. 1. Inicia un servidor LibreTranslate (ej. Docker) o pide la dirección a tu equipo. 2. Pega la URL arriba y prueba la conexión."
+    "apiLtGuideBody": "Código abierto sin Google: ideal para asociaciones o escuelas con servidor propio. 1. Inicia un servidor LibreTranslate (ej. Docker) o pide la dirección a tu equipo. 2. Pega la URL arriba y prueba la conexión.",
+    "accQuickControls": "Acceso rápido, controles y audio"
   },
   "phrases": {
     "cat1": "Respuestas rápidas, reacciones y cantidades",

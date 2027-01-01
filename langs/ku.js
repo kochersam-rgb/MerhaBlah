@@ -504,7 +504,8 @@ window.MERHABLAH_LANGS.ku = {
     "apiGmGuideTitle": "Meriv çawa Gemini saz dike (~3 deqe, belaş)",
     "apiGmGuideBody": "Ji bo kom û civînan li ser heman Wi-Fi pir baş e: 1. Bi hesabê Google ê belaş here aistudio.google.com → “Get API key” (karta krediyê ne hewce ye). 2. Mifteyê li jor binivîse. Têbînî (18+): Di asta belaş de Google dikare nivîsan ji bo baştirkirinê bi kar bîne — agahiyên hesas nenivîse.",
     "apiLtGuideTitle": "Meriv çawa LibreTranslate saz dike (~15–30 deqe, komel/IT)",
-    "apiLtGuideBody": "Çavkaniya vekirî bê Google: Ji bo komel û dibistanan bi servera xwe. 1. Servera LibreTranslate bide xebitandin an navnîşanê ji tîmê bixwaze. 2. URL li jor binivîse û girêdanê biceribîne."
+    "apiLtGuideBody": "Çavkaniya vekirî bê Google: Ji bo komel û dibistanan bi servera xwe. 1. Servera LibreTranslate bide xebitandin an navnîşanê ji tîmê bixwaze. 2. URL li jor binivîse û girêdanê biceribîne.",
+    "accQuickControls": "Hilbijartina Bilez, Kontrol & Deng"
   },
   "phrases": {
     "cat1": "Bersivên rasterast, bertek & hejmar",
