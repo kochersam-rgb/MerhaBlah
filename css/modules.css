@@ -1284,8 +1284,9 @@ html[data-design-look="direct"] .flashcard {
 }
 html[data-design-look] .flashcard.showing-back,
 html[data-design-look] .card-face.back {
-  background: color-mix(in srgb, var(--mb-ac) 16%, var(--surface));
+  background: var(--surface);
   border-color: var(--mb-line-strong);
+  border-top: 6px solid var(--mb-ac);
 }
 html[data-design-look] .learn-deck-chip.selected {
   background: var(--mb-ac);
@@ -1304,20 +1305,61 @@ html[data-design-look] .learn-deck-chip.selected .chip-cnt {
   color: var(--mb-ac-ink);
 }
 
-/* Tandem-Rollenspiel */
+/* Tandem-Rollenspiel: sauberer einheitlicher Rahmen + Partner-Akzente */
 html[data-design-look="pop"] .game-shell {
   background: var(--surface);
-  border: 2px solid var(--mb-line-strong);
-  border-top: 5px solid var(--mb-ac);
+  border: 2px solid var(--border);
   border-radius: 22px;
   box-shadow: 4px 4px 0 var(--mb-pop-shadow, var(--mb-line-strong));
 }
 html[data-design-look="direct"] .game-shell {
   background: var(--surface);
-  border: 1.5px solid var(--mb-line-strong);
-  border-top: 4px solid var(--mb-ac);
+  border: 1.5px solid var(--border);
   border-radius: 10px;
   box-shadow: none;
+}
+html[data-design-look] .game-mode-badge {
+  background: var(--mb-ac);
+  color: var(--mb-ac-ink);
+  border: 1.5px solid var(--mb-line-strong);
+  font-weight: 850;
+}
+html[data-design-look] .icebreaker-modal-card {
+  border-top: 4px solid var(--mb-ac);
+}
+html[data-design-look] .icebreaker-modal-title,
+html[data-design-look] .icebreaker-q-secondary {
+  color: var(--mb-ac-text);
+  font-size: 0.96rem;
+}
+html[data-design-look] .fb-q-group {
+  border-inline-start: 4px solid var(--mb-ac);
+}
+html[data-design-look] .fb-q-group-title {
+  color: var(--mb-ac-text);
+}
+html[data-design-look] .fb-cat-btn:hover,
+html[data-design-look] .fb-opt-btn:hover {
+  border-color: var(--mb-line-strong);
+}
+html[data-design-look] .fb-disclaimer {
+  border-color: var(--border);
+  border-inline-start: 4px solid var(--mb-ac2);
+}
+html[data-design-look] .thread-select-chip.active {
+  background: var(--mb-ac2);
+  border-color: var(--mb-line-strong);
+  color: var(--mb-ac2-ink);
+  font-weight: 850;
+}
+html[data-design-look] .thread-item-card.is-dragging {
+  border-color: var(--mb-ac2);
+}
+html[data-design-look] .thread-item-num {
+  background: var(--mb-ac2);
+  color: var(--mb-ac2-ink);
+  border: 1.5px solid var(--mb-line-strong);
+  font-weight: 850;
 }
 html[data-design-look] .game-stage {
   background: var(--surface-2);

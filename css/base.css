@@ -2922,29 +2922,31 @@ body::-webkit-scrollbar,
   box-shadow: 0 0 0 2px var(--surface), 0 0 0 4.5px var(--text);
 }
 
-/* 6 KNALLIGE, UNGEDUNKELTE LIEBLINGSFARBEN (auch im Light-Modus 100 % satt!)
-   --mb-ac: volle Knallfarbe für Buttons, Badges, Balken, aktive Flächen
-   --mb-ac-ink: garantierter Text-Kontrast AUF --mb-ac
-   --mb-ac-text: lesbare Akzent-Textfarbe AUF hellem/dunklem Hintergrund */
-html[data-accent="lime"]   { --mb-ac: #d2f84a; --mb-ac-ink: #111111; --mb-ac-text: #d2f84a; }
-html[data-accent="mint"]   { --mb-ac: #2ef2a5; --mb-ac-ink: #071e15; --mb-ac-text: #2ef2a5; }
-html[data-accent="coral"]  { --mb-ac: #ff5c38; --mb-ac-ink: #ffffff; --mb-ac-text: #ff5c38; }
-html[data-accent="blue"]   { --mb-ac: #6b7cff; --mb-ac-ink: #ffffff; --mb-ac-text: #7c8cff; }
-html[data-accent="yellow"] { --mb-ac: #ffe135; --mb-ac-ink: #111111; --mb-ac-text: #ffe135; }
-html[data-accent="pink"]   { --mb-ac: #ff4fa3; --mb-ac-ink: #ffffff; --mb-ac-text: #ff69b0; }
+/* 6 KNALLIGE, UNGEDUNKELTE LIEBLINGSFARBEN + ABGESTIMMTE KOMPLEMENTÄR-/PARTNERFARBEN (v15.0)
+   --mb-ac / --mb-ac-ink / --mb-ac-text: Hauptfarbe (Buttons, Tabs, Fortschritt, Badges)
+   --mb-ac2 / --mb-ac2-ink / --mb-ac2-text: Komplementär-Partnerfarbe (Fäden, Pins, Einheiten, Zweit-Akzente) */
+html[data-accent="lime"]   { --mb-ac: #d2f84a; --mb-ac-ink: #111111; --mb-ac-text: #d2f84a; --mb-ac2: #6d4aff; --mb-ac2-ink: #ffffff; --mb-ac2-text: #a992ff; }
+html[data-accent="mint"]   { --mb-ac: #2ef2a5; --mb-ac-ink: #071e15; --mb-ac-text: #2ef2a5; --mb-ac2: #ff5c38; --mb-ac2-ink: #ffffff; --mb-ac2-text: #ff8266; }
+html[data-accent="coral"]  { --mb-ac: #ff5c38; --mb-ac-ink: #ffffff; --mb-ac-text: #ff7a5c; --mb-ac2: #3b6bff; --mb-ac2-ink: #ffffff; --mb-ac2-text: #85a6ff; }
+html[data-accent="blue"]   { --mb-ac: #6b7cff; --mb-ac-ink: #ffffff; --mb-ac-text: #94a2ff; --mb-ac2: #ffe135; --mb-ac2-ink: #111111; --mb-ac2-text: #ffe135; }
+html[data-accent="yellow"] { --mb-ac: #ffe135; --mb-ac-ink: #111111; --mb-ac-text: #ffe135; --mb-ac2: #ff4fa3; --mb-ac2-ink: #ffffff; --mb-ac2-text: #ff7ab9; }
+html[data-accent="pink"]   { --mb-ac: #ff4fa3; --mb-ac-ink: #ffffff; --mb-ac-text: #ff7ab9; --mb-ac2: #2ef2a5; --mb-ac2-ink: #071e15; --mb-ac2-text: #2ef2a5; }
 
-html[data-theme="light"][data-accent="lime"]   { --mb-ac-text: #3f6212; }
-html[data-theme="light"][data-accent="mint"]   { --mb-ac-text: #047857; }
-html[data-theme="light"][data-accent="coral"]  { --mb-ac-text: #d93818; }
-html[data-theme="light"][data-accent="blue"]   { --mb-ac-text: #3b4fe0; }
-html[data-theme="light"][data-accent="yellow"] { --mb-ac-text: #a16207; }
-html[data-theme="light"][data-accent="pink"]   { --mb-ac-text: #c81e70; }
+html[data-theme="light"][data-accent="lime"]   { --mb-ac-text: #3f6212; --mb-ac2-text: #5230e0; }
+html[data-theme="light"][data-accent="mint"]   { --mb-ac-text: #047857; --mb-ac2-text: #c93314; }
+html[data-theme="light"][data-accent="coral"]  { --mb-ac-text: #c93314; --mb-ac2-text: #234cd1; }
+html[data-theme="light"][data-accent="blue"]   { --mb-ac-text: #3246d6; --mb-ac2-text: #8c5a00; }
+html[data-theme="light"][data-accent="yellow"] { --mb-ac-text: #8c5a00; --mb-ac2-text: #bd1869; }
+html[data-theme="light"][data-accent="pink"]   { --mb-ac-text: #bd1869; --mb-ac2-text: #047857; }
 
-/* v14.55: ZENTRALER FARB-HEBEL (koppelt --accent an die gewählte Lieblingsfarbe) */
+/* v15.0: WURZEL-KOPPLUNG — ersetzt Alt-Orange, Alt-Türkis, Alt-Blau & Alt-Gelb app-weit! */
 html[data-accent] {
   --accent: var(--mb-ac);
   --accent-2: var(--mb-ac);
   --accent-glow: color-mix(in srgb, var(--mb-ac) 28%, transparent);
+  --teal: var(--mb-ac-text);
+  --sky: var(--mb-ac2-text);
+  --gold: var(--mb-ac2-text);
 }
 
 /* LOOK B: NEO-POP (STANDARD · Brainy Pop × Neo-Brutalism) */
@@ -3691,6 +3693,182 @@ html[data-design-look] .chip:hover {
   background: color-mix(in srgb, var(--mb-ac) 24%, var(--surface));
 }
 
+/* =========================================================================
+   v15.0: NULL-REST-FINISH — ALLE 24 FUNDE (BOTTOM-NAV, INTROKARTEN, AUDIO-TIPP,
+   TOASTS, DASHBOARD-ICONS, HOVER-ZUSTÄNDE, BADGES & API-INFO IN ALLEN 24 MODI)
+   ========================================================================= */
+/* Einheitlicher, sauberer Button-Hover in Einstellungen & der ganzen App */
+html[data-design-look] button:hover {
+  border-color: var(--mb-line-strong);
+}
+html[data-design-look] button:not(.primary):not(.active):not(.bn-menu-center):not(.accent-swatch-btn):not(.proto-color-swatch):not(.bubble-chip):hover {
+  background: color-mix(in srgb, var(--mb-ac) 16%, var(--surface-2));
+  color: var(--text);
+}
+html[data-design-look] button.primary:hover,
+html[data-design-look] button.active:hover {
+  background: var(--mb-ac);
+  color: var(--mb-ac-ink);
+  border-color: var(--mb-line-strong);
+}
+
+/* Bottom-Navigation: 100 % lesbare Icons in ALLEN 24 Kombinationen (nie wieder weiß auf Lime/Gelb!) */
+html[data-design-look] .bn-btn {
+  color: var(--muted);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+html[data-design-look] .bn-btn:hover {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text);
+}
+html[data-design-look] .bn-btn.active {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
+  box-shadow: none;
+}
+html[data-design-look] .bn-btn.active .bn-roll-layer.primary,
+html[data-design-look] .bn-btn.active .bn-roll-layer.hover,
+html[data-design-look] .bn-btn:hover .bn-roll-layer.hover {
+  color: var(--mb-ac-text);
+}
+html[data-design-look] .bn-btn.active .bn-roll-layer svg {
+  stroke: var(--mb-ac-text);
+}
+/* Mittlerer Hauptmenü-Knopf: garantierter --mb-ac-ink Kontrast in Light & Dark, Pop & Direkt */
+html[data-design-look][data-theme="light"] .bn-btn.bn-menu-center,
+html[data-design-look][data-theme="dark"] .bn-btn.bn-menu-center,
+html[data-design-look][data-theme="light"] .bn-btn.bn-menu-center:hover,
+html[data-design-look][data-theme="dark"] .bn-btn.bn-menu-center:hover {
+  background: var(--mb-ac);
+  color: var(--mb-ac-ink);
+  border-color: var(--mb-line-strong);
+}
+html[data-design-look][data-theme="light"] .bn-btn.bn-menu-center .bn-roll svg,
+html[data-design-look][data-theme="dark"] .bn-btn.bn-menu-center .bn-roll svg,
+html[data-design-look][data-theme="light"] .bn-btn.bn-menu-center .bn-roll-layer.hover svg,
+html[data-design-look][data-theme="dark"] .bn-btn.bn-menu-center .bn-roll-layer.hover svg,
+html[data-design-look][data-theme="light"] .bn-btn.bn-menu-center:hover .bn-roll svg,
+html[data-design-look][data-theme="dark"] .bn-btn.bn-menu-center:hover .bn-roll svg {
+  color: var(--mb-ac-ink);
+  stroke: var(--mb-ac-ink);
+}
+
+/* Introkarten: kontrastreiches „MerhaBlah · X / 7“ Badge + einheitliche Kanten auf Karte 6 */
+html[data-design-look] #onbStepBadge {
+  background: var(--mb-ac);
+  color: var(--mb-ac-ink);
+  border: 1.5px solid var(--mb-line-strong);
+  font-weight: 850;
+}
+html[data-design-look] .onb-feature-card.teal,
+html[data-design-look] .onb-feature-card.sky {
+  border-inline-start: 4px solid var(--mb-ac);
+}
+html[data-design-look] .onb-feature-card.privacy-warn {
+  border-inline-start: 4px solid var(--mb-ac2);
+}
+
+/* Audio-Hilfe „Kurz testen“: Tipp-Box & Pegel in aktiver Lieblingsfarbe */
+html[data-design-look] .audio-mobile-tip {
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-inline-start: 4px solid var(--mb-ac);
+  color: var(--text);
+}
+html[data-design-look] .audio-meter-fill {
+  background: var(--mb-ac);
+}
+
+/* Dashboard: ruhige Unterzeile unterm Spruch + abgestimmte Funktions-Kachel-Icons */
+html[data-design-look] .dash-compliment-meta-strip,
+html[data-design-look] .dash-compliment-banner:hover .dash-compliment-meta-strip {
+  color: var(--muted);
+  opacity: 0.9;
+}
+html[data-design-look="direct"] .dash-qs-card .dash-qs-bg-ico {
+  color: var(--text);
+  opacity: 0.14;
+}
+html[data-design-look="direct"] .dash-qs-card:hover .dash-qs-bg-ico {
+  color: var(--mb-ac-text);
+  opacity: 0.34;
+}
+html[data-design-look="pop"] .dash-qs-card:nth-child(odd) .dash-qs-bg-ico {
+  color: var(--mb-ac-text);
+  opacity: 0.25;
+}
+html[data-design-look="pop"] .dash-qs-card:nth-child(even) .dash-qs-bg-ico {
+  color: var(--mb-ac2-text);
+  opacity: 0.25;
+}
+
+/* Toast-Banner (Pop-up Hinweise ganz oben) */
+html[data-design-look="pop"] .toast-banner {
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--mb-line-strong);
+  border-inline-start: 6px solid var(--mb-ac);
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 var(--mb-pop-shadow, var(--mb-line-strong));
+}
+html[data-design-look="direct"] .toast-banner {
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--mb-line-strong);
+  border-inline-start: 5px solid var(--mb-ac);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+/* Schriftgrößen-Button, Badges, Karten-Köpfe, API-Info-Knopf & Dirty-Dot */
+html[data-design-look] .font-scale-btn.active {
+  background: var(--mb-ac);
+  color: var(--mb-ac-ink);
+  border-color: var(--mb-line-strong);
+  font-weight: 850;
+}
+html[data-design-look] .badge.ok {
+  background: var(--surface-2);
+  color: var(--mb-ac-text);
+  border: 1.5px solid var(--mb-line-strong);
+}
+html[data-design-look] .card-teal-top,
+html[data-design-look] .card-accent-top {
+  border-top: 3px solid var(--mb-ac);
+}
+html[data-design-look] .api-info-toggle-btn {
+  border-color: var(--mb-line-strong);
+  color: var(--mb-ac2-text);
+}
+html[data-design-look] .privacy-offline-row {
+  border-color: var(--mb-line-strong);
+}
+html[data-design-look] .privacy-warn-banner {
+  border-color: var(--border);
+  border-inline-start: 4px solid var(--mb-ac2);
+}
+html[data-design-look] .settings-dirty-dot {
+  color: var(--mb-ac2-text);
+}
+html[data-design-look] .settings-dirty-dot::before {
+  background: var(--mb-ac2);
+}
+html[data-design-look] .home-clean-stage {
+  background: transparent;
+}
+html[data-design-look] .cloud-float-chip.pinned {
+  background: color-mix(in srgb, var(--mb-ac2) 20%, var(--surface));
+  border-color: var(--mb-ac2);
+}
+html[data-design-look] .freq-dot {
+  background: var(--mb-ac);
+}
+
+body.lite-mode .toast-banner,
 body.lite-mode .card,
 body.lite-mode .modal,
 body.lite-mode .dash-soft-surface,

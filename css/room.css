@@ -2383,6 +2383,46 @@ html[data-design-look] .proto-progress-fill {
 html[data-design-look] .room-qr-canvas-box {
   border: 2px solid var(--mb-line-strong);
 }
+/* v15.0: Restliche Meeting- & Protokoll-Elemente (Weltkugel, Sprache, Übersetzungen, Checkboxen, Entscheid-Markierung) */
+html[data-design-look] .room-p-avatar {
+  background: var(--mb-ac);
+  color: var(--mb-ac-ink);
+}
+html[data-design-look] .room-typing-dots i {
+  background: var(--mb-ac);
+}
+html[data-design-look] .room-setup-mini-lbl,
+html[data-design-look] .room-quick-lang-wrap svg,
+html[data-design-look][data-theme="light"] .room-msg-trans,
+html[data-design-look][data-theme="light"] .room-msg-trans .room-rich-h1,
+html[data-design-look][data-theme="light"] .room-msg-trans .room-rich-h2 {
+  color: var(--mb-ac-text);
+}
+html[data-design-look][data-theme="light"] .room-msg.has-trans .room-msg-trans {
+  color: var(--text);
+}
+html[data-design-look][data-theme="light"] .room-msg.is-protocol,
+html[data-design-look][data-theme="light"] .room-msg.is-protocol.is-mine {
+  background: color-mix(in srgb, var(--mb-ac) 14%, var(--surface));
+  border-color: var(--mb-line-strong);
+  border-inline-start: 4px solid var(--mb-ac);
+  box-shadow: none;
+}
+html[data-design-look][data-theme="light"] .room-react-pill.is-voted {
+  background: var(--mb-ac);
+  border-color: var(--mb-line-strong);
+  color: var(--mb-ac-ink);
+}
+html[data-design-look] .proto-ws-item.kind-decision {
+  border-inline-start: 4px solid var(--mb-ac2);
+}
+html[data-design-look] .proto-toggle-pill input[type="checkbox"] {
+  accent-color: var(--mb-ac-text);
+}
+html[data-design-look] .room-status-pill.is-local {
+  color: var(--mb-ac2-text);
+  border-color: var(--mb-ac2);
+}
 
 /* Leichtmodus-Schutz für room.css */
 body.lite-mode .room-new-msgs-btn,

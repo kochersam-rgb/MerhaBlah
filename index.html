@@ -8,7 +8,7 @@
  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
  <link rel="manifest" href="./site.webmanifest" />
- <title>MerhaBlah v14.57 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
+ <title>MerhaBlah v15.0 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/modules.css" />
   <link rel="stylesheet" href="./css/bubbles.css" />
@@ -306,10 +306,10 @@
  <span class="sprint-milestone-flag" id="sprintFlag10" style="left:100%;">🏁</span>
  </div>
  <svg class="sprint-mascot" id="dashSprintMascot" viewBox="0 0 36 36" aria-hidden="true">
- <circle cx="18" cy="20" r="11" fill="#2dd4bf"/>
- <polygon points="27,16 33,19 27,22" fill="#f59e0b"/>
- <circle cx="21" cy="17" r="2" fill="#06121a"/>
- <path d="M9 17c-3-4-1-8 2-5" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="18" cy="20" r="11" fill="var(--mb-ac, #d2f84a)" stroke="var(--mb-line-strong, #111111)" stroke-width="1.6"/>
+ <polygon points="27,16 34,19 27,22" fill="var(--mb-ac2, #6d4aff)" stroke="var(--mb-line-strong, #111111)" stroke-width="1.2" stroke-linejoin="round"/>
+ <circle cx="21" cy="17" r="2.1" fill="var(--mb-ac-ink, #111111)"/>
+ <path d="M9 17c-3-4-1-8 2-5" fill="none" stroke="var(--mb-ac2, #6d4aff)" stroke-width="3" stroke-linecap="round"/>
  </svg>
  </div>
 
@@ -322,7 +322,7 @@
  </div>
 
  <div id="dashSprintActive" class="hidden" style="display:flex;flex-direction:column;gap:9px;position:relative;z-index:1;">
- <strong style="font-size:1.05rem;line-height:1.38;color:#f8fafc;" id="dashSprintQuestion">–</strong>
+ <strong style="font-size:1.05rem;line-height:1.38;" id="dashSprintQuestion">–</strong>
  <div class="dash-sprint-options" id="dashSprintOptions"></div>
  </div>
  </div>
@@ -436,7 +436,7 @@
  <span class="tandem-turn-hint" id="flipTurnHint"></span>
  <span class="tandem-toolbar-divider" aria-hidden="true"></span>
  <button type="button" class="icon-pill" id="tandemAudioInfoBtn" title="Mikrofon, Lautsprecher &amp; Audio-Hilfe" aria-label="Mikrofon, Lautsprecher und Audio-Hilfe" style="border-color:var(--border);color:var(--muted);">?</button>
- <button type="button" class="icon-pill" id="tandemInfoToggleBtn" title="API &amp; Info" aria-label="API &amp; Info" style="border-color:var(--sky);color:var(--sky);">ⓘ</button>
+ <button type="button" class="icon-pill api-info-toggle-btn" id="tandemInfoToggleBtn" title="API &amp; Info" aria-label="API &amp; Info">ⓘ</button>
  </div>
 
  <div class="info-popover-box hidden" id="tandemInfoBox">
@@ -805,7 +805,7 @@
  <div class="game-shell">
  <div class="row between">
  <div>
- <span class="badge" style="border-color:var(--gold);color:var(--gold);" data-i18n="navGame">Tandem-Spiel</span>
+ <span class="badge game-mode-badge" data-i18n="navGame">Tandem-Spiel</span>
  <h2 style="margin-top:4px;" data-i18n="gameTitle">Geführter Dialog-Trainer</h2>
  </div>
  <span class="badge" id="gameCounterBadge">1 / 1</span>
@@ -1225,7 +1225,7 @@
  <span class="badge ok" id="privacyModeStatusPill">Online-Hilfe aktiv</span>
  </div>
 
- <label class="setting-toggle-row" for="privacyOfflineOnlyToggle" style="border-color:var(--teal);">
+ <label class="setting-toggle-row privacy-offline-row" for="privacyOfflineOnlyToggle">
  <div>
  <strong data-i18n="labelOfflineOnly" style="font-size:0.87rem;display:block;color:var(--text);">Nur offline nutzen (alle externen Dienste aus)</strong>
  <span class="small" data-i18n="descOfflineOnly">Stoppt alle Online-Verbindungen. Alle 17-Sprachen-Alltagssätze, Zahlenblock, Lernkarten &amp; Tandem-Spiel laufen weiter offline.</span>
@@ -1929,7 +1929,7 @@
  <div class="onb-hello-backdrop" id="onbHelloBackdrop" aria-hidden="true"></div>
  <div class="modal" id="onboardingCard" role="dialog" aria-modal="true" aria-label="Willkommen bei MerhaBlah">
  <div class="row between">
- <span class="badge" id="onbStepBadge" style="border-color:var(--accent);color:var(--accent);">MerhaBlah · 1 / 7</span>
+ <span class="badge onb-step-badge" id="onbStepBadge">MerhaBlah · 1 / 7</span>
  <button type="button" id="skipOnboardingBtn" data-i18n="onbSkip" style="padding:5px 11px;font-size:0.8rem;">Überspringen</button>
  </div>
  <div id="onboardingSlideBody" style="min-height:210px;display:flex;flex-direction:column;justify-content:center;gap:11px;padding:4px 2px;"></div>
@@ -1947,7 +1947,7 @@
  <div class="modal-backdrop hidden" id="icebreakerModal">
  <div class="modal icebreaker-modal-card" role="dialog" aria-modal="true" aria-labelledby="icebreakerModalTitle">
  <div class="row between">
- <strong id="icebreakerModalTitle" class="btn-ico-wrap" style="font-size:0.96rem;color:var(--teal);">
+ <strong id="icebreakerModalTitle" class="btn-ico-wrap icebreaker-modal-title">
  <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>
  <span data-i18n="btnIcebreaker">Icebreaker</span>
  </strong>
