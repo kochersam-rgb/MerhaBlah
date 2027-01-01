@@ -4139,6 +4139,95 @@ body.lite-mode .dash-ambient-shapes {
   display: none;
 }
 
+/* =========================================================================
+   v15.8: DOPPELT SO GROSSES DASHBOARD-LOGO, GESTAPELTES „merha / BLAH!“
+   & UNTERLÄNGEN-SCHUTZ + DYNAMISCHE BEGRÜSSUNGSBREITE (4/5–5/6)
+   ========================================================================= */
+.home-clean-top {
+  gap: 10px;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+.dash-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex-shrink: 1;
+}
+.brand-logo-svg.dash-logo-xl {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+}
+@media (max-width: 390px) {
+  .brand-logo-svg.dash-logo-xl {
+    width: 58px;
+    height: 58px;
+  }
+}
+.dash-brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  user-select: none;
+}
+.dash-brand-wordmark .w-merha {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.dash-brand-wordmark .w-blah {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.56rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: var(--text);
+}
+@media (max-width: 390px) {
+  .dash-brand-wordmark .w-blah {
+    font-size: 1.34rem;
+  }
+}
+.dash-brand-wordmark .w-bang {
+  color: var(--mb-ac-text);
+  margin-inline-start: 1px;
+}
+.home-lang-pill {
+  flex-shrink: 0;
+  max-width: 50%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Begrüßung: 4/5–5/6 Breite auf Mobil/Tablet & 0 abgeschnittene Unterlängen (g, p, q, y, j) */
+.dash-compliment-text {
+  width: 100%;
+  max-width: min(86%, 780px);
+  gap: 10px;
+}
+@media (max-width: 640px) {
+  .dash-compliment-text {
+    max-width: 84%;
+  }
+  .dash-compliment-hello {
+    font-size: clamp(1.36rem, 6.2vw, 1.95rem);
+    line-height: 1.36;
+  }
+}
+.dash-compliment-hello {
+  line-height: 1.38;
+  padding-bottom: 0.16em;
+  overflow: visible;
+}
+.dash-compliment-meta-strip {
+  margin-top: 2px;
+}
+
 body.lite-mode .toast-banner,
 body.lite-mode .card,
 body.lite-mode .modal,
