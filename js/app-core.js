@@ -914,6 +914,9 @@ const EXTRA_I18N = {
  pullDownEnabled: true,
  numpadLeftHanded: false,
  uiScale: 1,
+ motionMode: "auto",
+ autoLiteDetected: false,
+ autoLiteNoticeShown: false,
  offlineOnlyMode: false,
  allowOnlineTranslate: true,
  allowSupabaseSync: true,
@@ -921,6 +924,68 @@ const EXTRA_I18N = {
  privacyAcknowledged: false,
  roomAutoFocus: true
  };
+
+ function isSystemReducedMotion() {
+ return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+ }
+
+ function isLiteModeActive() {
+ const mode = settings.motionMode || "auto";
+ if (mode === "lite") return true;
+ if (mode === "full") return false;
+ return settings.autoLiteDetected === true || isSystemReducedMotion();
+ }
+ window.isLiteModeActive = isLiteModeActive;
+
+ function syncMotionModeUI() {
+ const mode = settings.motionMode || "auto";
+ const lite = isLiteModeActive();
+ document.querySelectorAll(".motion-mode-btn").forEach((b) => {
+ b.classList.toggle("active", b.dataset.motion === mode);
+ });
+ const stEl = document.getElementById("motionModeStatus");
+ if (!stEl) return;
+ if (mode === "lite") {
+ stEl.textContent = "Aktiv: Leichtmodus (manuell gewählt – maximal flüssig)";
+ } else if (mode === "full") {
+ stEl.textContent = "Aktiv: Volle Animationen (manuell gewählt)";
+ } else if (settings.autoLiteDetected === true) {
+ stEl.textContent = "Aktiv: Leichtmodus (automatisch wegen ruckelnder Darstellung aktiviert)";
+ } else if (isSystemReducedMotion()) {
+ stEl.textContent = "Aktiv: Leichtmodus (von der System-Einstellung übernommen)";
+ } else {
+ stEl.textContent = "Aktiv: Volle Animationen (automatische Ruckel-Erkennung an)";
+ }
+ stEl.style.color = lite ? "var(--teal)" : "var(--muted)";
+ }
+
+ function applyMotionMode(nextMode) {
+ if (nextMode === "auto" || nextMode === "lite" || nextMode === "full") {
+ settings.motionMode = nextMode;
+ }
+ const lite = isLiteModeActive();
+ document.body.classList.toggle("lite-mode", lite);
+ syncMotionModeUI();
+ if (typeof window.onLiteModeChanged === "function") {
+ window.onLiteModeChanged(lite);
+ }
+ }
+ window.applyMotionMode = applyMotionMode;
+
+ function triggerAutoLiteMode() {
+ if ((settings.motionMode || "auto") !== "auto") return false;
+ if (settings.autoLiteDetected === true) return false;
+ settings.autoLiteDetected = true;
+ const shouldToast = settings.autoLiteNoticeShown !== true;
+ settings.autoLiteNoticeShown = true;
+ persistSettings();
+ applyMotionMode("auto");
+ if (shouldToast && typeof showAppToast === "function") {
+ showAppToast("Leichtmodus aktiviert (damit die App auf diesem Gerät flüssiger läuft). Jederzeit in den Einstellungen änderbar.");
+ }
+ return true;
+ }
+ window.triggerAutoLiteMode = triggerAutoLiteMode;
 
  function isOnlineTranslateAllowed() {
  return !settings.offlineOnlyMode && settings.allowOnlineTranslate !== false;
@@ -1953,7 +2018,7 @@ const EXTRA_I18N = {
  });
  };
  applyUiScale(settings.uiScale || 1);
- document.querySelectorAll(".font-scale-btn").forEach((btn) => {
+ document.querySelectorAll(".font-scale-btn:not(.motion-mode-btn)").forEach((btn) => {
  btn.addEventListener("click", () => {
  const sc = Number(btn.dataset.scale) || 1;
  settings.uiScale = sc;
@@ -1962,6 +2027,29 @@ const EXTRA_I18N = {
  showAppToast(`Schriftgröße: ${btn.textContent}`);
  });
  });
+ applyMotionMode(settings.motionMode || "auto");
+ document.querySelectorAll(".motion-mode-btn").forEach((btn) => {
+ btn.addEventListener("click", () => {
+ const m = btn.dataset.motion || "auto";
+ if (m === "auto") {
+ settings.autoLiteDetected = false;
+ settings.autoLiteNoticeShown = false;
+ }
+ settings.motionMode = m;
+ persistSettings();
+ applyMotionMode(m);
+ const label = m === "lite"
+ ? "Leichtmodus aktiviert (maximal flüssig)"
+ : (m === "full" ? "Volle Animationen aktiviert" : "Automatik aktiv (folgt System & erkennt Ruckeln)");
+ showAppToast(label);
+ });
+ });
+ if (window.matchMedia) {
+ const prmQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+ const onPrmChange = () => applyMotionMode();
+ if (typeof prmQuery.addEventListener === "function") prmQuery.addEventListener("change", onPrmChange);
+ else if (typeof prmQuery.addListener === "function") prmQuery.addListener(onPrmChange);
+ }
  document.getElementById("pullDownEnabledToggle")?.addEventListener("change", (e) => {
  settings.pullDownEnabled = !!e.target.checked;
  persistSettings();
@@ -2765,6 +2853,7 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
  if (pdEl) pdEl.checked = settings.pullDownEnabled !== false;
  const lhEl = document.getElementById("numpadLeftHandedToggle");
  if (lhEl) lhEl.checked = settings.numpadLeftHanded === true;
+ syncMotionModeUI();
  const defTgtEl = document.getElementById("modalDefaultTargetLang");
  if (defTgtEl) defTgtEl.value = AppState.defaultTargetLang;
  document.getElementById("providerSelect").value = settings.provider;

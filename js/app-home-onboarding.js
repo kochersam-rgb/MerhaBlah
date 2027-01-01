@@ -721,7 +721,9 @@
  dashComplimentTypeTimer = null;
  }
 
- const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const reduceMotion = typeof window.isLiteModeActive === "function"
+ ? window.isLiteModeActive()
+ : !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
  if (reduceMotion) {
  typedEl.textContent = fullText;
  caretEl?.classList.add("done");
@@ -843,7 +845,7 @@
  let sprintCorrectCount = 0;
 
  function launchSprintConfetti() {
- if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+ if (typeof window.isLiteModeActive === "function" ? window.isLiteModeActive() : (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
  const originEl = document.getElementById("dashSprintBlock");
  const rect = originEl ? originEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
  const ox = rect.left + rect.width / 2;

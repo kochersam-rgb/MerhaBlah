@@ -837,12 +837,13 @@
  border-color: var(--teal);
  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.16);
  }
- .dialog-source-input {
+ .dialog-source-edit-wrap .dialog-source-input,
+ .dialog-source-edit-wrap .dialog-source-input:focus {
  flex: 1;
  min-width: 0;
- border: none !important;
- background: transparent !important;
- box-shadow: none !important;
+ border: none;
+ background: transparent;
+ box-shadow: none;
  padding: 6px 2px;
  font-size: 1.06rem;
  font-weight: 800;
@@ -1154,11 +1155,11 @@
  }
 
 
- /* Fast Bubbles: 2D-Feld nutzt den gesamten verfügbaren Raum */
+ /* Fast Bubbles: 2D-Feld nutzt den gesamten verfügbaren Raum (v14.33: !important abgebaut) */
  .dialog-cloud-arena {
- flex: 1 1 auto !important;
- height: auto !important;
- min-height: 360px !important;
+ flex: 1 1 auto;
+ height: auto;
+ min-height: 360px;
  }
 
  /* Mengenangaben-Bubbles visuell eine Ebene ÜBER dem Zahlen-Kern */
@@ -1173,37 +1174,26 @@
  z-index: 5;
  }
 
-
- /* Fast Bubbles im Light Mode: ruhigere, leicht dunklere Bühne für starken Bubble-Kontrast */
- [data-theme="light"] .dialog-cloud-arena {
- background:
- radial-gradient(circle at 22% 20%, color-mix(in srgb, var(--arena-accent-1, #ff6b4a) 18%, transparent), transparent 50%),
- radial-gradient(circle at 78% 80%, color-mix(in srgb, var(--arena-accent-2, #0d9488) 18%, transparent), transparent 54%),
- #dfe5ec !important;
- border-color: rgba(15, 23, 42, 0.16) !important;
- box-shadow: inset 0 2px 18px rgba(15, 23, 42, 0.08);
- }
-
  /* Fast Bubbles (1A): Sattes Anthrazit-Schiefer im Light Mode + klares Parallax-Kreuz */
  [data-theme="light"] .dialog-cloud-arena {
  background:
  radial-gradient(circle at 22% 20%, rgba(255, 107, 74, 0.22), transparent 52%),
  radial-gradient(circle at 78% 80%, rgba(45, 212, 191, 0.22), transparent 54%),
- #2b3441 !important;
- border-color: rgba(15, 23, 42, 0.35) !important;
+ #2b3441;
+ border-color: rgba(15, 23, 42, 0.35);
  box-shadow: inset 0 4px 24px rgba(0, 0, 0, 0.28);
+ }
+ .cloud-axis-h {
+ height: 1.5px;
+ background: linear-gradient(90deg, transparent, rgba(226, 232, 240, 0.28) 18%, rgba(226, 232, 240, 0.28) 82%, transparent);
+ }
+ .cloud-axis-v {
+ width: 1.5px;
+ background: linear-gradient(180deg, transparent, rgba(226, 232, 240, 0.28) 18%, rgba(226, 232, 240, 0.28) 82%, transparent);
  }
  [data-theme="light"] .cloud-axis-h,
  [data-theme="light"] .cloud-axis-v {
- background: rgba(226, 232, 240, 0.34) !important;
- }
- .cloud-axis-h {
- height: 1.5px !important;
- background: linear-gradient(90deg, transparent, rgba(226, 232, 240, 0.28) 18%, rgba(226, 232, 240, 0.28) 82%, transparent) !important;
- }
- .cloud-axis-v {
- width: 1.5px !important;
- background: linear-gradient(180deg, transparent, rgba(226, 232, 240, 0.28) 18%, rgba(226, 232, 240, 0.28) 82%, transparent) !important;
+ background: rgba(226, 232, 240, 0.34);
  }
 
  /* =========================================================================
@@ -1265,19 +1255,19 @@
 
  /* 2A: Ergonomischer 123-Mini-Button (daumenfreundlich + Linkshänder-Spiegelung) */
  .cloud-numpad-mini-btn {
- width: 54px !important;
- height: 54px !important;
- font-size: 0.88rem !important;
+ width: 54px;
+ height: 54px;
+ font-size: 0.88rem;
  right: 12px;
  left: auto;
  bottom: 12px;
- background: linear-gradient(145deg, #2dd4bf, #0ea5e9) !important;
- border: 2px solid rgba(255, 255, 255, 0.45) !important;
- color: #061820 !important;
+ background: linear-gradient(145deg, #2dd4bf, #0ea5e9);
+ border: 2px solid rgba(255, 255, 255, 0.45);
+ color: #061820;
  }
  .cloud-numpad-mini-btn.active {
- background: linear-gradient(145deg, #ff6b4a, #e11d48) !important;
- color: #ffffff !important;
+ background: linear-gradient(145deg, #ff6b4a, #e11d48);
+ color: #ffffff;
  }
  .dialog-cloud-arena.numpad-left-handed .cloud-numpad-mini-btn {
  right: auto;
@@ -1286,10 +1276,10 @@
 
  /* 2A: Numpad-Stage (positioniert dynamisch per JS --core-tx / --core-ty) */
  .numpad-radial-stage {
- left: 0 !important;
- top: 0 !important;
- right: auto !important;
- bottom: auto !important;
+ left: 0;
+ top: 0;
+ right: auto;
+ bottom: auto;
  width: 0;
  height: 0;
  z-index: 36;
@@ -1306,7 +1296,7 @@
  opacity 0.2s ease;
  }
  .numpad-radial-stage.is-open .numpad-core-anchor {
- transform: translate3d(calc(var(--core-x, 220px) - 50%), calc(var(--core-y, 260px) - 50%), 0) scale(1) !important;
+ transform: translate3d(calc(var(--core-x, 220px) - 50%), calc(var(--core-y, 260px) - 50%), 0) scale(1);
  opacity: 1;
  pointer-events: auto;
  }
@@ -1314,125 +1304,121 @@
  transform: translate3d(calc(var(--anchor-x, 300px) - 50%), calc(var(--anchor-y, 400px) - 50%), 0) scale(0.12);
  }
  .numpad-radial-stage.is-open .numpad-unit-anchor {
- transform: translate3d(calc(var(--tx, 160px) - 50%), calc(var(--ty, 160px) - 50%), 0) scale(1) !important;
+ transform: translate3d(calc(var(--tx, 160px) - 50%), calc(var(--ty, 160px) - 50%), 0) scale(1);
  }
 
  /* 2A: Haupt-Zahlenblock — 100% DECKEND, ruhiges App-Design, daumenfreundlich groß */
  .numpad-circle-core {
- width: var(--np-core-w, 228px) !important;
- height: var(--np-core-h, 271px) !important;
- border-radius: var(--np-core-rad, 48px) !important;
- padding: var(--np-pad, 18px) !important;
- background: #151e2c !important;
- border: 2.5px solid #2dd4bf !important;
- box-shadow:
- 0 20px 44px rgba(0, 0, 0, 0.56),
- inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
- animation: none !important;
+ width: var(--np-core-w, 228px);
+ height: var(--np-core-h, 271px);
+ border-radius: var(--np-core-rad, 48px);
+ padding: var(--np-pad, 18px);
+ background: #151e2c;
+ border: 2.5px solid #2dd4bf;
+ box-shadow: 0 12px 26px rgba(0, 0, 0, 0.48);
+ animation: none;
  }
  [data-theme="light"] .numpad-circle-core {
- background: #f6f2eb !important;
- border: 2.5px solid #0d9488 !important;
- box-shadow:
- 0 18px 40px rgba(15, 23, 42, 0.34),
- inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+ background: #f6f2eb;
+ border: 2.5px solid #0d9488;
+ box-shadow: 0 10px 24px rgba(15, 23, 42, 0.26);
  }
  .numpad-circle-core .calc-cluster-grid {
- grid-template-columns: repeat(3, var(--np-key-w, 58px)) !important;
- gap: var(--np-gap, 9px) !important;
+ grid-template-columns: repeat(3, var(--np-key-w, 58px));
+ gap: var(--np-gap, 9px);
  justify-content: center;
  align-content: center;
  }
  .numpad-circle-core .calc-key-slot {
- animation: none !important;
+ animation: none;
  display: flex;
  align-items: center;
  justify-content: center;
  }
  .numpad-circle-core .calc-key-btn {
- width: var(--np-key-w, 58px) !important;
- height: var(--np-key-h, 52px) !important;
- border-radius: 18px !important;
- font-size: 1.24rem !important;
- font-weight: 800 !important;
- background: #223044 !important;
- color: #f4f7fb !important;
- border: 1.5px solid #384c68 !important;
- box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28) !important;
+ width: var(--np-key-w, 58px);
+ height: var(--np-key-h, 52px);
+ border-radius: 18px;
+ font-size: 1.24rem;
+ font-weight: 800;
+ background: #223044;
+ color: #f4f7fb;
+ border: 1.5px solid #384c68;
+ box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
  }
  .numpad-circle-core .calc-key-btn.fn-key {
- background: #2f2533 !important;
- border-color: #6b4352 !important;
- color: #ff9e8a !important;
+ background: #2f2533;
+ border-color: #6b4352;
+ color: #ff9e8a;
  }
  .numpad-circle-core .calc-key-btn:active {
- background: #2dd4bf !important;
- border-color: #99f6e4 !important;
- color: #06141b !important;
+ background: #2dd4bf;
+ border-color: #99f6e4;
+ color: #06141b;
  }
  [data-theme="light"] .numpad-circle-core .calc-key-btn {
- background: #ffffff !important;
- color: #1c2430 !important;
- border: 1.5px solid #d5cab9 !important;
- box-shadow: 0 3px 8px rgba(45, 35, 20, 0.10) !important;
+ background: #ffffff;
+ color: #1c2430;
+ border: 1.5px solid #d5cab9;
+ box-shadow: 0 3px 8px rgba(45, 35, 20, 0.10);
  }
  [data-theme="light"] .numpad-circle-core .calc-key-btn.fn-key {
- background: #fcebe6 !important;
- border-color: #eab5a6 !important;
- color: #c2410c !important;
+ background: #fcebe6;
+ border-color: #eab5a6;
+ color: #c2410c;
  }
  [data-theme="light"] .numpad-circle-core .calc-key-btn:active {
- background: #0d9488 !important;
- border-color: #0d9488 !important;
- color: #ffffff !important;
+ background: #0d9488;
+ border-color: #0d9488;
+ color: #ffffff;
  }
 
  /* 2A: Maßeinheiten — 100% DECKEND, gedecktes Warm-Gold/Sand im App-Design */
  .numpad-unit-pill {
- min-width: var(--np-pill-minw, 48px) !important;
- height: var(--np-pill-h, 38px) !important;
- padding: 0 13px !important;
- font-size: 0.88rem !important;
- font-weight: 800 !important;
- background: #dfb668 !important;
- border: 2px solid #f4e1b4 !important;
- color: #151c27 !important;
- box-shadow: 0 7px 16px rgba(0, 0, 0, 0.40) !important;
- opacity: 1 !important;
+ min-width: var(--np-pill-minw, 48px);
+ height: var(--np-pill-h, 38px);
+ padding: 0 13px;
+ font-size: 0.88rem;
+ font-weight: 800;
+ background: #dfb668;
+ border: 2px solid #f4e1b4;
+ color: #151c27;
+ box-shadow: 0 7px 16px rgba(0, 0, 0, 0.40);
+ opacity: 1;
  }
  .numpad-unit-pill:hover {
- background: #e9c57e !important;
+ background: #e9c57e;
  }
  .numpad-unit-pill.selected {
- background: #2dd4bf !important;
- border-color: #ecfeff !important;
- color: #06141b !important;
- box-shadow: 0 8px 20px rgba(45, 212, 191, 0.44) !important;
+ background: #2dd4bf;
+ border-color: #ecfeff;
+ color: #06141b;
+ box-shadow: 0 8px 20px rgba(45, 212, 191, 0.44);
  }
  [data-theme="light"] .numpad-unit-pill {
- background: #e8d5b0 !important;
- border: 2px solid #b58432 !important;
- color: #24190a !important;
- box-shadow: 0 6px 14px rgba(15, 23, 42, 0.24) !important;
+ background: #e8d5b0;
+ border: 2px solid #b58432;
+ color: #24190a;
+ box-shadow: 0 6px 14px rgba(15, 23, 42, 0.24);
  }
  [data-theme="light"] .numpad-unit-pill:hover {
- background: #efdcb7 !important;
+ background: #efdcb7;
  }
  [data-theme="light"] .numpad-unit-pill.selected {
- background: #0d9488 !important;
- border-color: #ccfbf1 !important;
- color: #ffffff !important;
+ background: #0d9488;
+ border-color: #ccfbf1;
+ color: #ffffff;
  }
 
  /* 2A: Schwebender Status-Chip ebenfalls 100% deckend & spiegelt bei Linkshänder-Modus */
  .numpad-floating-status {
- background: #151e2c !important;
- border: 1.5px solid #2dd4bf !important;
+ background: #151e2c;
+ border: 1.5px solid #2dd4bf;
  }
  [data-theme="light"] .numpad-floating-status {
- background: #f6f2eb !important;
- border: 1.5px solid #0d9488 !important;
- color: #0d9488 !important;
+ background: #f6f2eb;
+ border: 1.5px solid #0d9488;
+ color: #0d9488;
  }
  .dialog-cloud-arena.numpad-left-handed .numpad-floating-status {
  right: auto;
@@ -1479,27 +1465,27 @@
 
  /* Physik-Bubbles: strikt KEINE CSS-transform-Transition (verhindert iOS WebKit Crash) + leichtere Schatten */
  .bubble-chip {
- transition: border-color 0.18s ease !important;
- box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24) !important;
+ transition: border-color 0.18s ease;
+ box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24);
  }
  .bubble-chip.cat-bubble {
- box-shadow: 0 8px 18px rgba(0, 0, 0, 0.30) !important;
+ box-shadow: 0 8px 18px rgba(0, 0, 0, 0.30);
  }
  [data-theme="light"] .bubble-chip {
- box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14) !important;
+ box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
  }
 
  /* Fast-Bubbles Halbkreis-Menü unten: 100% deckend im App-Design */
  .cloud-semi-nav {
- background: #151e2c !important;
- border: 1.5px solid #2b384d !important;
- border-bottom: none !important;
- box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.32) !important;
+ background: #151e2c;
+ border: 1.5px solid #2b384d;
+ border-bottom: none;
+ box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.32);
  }
  [data-theme="light"] .cloud-semi-nav {
- background: #f6f2eb !important;
- border-color: #d5cab9 !important;
- box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.18) !important;
+ background: #f6f2eb;
+ border-color: #d5cab9;
+ box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.18);
  }
 
  /* Geschlossenes Numpad komplett aus dem GPU-Speicher nehmen (visibility: hidden) */
@@ -1538,12 +1524,40 @@
  body.dialog-overlay-settled .bottom-nav-v14 {
  visibility: hidden;
  }
- /* Leichtere Schatten auf dem Numpad-Kern für schnelle iPhone-Darstellung */
- .numpad-circle-core {
- box-shadow: 0 12px 26px rgba(0, 0, 0, 0.48) !important;
+
+ /* =========================================================================
+    V14.33: LEICHTMODUS FÜR SCHWACHE GERÄTE (LENOVO TAB ONE & ~10 JAHRE ALTE HANDYS)
+    Nur 1 GPU-Layer (.cloud-canvas), leichte Schatten, sofortige Reaktion
+    ========================================================================= */
+ body.lite-mode .cloud-canvas {
+ will-change: transform;
  }
- [data-theme="light"] .numpad-circle-core {
- box-shadow: 0 10px 24px rgba(15, 23, 42, 0.26) !important;
+ body.lite-mode .bubble-chip,
+ body.lite-mode .bubble-chip.cat-bubble {
+ box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+ transition: none;
+ }
+ [data-theme="light"] body.lite-mode .bubble-chip,
+ body.lite-mode[data-theme="light"] .bubble-chip {
+ box-shadow: 0 2px 5px rgba(15, 23, 42, 0.12);
+ }
+ body.lite-mode .dialog-overlay,
+ body.lite-mode .numpad-core-anchor,
+ body.lite-mode .numpad-unit-anchor,
+ body.lite-mode .numpad-floating-status,
+ body.lite-mode .cloud-edge-cue,
+ body.lite-mode .cloud-edge-wave,
+ body.lite-mode .cloud-numpad-mini-btn,
+ body.lite-mode .numpad-unit-pill,
+ body.lite-mode .calc-key-slot {
+ transition: none !important;
+ animation: none !important;
+ }
+ body.lite-mode .numpad-circle-core {
+ box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+ }
+ body.lite-mode .cloud-quadrant-bg {
+ transition: none;
  }
 
 

@@ -2733,3 +2733,29 @@ header.scrolled .brand-icon { width: 32px; height: 32px; border-radius: 10px; }
   width: 100%;
   margin-top: 4px;
 }
+
+/* v14.33: 3-Stufen-Leichtmodus-Schalter & globale Performance-Regeln für ältere Geräte */
+.motion-mode-segmented {
+  grid-template-columns: repeat(3, 1fr);
+}
+body.lite-mode {
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+body.lite-mode .dash-ambient-mark,
+body.lite-mode .sprint-bg-rings,
+body.lite-mode .sprint-mascot,
+body.lite-mode .dash-compliment-hello,
+body.lite-mode .dash-compliment-caret,
+body.lite-mode .dash-qs-bg-ico,
+body.lite-mode .float-word,
+body.lite-mode .cloud-float-chip,
+body.lite-mode .onb-bg-word {
+  animation: none !important;
+}
+body.lite-mode .bn-roll-layer,
+body.lite-mode button,
+body.lite-mode .card,
+body.lite-mode .modal {
+  transition-duration: 0.01ms !important;
+}
+

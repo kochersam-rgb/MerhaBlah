@@ -259,10 +259,44 @@
  maxPanX = Math.max(70, boundX + 26);
  maxPanY = Math.max(70, boundY + 38);
 
- const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const isLite = () => (typeof window.isLiteModeActive === "function")
+ ? window.isLiteModeActive()
+ : !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
  const quadBg = document.getElementById("cloudQuadrantBg");
  let prevPanX = panX, prevPanY = panY;
  let lastQuadTf = "";
+ let lastCanvasTf = "";
+ let liteStaticReady = false;
+ let lastFrameTs = 0;
+ let slowFrameCount = 0;
+ let slowDurationMs = 0;
+
+ const resetBubblesForModeSwitch = (toLite) => {
+ liteStaticReady = false;
+ lastCanvasTf = "";
+ lastQuadTf = "";
+ slowFrameCount = 0;
+ slowDurationMs = 0;
+ lastFrameTs = 0;
+ if (!toLite) {
+ canvas.style.transform = "";
+ } else if (quadBg) {
+ quadBg.style.transform = "";
+ }
+ for (let i = 0; i < cloudBubbles.length; i++) {
+ const b = cloudBubbles[i];
+ b.ox = 0; b.oy = 0; b.vx = 0; b.vy = 0;
+ b.lastTf = "";
+ b.lastZ = -1;
+ }
+ };
+
+ window.onLiteModeChanged = (nowLite) => {
+ resetBubblesForModeSwitch(nowLite);
+ if (typeof window.wakeCloudAnimation === "function") {
+ window.wakeCloudAnimation(true);
+ }
+ };
 
  const renderOneFrame = () => {
  const ov = document.getElementById("dialogGraphOverlay");
@@ -272,24 +306,73 @@
  return false;
  }
 
+ const liteNow = isLite();
  let isMoving = isPanDragging;
 
  if (!isPanDragging) {
- if (Math.abs(velX) >= 0.08 || Math.abs(velY) >= 0.08) {
+ const damp = liteNow ? 0.84 : 0.89;
+ if (Math.abs(velX) >= 0.12 || Math.abs(velY) >= 0.12) {
  panX += velX;
  panY += velY;
- velX *= 0.89;
- velY *= 0.89;
+ velX *= damp;
+ velY *= damp;
  isMoving = true;
  } else {
  velX = 0;
  velY = 0;
  }
 
+ if (liteNow) {
+ if (panX > maxPanX) { panX = maxPanX; velX = 0; }
+ if (panX < -maxPanX) { panX = -maxPanX; velX = 0; }
+ if (panY > maxPanY) { panY = maxPanY; velY = 0; }
+ if (panY < -maxPanY) { panY = -maxPanY; velY = 0; }
+ } else {
  if (panX > maxPanX) { panX += (maxPanX - panX) * 0.18; if (Math.abs(panX - maxPanX) < 0.25) panX = maxPanX; else isMoving = true; }
  if (panX < -maxPanX) { panX += (-maxPanX - panX) * 0.18; if (Math.abs(panX + maxPanX) < 0.25) panX = -maxPanX; else isMoving = true; }
  if (panY > maxPanY) { panY += (maxPanY - panY) * 0.18; if (Math.abs(panY - maxPanY) < 0.25) panY = maxPanY; else isMoving = true; }
  if (panY < -maxPanY) { panY += (-maxPanY - panY) * 0.18; if (Math.abs(panY + maxPanY) < 0.25) panY = -maxPanY; else isMoving = true; }
+ }
+ }
+
+ // LEICHTMODUS (Lenovo Tab One & ältere Smartphones):
+ // Alle Bubbles gleich groß (scale 1), KEIN Fisheye, KEIN Feder-Nachschwingen,
+ // KEIN O(n²)-Kollisionsloop pro Frame -> genau 1 GPU-Transform auf dem Container!
+ if (liteNow) {
+ if (!liteStaticReady) {
+ for (let i = 0; i < cloudBubbles.length; i++) {
+ const b = cloudBubbles[i];
+ const tf = `translate3d(${b.baseX.toFixed(1)}px, ${b.baseY.toFixed(1)}px, 0)`;
+ if (tf !== b.lastTf) {
+ b.el.style.transform = tf;
+ b.lastTf = tf;
+ }
+ if (b.lastZ !== 2) {
+ b.el.style.zIndex = "2";
+ b.lastZ = 2;
+ }
+ }
+ if (quadBg && lastQuadTf !== "") {
+ quadBg.style.transform = "";
+ lastQuadTf = "";
+ }
+ liteStaticReady = true;
+ }
+ const cTf = `translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0)`;
+ if (cTf !== lastCanvasTf) {
+ canvas.style.transform = cTf;
+ lastCanvasTf = cTf;
+ }
+ prevPanX = panX;
+ prevPanY = panY;
+ return isMoving;
+ }
+
+ // Falls zuvor im Leichtmodus: Container-Transform sauber zurücksetzen
+ if (liteStaticReady || lastCanvasTf !== "") {
+ canvas.style.transform = "";
+ lastCanvasTf = "";
+ liteStaticReady = false;
  }
 
  const dPanX = panX - prevPanX;
@@ -309,7 +392,6 @@
  }
 
  // 1. Trägheit & Feder-Nachschwingen (klingt sauber auf 0 aus)
- if (!reduceMotion) {
  for (let i = 0; i < cloudBubbles.length; i++) {
  const b = cloudBubbles[i];
  if (Math.abs(dPanX) > 0.02 || Math.abs(dPanY) > 0.02 || Math.abs(b.ox) > 0.08 || Math.abs(b.oy) > 0.08 || Math.abs(b.vx) > 0.06 || Math.abs(b.vy) > 0.06) {
@@ -322,7 +404,6 @@
  if (Math.abs(b.ox) < 0.08 && Math.abs(b.vx) < 0.06) { b.ox = 0; b.vx = 0; }
  if (Math.abs(b.oy) < 0.08 && Math.abs(b.vy) < 0.06) { b.oy = 0; b.vy = 0; }
  if (b.ox !== 0 || b.oy !== 0 || b.vx !== 0 || b.vy !== 0) isMoving = true;
- }
  }
  }
 
@@ -412,9 +493,35 @@
  return isMoving;
  };
 
- const tick = () => {
+ const tick = (nowTs) => {
  cloudRafId = null;
+ const now = typeof nowTs === "number" ? nowTs : performance.now();
  const stillMoving = renderOneFrame();
+
+ // Stille automatische Ruckel-Erkennung (nur im Modus "Auto" & solange Vollmodus läuft)
+ if (!isLite() && (settings.motionMode || "auto") === "auto" && (stillMoving || isPanDragging)) {
+ if (lastFrameTs > 0) {
+ const dt = now - lastFrameTs;
+ if (dt > 44 && dt < 250) {
+ slowFrameCount++;
+ slowDurationMs += dt;
+ if (slowFrameCount >= 12 && slowDurationMs >= 750) {
+ slowFrameCount = 0;
+ slowDurationMs = 0;
+ if (typeof window.triggerAutoLiteMode === "function") {
+ window.triggerAutoLiteMode();
+ }
+ }
+ } else if (dt > 0 && dt <= 32) {
+ slowFrameCount = Math.max(0, slowFrameCount - 1);
+ slowDurationMs = Math.max(0, slowDurationMs - 25);
+ }
+ }
+ lastFrameTs = now;
+ } else {
+ lastFrameTs = 0;
+ }
+
  if (stillMoving) {
  cloudIdleFrames = 0;
  cloudRafId = requestAnimationFrame(tick);
@@ -423,6 +530,8 @@
  // Nach 2 ruhigen Kontrollframes komplett schlafen legen (0% CPU & 0% GPU!)
  if (cloudIdleFrames < 2) {
  cloudRafId = requestAnimationFrame(tick);
+ } else {
+ lastFrameTs = 0;
  }
  }
  };
@@ -473,7 +582,7 @@
  renderDialogOverlayView();
 
  document.body.classList.add("dialog-overlay-open");
- const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const reduceMotion = typeof window.isLiteModeActive === "function" ? window.isLiteModeActive() : false;
  if (reduceMotion) {
  ov.classList.add("is-open");
  document.body.classList.add("dialog-overlay-settled");
@@ -518,7 +627,7 @@
  ov.style.opacity = "";
  };
 
- const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const reduceMotion = typeof window.isLiteModeActive === "function" ? window.isLiteModeActive() : false;
  ov.style.transition = "";
  ov.classList.remove("is-open");
  if (reduceMotion) {
@@ -588,7 +697,7 @@
  }
 
  function triggerCloudEdgeTapFeedback(side) {
- const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const reduceMotion = typeof window.isLiteModeActive === "function" ? window.isLiteModeActive() : false;
  if (reduceMotion) return;
  const wave = document.getElementById(side === "left" ? "cloudEdgeWaveLeft" : "cloudEdgeWaveRight");
  const cue = document.getElementById(side === "left" ? "cloudEdgeCueLeft" : "cloudEdgeCueRight");
@@ -1993,6 +2102,7 @@
 
  window.triggerBubbleSquish = function(el) {
  if (!el) return;
+ if (typeof window.isLiteModeActive === "function" && window.isLiteModeActive()) return;
  el.classList.remove("is-squish");
  void el.offsetWidth;
  el.classList.add("is-squish");
