@@ -1321,7 +1321,7 @@
  renderDashboard();
  });
 
- // Wort-Sprint (Desktop & Mobile-Toggle)
+ // Wort-Sprint (Desktop immer sichtbar & Mobile per sauberer Klasse .is-mobile-open)
  const startSprint = () => {
  sprintStep = 0;
  sprintCorrectCount = 0;
@@ -1330,14 +1330,32 @@
  document.getElementById("dashSprintActive")?.classList.remove("hidden");
  renderSprintQuestion();
  };
+ const setMobileSprintOpen = (open) => {
+ const blk = document.getElementById("dashSprintBlock");
+ const toggleBtn = document.getElementById("dashMobileSprintToggle");
+ if (!blk) return;
+ blk.classList.toggle("is-mobile-open", open);
+ if (toggleBtn) {
+ toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+ toggleBtn.textContent = open ? "Wort-Sprint ✕" : "Wort-Sprint";
+ }
+ if (open) {
+ startSprint();
+ const isLite = typeof window.isLiteModeActive === "function" && window.isLiteModeActive();
+ requestAnimationFrame(() => {
+ try { blk.scrollIntoView({ behavior: isLite ? "auto" : "smooth", block: "center" }); } catch (_) {}
+ });
+ }
+ };
  document.getElementById("dashSprintStartBtn")?.addEventListener("click", startSprint);
  document.getElementById("dashSprintToLearnBtn")?.addEventListener("click", () => switchTab("learn"));
  document.getElementById("dashMobileSprintToggle")?.addEventListener("click", () => {
  const blk = document.getElementById("dashSprintBlock");
  if (!blk) return;
- const isShown = blk.style.display === "flex";
- blk.style.display = isShown ? "" : "flex";
- if (!isShown) startSprint();
+ setMobileSprintOpen(!blk.classList.contains("is-mobile-open"));
+ });
+ document.getElementById("dashSprintMobileCloseBtn")?.addEventListener("click", () => {
+ setMobileSprintOpen(false);
  });
 
  renderDashboard();

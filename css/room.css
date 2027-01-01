@@ -1289,8 +1289,11 @@
  border: none;
  background: transparent;
  padding: 10px 4px;
- box-shadow: none !important;
+ box-shadow: none;
  min-width: 0;
+ }
+ .room-setup-lang-wrap select:focus {
+ box-shadow: none;
  }
 
  /* Feed-Leiste: iOS-Segmented-Filter + 1-Wort-Sprachwähler in EINER nicht-umbrechenden Zeile */
@@ -1375,8 +1378,11 @@
  font-size: 0.76rem;
  font-weight: 800;
  cursor: pointer;
- box-shadow: none !important;
+ box-shadow: none;
  text-overflow: ellipsis;
+ }
+ .room-quick-lang-select:focus {
+ box-shadow: none;
  }
 
  /* Unaufdringliche, klare visuelle Hervorhebung für Protokoll-/Moderationsbeiträge */
@@ -1593,7 +1599,7 @@
  }
  }
  body.room-focus-active #roomQrDock {
- display: none !important;
+ display: none;
  }
 
  /* =========================================================================
@@ -1612,14 +1618,14 @@
  body.room-focus-active #roomFeedCard .room-composer-box,
  body.room-focus-active #roomFeedCard .room-fmt-bar,
  body.room-focus-active #roomFeedCard .room-fmt-preview {
- display: none !important;
+ display: none;
  }
  body.room-focus-active #roomFeedCard .room-filter-bar {
- display: flex !important;
+ display: flex;
  }
  body.room-focus-active #roomFeedCard {
- top: calc(10px + env(safe-area-inset-top, 0px)) !important;
- height: calc(100dvh - 20px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+ top: calc(10px + env(safe-area-inset-top, 0px));
+ height: calc(100dvh - 20px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
  }
  .room-focus-header-right {
  display: inline-flex;
@@ -1898,10 +1904,10 @@
  flex-shrink: 0;
  }
  .room-shell-card.has-room .room-topbar-title {
- display: none !important;
+ display: none;
  }
  #roomParticipantsBadge {
- display: none !important;
+ display: none;
  }
  .room-info-popover {
  padding: 10px 12px;

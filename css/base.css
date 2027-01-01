@@ -1,10 +1,12 @@
 /* =========================================================================
-   MERHABLAH v14.32 — css/base.css
-   Design-Tokens (:root), Grundlayout, Header, Bottom-Nav, Dashboard,
+   MERHABLAH v14.42 — css/base.css
+   Zentrale Design-Regler (:root), Grundlayout, Header, Bottom-Nav, Dashboard,
    Onboarding, Einstellungen, Info, Modals & Toast (0 % Milchglas)
    ========================================================================= */
 
  :root, [data-theme="dark"] {
+ --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+ --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
  --bg: #0c1017;
  --bg-grad-1: rgba(244, 114, 182, 0.14);
  --bg-grad-2: rgba(56, 189, 248, 0.14);
@@ -24,7 +26,17 @@
  --danger: #fb7185;
  --border: #2b384d;
  --shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+ --radius-sm: 10px;
+ --radius-md: 14px;
  --radius: 18px;
+ --radius-lg: 22px;
+ --radius-pill: 999px;
+ --space-xs: 6px;
+ --space-sm: 10px;
+ --space-md: 16px;
+ --space-lg: 22px;
+ --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+ --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
  }
 
  [data-theme="light"] {
@@ -47,13 +59,12 @@
  --danger: #e11d48;
  --border: #e2d9cc;
  --shadow: 0 12px 28px rgba(45, 35, 20, 0.08);
- --radius: 18px;
  }
 
  * { box-sizing: border-box; margin: 0; padding: 0; }
 
  body {
- font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+ font-family: var(--font-sans);
  background-color: var(--bg);
  background-image:
  radial-gradient(circle at 12% 10%, var(--bg-grad-1), transparent 36%),
@@ -1401,12 +1412,14 @@ header.scrolled .brand-icon { width: 32px; height: 32px; border-radius: 10px; }
  gap: 16px;
  }
  @media (max-width: 859px) {
- .dash-desktop-only { display: none !important; }
- .dash-mobile-only { display: flex !important; }
+ .dash-desktop-only { display: none; }
+ .dash-mobile-only { display: flex; }
+ #dashSprintBlock.is-mobile-open { display: flex; }
  }
  @media (min-width: 860px) {
- .dash-desktop-only { display: flex !important; }
- .dash-mobile-only { display: none !important; }
+ .dash-desktop-only { display: flex; }
+ .dash-mobile-only { display: none; }
+ .sprint-mobile-close-btn { display: none; }
  }
 
  /* Rahmenlose, typo-künstlerische Begrüßung mit Schreibmaschinen-Effekt */
@@ -1567,7 +1580,10 @@ header.scrolled .brand-icon { width: 32px; height: 32px; border-radius: 10px; }
  font-size: 1.02rem;
  line-height: 1.42;
  color: var(--text);
- box-shadow: none !important;
+ box-shadow: none;
+ }
+ .dash-qt-input:focus {
+ box-shadow: none;
  }
  @media (min-width: 860px) {
  .dash-qt-input {
@@ -1639,7 +1655,10 @@ header.scrolled .brand-icon { width: 32px; height: 32px; border-radius: 10px; }
  background: transparent;
  padding: 9px 4px;
  font-size: 0.94rem;
- box-shadow: none !important;
+ box-shadow: none;
+ }
+ .dash-search-box input:focus {
+ box-shadow: none;
  }
  .dash-search-results {
  position: relative;
@@ -2278,24 +2297,31 @@ header.scrolled .brand-icon { width: 32px; height: 32px; border-radius: 10px; }
 
 
  /* =========================================================================
- V14.14: MASSIVE EDITORIAL DASHBOARD TYPO + FAST BUBBLES LIGHT-MODE STAGE
+ V14.42: KONSOLIDIERTE EDITORIAL-DASHBOARD-TYPO & ANTI-BACK-SWIPE (0 !important)
  ========================================================================= */
+ html, body, .dialog-overlay, #dialogGraphOverlay {
+ overscroll-behavior-x: none;
+ }
+
  .dash-compliment-banner {
- padding: 14px 2px 10px !important;
- margin-bottom: 4px;
+ cursor: default;
+ padding: 18px 2px 14px;
+ margin-bottom: 6px;
  }
  .dash-compliment-text {
- max-width: 100% !important;
- gap: 6px !important;
+ max-width: 100%;
+ gap: 6px;
  }
  .dash-compliment-hello {
- font-size: clamp(2.15rem, 6.2vw, 4.35rem) !important;
- line-height: 1.04 !important;
- letter-spacing: -0.03em !important;
- transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 0.28s ease;
+ font-size: clamp(2.6rem, 8.8vw, 5.75rem);
+ line-height: 0.98;
+ letter-spacing: -0.036em;
+ word-break: break-word;
+ overflow-wrap: anywhere;
+ transition: transform 0.28s var(--ease-snap), letter-spacing 0.28s ease;
  }
  .dash-compliment-banner:hover .dash-compliment-hello {
- letter-spacing: -0.018em !important;
+ letter-spacing: -0.018em;
  transform: translateX(3px);
  }
  .dash-compliment-meta-strip {
@@ -2303,7 +2329,7 @@ header.scrolled .brand-icon { width: 32px; height: 32px; border-radius: 10px; }
  align-items: center;
  gap: 10px;
  flex-wrap: wrap;
- font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+ font-family: var(--font-mono);
  font-size: 0.76rem;
  letter-spacing: 0.08em;
  text-transform: uppercase;
@@ -2316,37 +2342,11 @@ header.scrolled .brand-icon { width: 32px; height: 32px; border-radius: 10px; }
  color: var(--teal);
  }
  .dash-compliment-banner.is-compact {
- padding: 4px 2px !important;
+ padding: 4px 2px;
  }
  .dash-compliment-banner.is-compact .dash-compliment-hello {
- font-size: clamp(1.35rem, 3.2vw, 2.05rem) !important;
- }
-
-
- /* =========================================================================
- V14.15 / V14.16.1: ANTI-BACK-SWIPE, DASHBOARD TYPO & PULL-DOWN SETTING
- (.dialog-overlay Transition/Theme zentral konsolidiert ohne scale(0.97))
- ========================================================================= */
- html, body, .dialog-overlay, #dialogGraphOverlay {
- overscroll-behavior-x: none;
- }
-
- /* Großzügige, raumgreifende Editorial-Typo auf dem Dashboard */
- .dash-compliment-banner {
- cursor: default !important;
- padding: 18px 2px 14px !important;
- margin-bottom: 6px !important;
- }
- .dash-compliment-hello {
- font-size: clamp(2.6rem, 8.8vw, 5.75rem) !important;
- line-height: 0.98 !important;
- letter-spacing: -0.036em !important;
- word-break: break-word;
- overflow-wrap: anywhere;
- }
- .dash-compliment-banner.is-compact .dash-compliment-hello {
- font-size: clamp(1.5rem, 4vw, 2.5rem) !important;
- line-height: 1.08 !important;
+ font-size: clamp(1.5rem, 4vw, 2.5rem);
+ line-height: 1.08;
  }
  .dash-compliment-dismiss-btn {
  background: transparent;
@@ -2562,25 +2562,53 @@ header.scrolled .brand-icon { width: 32px; height: 32px; border-radius: 10px; }
  @media (prefers-reduced-motion: reduce) {
  .sprint-mascot, .sprint-mascot.is-cheering { animation: none !important; }
  }
- .dash-sprint-opt {
- background: rgba(255, 255, 255, 0.08) !important;
- border-color: rgba(255, 255, 255, 0.16) !important;
- color: #f8fafc !important;
+ .dash-sprint-card .dash-sprint-opt {
+ background: rgba(255, 255, 255, 0.08);
+ border-color: rgba(255, 255, 255, 0.16);
+ color: #f8fafc;
  text-align: start;
+ min-height: 44px;
+ padding: 10px 13px;
  }
- .dash-sprint-opt:hover {
- border-color: #2dd4bf !important;
- background: rgba(45, 212, 191, 0.16) !important;
+ .dash-sprint-card .dash-sprint-opt:hover {
+ border-color: #2dd4bf;
+ background: rgba(45, 212, 191, 0.16);
  }
- .dash-sprint-opt.correct {
- background: rgba(16, 185, 129, 0.30) !important;
- border-color: #34d399 !important;
- color: #ecfdf5 !important;
+ .dash-sprint-card .dash-sprint-opt.correct {
+ background: rgba(16, 185, 129, 0.30);
+ border-color: #34d399;
+ color: #ecfdf5;
  }
- .dash-sprint-opt.wrong {
- background: rgba(244, 63, 94, 0.28) !important;
- border-color: #fb7185 !important;
- color: #fff1f2 !important;
+ .dash-sprint-card .dash-sprint-opt.wrong {
+ background: rgba(244, 63, 94, 0.28);
+ border-color: #fb7185;
+ color: #fff1f2;
+ }
+ .sprint-mobile-close-btn {
+ width: 30px;
+ height: 30px;
+ padding: 0;
+ border-radius: 999px;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 0.85rem;
+ font-weight: 800;
+ background: rgba(255, 255, 255, 0.12);
+ border: 1px solid rgba(255, 255, 255, 0.22);
+ color: #f8fafc;
+ cursor: pointer;
+ flex-shrink: 0;
+ }
+ @media (max-width: 640px) {
+ .dash-sprint-card {
+ padding: 14px 13px;
+ gap: 10px;
+ }
+ .dash-sprint-card .dash-sprint-opt {
+ font-size: 0.92rem;
+ line-height: 1.32;
+ }
  }
  .confetti-particle {
  position: fixed;
