@@ -2788,6 +2788,31 @@ body.lite-mode .modal {
 }
 
 /* v14.38: App-weites Ausblenden störender Browser-Scrollbalken (Echt-App-Gefühl auf iPhone, Tablet & Desktop) */
+/* v14.47: Feste untere Introkarten-Zeile (Buttons immer sichtbar) + Tastatur-Schutz auf Tablets/Handys */
+#onboardingCard {
+  max-height: 92dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+#onboardingCard .onb-footer-sticky {
+  position: sticky;
+  bottom: -14px;
+  margin: 6px -14px -14px;
+  padding: 10px 14px 14px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 var(--radius) var(--radius);
+  z-index: 3;
+}
+#onboardingModal.is-input-focused {
+  align-items: flex-start;
+  padding-top: max(12px, env(safe-area-inset-top, 0px));
+}
+#onboardingModal.is-input-focused #onboardingCard {
+  max-height: 62dvh;
+}
+
 html,
 body,
 * {

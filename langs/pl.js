@@ -220,7 +220,10 @@ window.MERHABLAH_LANGS.pl = {
     "fbCommentLabel": "Wolny komentarz (opcjonalnie)",
     "fbCommentPh": "Co zadziałało dobrze, co przeszkadzało lub czego brakuje?",
     "fbOpenMailBtn": "Otwórz w aplikacji pocztowej",
-    "fbCopyTextBtn": "Kopiuj tekst"
+    "fbCopyTextBtn": "Kopiuj tekst",
+    "onbSkip": "Pomiń",
+    "onbPrev": "← Wstecz",
+    "onbNext": "Dalej →"
   },
   "phrases": {
     "cat1": "Szybkie odpowiedzi, reakcje i ilości",

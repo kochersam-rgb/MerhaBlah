@@ -28,6 +28,7 @@
 
  const ONB_USE_CASES = [
  { id: "everyday", title: "Alltag & Schnellzugriff", shortDesc: "15 Situationen sofort parat", desc: "Alltagssituationen, Sofort-Sätze & Live-Übersetzer", action: "quick", color: "#ff6b4a", svg: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>' },
+ { id: "threads", title: "Dialog-Faden (Leitfäden)", shortDesc: "Sätze für Termine sammeln", desc: "Gespräche vorbereiten (Arzt, Amt, Einkauf) & groß im Rollrad zeigen", action: "threads", color: "#f59e0b", svg: '<path d="M4 7c3-3 6 3 9 0s5 3 7 0"/><path d="M4 13c3-3 6 3 9 0s5 3 7 0"/><path d="M4 19c3-3 6 3 9 0s5 3 7 0"/>' },
  { id: "tandem", title: "Gespräche zu zweit", shortDesc: "180° gegenüber am Tisch", desc: "180°-Tandem-Modus für entspannte Dialoge am Tisch", action: "tandem", color: "#2dd4bf", svg: '<path d="M7 7h11l-3-3M17 17H6l3 3"/>' },
  { id: "group", title: "Gruppen & Meetings", shortDesc: "Live-Feed für alle", desc: "Simultane Textübersetzung im Live-Feed – eigene Geräte optional", action: "room", color: "#38bdf8", svg: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>' },
  { id: "practice", title: "Sprachtandem & Üben", shortDesc: "Karten & Rollenspiele", desc: "Gesprächsübungen, Rollenspiele & Karteikarten", action: "learn", color: "#c084fc", svg: '<rect x="5" y="4" width="12" height="16" rx="2"/><path d="M9 2h8a2 2 0 0 1 2 2v12"/><path d="M8.5 10h5"/><path d="M8.5 14h3.5"/>' }
@@ -289,17 +290,17 @@
  return;
  }
 
- // SCHRITT 5: Haupt-Nutzungszwecke (bis zu 3 wählbar)
+ // SCHRITT 5: Haupt-Nutzungszwecke (alle Optionen frei wählbar)
  if (onbSlideIdx === 4) {
  const chosen = Array.isArray(settings.useCases) ? settings.useCases : [];
  const head = document.createElement("div");
  head.className = "row between";
- head.innerHTML = `<h2 style="font-size:1.2rem;">Wozu nutzt du MerhaBlah?</h2><span class="badge">${chosen.length} / 3</span>`;
+ head.innerHTML = `<h2 style="font-size:1.2rem;">Wozu nutzt du MerhaBlah?</h2><span class="badge">${chosen.length} / ${ONB_USE_CASES.length}</span>`;
  bodyEl.appendChild(head);
 
  const sub = document.createElement("p");
  sub.className = "small";
- sub.textContent = "Wähle bis zu 3 Schwerpunkte – wir legen dir passende Schnellstart-Karten aufs Dashboard.";
+ sub.textContent = "Wähle alle Bereiche, die du brauchst – wir legen dir passende Schnellstart-Karten aufs Dashboard.";
  bodyEl.appendChild(sub);
 
  const list = document.createElement("div");
@@ -316,10 +317,6 @@
  if (idx >= 0) {
  cur.splice(idx, 1);
  } else {
- if (cur.length >= 3) {
- showAppToast("Maximal 3 Schwerpunkte wählbar.");
- return;
- }
  cur.push(uc.id);
  }
  settings.useCases = cur;
@@ -445,6 +442,23 @@
  });
 
  const card = document.getElementById("onboardingCard");
+ const onbModal = document.getElementById("onboardingModal");
+ // Tastatur-Schutz auf Tablets & Smartphones: Karte fährt beim Tippen nach oben, Buttons bleiben sichtbar
+ card?.addEventListener("focusin", (e) => {
+ if (e.target.matches("input, textarea")) {
+ onbModal?.classList.add("is-input-focused");
+ setTimeout(() => {
+ try { e.target.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (_) {}
+ }, 180);
+ }
+ });
+ card?.addEventListener("focusout", () => {
+ setTimeout(() => {
+ if (!card.contains(document.activeElement) || !document.activeElement?.matches("input, textarea")) {
+ onbModal?.classList.remove("is-input-focused");
+ }
+ }, 120);
+ });
  let startX = null;
  card?.addEventListener("touchstart", (e) => {
  if (e.target.closest("input, textarea, .onb-lang-grid, .onb-wheel-wrap")) { startX = null; return; }

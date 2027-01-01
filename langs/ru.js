@@ -220,7 +220,10 @@ window.MERHABLAH_LANGS.ru = {
     "fbCommentLabel": "Свободный комментарий (необязательно)",
     "fbCommentPh": "Что понравилось, что мешало или чего не хватает?",
     "fbOpenMailBtn": "Открыть в почте",
-    "fbCopyTextBtn": "Копировать текст"
+    "fbCopyTextBtn": "Копировать текст",
+    "onbSkip": "Пропустить",
+    "onbPrev": "← Назад",
+    "onbNext": "Далее →"
   },
   "phrases": {
     "cat1": "Быстрые ответы, реакции и количество",

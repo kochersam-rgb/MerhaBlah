@@ -114,7 +114,10 @@ window.MERHABLAH_LANGS.de = {
     "fbCommentLabel": "Freier Kommentar (optional)",
     "fbCommentPh": "Was lief gut, was hat gestört oder was wünschst du dir? (Enter = neue Zeile)",
     "fbOpenMailBtn": "In Mail-App öffnen",
-    "fbCopyTextBtn": "Text kopieren"
+    "fbCopyTextBtn": "Text kopieren",
+    "onbSkip": "Überspringen",
+    "onbPrev": "← Zurück",
+    "onbNext": "Weiter →"
   },
   "phrases": {
     "cat1": "Direktantworten, Reaktionen & Mengen",

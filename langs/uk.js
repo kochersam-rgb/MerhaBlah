@@ -220,7 +220,10 @@ window.MERHABLAH_LANGS.uk = {
     "fbCommentLabel": "Вільний коментар (необов'язково)",
     "fbCommentPh": "Що спрацювало добре, що заважало або чого не вистачає?",
     "fbOpenMailBtn": "Відкрити в пошті",
-    "fbCopyTextBtn": "Копіювати текст"
+    "fbCopyTextBtn": "Копіювати текст",
+    "onbSkip": "Пропустити",
+    "onbPrev": "← Назад",
+    "onbNext": "Далі →"
   },
   "phrases": {
     "cat1": "Швидкі відповіді, реакції та кількість",

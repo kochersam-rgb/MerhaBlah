@@ -114,7 +114,10 @@ window.MERHABLAH_LANGS.fr = {
     "fbCommentLabel": "Commentaire libre (optionnel)",
     "fbCommentPh": "Qu'est-ce qui a bien marché, gêné ou manqué ?",
     "fbOpenMailBtn": "Ouvrir l'app Mail",
-    "fbCopyTextBtn": "Copier le texte"
+    "fbCopyTextBtn": "Copier le texte",
+    "onbSkip": "Passer",
+    "onbPrev": "← Retour",
+    "onbNext": "Suivant →"
   },
   "phrases": {
     "cat1": "Réponses directes, réactions & quantités",

@@ -114,7 +114,10 @@ window.MERHABLAH_LANGS.en = {
     "fbCommentLabel": "Comment (optional)",
     "fbCommentPh": "What worked well, what didn't, or what do you wish for?",
     "fbOpenMailBtn": "Open in Mail App",
-    "fbCopyTextBtn": "Copy text"
+    "fbCopyTextBtn": "Copy text",
+    "onbSkip": "Skip",
+    "onbPrev": "← Back",
+    "onbNext": "Next →"
   },
   "phrases": {
     "cat1": "Quick Replies, Reactions & Quantities",

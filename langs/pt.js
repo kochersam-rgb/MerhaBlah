@@ -220,7 +220,10 @@ window.MERHABLAH_LANGS.pt = {
     "fbCommentLabel": "Comentário livre (opcional)",
     "fbCommentPh": "O que correu bem, o que incomodou ou o que gostarias de ter?",
     "fbOpenMailBtn": "Abrir na app de e-mail",
-    "fbCopyTextBtn": "Copiar texto"
+    "fbCopyTextBtn": "Copiar texto",
+    "onbSkip": "Ignorar",
+    "onbPrev": "← Voltar",
+    "onbNext": "Seguinte →"
   },
   "phrases": {
     "cat1": "Respostas rápidas, reações e quantidades",

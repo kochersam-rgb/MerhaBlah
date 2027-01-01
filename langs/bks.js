@@ -220,7 +220,10 @@ window.MERHABLAH_LANGS.bks = {
     "fbCommentLabel": "Slobodan komentar (opcionalno)",
     "fbCommentPh": "Šta je bilo dobro, šta je smetalo ili šta želiš?",
     "fbOpenMailBtn": "Otvori u Mail aplikaciji",
-    "fbCopyTextBtn": "Kopiraj tekst"
+    "fbCopyTextBtn": "Kopiraj tekst",
+    "onbSkip": "Preskoči",
+    "onbPrev": "← Nazad",
+    "onbNext": "Dalje →"
   },
   "phrases": {
     "cat1": "Direktni odgovori, reakcije & količine",

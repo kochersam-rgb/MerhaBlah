@@ -220,7 +220,10 @@ window.MERHABLAH_LANGS.ti = {
     "fbCommentLabel": "ናጻ ርእይቶ (ኣማራጺ)",
     "fbCommentPh": "እንታይ ጽቡቕ ነይሩ፣ እንታይ ኣጸጊሙ ወይ እንታይ ትደሊ?",
     "fbOpenMailBtn": "ኣብ ኢመይል ኣፕ ክፈት",
-    "fbCopyTextBtn": "ጽሑፍ ቅዳሕ"
+    "fbCopyTextBtn": "ጽሑፍ ቅዳሕ",
+    "onbSkip": "ዝለሎ",
+    "onbPrev": "← ተመለስ",
+    "onbNext": "ቀጽል →"
   },
   "phrases": {
     "cat1": "ቀጥታዊ መልስታት፣ ግብረ-መልስታትን መጠንን",

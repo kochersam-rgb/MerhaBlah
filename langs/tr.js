@@ -114,7 +114,10 @@ window.MERHABLAH_LANGS.tr = {
     "fbCommentLabel": "Serbest yorum (isteğe bağlı)",
     "fbCommentPh": "Ne iyi çalıştı, ne zorladı veya ne istersin?",
     "fbOpenMailBtn": "E-posta uygulamasında aç",
-    "fbCopyTextBtn": "Metni kopyala"
+    "fbCopyTextBtn": "Metni kopyala",
+    "onbSkip": "Atla",
+    "onbPrev": "← Geri",
+    "onbNext": "İleri →"
   },
   "phrases": {
     "cat1": "Hızlı Cevaplar, Tepkiler & Miktarlar",

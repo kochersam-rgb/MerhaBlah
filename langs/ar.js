@@ -220,7 +220,10 @@ window.MERHABLAH_LANGS.ar = {
     "fbCommentLabel": "تعليق حر (اختياري)",
     "fbCommentPh": "ما الذي أعجبك أو أزعجك أو تتمناه في التطبيق؟",
     "fbOpenMailBtn": "فتح في تطبيق البريد",
-    "fbCopyTextBtn": "نسخ النص"
+    "fbCopyTextBtn": "نسخ النص",
+    "onbSkip": "تخطي",
+    "onbPrev": "← رجوع",
+    "onbNext": "التالي →"
   },
   "phrases": {
     "cat1": "ردود مباشرة، تفاعلات وكميات",

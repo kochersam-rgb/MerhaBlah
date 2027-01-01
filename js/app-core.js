@@ -1231,9 +1231,12 @@ const EXTRA_I18N = {
  }
 
  function populateAllLanguageSelects() {
- const langs = window.MERHABLAH_REGISTRY?.languages || Object.entries(LANG_META).map(([code, m]) => ({
+ const rawLangs = window.MERHABLAH_REGISTRY?.languages || Object.entries(LANG_META).map(([code, m]) => ({
  code, native: m.name, label: m.label || m.name
  }));
+ const langs = [...rawLangs].sort((a, b) =>
+ String(a.label || a.native || a.code).localeCompare(String(b.label || b.native || b.code), "de", { sensitivity: "base" })
+ );
  const selectIds = [
  "headerNativeSelect",
  "menuNativeSelect",

@@ -114,7 +114,10 @@ window.MERHABLAH_LANGS.ary = {
     "fbCommentLabel": "تعليق حر (اختياري)",
     "fbCommentPh": "شنو عجبك، شنو قلقك ولا شنو بغيتي نزيدو؟",
     "fbOpenMailBtn": "حل فتطبيق الإيميل",
-    "fbCopyTextBtn": "نسخ النص"
+    "fbCopyTextBtn": "نسخ النص",
+    "onbSkip": "دوز",
+    "onbPrev": "← رجوع",
+    "onbNext": "التالي →"
   },
   "phrases": {
     "cat1": "أجوبة سريعة، ردود فعل وكميات",

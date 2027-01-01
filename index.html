@@ -8,7 +8,7 @@
  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
  <link rel="manifest" href="./site.webmanifest" />
- <title>MerhaBlah v14.46 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
+ <title>MerhaBlah v14.47 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/modules.css" />
   <link rel="stylesheet" href="./css/bubbles.css" />
@@ -581,7 +581,7 @@
  <!-- Einklappbarer Einrichtungs- & Werkzeugbereich -->
  <div class="room-setup-panel" id="roomSetupPanel">
  <div class="room-setup-grid">
- <input type="text" id="roomCodeInput" data-i18n-placeholder="roomCodePh" placeholder="Raum-Code (z. B. MB-7K4M-9P2X)" autocomplete="off" maxlength="32" />
+ <input type="text" id="roomCodeInput" dir="ltr" data-i18n-placeholder="roomCodePh" placeholder="Raum-Code (z. B. MB-7K4M-9P2X)" autocomplete="off" maxlength="32" />
  <input type="text" id="roomSenderInput" data-i18n-placeholder="roomNamePh" placeholder="Name (optional)" autocomplete="off" maxlength="80" />
  <input type="text" id="roomPronounsInput" data-i18n-placeholder="roomPronounsPh" placeholder="Pronomen: they/them" aria-label="Pronomen (optional)" autocomplete="off" maxlength="40" />
  <div class="room-setup-lang-wrap">
@@ -1055,7 +1055,7 @@
 
  <div class="usecase-box" style="display:flex;flex-direction:column;gap:7px;">
  <label style="margin:0;" data-i18n="labelFontSize">Schriftgröße (global)</label>
- <div class="font-scale-segmented" id="fontScaleSegmented">
+ <div class="font-scale-segmented" id="fontScaleSegmented" dir="ltr">
  <button type="button" class="font-scale-btn" data-scale="0.88">XS</button>
  <button type="button" class="font-scale-btn" data-scale="0.94">S</button>
  <button type="button" class="font-scale-btn active" data-scale="1">M</button>
@@ -1067,7 +1067,7 @@
  <div class="usecase-box" style="display:flex;flex-direction:column;gap:7px;">
  <label style="margin:0;" data-i18n="labelMotionMode">Animationen &amp; Leistung (Leichtmodus)</label>
  <p class="small" style="margin:0;">Für ältere Handys &amp; Einsteiger-Tablets: Im Leichtmodus bleiben alle Bubbles gleich groß und laufende Effekte aus – bei 100 % Funktionsumfang.</p>
- <div class="font-scale-segmented motion-mode-segmented" id="motionModeSegmented" role="group" aria-label="Animationen und Leistung">
+ <div class="font-scale-segmented motion-mode-segmented" id="motionModeSegmented" dir="ltr" role="group" aria-label="Animationen und Leistung">
  <button type="button" class="font-scale-btn motion-mode-btn active" data-motion="auto" data-i18n="motionAuto">Auto</button>
  <button type="button" class="font-scale-btn motion-mode-btn" data-motion="lite" data-i18n="motionLite">Leicht</button>
  <button type="button" class="font-scale-btn motion-mode-btn" data-motion="full" data-i18n="motionFull">Voll</button>
@@ -1939,13 +1939,15 @@
  <div class="modal" id="onboardingCard" role="dialog" aria-modal="true" aria-label="Willkommen bei MerhaBlah">
  <div class="row between">
  <span class="badge" id="onbStepBadge" style="border-color:var(--accent);color:var(--accent);">MerhaBlah · 1 / 7</span>
- <button type="button" id="skipOnboardingBtn" style="padding:5px 11px;font-size:0.8rem;">Überspringen</button>
+ <button type="button" id="skipOnboardingBtn" data-i18n="onbSkip" style="padding:5px 11px;font-size:0.8rem;">Überspringen</button>
  </div>
  <div id="onboardingSlideBody" style="min-height:210px;display:flex;flex-direction:column;justify-content:center;gap:11px;padding:4px 2px;"></div>
+ <div class="onb-footer-sticky">
  <div class="onb-dots" id="onboardingDots"></div>
  <div class="row between" style="margin-top:4px;">
- <button type="button" id="onbPrevBtn">← Zurück</button>
- <button type="button" class="primary" id="onbNextBtn">Weiter →</button>
+ <button type="button" id="onbPrevBtn" data-i18n="onbPrev">← Zurück</button>
+ <button type="button" class="primary" id="onbNextBtn" data-i18n="onbNext">Weiter →</button>
+ </div>
  </div>
  </div>
  </div>

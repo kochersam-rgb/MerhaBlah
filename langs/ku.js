@@ -114,7 +114,10 @@ window.MERHABLAH_LANGS.ku = {
     "fbCommentLabel": "Şîrove (vebijarkî)",
     "fbCommentPh": "Çi baş bû, çi aciz kir an tu çi dixwazî?",
     "fbOpenMailBtn": "Di bernameya e-nameyê de veke",
-    "fbCopyTextBtn": "Nivîsê kopî bike"
+    "fbCopyTextBtn": "Nivîsê kopî bike",
+    "onbSkip": "Derbas bike",
+    "onbPrev": "← Paşve",
+    "onbNext": "Pêşve →"
   },
   "phrases": {
     "cat1": "Bersivên rasterast, bertek & hejmar",

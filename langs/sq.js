@@ -220,7 +220,10 @@ window.MERHABLAH_LANGS.sq = {
     "fbCommentLabel": "Koment i lirë (opsional)",
     "fbCommentPh": "Çfarë shkoi mirë, çfarë të pengoi apo çfarë do të doje?",
     "fbOpenMailBtn": "Hap në aplikacionin e postës",
-    "fbCopyTextBtn": "Kopjo tekstin"
+    "fbCopyTextBtn": "Kopjo tekstin",
+    "onbSkip": "Anashkalo",
+    "onbPrev": "← Prapa",
+    "onbNext": "Tjetra →"
   },
   "phrases": {
     "cat1": "Përgjigje direkte, reagime & sasi",

@@ -220,7 +220,10 @@ window.MERHABLAH_LANGS.ta = {
     "fbCommentLabel": "கருத்து (விருப்பம்)",
     "fbCommentPh": "என்ன நன்றாக இருந்தது, என்ன சிக்கலாக இருந்தது?",
     "fbOpenMailBtn": "மின்னஞ்சல் செயலியில் திற",
-    "fbCopyTextBtn": "உரையை நகலெடு"
+    "fbCopyTextBtn": "உரையை நகலெடு",
+    "onbSkip": "தவிர்",
+    "onbPrev": "← பின்செல்",
+    "onbNext": "அடுத்து →"
   },
   "phrases": {
     "cat1": "நேரடிப் பதில்கள், எதிர்வினைகள் & அளவுகள்",
