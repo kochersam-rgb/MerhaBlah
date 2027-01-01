@@ -8,7 +8,7 @@
  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
  <link rel="manifest" href="./site.webmanifest" />
- <title>MerhaBlah v14.35 — 16-Sprachen Übersetzer, Schnellwahl, Tandem &amp; Gruppenraum</title>
+ <title>MerhaBlah v14.37 — 16-Sprachen Übersetzer, Schnellwahl, Faden &amp; Gruppenraum</title>
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/modules.css" />
   <link rel="stylesheet" href="./css/bubbles.css" />
@@ -84,6 +84,10 @@
  <button type="button" class="launcher-tile" id="menuFastBubblesBtn">
  <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="10" r="4"/><circle cx="16.5" cy="8.5" r="2.5"/><circle cx="14.5" cy="16.5" r="3.5"/></svg></span>
  <span>Fast Bubbles</span>
+ </button>
+ <button type="button" class="launcher-tile drawer-nav-btn" data-tab="threads">
+ <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7c3-3 6 3 9 0s5 3 7 0"/><path d="M4 13c3-3 6 3 9 0s5 3 7 0"/><path d="M4 19c3-3 6 3 9 0s5 3 7 0"/></svg></span>
+ <span>Faden</span>
  </button>
  <button type="button" class="launcher-tile drawer-nav-btn" data-tab="translate">
  <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h7M7 3v2m3 2c-1 3-3 5-6 7m1-4c2 2 4 3 6 4"/><path d="M14 19l4-9 4 9m-6.5-2.5h5"/></svg></span>
@@ -214,6 +218,15 @@
 
  <!-- SCHNELLSTART-KARTEN (FARBIG + LEICHT ÜBERSTEHENDE HINTERGRUND-ICONS) -->
  <div class="dash-quickstart-grid" id="dashQuickStartGrid" aria-label="Schnellstart"></div>
+
+ <!-- GESPEICHERTE GESPRÄCHS-FÄDEN (SCHNELLZUGRIFF FÜR TERMINE) -->
+ <div class="dash-soft-surface" id="dashThreadsCard">
+ <div class="row between">
+ <span class="dash-section-label">Meine Fäden</span>
+ <button type="button" id="dashOpenThreadsBtn" style="padding:3px 10px;font-size:0.8rem;">Verwalten</button>
+ </div>
+ <div class="dash-threads-list" id="dashThreadsList"></div>
+ </div>
 
  <!-- KOMPAKTE MOBILE FORTSCHRITTSZEILE + WORT-SPRINT TRIGGER -->
  <div class="dash-mobile-progress-bar dash-mobile-only">
@@ -893,6 +906,42 @@
  </div>
  </section>
 
+ <!-- VIEW 8: FADEN (GESPRÄCHSFÄDEN / SPICKZETTEL FÜR TERMINE & ALLTAG) -->
+ <section id="view-threads" class="view">
+ <div class="card card-gold-top threads-shell">
+ <div class="row between" style="gap:8px;flex-wrap:wrap;">
+ <div>
+ <h2 style="margin:0;">Faden</h2>
+ <p class="small" style="margin:2px 0 0;">Stelle dir Sätze &amp; Mengen für Arzt, Amt oder Einkauf zusammen und rolle sie im Vollbild durch.</p>
+ </div>
+ <button type="button" class="primary" id="threadNewBtn" style="padding:7px 13px;font-size:0.84rem;">+ Neuer Faden</button>
+ </div>
+
+ <div class="threads-chips-bar" id="threadsChipsBar" role="tablist" aria-label="Deine Fäden"></div>
+
+ <div class="thread-editor-header">
+ <input type="text" id="threadNameInput" class="thread-name-input" maxlength="60" aria-label="Name des Fadens" placeholder="Name (z. B. Arzttermin, Baumarkt…)" />
+ <div class="row" style="gap:6px;flex-wrap:wrap;">
+ <button type="button" class="teal" id="threadPlayWheelBtn" style="padding:7px 13px;font-size:0.84rem;">▶ Groß zeigen</button>
+ <button type="button" id="threadCollectBubblesBtn" style="padding:7px 12px;font-size:0.84rem;">+ Aus Fast Bubbles</button>
+ <button type="button" class="icon-only-btn" id="threadDeleteBtn" title="Faden löschen oder leeren" aria-label="Faden löschen oder leeren">🗑️</button>
+ </div>
+ </div>
+
+ <div class="thread-empty-hint hidden" id="threadEmptyHint">
+ <strong>Dieser Faden ist noch leer.</strong>
+ <p class="small" style="margin:4px 0 0;">Tippe in den <em>Fast Bubbles</em> auf <strong>📌</strong> (oder schreibe direkt unten einen eigenen Satz), um Sätze &amp; Mengen hier zu sammeln.</p>
+ </div>
+
+ <div class="thread-items-list" id="threadItemsList"></div>
+
+ <div class="thread-quick-add-row">
+ <input type="text" id="threadQuickAddInput" placeholder="Eigenen Satz direkt zum Faden hinzufügen…" autocomplete="off" />
+ <button type="button" class="primary" id="threadQuickAddBtn" style="padding:8px 14px;font-size:0.84rem;">+ Hinzufügen</button>
+ </div>
+ </div>
+ </section>
+
  <!-- VIEW 4: INFO & ALLTAGSBEISPIELE -->
  <section id="view-guidelines" class="view">
  <div class="card card-teal-top">
@@ -1369,12 +1418,16 @@
  <button type="button" class="dialog-card-speak-btn hidden" id="dialogCardSpeakBtn" title="Übersetzung vorlesen" aria-label="Übersetzung vorlesen">
  <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.8a9 9 0 0 1 0 12.4"/></svg>
  </button>
+ <button type="button" class="dialog-thread-pill hidden" id="dialogThreadPillBtn" title="Aktiven Faden im Vollbild-Rollrad zeigen" aria-label="Faden im Vollbild zeigen">
+ <span id="dialogThreadPillText">Faden · 0</span>
+ </button>
  <div class="dialog-card-actions">
  <button type="button" class="dialog-card-icon-btn" id="dialogCopyAgainBtn" title="Übersetzung kopieren" aria-label="Übersetzung kopieren">
  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
  </button>
- <button type="button" class="dialog-card-icon-btn" id="dialogPinBtn" title="Satz anpinnen" aria-label="Satz anpinnen">
+ <button type="button" class="dialog-card-icon-btn dialog-pin-btn" id="dialogPinBtn" title="Zum Faden pinnen" aria-label="Zum Faden pinnen">
  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+ <span class="pin-count-badge hidden" id="dialogPinCountBadge">0</span>
  </button>
  <button type="button" class="dialog-card-icon-btn dialog-card-mobile-action" id="dialogCardAddBtn" title="Eigenen Satz hinzufügen" aria-label="Eigenen Satz hinzufügen">
  <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -1444,12 +1497,27 @@
  </div>
  </div>
 
- <!-- VOLLBILD-VORZEIGEKARTE (ZUM HINHALTEN IM ALLTAG) -->
+ <!-- VOLLBILD-VORZEIGEKARTE (ZUM HINHALTEN IM ALLTAG + iPHONE-WECKER-ROLLRAD FÜR FÄDEN) -->
  <div class="showcard-backdrop hidden" id="fullscreenShowCard" role="dialog" aria-modal="true" aria-label="Vorzeigekarte">
+ <div class="showcard-wheel-header hidden" id="showCardWheelHeader">
+ <span class="showcard-wheel-title" id="showCardWheelTitle">Faden</span>
+ <span class="showcard-wheel-counter" id="showCardWheelCounter">1 / 1</span>
+ <button type="button" class="icon-only-btn sm" id="showCardCloseBtn" aria-label="Vorzeigekarte schließen">✕</button>
+ </div>
+ <div class="showcard-wheel-stage" id="showCardWheelStage">
+ <div class="showcard-wheel-preview prev hidden" id="showCardWheelPrev" role="button" tabindex="0" aria-label="Vorheriger Satz"></div>
+ <div class="showcard-wheel-active">
  <span class="showcard-lang-tag" id="showCardLangTag">–</span>
  <div class="showcard-main-text" id="showCardMainText">–</div>
  <div class="showcard-pronunciation" id="showCardPronText"></div>
  <div class="showcard-sub-text" id="showCardSubText">–</div>
+ </div>
+ <div class="showcard-wheel-preview next hidden" id="showCardWheelNext" role="button" tabindex="0" aria-label="Nächster Satz"></div>
+ </div>
+ <div class="showcard-wheel-nav hidden" id="showCardWheelNav">
+ <button type="button" id="showCardPrevBtn" aria-label="Vorheriger Satz">▲ Zurück</button>
+ <button type="button" id="showCardNextBtn" aria-label="Nächster Satz">▼ Weiter</button>
+ </div>
  <div class="showcard-actions">
  <button type="button" class="teal btn-ico-wrap hidden" id="showCardSpeakBtn">
  <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
@@ -1460,7 +1528,7 @@
  <span>Kopieren</span>
  </button>
  </div>
- <span class="small" style="margin-top:12px;opacity:0.7;">Antippen zum Schließen</span>
+ <span class="small" id="showCardCloseHint" style="margin-top:8px;opacity:0.7;">Antippen zum Schließen</span>
  </div>
 
  <!-- MODAL: BEITRAG NACHBEARBEITEN & FORMATIEREN (WÄHREND / NACH DEM MEETING) -->
@@ -2066,6 +2134,7 @@
   <script src="./js/app-translate.js"></script>
   <script src="./js/app-room.js"></script>
   <script src="./js/app-bubbles.js"></script>
+  <script src="./js/app-threads.js"></script>
   <script src="./js/app-home-onboarding.js"></script>
 </body>
 </html>

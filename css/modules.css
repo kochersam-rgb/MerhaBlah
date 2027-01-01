@@ -882,4 +882,179 @@
  gap: 8px;
  }
 
+ /* =========================================================================
+    V14.37: FADEN-ANSICHT (#view-threads) & DASHBOARD-FÄDEN-KARTE
+    ========================================================================= */
+ .threads-shell {
+ display: flex;
+ flex-direction: column;
+ gap: 14px;
+ }
+ .threads-chips-bar {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 8px;
+ }
+ .thread-select-chip {
+ display: inline-flex;
+ align-items: center;
+ gap: 7px;
+ padding: 7px 12px;
+ border-radius: 999px;
+ font-size: 0.84rem;
+ font-weight: 700;
+ background: var(--surface-2);
+ border: 1.5px solid var(--border);
+ color: var(--text);
+ cursor: pointer;
+ }
+ .thread-select-chip.active {
+ background: #f59e0b;
+ border-color: #fbbf24;
+ color: #151206;
+ }
+ .thread-chip-count {
+ min-width: 20px;
+ height: 20px;
+ padding: 0 6px;
+ border-radius: 999px;
+ font-size: 0.72rem;
+ font-weight: 900;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ background: rgba(0, 0, 0, 0.2);
+ }
+ .thread-editor-header {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ padding: 10px 12px;
+ border-radius: 14px;
+ background: var(--surface-2);
+ border: 1px solid var(--border);
+ }
+ .thread-name-input {
+ flex: 1 1 200px;
+ min-width: 0;
+ font-size: 1rem;
+ font-weight: 800;
+ padding: 7px 10px;
+ border-radius: 10px;
+ }
+ .thread-empty-hint {
+ padding: 18px 14px;
+ border-radius: 14px;
+ background: var(--surface-2);
+ border: 1.5px dashed var(--border);
+ text-align: center;
+ }
+ .thread-items-list {
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
+ }
+ .thread-item-card {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ padding: 11px 12px;
+ border-radius: 14px;
+ background: var(--surface-2);
+ border: 1.5px solid var(--border);
+ }
+ .thread-item-num {
+ width: 26px;
+ height: 26px;
+ border-radius: 50%;
+ background: rgba(245, 158, 11, 0.18);
+ color: var(--gold);
+ font-size: 0.78rem;
+ font-weight: 900;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ flex-shrink: 0;
+ }
+ .thread-item-body {
+ flex: 1;
+ min-width: 0;
+ display: flex;
+ flex-direction: column;
+ gap: 2px;
+ cursor: pointer;
+ }
+ .thread-item-tgt {
+ font-size: 1.05rem;
+ font-weight: 800;
+ line-height: 1.28;
+ color: var(--text);
+ word-break: break-word;
+ }
+ .thread-item-pron {
+ font-size: 0.82rem;
+ font-weight: 700;
+ color: var(--teal);
+ }
+ .thread-item-src {
+ font-size: 0.8rem;
+ color: var(--muted);
+ }
+ .thread-item-ctrls {
+ display: flex;
+ align-items: center;
+ gap: 4px;
+ flex-shrink: 0;
+ }
+ .thread-quick-add-row {
+ display: flex;
+ gap: 8px;
+ flex-wrap: wrap;
+ padding-top: 4px;
+ }
+ .thread-quick-add-row input {
+ flex: 1 1 200px;
+ min-width: 0;
+ }
+ .dash-threads-list {
+ display: flex;
+ flex-direction: column;
+ gap: 7px;
+ }
+ .dash-thread-row {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px;
+ padding: 8px 10px;
+ border-radius: 12px;
+ background: var(--surface-2);
+ border: 1px solid var(--border);
+ }
+ .dash-thread-info {
+ display: flex;
+ flex-direction: column;
+ gap: 1px;
+ min-width: 0;
+ flex: 1;
+ cursor: pointer;
+ }
+ .dash-thread-info strong {
+ font-size: 0.9rem;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ white-space: nowrap;
+ }
+ @media (max-width: 640px) {
+ .thread-item-card {
+ flex-wrap: wrap;
+ }
+ .thread-item-ctrls {
+ width: 100%;
+ justify-content: flex-end;
+ }
+ }
+
 

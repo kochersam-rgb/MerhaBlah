@@ -1633,4 +1633,5 @@
  initDashboard();
  initOnboarding();
  initDialogOverlayAndPullDown();
+ if (typeof initThreadsFeature === "function") initThreadsFeature();
 

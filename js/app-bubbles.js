@@ -105,16 +105,20 @@
  const randJitter = (i, amp) => (Math.sin(i * 12.9898 + 4.1414) * 43758.5453 % 1) * amp;
 
  if (isOrbStage && Array.isArray(catsList) && catsList.length === n) {
+ const orbSize = (window.innerWidth <= 640) ? 146 : 168;
  catsList.forEach((cat, i) => {
  const th = getCatTheme(cat.id);
- const jx = randJitter(i + 1, 14);
- const jy = randJitter(i + 19, 14);
+ const jx = randJitter(i + 1, 18);
+ const jy = randJitter(i + 19, 18);
+ const realW = Math.max(els[i]?.offsetWidth || orbSize, 128);
+ const realH = Math.max(els[i]?.offsetHeight || orbSize, 128);
  if (typeof th.gx === "number" && typeof th.gy === "number" && (th.gx !== 0 || th.gy !== 0)) {
- positions.push({ x: th.gx + jx, y: th.gy + jy, w: 154, h: 154, weight: (th.w || 1) * getCategoryUsageBoost(cat) });
+ // v14.36: kompakterer Start-Abstand (0.72), damit Quadranten erhalten bleiben, aber eng & organisch ineinandergreifen
+ positions.push({ x: th.gx * 0.72 + jx, y: th.gy * 0.72 + jy, w: realW, h: realH, weight: (th.w || 1) * getCategoryUsageBoost(cat) });
  } else {
  const ang = i * 2.39996;
- const rad = 122 + Math.sqrt(i) * 74;
- positions.push({ x: Math.cos(ang) * rad + jx, y: Math.sin(ang) * rad + jy, w: 154, h: 154, weight: 1 });
+ const rad = 96 + Math.sqrt(i) * 64;
+ positions.push({ x: Math.cos(ang) * rad + jx, y: Math.sin(ang) * rad + jy, w: realW, h: realH, weight: 1 });
  }
  });
  } else {
@@ -125,14 +129,14 @@
  }));
  const avgW = dims.reduce((a, d) => a + d.w, 0) / n;
  const avgH = dims.reduce((a, d) => a + d.h, 0) / n;
- const aspect = Math.max(1.15, Math.min(2.3, avgW / Math.max(46, avgH)));
+ const aspect = Math.max(1.12, Math.min(2.15, avgW / Math.max(46, avgH)));
 
  for (let i = 0; i < n; i++) {
  if (i === 0) {
  positions.push({ x: randJitter(1, 10), y: randJitter(2, 8), w: dims[0].w, h: dims[0].h, weight: 1 });
  } else {
- const ang = i * 2.39996 + randJitter(i + 7, 0.22);
- const r = Math.sqrt(i) * (avgH * 1.18 + 14);
+ const ang = i * 2.39996 + randJitter(i + 7, 0.24);
+ const r = Math.sqrt(i) * (avgH * 1.06 + 10);
  const x = Math.cos(ang) * r * aspect + randJitter(i + 3, 18);
  const y = Math.sin(ang) * r + randJitter(i + 11, 14);
  positions.push({ x, y, w: dims[i].w, h: dims[i].h, weight: 1 });
@@ -140,23 +144,39 @@
  }
  }
 
- // Enge, aber garantierte Kollisionsauflösung + sanfte Schwerkraft zur Mitte (nah beieinander, nie überlappend)
- const padX = isOrbStage ? 12 : 12;
- const padY = isOrbStage ? 12 : 10;
- const zoomFactor = isOrbStage ? 0.54 : 0.53;
+ // v14.36: Organische Apple-Watch-Kreispackung für Kategorie-Orbs (greifen diagonal ineinander,
+ // ruhiger Abstand, kein starres Raster) + engere Packung für Satzwolken
+ const orbGap = 11;
+ const padX = 10;
+ const padY = 8;
+ const zoomFactor = 0.52;
 
- for (let iter = 0; iter < 28; iter++) {
+ for (let iter = 0; iter < 34; iter++) {
  let moved = false;
- // Bei Satzwolken sanft Richtung Zentrum ziehen, damit keine unnötigen Lücken bleiben
- if (!isOrbStage && iter < 14) {
+ if (iter < 18) {
+ const pull = isOrbStage ? 0.955 : 0.958;
  for (let i = 0; i < positions.length; i++) {
- positions[i].x *= 0.965;
- positions[i].y *= 0.965;
+ positions[i].x *= pull;
+ positions[i].y *= pull;
  }
  }
  for (let i = 0; i < positions.length; i++) {
  for (let j = i + 1; j < positions.length; j++) {
  const a = positions[i], b = positions[j];
+ if (isOrbStage) {
+ const dx = b.x - a.x;
+ const dy = b.y - a.y;
+ const dist = Math.hypot(dx, dy) || 0.001;
+ const minDist = (a.w * 0.5 + b.w * 0.5) + orbGap;
+ if (dist < minDist) {
+ moved = true;
+ const push = (minDist - dist) * 0.52;
+ const nx = dx / dist;
+ const ny = dy / dist;
+ a.x -= nx * push; a.y -= ny * push;
+ b.x += nx * push; b.y += ny * push;
+ }
+ } else {
  const minDX = (a.w + b.w) * zoomFactor + padX;
  const minDY = (a.h + b.h) * zoomFactor + padY;
  const dx = b.x - a.x;
@@ -175,7 +195,8 @@
  }
  }
  }
- if (!moved && iter >= 14) break;
+ }
+ if (!moved && iter >= 18) break;
  }
 
  // Schwerpunkt zentrieren
@@ -811,7 +832,30 @@
  return getDialogText(currentPhraseId, langCode, currentTemplateVal);
  }
 
+ function getCurrentCardThreadCandidate() {
+ const uiLang = AppState.appLang || "de";
+ const tgtLang = AppState.defaultTargetLang || "en";
+ const srcText = getCurrentActiveText(uiLang);
+ const primaryStrong = document.querySelector("#dialogMultiLangGrid .ml-item.is-primary-target .ml-target-main");
+ const tgtText = (primaryStrong?.textContent && primaryStrong.textContent !== "…")
+ ? primaryStrong.textContent.trim()
+ : getCurrentActiveText(tgtLang);
+ const pronText = buildFastBubblePronunciation(tgtText, tgtLang);
+ return {
+ phraseId: currentPhraseId || null,
+ templateVal: currentTemplateVal || null,
+ srcLang: uiLang,
+ tgtLang,
+ srcText,
+ tgtText,
+ pronText
+ };
+ }
+
  function isCurrentPhrasePinned() {
+ if (typeof window.findItemIndexInActiveThread === "function") {
+ return window.findItemIndexInActiveThread(getCurrentCardThreadCandidate()) >= 0;
+ }
  const txtDe = getCurrentActiveText("de");
  if (!txtDe) return false;
  return getQuickOwnPhrases().some((x) => (currentPhraseId && x.phraseId === currentPhraseId) || x.de === txtDe);
@@ -826,11 +870,30 @@
 
  function updateDialogPinButtonState() {
  const btn = document.getElementById("dialogPinBtn");
- if (!btn) return;
+ const badge = document.getElementById("dialogPinCountBadge");
+ const card = document.getElementById("dialogActiveCard");
+ const pill = document.getElementById("dialogThreadPillBtn");
+ const pillTxt = document.getElementById("dialogThreadPillText");
  const pinned = isCurrentPhrasePinned();
+ const th = typeof window.getActiveThread === "function" ? window.getActiveThread() : null;
+ const count = th ? th.items.length : 0;
+
+ if (btn) {
  btn.classList.toggle("active", pinned);
  btn.setAttribute("aria-pressed", pinned ? "true" : "false");
- btn.title = pinned ? "Angepinnt (erneut tippen zum Lösen)" : "Satz anpinnen";
+ btn.title = pinned ? "Im Faden angepinnt (erneut tippen zum Entfernen)" : "Satz an den aktiven Faden pinnen";
+ }
+ if (badge) {
+ badge.textContent = String(count);
+ badge.classList.toggle("hidden", count === 0);
+ }
+ if (card) {
+ card.classList.toggle("is-pinned-in-thread", pinned);
+ }
+ if (pill && pillTxt) {
+ pill.classList.toggle("hidden", count === 0);
+ pillTxt.textContent = `${th?.name || "Faden"} · ${count}`;
+ }
  }
 
  // =========================================================================
@@ -1262,6 +1325,22 @@
  }
 
  function openFullscreenShowCard(mainText, langCode, subText) {
+ // v14.37: Wenn der aktive Faden diesen Satz enthält (und >= 2 Sätze hat),
+ // direkt im iPhone-Wecker-Rollrad ab diesem Satz öffnen!
+ if (typeof window.getActiveThread === "function" && typeof window.openThreadWheelShowCard === "function") {
+ const th = window.getActiveThread();
+ if (th && th.items.length >= 2) {
+ const idx = th.items.findIndex((it) => {
+ const d = typeof window.getThreadItemDisplay === "function" ? window.getThreadItemDisplay(it) : it;
+ return (d.tgtText === mainText) || (subText && d.srcText === subText);
+ });
+ if (idx >= 0) {
+ window.openThreadWheelShowCard(th, idx);
+ return;
+ }
+ }
+ }
+ if (typeof window.resetShowCardWheelState === "function") window.resetShowCardWheelState();
  const el = document.getElementById("fullscreenShowCard");
  const tag = document.getElementById("showCardLangTag");
  const main = document.getElementById("showCardMainText");
@@ -1296,6 +1375,7 @@
  }
 
  function closeFullscreenShowCard() {
+ if (typeof window.resetShowCardWheelState === "function") window.resetShowCardWheelState();
  document.getElementById("fullscreenShowCard")?.classList.add("hidden");
  }
 
@@ -1444,6 +1524,20 @@
  });
  }
 
+ function triggerCardToolbarWave() {
+ if (typeof window.isLiteModeActive === "function" && window.isLiteModeActive()) return;
+ const btns = document.querySelectorAll("#dialogActiveCard .dialog-card-toolbar button:not(.hidden)");
+ btns.forEach((btn, idx) => {
+ btn.classList.remove("is-toolbar-wave");
+ clearTimeout(btn._waveStartTimer);
+ clearTimeout(btn._waveEndTimer);
+ btn._waveStartTimer = setTimeout(() => {
+ btn.classList.add("is-toolbar-wave");
+ btn._waveEndTimer = setTimeout(() => btn.classList.remove("is-toolbar-wave"), 440);
+ }, idx * 55);
+ });
+ }
+
  async function selectPhraseStep({ phraseId, templateVal, customText, customFollowups = [], rootNode, stageIdx, pushHistory = true }) {
  dialogForwardStack = [];
  if (pushHistory && (currentPhraseId || currentCustomText)) {
@@ -1470,11 +1564,10 @@
 
  trackPhraseUsage(phraseId || "custom", getCurrentActiveText("de"));
 
- const copyTxt = getCurrentActiveText(AppState.defaultTargetLang) || getCurrentActiveText(AppState.appLang);
- try { await navigator.clipboard?.writeText(copyTxt); } catch (_) {}
- showAppToast(`${t("dialogCopyBtn")}: „${copyTxt}“`);
-
+ // v14.36: Kein automatisches Überschreiben der Zwischenablage und kein „Kopieren“-Popup mehr!
+ // Stattdessen dezente Aufleucht-Welle durch die Toolbar-Icons der Übersetzungs-Karte.
  renderDialogOverlayView();
+ triggerCardToolbarWave();
  }
 
  function attachSafeBubbleClick(btn, handler) {
@@ -2428,29 +2521,24 @@
  showAppToast(`${t("dialogCopyBtn")}: „${txt}“`);
  });
 
- // Anpinnen / Entpinnen Toggle
- document.getElementById("dialogPinBtn")?.addEventListener("click", () => {
- const txtDe = getCurrentActiveText("de");
- if (!txtDe) return;
- try {
- const list = getQuickOwnPhrases();
- const existsIdx = list.findIndex((x) => (currentPhraseId && x.phraseId === currentPhraseId) || x.de === txtDe);
- if (existsIdx >= 0) {
- list.splice(existsIdx, 1);
- localStorage.setItem(QUICK_OWN_KEY, JSON.stringify(list));
- showAppToast("Aus Favoriten entfernt.");
- } else {
- list.unshift({
- id: "q_" + Date.now(),
- ...(currentPhraseId ? { phraseId: currentPhraseId } : {}),
- de: txtDe,
- [AppState.appLang]: getCurrentActiveText(AppState.appLang)
- });
- localStorage.setItem(QUICK_OWN_KEY, JSON.stringify(list.slice(0, 60)));
- showAppToast(t("dialogPinBtn") + " ✓");
+ // Anpinnen / Entpinnen direkt in den aktiven Faden (v14.37)
+ document.getElementById("dialogPinBtn")?.addEventListener("click", (ev) => {
+ ev.stopPropagation();
+ const cand = getCurrentCardThreadCandidate();
+ if (!cand.tgtText && !cand.srcText) return;
+ if (typeof window.toggleItemInActiveThread === "function") {
+ const res = window.toggleItemInActiveThread(cand);
+ const thName = window.getActiveThread?.()?.name || "Faden";
+ showAppToast(res.added ? `An „${thName}“ gepinnt (${res.count}) ✓` : `Aus „${thName}“ entfernt.`);
  }
- updateDialogPinButtonState();
- } catch (_) {}
+ });
+ document.getElementById("dialogThreadPillBtn")?.addEventListener("click", (ev) => {
+ ev.stopPropagation();
+ if (typeof window.openThreadWheelShowCard === "function" && typeof window.getActiveThread === "function") {
+ const th = window.getActiveThread();
+ const idx = Math.max(0, window.findItemIndexInActiveThread?.(getCurrentCardThreadCandidate()) ?? 0);
+ window.openThreadWheelShowCard(th, idx);
+ }
  });
 
  document.getElementById("dialogActiveCard")?.addEventListener("pointerdown", (ev) => {

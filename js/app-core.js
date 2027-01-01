@@ -2517,7 +2517,13 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
  document.body.classList.toggle("view-locked-split", showLangBar);
  if (showLangBar) window.scrollTo(0, 0);
  syncAllLanguageControls();
- if (tabName === "home") renderDashboard();
+ if (tabName === "home") {
+ renderDashboard();
+ if (typeof renderDashboardThreadsCard === "function") renderDashboardThreadsCard();
+ }
+ if (tabName === "threads" && typeof renderThreadsView === "function") {
+ renderThreadsView();
+ }
  if (tabName === "tandem") {
  updateTandemLabels();
  setTandemMode(tandemMode);
@@ -2967,6 +2973,7 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
  history: getTranslationHistory(),
  activity: getDailyActivity(),
  customDialogNodes: getCustomDialogNodes(),
+ threads: JSON.parse(localStorage.getItem("merhablah_threads_v1") || "null"),
  rooms
  }
  };
@@ -3019,6 +3026,9 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
  }
  if (d.customDialogNodes && typeof d.customDialogNodes === "object") {
  localStorage.setItem(CUSTOM_DIALOG_NODES_KEY, JSON.stringify(d.customDialogNodes));
+ }
+ if (d.threads && Array.isArray(d.threads.threads)) {
+ localStorage.setItem("merhablah_threads_v1", JSON.stringify(d.threads));
  }
  if (d.rooms && typeof d.rooms === "object") {
  Object.entries(d.rooms).forEach(([k, val]) => {
