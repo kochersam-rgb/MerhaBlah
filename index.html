@@ -8,7 +8,7 @@
  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
  <link rel="manifest" href="./site.webmanifest" />
- <title>MerhaBlah v14.44 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
+ <title>MerhaBlah v14.46 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/modules.css" />
   <link rel="stylesheet" href="./css/bubbles.css" />
@@ -83,11 +83,11 @@
  </button>
  <button type="button" class="launcher-tile" id="menuFastBubblesBtn">
  <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="10" r="4"/><circle cx="16.5" cy="8.5" r="2.5"/><circle cx="14.5" cy="16.5" r="3.5"/></svg></span>
- <span>Schnellwahl</span>
+ <span data-i18n="navQuickSelect">Schnellwahl</span>
  </button>
  <button type="button" class="launcher-tile drawer-nav-btn" data-tab="threads">
  <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7c3-3 6 3 9 0s5 3 7 0"/><path d="M4 13c3-3 6 3 9 0s5 3 7 0"/><path d="M4 19c3-3 6 3 9 0s5 3 7 0"/></svg></span>
- <span>Faden</span>
+ <span data-i18n="navThreads">Faden</span>
  </button>
  <button type="button" class="launcher-tile drawer-nav-btn" data-tab="translate">
  <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h7M7 3v2m3 2c-1 3-3 5-6 7m1-4c2 2 4 3 6 4"/><path d="M14 19l4-9 4 9m-6.5-2.5h5"/></svg></span>
@@ -169,7 +169,7 @@
  <div class="dash-compliment-text">
  <span class="dash-compliment-kicker hidden" id="dashComplimentKicker"></span>
  <span class="dash-compliment-hello typo-editorial" id="dashComplimentText"><span id="dashComplimentTyped"></span><span class="dash-compliment-caret" id="dashComplimentCaret" aria-hidden="true"></span></span>
- <span class="dash-compliment-meta-strip" id="dashComplimentMeta">16 Sprachen · Offline bereit</span>
+ <span class="dash-compliment-meta-strip" id="dashComplimentMeta" data-i18n="homeOfflineBadge">17 Sprachen · Offline bereit</span>
  </div>
  <button type="button" class="dash-compliment-dismiss-btn" id="dashComplimentDismissBtn" aria-label="Begrüßung ausblenden" title="Begrüßung ausblenden">✕</button>
  </div>
@@ -179,7 +179,7 @@
  <div class="dash-col">
  <!-- FARBLICH HERVORGEHOBENER KOMBI-SCHNELLÜBERSETZER (MEHRZEILIG) -->
  <div class="dash-quick-translator">
- <textarea id="dashQuickInput" class="dash-qt-input" rows="2" placeholder="Schnell übersetzen oder eigenen Satz erfassen…"></textarea>
+ <textarea id="dashQuickInput" class="dash-qt-input" rows="2" data-i18n-placeholder="dashQtPlaceholder" placeholder="Schnell übersetzen oder eigenen Satz erfassen…"></textarea>
  <div class="dash-qt-toolbar">
  <div class="row" style="gap:6px;">
  <button type="button" class="audio-icon-btn hidden" id="micDashBtn" aria-label="Spracheingabe" title="Spracheingabe">
@@ -188,7 +188,7 @@
  <select id="dashQuickTgtSelect" class="dash-qt-code-select" aria-label="Zielsprache"></select>
  </div>
  <button type="button" class="primary btn-ico-wrap" id="dashQuickGoBtn" style="padding:8px 15px;font-size:0.9rem;">
- <span>Übersetzen</span>
+ <span data-i18n="btnTranslateNow">Übersetzen</span>
  <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
  </button>
  </div>
@@ -211,7 +211,7 @@
  <!-- LIVE-SUCHE ÜBER VERLAUF, FAVORITEN & ALLTAGSSÄTZE -->
  <div class="dash-search-box">
  <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--muted);width:17px;height:17px;"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
- <input type="search" id="homeSearchInput" placeholder="Verlauf, Favoriten &amp; Alltagssätze suchen…" autocomplete="off" />
+ <input type="search" id="homeSearchInput" data-i18n-placeholder="dashSearchPlaceholder" placeholder="Verlauf, Favoriten &amp; Alltagssätze suchen…" autocomplete="off" />
  <button type="button" class="icon-only-btn sm hidden" id="homeSearchClearBtn" aria-label="Suche leeren">✕</button>
  </div>
  <div class="dash-search-results hidden" id="homeSearchResults"></div>
@@ -222,8 +222,8 @@
  <!-- GESPEICHERTE GESPRÄCHS-FÄDEN (SCHNELLZUGRIFF FÜR TERMINE) -->
  <div class="dash-soft-surface" id="dashThreadsCard">
  <div class="row between">
- <span class="dash-section-label">Meine Fäden</span>
- <button type="button" id="dashOpenThreadsBtn" style="padding:3px 10px;font-size:0.8rem;">Verwalten</button>
+ <span class="dash-section-label" data-i18n="dashMyThreads">Meine Fäden</span>
+ <button type="button" id="dashOpenThreadsBtn" data-i18n="btnManage" style="padding:3px 10px;font-size:0.8rem;">Verwalten</button>
  </div>
  <div class="dash-threads-list" id="dashThreadsList"></div>
  </div>
@@ -232,14 +232,14 @@
  <div class="dash-mobile-progress-bar dash-mobile-only">
  <span style="white-space:nowrap;font-weight:700;font-size:0.86rem;" id="dashMobileProgressText">0 / 0 sitzen</span>
  <div class="dash-mini-track"><div class="dash-mini-fill" id="dashMobileProgressFill"></div></div>
- <button type="button" class="teal" id="dashMobileSprintToggle" style="padding:5px 12px;font-size:0.82rem;border-radius:999px;">Wort-Sprint</button>
+ <button type="button" class="teal" id="dashMobileSprintToggle" data-i18n="dashWordSprint" style="padding:5px 12px;font-size:0.82rem;border-radius:999px;">Wort-Sprint</button>
  </div>
 
  <!-- LETZTE ÜBERSETZUNGEN (KLAR GERAHMT + TRENNLINIEN + COPY-BUTTON) -->
  <div class="dash-soft-surface">
  <div class="row between">
- <span class="dash-section-label">Verlauf</span>
- <button type="button" class="hidden" id="dashClearHistoryBtn" style="padding:3px 9px;font-size:0.8rem;">Leeren</button>
+ <span class="dash-section-label" data-i18n="dashHistory">Verlauf</span>
+ <button type="button" class="hidden" id="dashClearHistoryBtn" data-i18n="btnClear" style="padding:3px 9px;font-size:0.8rem;">Leeren</button>
  </div>
  <div class="dash-history-list" id="dashHistoryList"></div>
  </div>
@@ -250,7 +250,7 @@
  <!-- VISUELLER LERNFORTSCHRITT & AKTIVITÄT (DESKTOP) -->
  <div class="dash-soft-surface dash-desktop-only" id="dashProgressBlock">
  <div class="row between">
- <span class="dash-section-label">Fortschritt</span>
+ <span class="dash-section-label" data-i18n="dashProgress">Fortschritt</span>
  <span class="small" style="font-weight:700;" id="dashProgressLangTag"></span>
  </div>
  <div class="dash-visual-row">
@@ -269,14 +269,14 @@
 
  <div>
  <div class="row between" style="margin-bottom:4px;">
- <span class="small">Letzte 7 Tage</span>
+ <span class="small" data-i18n="dashLast7Days">Letzte 7 Tage</span>
  <span class="small" style="font-weight:700;" id="dashWeekTotal">0</span>
  </div>
  <div class="dash-spark-bars" id="dashSparkBars"></div>
  </div>
 
  <div class="dash-lang-mix hidden" id="dashLangMixWrap">
- <span class="small">Sprachen-Mix</span>
+ <span class="small" data-i18n="dashLangMix">Sprachen-Mix</span>
  <div id="dashLangMixList" style="display:flex;flex-direction:column;gap:6px;"></div>
  </div>
  </div>
@@ -284,7 +284,7 @@
  <!-- SATZ DES TAGES (MIT RANDOMIZE-BUTTON) -->
  <div class="dash-soft-surface dash-desktop-only" id="dashDailyPhraseBlock">
  <div class="row between">
- <span class="dash-section-label">Satz des Tages</span>
+ <span class="dash-section-label" data-i18n="dashDailyPhrase">Satz des Tages</span>
  <div class="row" style="gap:5px;">
  <button type="button" class="icon-only-btn sm" id="dashDailyRandomBtn" aria-label="Zufälliger Satz" title="Neuer Zufallssatz">
  <svg viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
@@ -305,7 +305,7 @@
  <div class="dash-sprint-card dash-desktop-only" id="dashSprintBlock">
  <div class="sprint-bg-rings" aria-hidden="true"></div>
  <div class="row between" style="position:relative;z-index:1;gap:8px;">
- <span class="dash-section-label">Wort-Sprint · 10 Karten</span>
+ <span class="dash-section-label" data-i18n="dashSprintTitle">Wort-Sprint · 10 Karten</span>
  <div class="row" style="gap:8px;align-items:center;">
  <span class="small" style="font-weight:700;" id="dashSprintScore">Runde: 0/10 · Best: 0</span>
  <button type="button" class="sprint-mobile-close-btn" id="dashSprintMobileCloseBtn" aria-label="Wort-Sprint schließen" title="Wort-Sprint schließen">✕</button>
@@ -327,10 +327,10 @@
  </div>
 
  <div id="dashSprintIdle" style="display:flex;flex-direction:column;gap:10px;position:relative;z-index:1;">
- <p class="small" style="line-height:1.42;margin:0;">Kurze Auflockerung: 10 Alltagssätze erraten. Auch Fehler zählen als Fortschritt – alle 5 Karten winkt ein Meilenstein!</p>
+ <p class="small" data-i18n="dashSprintDesc" style="line-height:1.42;margin:0;">Kurze Auflockerung: 10 Alltagssätze erraten. Auch Fehler zählen als Fortschritt – alle 5 Karten winkt ein Meilenstein!</p>
  <div class="row between" style="gap:8px;flex-wrap:wrap;">
- <button type="button" class="teal" id="dashSprintStartBtn" style="padding:8px 16px;font-size:0.88rem;font-weight:800;">Sprint starten (10)</button>
- <button type="button" id="dashSprintToLearnBtn" style="padding:7px 12px;font-size:0.82rem;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2);color:#e2e8f0;">Zur Lernkartei</button>
+ <button type="button" class="teal" id="dashSprintStartBtn" data-i18n="dashSprintStart" style="padding:8px 16px;font-size:0.88rem;font-weight:800;">Sprint starten (10)</button>
+ <button type="button" id="dashSprintToLearnBtn" data-i18n="dashSprintToLearn" style="padding:7px 12px;font-size:0.82rem;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2);color:#e2e8f0;">Zur Lernkartei</button>
  </div>
  </div>
 
@@ -342,7 +342,7 @@
  </div>
  </div>
 
- <div class="home-pulldown-cue" style="opacity:0.8;margin-top:auto;font-size:0.84rem;">
+ <div class="home-pulldown-cue" data-i18n="pullDownCue" style="opacity:0.8;margin-top:auto;font-size:0.84rem;">
  ↓ Nach unten ziehen: Gesprächshilfe für den Alltag
  </div>
  </div>
@@ -554,9 +554,9 @@
  <div class="room-info-popover hidden" id="roomInfoPopover" role="region" aria-label="Raum-Informationen">
  <div class="room-info-pop-grid" id="roomInfoPopBody"></div>
  <div class="room-info-pop-actions">
- <button type="button" class="teal" id="roomInfoPopRefreshBtn" style="padding:4px 10px;font-size:0.76rem;">↻ Aktualisieren</button>
+ <button type="button" class="teal" id="roomInfoPopRefreshBtn" data-i18n="roomRefreshBtn" style="padding:4px 10px;font-size:0.76rem;">↻ Aktualisieren</button>
  <button type="button" id="roomInfoPopQrBtn" style="padding:4px 10px;font-size:0.76rem;">QR / Teilen</button>
- <button type="button" id="roomInfoPopCloseBtn" style="padding:4px 10px;font-size:0.76rem;">Schließen</button>
+ <button type="button" id="roomInfoPopCloseBtn" data-i18n="btnClose" style="padding:4px 10px;font-size:0.76rem;">Schließen</button>
  </div>
  </div>
 
@@ -581,11 +581,11 @@
  <!-- Einklappbarer Einrichtungs- & Werkzeugbereich -->
  <div class="room-setup-panel" id="roomSetupPanel">
  <div class="room-setup-grid">
- <input type="text" id="roomCodeInput" placeholder="Raum-Code (z. B. MB-7K4M-9P2X)" autocomplete="off" maxlength="32" />
- <input type="text" id="roomSenderInput" placeholder="Name (optional)" autocomplete="off" maxlength="80" />
- <input type="text" id="roomPronounsInput" placeholder="Pronomen: they/them" aria-label="Pronomen (optional)" autocomplete="off" maxlength="40" />
+ <input type="text" id="roomCodeInput" data-i18n-placeholder="roomCodePh" placeholder="Raum-Code (z. B. MB-7K4M-9P2X)" autocomplete="off" maxlength="32" />
+ <input type="text" id="roomSenderInput" data-i18n-placeholder="roomNamePh" placeholder="Name (optional)" autocomplete="off" maxlength="80" />
+ <input type="text" id="roomPronounsInput" data-i18n-placeholder="roomPronounsPh" placeholder="Pronomen: they/them" aria-label="Pronomen (optional)" autocomplete="off" maxlength="40" />
  <div class="room-setup-lang-wrap">
- <span class="room-setup-mini-lbl">Sprache</span>
+ <span class="room-setup-mini-lbl" data-i18n="roomLangWord">Sprache</span>
  <select id="roomLangSelect" aria-label="Sprache">
  <option value="de">Deutsch</option>
  <option value="tr">Türkçe</option>
@@ -598,16 +598,16 @@
  </div>
  <div class="room-setup-actions">
  <button type="button" class="primary" id="roomJoinBtn" data-i18n="roomJoinBtn">Beitreten</button>
- <button type="button" class="teal" id="roomCreateBtn">Neuer Raum</button>
+ <button type="button" class="teal" id="roomCreateBtn" data-i18n="roomCreateBtn">Neuer Raum</button>
  </div>
  <div class="room-tools-strip">
  <button type="button" class="room-tool-chip" id="roomTemplateBtn" title="Protokollvorlage &amp; Presets">
  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
- <span>Protokollvorlage</span>
+ <span data-i18n="roomProtoBtn">Protokollvorlage</span>
  </button>
  <button type="button" class="room-tool-chip" id="roomAudioInfoBtn" title="Mikrofon, Lautsprecher &amp; Audio-Hilfe">
  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
- <span>Audio-Hilfe</span>
+ <span data-i18n="roomAudioHelp">Audio-Hilfe</span>
  </button>
  </div>
  </div>
@@ -624,8 +624,8 @@
  <div id="roomAgendaBody" style="display:flex;flex-direction:column;gap:7px;">
  <div class="room-agenda-list" id="roomAgendaList"></div>
  <div class="room-agenda-add">
- <input type="text" id="roomAgendaInput" placeholder="Neuen Traktandenpunkt ergänzen…" autocomplete="off" maxlength="500" />
- <button type="button" class="teal" id="roomAgendaAddBtn" style="padding:6px 11px;font-size:0.8rem;">+ Punkt</button>
+ <input type="text" id="roomAgendaInput" data-i18n-placeholder="roomAgendaPh" placeholder="Neuen Traktandenpunkt ergänzen…" autocomplete="off" maxlength="500" />
+ <button type="button" class="teal" id="roomAgendaAddBtn" data-i18n="roomAgendaAdd" style="padding:6px 11px;font-size:0.8rem;">+ Punkt</button>
  </div>
  </div>
  </div>
@@ -653,15 +653,15 @@
  <span class="room-code-pill" id="roomFocusCodeLabel"></span>
  </div>
  <div class="room-focus-header-right">
- <button type="button" class="room-focus-write-btn" id="roomFocusHeaderToggleBtn" title="Lesefokus verlassen und Beitrag schreiben">✎ Schreiben</button>
+ <button type="button" class="room-focus-write-btn" id="roomFocusHeaderToggleBtn" data-i18n="roomWriteBtn" title="Lesefokus verlassen und Beitrag schreiben">✎ Schreiben</button>
  </div>
  </div>
 
  <div class="room-filter-bar">
  <div class="room-filter-pills" id="roomFilterPills" role="tablist" aria-label="Beiträge filtern">
- <button type="button" class="room-filter-pill active" data-room-filter="all">Alle</button>
- <button type="button" class="room-filter-pill" data-room-filter="interpreter">Protokoll</button>
- <button type="button" class="room-filter-pill" data-room-filter="participant">Chat</button>
+ <button type="button" class="room-filter-pill active" data-room-filter="all" data-i18n="roomFilterAll">Alle</button>
+ <button type="button" class="room-filter-pill" data-room-filter="interpreter" data-i18n="roomFilterProto">Protokoll</button>
+ <button type="button" class="room-filter-pill" data-room-filter="participant" data-i18n="roomFilterChat">Chat</button>
  </div>
  <div class="room-filter-right">
  <span class="small" id="roomMsgCountHint"></span>
@@ -674,7 +674,7 @@
 
  <div class="room-feed-wrap">
  <div class="room-feed" id="roomFeed"></div>
- <button type="button" class="room-new-msgs-btn hidden" id="roomNewMsgsBtn">↓ Neue Beiträge</button>
+ <button type="button" class="room-new-msgs-btn hidden" id="roomNewMsgsBtn" data-i18n="roomNewMsgsBtn">↓ Neue Beiträge</button>
  </div>
 
  <!-- Dezente Live-Vorschau (nur sichtbar, sobald Formatierungen im Entwurf stecken) -->
@@ -705,11 +705,11 @@
  <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
  </button>
  </div>
- <button type="button" class="room-focus-pref-btn" id="roomFocusPrefBtn" title="Ruhigen Lesefokus öffnen (nur Feed &amp; Reaktionen)">📖 Lesefokus</button>
+ <button type="button" class="room-focus-pref-btn" id="roomFocusPrefBtn" data-i18n="roomFocusBtn" title="Ruhigen Lesefokus öffnen (nur Feed &amp; Reaktionen)">📖 Lesefokus</button>
  </div>
  <div class="room-composer-main">
- <textarea class="room-composer-input" id="roomMsgInput" rows="1" placeholder="Beitrag schreiben…" maxlength="6000"></textarea>
- <button type="button" class="primary" id="roomSendBtn">Senden</button>
+ <textarea class="room-composer-input" id="roomMsgInput" rows="1" data-i18n-placeholder="roomComposerPh" placeholder="Beitrag schreiben…" maxlength="6000"></textarea>
+ <button type="button" class="primary" id="roomSendBtn" data-i18n="btnSend">Senden</button>
  </div>
  </div>
  </div>
@@ -730,8 +730,8 @@
  <div class="room-qr-url-box" id="roomQrDockUrl">–</div>
  <p class="small hidden" id="roomQrDockHint" style="font-size:0.73rem;margin:0;"></p>
  <div class="room-qr-btn-row">
- <button type="button" class="teal" id="roomQrDockCopyLinkBtn">Link kopieren</button>
- <button type="button" id="roomQrDockCopyCodeBtn">Code kopieren</button>
+ <button type="button" class="teal" id="roomQrDockCopyLinkBtn" data-i18n="roomCopyLink">Link kopieren</button>
+ <button type="button" id="roomQrDockCopyCodeBtn" data-i18n="roomCopyCode">Code kopieren</button>
  </div>
  </div>
  </div>
@@ -774,10 +774,10 @@
 
  <div class="learn-deck-drawer hidden" id="learnDeckDrawer">
  <div class="learn-deck-drawer-head">
- <span class="small">Wähle Lernstapel (Eigene Karten + 15 Kategorien aus der Gesprächshilfe):</span>
+ <span class="small" data-i18n="learnDeckSelectHint">Wähle Lernstapel (Eigene Karten + 15 Kategorien aus der Gesprächshilfe):</span>
  <div class="row" style="gap:6px;">
- <button type="button" id="learnDecksAllBtn" style="padding:4px 10px;font-size:0.78rem;">Alle 15 an</button>
- <button type="button" id="learnDecksCoreOnlyBtn" style="padding:4px 10px;font-size:0.78rem;">Nur Eigene &amp; Basis</button>
+ <button type="button" id="learnDecksAllBtn" data-i18n="learnAll15On" style="padding:4px 10px;font-size:0.78rem;">Alle 15 an</button>
+ <button type="button" id="learnDecksCoreOnlyBtn" data-i18n="learnOnlyOwn" style="padding:4px 10px;font-size:0.78rem;">Nur Eigene &amp; Basis</button>
  </div>
  </div>
  <div class="learn-deck-chips" id="learnDeckChips"></div>
@@ -913,38 +913,38 @@
  <section id="view-threads" class="view">
  <div class="card card-gold-top threads-shell">
  <div class="threads-head-compact">
- <h2 style="margin:0;font-size:1.18rem;">Dialog-Faden</h2>
- <p class="small threads-subcopy">Bereite dich auf ein Gespräch vor. Stell dir passende Sätze zusammen.</p>
+ <h2 data-i18n="threadsTitle" style="margin:0;font-size:1.18rem;">Dialog-Faden</h2>
+ <p class="small threads-subcopy" data-i18n="threadsSub">Bereite dich auf ein Gespräch vor. Stell dir passende Sätze zusammen.</p>
  </div>
 
  <div class="threads-chips-bar" id="threadsChipsBar" role="tablist" aria-label="Deine Fäden"></div>
 
  <div class="thread-title-row">
- <input type="text" id="threadNameInput" class="thread-name-input" maxlength="60" aria-label="Name des Fadens" placeholder="Name (z. B. Arzttermin, Baumarkt…)" />
+ <input type="text" id="threadNameInput" class="thread-name-input" maxlength="60" aria-label="Name des Fadens" data-i18n-placeholder="threadNamePlaceholder" placeholder="Name (z. B. Arzttermin, Baumarkt…)" />
  <button type="button" class="thread-trash-btn" id="threadDeleteBtn" title="Faden löschen oder leeren" aria-label="Faden löschen oder leeren">
  <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
  </button>
  </div>
 
- <button type="button" class="primary thread-save-btn" id="threadSaveReturnBtn">Speichern &amp; schließen</button>
+ <button type="button" class="primary thread-save-btn" id="threadSaveReturnBtn" data-i18n="threadSaveClose">Speichern &amp; schließen</button>
 
  <div class="thread-empty-hint hidden" id="threadEmptyHint">
- <strong>Dieser Faden ist noch leer.</strong>
- <p class="small" style="margin:4px 0 0;">Tippe unten auf die Sätze-Auswahl oder schreibe direkt deinen ersten Satz.</p>
+ <strong data-i18n="threadEmptyTitle">Dieser Faden ist noch leer.</strong>
+ <p class="small" data-i18n="threadEmptyDesc" style="margin:4px 0 0;">Tippe unten auf die Sätze-Auswahl oder schreibe direkt deinen ersten Satz.</p>
  </div>
 
  <div class="thread-items-list" id="threadItemsList"></div>
 
  <div class="thread-quick-add-box">
- <input type="text" id="threadQuickAddInput" placeholder="Eigenen Satz schreiben…" autocomplete="off" />
+ <input type="text" id="threadQuickAddInput" data-i18n-placeholder="threadQuickAddPlaceholder" placeholder="Eigenen Satz schreiben…" autocomplete="off" />
  <div class="thread-add-actions">
  <button type="button" class="primary thread-add-btn" id="threadQuickAddBtn" title="Geschriebenen Satz zum Faden hinzufügen">
  <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
- <span>Satz</span>
+ <span data-i18n="threadAddPhrase">Satz</span>
  </button>
  <button type="button" class="teal thread-add-btn" id="threadCollectBubblesBtn" title="Sätze aus den Schnellwahl-Kategorien sammeln">
  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="10" r="4"/><circle cx="16.5" cy="8.5" r="2.5"/><circle cx="14.5" cy="16.5" r="3.5"/></svg>
- <span>Auswahl</span>
+ <span data-i18n="threadAddBrowse">Auswahl</span>
  </button>
  </div>
  </div>
@@ -960,7 +960,7 @@
  <div class="card card-sky-top">
  <div class="row between" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;">
  <h2 data-i18n="guideTitle" style="margin:0;">Schnittstellen &amp; Datenschutz</h2>
- <button type="button" class="teal" id="guidelinesOpenPrivacyBtn" style="padding:6px 12px;font-size:0.8rem;">Datenschutz-Schalter öffnen</button>
+ <button type="button" class="teal" id="guidelinesOpenPrivacyBtn" data-i18n="infoOpenPrivacyBtn" style="padding:6px 12px;font-size:0.8rem;">Datenschutz-Schalter öffnen</button>
  </div>
  <div class="privacy-local-banner" style="margin-bottom:10px;">
  <strong>MerhaBlah sammelt keine Daten.</strong> Kein Konto, keine Werbung, kein Tracking. Alles bleibt lokal auf deinem Gerät. Einzige Ausnahme: Der Online-Gruppenchat speichert Nachrichten maximal <strong>24 Stunden</strong> und löscht sie danach automatisch. Du kannst jeden Online-Dienst oder alle zusammen jederzeit in den Einstellungen ausschalten.
@@ -970,8 +970,8 @@
  <strong>Kontakt &amp; deine Datenschutz-Rechte (Schweiz revDSG / EU-DSGVO)</strong>
  <span>MerhaBlah ist ein privates, nicht-kommerzielles Projekt. Du hast jederzeit das Recht auf Auskunft und Löschung. Alle lokalen Daten kannst du direkt in den Einstellungen unter <em>„Werkseinstellungen“</em> selbst löschen. Für Fragen, Feedback oder Datenschutz-Anliegen nutze den geschützten Projekt-Kontakt (Spam-Bot-Schutz per Klick):</span>
  <div class="contact-shield-reveal-row" data-contact-slot="guidelines">
- <button type="button" class="primary" id="guidelinesOpenFeedbackBtn" style="padding:6px 12px;font-size:0.8rem;">Feedback-Formular öffnen</button>
- <button type="button" class="teal contact-reveal-btn" id="guidelinesRevealEmailBtn" aria-expanded="false" style="padding:6px 12px;font-size:0.8rem;">Kontakt-E-Mail anzeigen</button>
+ <button type="button" class="primary" id="guidelinesOpenFeedbackBtn" data-i18n="infoOpenFeedbackBtn" style="padding:6px 12px;font-size:0.8rem;">Feedback-Formular öffnen</button>
+ <button type="button" class="teal contact-reveal-btn" id="guidelinesRevealEmailBtn" data-i18n="infoShowEmailBtn" aria-expanded="false" style="padding:6px 12px;font-size:0.8rem;">Kontakt-E-Mail anzeigen</button>
  </div>
  </div>
  </div>
@@ -1013,15 +1013,15 @@
  </div>
 
  <div class="settings-unsaved-banner hidden" id="settingsUnsavedBanner" role="alert">
- <strong style="font-size:0.88rem;">Ungespeicherte Änderungen</strong>
+ <strong data-i18n="settingsUnsaved" style="font-size:0.88rem;">Ungespeicherte Änderungen</strong>
  <p class="small">Du hast Einstellungen geändert, aber noch nicht gespeichert. Möchtest du sie jetzt speichern oder verwerfen?</p>
  <div class="row" style="justify-content:flex-end;">
- <button type="button" id="discardSettingsBannerBtn">Verwerfen</button>
- <button type="button" class="primary" id="saveSettingsBannerBtn">Speichern</button>
+ <button type="button" id="discardSettingsBannerBtn" data-i18n="btnDiscard">Verwerfen</button>
+ <button type="button" class="primary" id="saveSettingsBannerBtn" data-i18n="btnSave">Speichern</button>
  </div>
  </div>
 
- <div class="settings-tabs"><button type="button" class="settings-tab-btn active" id="stabGeneral" data-i18n="stabGeneral">Allgemein</button><button type="button" class="settings-tab-btn" id="stabApi" data-i18n="stabApi">Schnittstellen &amp; Datenschutz</button><button type="button" class="settings-tab-btn" id="stabFeedback">Feedback</button></div>
+ <div class="settings-tabs"><button type="button" class="settings-tab-btn active" id="stabGeneral" data-i18n="stabGeneral">Allgemein</button><button type="button" class="settings-tab-btn" id="stabApi" data-i18n="stabApi">Schnittstellen &amp; Datenschutz</button><button type="button" class="settings-tab-btn" id="stabFeedback" data-i18n="stabFeedback">Feedback</button></div>
  <div id="spanel-general" style="display:flex;flex-direction:column;gap:12px;">
  <div>
  <label for="modalNativeLang" data-i18n="labelUiLang">Muttersprache / App-Sprache</label>
@@ -1054,7 +1054,7 @@
  </div>
 
  <div class="usecase-box" style="display:flex;flex-direction:column;gap:7px;">
- <label style="margin:0;">Schriftgröße (global)</label>
+ <label style="margin:0;" data-i18n="labelFontSize">Schriftgröße (global)</label>
  <div class="font-scale-segmented" id="fontScaleSegmented">
  <button type="button" class="font-scale-btn" data-scale="0.88">XS</button>
  <button type="button" class="font-scale-btn" data-scale="0.94">S</button>
@@ -1065,19 +1065,19 @@
  </div>
 
  <div class="usecase-box" style="display:flex;flex-direction:column;gap:7px;">
- <label style="margin:0;">Animationen &amp; Leistung (Leichtmodus)</label>
+ <label style="margin:0;" data-i18n="labelMotionMode">Animationen &amp; Leistung (Leichtmodus)</label>
  <p class="small" style="margin:0;">Für ältere Handys &amp; Einsteiger-Tablets: Im Leichtmodus bleiben alle Bubbles gleich groß und laufende Effekte aus – bei 100 % Funktionsumfang.</p>
  <div class="font-scale-segmented motion-mode-segmented" id="motionModeSegmented" role="group" aria-label="Animationen und Leistung">
- <button type="button" class="font-scale-btn motion-mode-btn active" data-motion="auto">Auto</button>
- <button type="button" class="font-scale-btn motion-mode-btn" data-motion="lite">Leicht</button>
- <button type="button" class="font-scale-btn motion-mode-btn" data-motion="full">Voll</button>
+ <button type="button" class="font-scale-btn motion-mode-btn active" data-motion="auto" data-i18n="motionAuto">Auto</button>
+ <button type="button" class="font-scale-btn motion-mode-btn" data-motion="lite" data-i18n="motionLite">Leicht</button>
+ <button type="button" class="font-scale-btn motion-mode-btn" data-motion="full" data-i18n="motionFull">Voll</button>
  </div>
  <span class="small" id="motionModeStatus" style="color:var(--muted);font-weight:700;">Aktiv: Volle Animationen (automatische Ruckel-Erkennung an)</span>
  </div>
 
  <label class="setting-toggle-row" for="pullDownEnabledToggle">
  <div>
- <strong style="font-size:0.88rem;display:block;color:var(--text);">Schnellwahl per Herunterziehen öffnen</strong>
+ <strong data-i18n="labelPullDown" style="font-size:0.88rem;display:block;color:var(--text);">Schnellwahl per Herunterziehen öffnen</strong>
  <span class="small">Wischen im sicheren Innenbereich öffnet die Gesprächshilfe (auch über das Menü erreichbar).</span>
  </div>
  <input type="checkbox" id="pullDownEnabledToggle" checked />
@@ -1085,7 +1085,7 @@
 
  <label class="setting-toggle-row" for="numpadLeftHandedToggle">
  <div>
- <strong style="font-size:0.88rem;display:block;color:var(--text);">Zahlenblock links (mit links bedienen)</strong>
+ <strong data-i18n="labelLeftHanded" style="font-size:0.88rem;display:block;color:var(--text);">Zahlenblock links (mit links bedienen)</strong>
  <span class="small">Setzt den 123-Zahlenblock und die Mengen in der Schnellwahl auf die linke Seite.</span>
  </div>
  <input type="checkbox" id="numpadLeftHandedToggle" />
@@ -1093,10 +1093,10 @@
 
  <div class="setting-toggle-row" style="cursor:default;">
  <div>
- <strong style="font-size:0.88rem;display:block;color:var(--text);">Mikrofon, Lautsprecher &amp; Audio-Hilfe</strong>
+ <strong data-i18n="labelAudioHelp" style="font-size:0.88rem;display:block;color:var(--text);">Mikrofon, Lautsprecher &amp; Audio-Hilfe</strong>
  <span class="small">Angeschlossene Geräte prüfen und Tipps bei Mikrofon-Problemen.</span>
  </div>
- <button type="button" id="settingsOpenAudioHelpBtn" style="padding:6px 11px;font-size:0.8rem;flex-shrink:0;">Prüfen</button>
+ <button type="button" id="settingsOpenAudioHelpBtn" data-i18n="btnCheck" style="padding:6px 11px;font-size:0.8rem;flex-shrink:0;">Prüfen</button>
  </div>
 
  <div>
@@ -1230,8 +1230,8 @@
 
  <label class="setting-toggle-row" for="privacyOfflineOnlyToggle" style="border-color:var(--teal);">
  <div>
- <strong style="font-size:0.87rem;display:block;color:var(--text);">Nur offline nutzen (alle externen Dienste aus)</strong>
- <span class="small">Stoppt alle Online-Verbindungen. Alle 16-Sprachen-Alltagssätze, Zahlenblock, Lernkarten &amp; Tandem-Spiel laufen weiter offline.</span>
+ <strong data-i18n="labelOfflineOnly" style="font-size:0.87rem;display:block;color:var(--text);">Nur offline nutzen (alle externen Dienste aus)</strong>
+ <span class="small">Stoppt alle Online-Verbindungen. Alle 17-Sprachen-Alltagssätze, Zahlenblock, Lernkarten &amp; Tandem-Spiel laufen weiter offline.</span>
  </div>
  <input type="checkbox" id="privacyOfflineOnlyToggle" />
  </label>
@@ -1239,7 +1239,7 @@
  <div class="privacy-sub-toggles" id="privacyServiceTogglesBox">
  <label class="setting-toggle-row" for="privacyAllowTranslateToggle">
  <div>
- <strong style="font-size:0.84rem;display:block;color:var(--text);">Online-Übersetzung (MyMemory / Gemini / LibreTranslate)</strong>
+ <strong data-i18n="labelOnlineTranslate" style="font-size:0.84rem;display:block;color:var(--text);">Online-Übersetzung (MyMemory / Gemini / LibreTranslate)</strong>
  <span class="small">Wenn aus: Nur eingebaute Offline-Alltagssätze werden genutzt.</span>
  </div>
  <input type="checkbox" id="privacyAllowTranslateToggle" checked />
@@ -1247,7 +1247,7 @@
 
  <label class="setting-toggle-row" for="privacyAllowSupabaseToggle">
  <div>
- <strong style="font-size:0.84rem;display:block;color:var(--text);">Online-Gruppenchat (Supabase, 24h)</strong>
+ <strong data-i18n="labelOnlineRoom" style="font-size:0.84rem;display:block;color:var(--text);">Online-Gruppenchat (Supabase, 24h)</strong>
  <span class="small">Wenn aus: Gruppenchat bleibt rein lokal auf deinem Gerät.</span>
  </div>
  <input type="checkbox" id="privacyAllowSupabaseToggle" checked />
@@ -1255,7 +1255,7 @@
 
  <label class="setting-toggle-row" for="privacyAllowVoiceToggle">
  <div>
- <strong style="font-size:0.84rem;display:block;color:var(--text);">Mikrofon-Spracheingabe (Browser-Diktat)</strong>
+ <strong data-i18n="labelVoiceInput" style="font-size:0.84rem;display:block;color:var(--text);">Mikrofon-Spracheingabe (Browser-Diktat)</strong>
  <span class="small">Wenn aus: Diktier-Knöpfe sind ausgeblendet. Vorlesen bleibt lokal aktiv.</span>
  </div>
  <input type="checkbox" id="privacyAllowVoiceToggle" checked />
@@ -1318,7 +1318,7 @@
  <strong>Kontakt &amp; deine Datenschutz-Rechte (Schweiz revDSG / EU-DSGVO)</strong>
  <span>MerhaBlah ist ein privates, nicht-kommerzielles Projekt. Du hast jederzeit das Recht auf Auskunft und Löschung. Deine lokalen Daten löschst du direkt im Tab <em>„Allgemein“</em> unter <em>„Werkseinstellungen“</em>. Bei Fragen, Feedback oder Datenschutz-Anliegen erreichst du uns per Klick (Schutz vor Spam-Bots):</span>
  <div class="contact-shield-reveal-row" data-contact-slot="settings">
- <button type="button" class="teal contact-reveal-btn" id="settingsRevealEmailBtn" aria-expanded="false" style="padding:6px 12px;font-size:0.8rem;">Kontakt-E-Mail anzeigen</button>
+ <button type="button" class="teal contact-reveal-btn" id="settingsRevealEmailBtn" data-i18n="infoShowEmailBtn" aria-expanded="false" style="padding:6px 12px;font-size:0.8rem;">Kontakt-E-Mail anzeigen</button>
  </div>
  </div>
  </div>
@@ -1326,7 +1326,7 @@
  <div id="spanel-feedback" class="hidden" style="display:flex;flex-direction:column;gap:11px;">
  <div class="fb-summary-bar">
  <div>
- <strong style="display:block;font-size:0.88rem;color:var(--text);">Feedback zu MerhaBlah</strong>
+ <strong data-i18n="fbTitle" style="display:block;font-size:0.88rem;color:var(--text);">Feedback zu MerhaBlah</strong>
  <span class="small" id="fbMetaSummary">Wähle einen oder mehrere Bereiche aus — es erscheinen nur die passenden Fragen.</span>
  </div>
  <span class="badge ok" id="fbDurationBadge">ca. 1 Min.</span>
@@ -1340,8 +1340,8 @@
  <div class="fb-questions-wrap" id="fbQuestionsContainer"></div>
 
  <div class="fb-field-box">
- <label for="fbCommentInput" style="font-size:0.82rem;font-weight:700;color:var(--text);margin:0;">Freier Kommentar (optional)</label>
- <textarea id="fbCommentInput" rows="4" maxlength="256" placeholder="Was lief gut, was hat gestört oder was wünschst du dir? (Enter = neue Zeile)" style="min-height:86px;resize:vertical;"></textarea>
+ <label for="fbCommentInput" data-i18n="fbCommentLabel" style="font-size:0.82rem;font-weight:700;color:var(--text);margin:0;">Freier Kommentar (optional)</label>
+ <textarea id="fbCommentInput" rows="4" maxlength="256" data-i18n-placeholder="fbCommentPh" placeholder="Was lief gut, was hat gestört oder was wünschst du dir? (Enter = neue Zeile)" style="min-height:86px;resize:vertical;"></textarea>
  <div class="fb-char-row">
  <span>Enter = neue Zeile · Absenden nur per Knopf</span>
  <span id="fbCharCounter">0 / 256 Zeichen</span>
@@ -1365,12 +1365,12 @@
  </div>
 
  <div class="fb-action-row">
- <button type="button" class="primary" id="fbSendMailBtn">In Mail-App öffnen</button>
- <button type="button" class="teal" id="fbCopyTextBtn">Text kopieren</button>
+ <button type="button" class="primary" id="fbSendMailBtn" data-i18n="fbOpenMailBtn">In Mail-App öffnen</button>
+ <button type="button" class="teal" id="fbCopyTextBtn" data-i18n="fbCopyTextBtn">Text kopieren</button>
  </div>
  <div class="row between" style="gap:8px;">
  <span class="small" style="font-size:0.75rem;">Kein Mailprogramm eingerichtet? Nutze „Text kopieren“ und füge den Text in dein Webmail ein.</span>
- <button type="button" id="fbResetBtn" style="padding:5px 10px;font-size:0.76rem;flex-shrink:0;">Leeren</button>
+ <button type="button" id="fbResetBtn" data-i18n="btnClear" style="padding:5px 10px;font-size:0.76rem;flex-shrink:0;">Leeren</button>
  </div>
 
  <div class="fb-thanks-box hidden" id="fbThanksBox" role="status" aria-live="polite">
@@ -1382,9 +1382,9 @@
  </div>
 
   <div class="settings-sticky-footer" id="settingsFooterBar">
- <span class="settings-dirty-dot hidden" id="settingsDirtyIndicator">Ungespeicherte Änderungen</span>
+ <span class="settings-dirty-dot hidden" id="settingsDirtyIndicator" data-i18n="settingsUnsaved">Ungespeicherte Änderungen</span>
  <div class="row" style="margin-inline-start:auto;">
- <button type="button" id="discardSettingsBtn" class="hidden">Verwerfen</button>
+ <button type="button" id="discardSettingsBtn" class="hidden" data-i18n="btnDiscard">Verwerfen</button>
  <button type="button" class="primary" id="saveSettingsBtn" data-i18n="btnSave">Speichern</button>
  </div>
  </div>
@@ -1393,7 +1393,7 @@
 
  <!-- PULL-DOWN INDICATOR (iOS-STYLE WITH PROGRESS) -->
  <div class="pulldown-indicator" id="pulldownIndicator">
- <span id="pulldownIndicatorText">↓ Weiterziehen für Gesprächshilfe</span>
+ <span id="pulldownIndicatorText" data-i18n="pullDownHint">↓ Weiterziehen für Gesprächshilfe</span>
  <div class="pulldown-progress-track"><div class="pulldown-progress-fill" id="pulldownProgressFill"></div></div>
  </div>
 
@@ -1401,7 +1401,7 @@
  <div class="dialog-overlay hidden" id="dialogGraphOverlay" role="dialog" aria-modal="true" aria-label="Gesprächshilfe für den Alltag">
  <div class="dialog-overlay-inner" id="dialogOverlayInner">
  <div class="row between dialog-overlay-top-row">
- <strong style="font-size:1.02rem;" id="dialogOverlayHeading">Gesprächshilfe für den Alltag</strong>
+ <strong style="font-size:1.02rem;" id="dialogOverlayHeading" data-i18n="dialogQuickHelpTitle">Gesprächshilfe für den Alltag</strong>
  <div class="row" style="gap:6px;">
  <button type="button" class="hidden dialog-tocats-btn" id="dialogToCatsBtn" style="padding:6px 11px;font-size:0.82rem;" data-i18n="dialogBackCats">← Kategorien</button>
  <button type="button" class="dialog-plus-btn hidden" id="dialogAddCustomBtn" title="Eigenen Satz hinzufügen" aria-label="Eigenen Satz hinzufügen">
@@ -1416,7 +1416,7 @@
  <!-- FILTERSUCHE (v14.35: auf allen Ebenen per runder Lupe unten links ein-/ausblendbar) -->
  <div class="dialog-filter-bar hidden" id="dialogFilterBar">
  <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--muted);width:16px;height:16px;"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
- <input type="search" id="dialogFilterInput" placeholder="Kategorien &amp; Alltagssätze filtern…" autocomplete="off" />
+ <input type="search" id="dialogFilterInput" data-i18n-placeholder="dialogFilterPlaceholder" placeholder="Kategorien &amp; Alltagssätze filtern…" autocomplete="off" />
  <button type="button" class="icon-only-btn sm" id="dialogFilterClearBtn" aria-label="Suche schließen">✕</button>
  </div>
 
@@ -1453,7 +1453,7 @@
  </div>
  <div class="dialog-ml-grid" id="dialogMultiLangGrid"></div>
  <div class="dialog-source-edit-wrap" title="Eigener Ausgangssatz (antippen zum Anpassen)">
- <input type="text" class="dialog-source-input" id="dialogActiveSourceText" aria-label="Eigener Satz (anpassbar)" placeholder="Satz ergänzen…" />
+ <input type="text" class="dialog-source-input" id="dialogActiveSourceText" aria-label="Eigener Satz (anpassbar)" data-i18n-placeholder="dialogEditPhrasePlaceholder" placeholder="Satz ergänzen…" />
  <button type="button" class="icon-only-btn sm" id="dialogRetranslateBtn" title="Übersetzung aktualisieren" aria-label="Übersetzung aktualisieren">
  <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
  </button>
@@ -1466,14 +1466,14 @@
  <div class="cloud-quadrant-bg" id="cloudQuadrantBg" aria-hidden="true">
  <div class="cloud-axis-h"></div>
  <div class="cloud-axis-v"></div>
- <span class="cloud-q-label tl">Sofort</span>
- <span class="cloud-q-label tr">Unterwegs</span>
- <span class="cloud-q-label bl">Alltag</span>
- <span class="cloud-q-label br">Termine</span>
+ <span class="cloud-q-label tl" data-i18n="quadInstant">Sofort</span>
+ <span class="cloud-q-label tr" data-i18n="quadOutside">Unterwegs</span>
+ <span class="cloud-q-label bl" data-i18n="quadDaily">Alltag</span>
+ <span class="cloud-q-label br" data-i18n="quadAdmin">Termine</span>
  </div>
  <div class="cloud-canvas" id="cloudCanvas"></div>
  <div class="numpad-floating-status" id="numpadFloatingStatus" aria-live="polite">
- <span id="numpadPreviewText">Zahlen &amp; Mengen</span>
+ <span id="numpadPreviewText" data-i18n="numpadTitle">Zahlen &amp; Mengen</span>
  <button type="button" class="numpad-done-btn" id="numpadDoneBtn">✓</button>
  </div>
  <button type="button" class="cloud-thread-mini-btn" id="cloudThreadMiniBtn" title="Gespeicherte Fäden öffnen" aria-label="Gespeicherte Fäden öffnen" aria-expanded="false">
@@ -1511,7 +1511,7 @@
 
  <div class="dialog-swipe-handle-wrap" id="dialogSwipeCloseHandle" role="button" tabindex="0" aria-label="Nach oben wischen zum Schließen">
  <div class="dialog-swipe-pill"></div>
- <span class="dialog-swipe-hint">↑ Nach oben wischen · Esc</span>
+ <span class="dialog-swipe-hint" data-i18n="dialogSwipeUpHint">↑ Nach oben wischen · Esc</span>
  </div>
  </div>
 
@@ -1537,11 +1537,11 @@
  <div class="showcard-actions">
  <button type="button" class="teal btn-ico-wrap hidden" id="showCardSpeakBtn">
  <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
- <span>Vorlesen</span>
+ <span data-i18n="btnSpeakTitle">Vorlesen</span>
  </button>
  <button type="button" class="btn-ico-wrap" id="showCardCopyBtn">
  <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
- <span>Kopieren</span>
+ <span data-i18n="btnCopy">Kopieren</span>
  </button>
  </div>
  </div>
@@ -1610,11 +1610,11 @@
  <!-- MODAL: BESTÄTIGUNG FADEN LÖSCHEN -->
  <div class="modal-backdrop hidden" id="threadDeleteConfirmModal">
  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="threadDeleteConfirmTitle" style="max-width:380px;">
- <h2 id="threadDeleteConfirmTitle" style="font-size:1.06rem;margin:0;">Diesen Faden wirklich löschen?</h2>
- <p class="small" id="threadDeleteConfirmText" style="margin:6px 0 12px;line-height:1.42;">Die gesammelten Sätze darin gehen verloren.</p>
+ <h2 id="threadDeleteConfirmTitle" data-i18n="threadDeleteTitle" style="font-size:1.06rem;margin:0;">Diesen Faden wirklich löschen?</h2>
+ <p class="small" id="threadDeleteConfirmText" data-i18n="threadDeleteDesc" style="margin:6px 0 12px;line-height:1.42;">Die gesammelten Sätze darin gehen verloren.</p>
  <div class="row" style="justify-content:flex-end;gap:8px;">
- <button type="button" id="cancelThreadDeleteBtn">Abbrechen</button>
- <button type="button" id="confirmThreadDeleteBtn" style="background:#ef4444;border-color:#ef4444;color:#ffffff;font-weight:800;">Löschen</button>
+ <button type="button" id="cancelThreadDeleteBtn" data-i18n="btnCancel">Abbrechen</button>
+ <button type="button" id="confirmThreadDeleteBtn" data-i18n="btnDeleteCard" style="background:#ef4444;border-color:#ef4444;color:#ffffff;font-weight:800;">Löschen</button>
  </div>
  </div>
  </div>
@@ -1623,7 +1623,7 @@
  <div class="modal-backdrop hidden" id="roomQrModal">
  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="roomQrModalTitle" style="max-width:440px;">
  <div class="row between">
- <h2 id="roomQrModalTitle" style="font-size:1.08rem;">Raum teilen · QR &amp; Link</h2>
+ <h2 id="roomQrModalTitle" data-i18n="roomQrTitle" style="font-size:1.08rem;">Raum teilen · QR &amp; Link</h2>
  <button type="button" id="closeRoomQrModalBtn" aria-label="Schließen">✕</button>
  </div>
  <div class="room-qr-canvas-box" id="roomQrModalSvg" aria-label="Scanbarer QR-Code"></div>
@@ -1631,8 +1631,8 @@
  <div class="room-qr-url-box" id="roomQrModalUrl">–</div>
  <p class="small" id="roomQrModalHint" style="margin:0;">Mit der Handykamera scannen oder Link/Code für Laptop-Nutzer*innen teilen. Alles wird nach 24 Std. automatisch gelöscht.</p>
  <div class="room-qr-btn-row">
- <button type="button" class="primary" id="roomQrCopyLinkBtn">Link kopieren</button>
- <button type="button" class="teal" id="roomQrCopyCodeBtn">Code kopieren</button>
+ <button type="button" class="primary" id="roomQrCopyLinkBtn" data-i18n="roomCopyLink">Link kopieren</button>
+ <button type="button" class="teal" id="roomQrCopyCodeBtn" data-i18n="roomCopyCode">Code kopieren</button>
  <button type="button" id="roomQrNativeShareBtn">Teilen…</button>
  <button type="button" id="roomQrPinToggleBtn">📌 Dauerhaft zeigen</button>
  </div>
@@ -1643,7 +1643,7 @@
  <div class="modal-backdrop hidden" id="roomExportModal">
  <div class="modal proto-studio-modal" role="dialog" aria-modal="true" aria-labelledby="roomExportTitle">
  <div class="row between">
- <h2 id="roomExportTitle" style="font-size:1.12rem;">Protokoll-Studio</h2>
+ <h2 id="roomExportTitle" data-i18n="roomStudioTitle" style="font-size:1.12rem;">Protokoll-Studio</h2>
  <button type="button" id="closeRoomExportModalBtn" aria-label="Schließen">✕</button>
  </div>
 

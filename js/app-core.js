@@ -2140,6 +2140,10 @@ const EXTRA_I18N = {
  const key = el.getAttribute("data-i18n");
  el.textContent = t(key);
  });
+ document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+ const key = el.getAttribute("data-i18n-placeholder");
+ if (key) el.placeholder = t(key);
+ });
 
  const heroEl = document.getElementById("heroTitleHtml");
  if (heroEl) heroEl.innerHTML = t("heroTitle");
@@ -2164,7 +2168,8 @@ const EXTRA_I18N = {
  tandem: t("navTandem"),
  room: t("navRoom"),
  learn: t("navLearn"),
- game: t("navGame")
+ game: t("navGame"),
+ threads: t("navThreads")
  };
  document.querySelectorAll(".bn-btn[data-tab]").forEach((btn) => {
  const lbl = bnLabelMap[btn.dataset.tab];
