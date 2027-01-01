@@ -1,9 +1,9 @@
 // =========================================================================
-// MERHABLAH v14.40 — js/app-threads.js
+// MERHABLAH v14.41 — js/app-threads.js
 // Dialog-Faden (Spickzettel/Sequenzen für Arzt, Amt, Einkauf & Alltag):
-// Mehrere Fäden verwalten (einzeilig scrollbar), Touch/Maus Drag & Drop,
-// gelbes Pop-out über den Bubbles, natives Scroll-Snap-Rollrad im Vollbild
-// mit Haptik/Einrast-Leuchten & sicherer „Speichern & schließen“-Rücksprung
+// Mehrere Fäden verwalten (einzeilig scrollbar), direkt im Fast-Bubbles-
+// Popout neu anlegen, Touch/Maus Drag & Drop, natives Scroll-Snap-Rollrad
+// (im Querformat ruhig & ablenkungsfrei) & „Speichern & schließen“
 // =========================================================================
 
 const THREADS_STORAGE_KEY = "merhablah_threads_v1";
@@ -258,16 +258,32 @@ function renderCloudThreadPopout() {
     listEl.appendChild(row);
   });
 
+  const footerRow = document.createElement("div");
+  footerRow.className = "cloud-thread-pop-footer-row";
+
+  const newBtn = document.createElement("button");
+  newBtn.type = "button";
+  newBtn.className = "cloud-thread-pop-footer-btn is-create";
+  newBtn.textContent = "+ Neuer Faden";
+  newBtn.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    const th = createNewThread();
+    showAppToast(`„${th.name}“ angelegt — jetzt Sätze anpinnen ✓`);
+  });
+
   const editRow = document.createElement("button");
   editRow.type = "button";
   editRow.className = "cloud-thread-pop-footer-btn";
-  editRow.textContent = "✎ Fäden verwalten / neu";
+  editRow.textContent = "✎ Verwalten";
   editRow.addEventListener("click", (ev) => {
     ev.stopPropagation();
     toggleCloudThreadPopout(false);
     openThreadEditorFromOverlay(getActiveThread()?.id);
   });
-  listEl.appendChild(editRow);
+
+  footerRow.appendChild(newBtn);
+  footerRow.appendChild(editRow);
+  listEl.appendChild(footerRow);
 }
 
 function toggleCloudThreadPopout(forceOpen) {
