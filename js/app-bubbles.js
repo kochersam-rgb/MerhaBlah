@@ -1587,8 +1587,85 @@
  triggerCardToolbarWave();
  }
 
+ function triggerHaptic(pattern) {
+ try {
+ if (navigator && typeof navigator.vibrate === "function") {
+ navigator.vibrate(pattern);
+ }
+ } catch (_) {}
+ }
+
+ function attachBubbleLongPressPin(btn, getCandidate) {
+ if (!btn || typeof getCandidate !== "function") return;
+ let timer = null;
+ let startX = 0;
+ let startY = 0;
+ let fired = false;
+
+ const cancel = () => {
+ if (timer) {
+ clearTimeout(timer);
+ timer = null;
+ }
+ };
+
+ btn.addEventListener("pointerdown", (ev) => {
+ if (ev.button && ev.button !== 0) return;
+ if (ev.target.closest(".bubble-del-badge")) return;
+ fired = false;
+ startX = ev.clientX;
+ startY = ev.clientY;
+ cancel();
+ timer = setTimeout(() => {
+ timer = null;
+ if (panMovedDist > 8) return;
+ const cand = getCandidate();
+ if (!cand || (!cand.tgtText && !cand.srcText)) return;
+ if (typeof window.toggleItemInActiveThread !== "function") return;
+ fired = true;
+ btn._longPressFiredAt = Date.now();
+ const res = window.toggleItemInActiveThread(cand);
+ triggerHaptic(res.added ? 22 : [14, 30, 14]);
+ btn.classList.remove("is-longpress-pinned");
+ void btn.offsetWidth;
+ btn.classList.add("is-longpress-pinned");
+ clearTimeout(btn._lpFlashTimer);
+ btn._lpFlashTimer = setTimeout(() => btn.classList.remove("is-longpress-pinned"), 520);
+ const thName = window.getActiveThread?.()?.name || "Mein Faden";
+ showAppToast(res.added ? `An „${thName}“ gepinnt (${res.count}) ✓` : `Aus „${thName}“ entfernt.`);
+ }, 480);
+ });
+
+ btn.addEventListener("pointermove", (ev) => {
+ if (!timer) return;
+ if (Math.hypot(ev.clientX - startX, ev.clientY - startY) > 10) {
+ cancel();
+ }
+ });
+ btn.addEventListener("pointerup", cancel);
+ btn.addEventListener("pointercancel", cancel);
+ btn.addEventListener("pointerleave", cancel);
+ btn.addEventListener("contextmenu", (ev) => {
+ if (fired) ev.preventDefault();
+ });
+ }
+
+ function buildBubbleThreadCandidate({ phraseId = null, templateVal = null, customText = null }) {
+ const srcLang = AppState.appLang || "de";
+ const tgtLang = AppState.defaultTargetLang || "en";
+ const srcText = customText || (phraseId ? getDialogText(phraseId, srcLang, templateVal) : "");
+ const tgtText = customText || (phraseId ? getDialogText(phraseId, tgtLang, templateVal) : "");
+ const pronText = customText ? "" : buildFastBubblePronunciation(tgtText, tgtLang);
+ return { phraseId, templateVal, srcLang, tgtLang, srcText, tgtText, pronText };
+ }
+
  function attachSafeBubbleClick(btn, handler) {
  btn.addEventListener("click", (ev) => {
+ if (btn._longPressFiredAt && Date.now() - btn._longPressFiredAt < 650) {
+ ev.preventDefault();
+ ev.stopPropagation();
+ return;
+ }
  if (panMovedDist > 8) {
  ev.preventDefault();
  ev.stopPropagation();
@@ -1672,6 +1749,11 @@
  selectPhraseStep({ phraseId: m.node.id, rootNode: m.node, stageIdx: 0, pushHistory: false });
  }
  });
+ if (m.type === "custom") {
+ attachBubbleLongPressPin(btn, () => buildBubbleThreadCandidate({ customText: m.cn.text }));
+ } else if (m.type === "node") {
+ attachBubbleLongPressPin(btn, () => buildBubbleThreadCandidate({ phraseId: m.node.id }));
+ }
  canvas.appendChild(btn);
  });
 
@@ -1805,6 +1887,7 @@
  pushHistory: false
  });
  });
+ attachBubbleLongPressPin(btn, () => buildBubbleThreadCandidate({ customText: cn.text }));
  canvas.appendChild(btn);
  });
 
@@ -1828,6 +1911,7 @@
  pushHistory: false
  });
  });
+ attachBubbleLongPressPin(btn, () => buildBubbleThreadCandidate({ phraseId: qKey }));
  canvas.appendChild(btn);
  });
  return;
@@ -1850,6 +1934,7 @@
  pushHistory: false
  });
  });
+ attachBubbleLongPressPin(btn, () => buildBubbleThreadCandidate({ phraseId: "p34_tpl", templateVal: pCount }));
  canvas.appendChild(btn);
  });
  return;
@@ -1869,6 +1954,7 @@
  pushHistory: false
  });
  });
+ attachBubbleLongPressPin(btn, () => buildBubbleThreadCandidate({ phraseId: node.id }));
  canvas.appendChild(btn);
  });
  startCloudAnimation(false);
@@ -1894,6 +1980,7 @@
  attachSafeBubbleClick(btn, () => {
  selectPhraseStep({ customText: fText, customFollowups: [], rootNode: null, stageIdx: -1, pushHistory: true });
  });
+ attachBubbleLongPressPin(btn, () => buildBubbleThreadCandidate({ customText: fText }));
  canvas.appendChild(btn);
  });
  }
@@ -1936,6 +2023,7 @@
  pushHistory: true
  });
  });
+ attachBubbleLongPressPin(btn, () => buildBubbleThreadCandidate({ phraseId: opt.id }));
  }
  canvas.appendChild(btn);
  });
@@ -2678,21 +2766,22 @@
  }
  }, true);
 
- // --- FEHLERTOLERANTE PULL-DOWN-GESTE (OHNE WEISSEN STREIFEN OBEN) ---
+ // --- FEHLERTOLERANTE 2-STUFEN PULL-DOWN-GESTE (FAST BUBBLES + BEWUSSTES SEITE-NEU-LADEN AB ~55 %) ---
  let pullStartY = null;
  let pullStartX = null;
  let pullStartTime = 0;
  let pullPeakDy = 0;
- let pullArmed = false;
+ let pullStage = 0; // 0 = aus, 1 = Fast Bubbles, 2 = Seite neu laden
 
  const PULL_MIN_SHOW = 20;
  const PULL_TRIGGER_PX = 95;
  const PULL_MIN_MS = 100;
+ const getRefreshThresholdPx = () => Math.max(260, Math.round((window.innerHeight || 720) * 0.55));
 
  const resetPullUI = () => {
- indicator?.classList.remove("visible", "armed");
+ indicator?.classList.remove("visible", "armed", "is-refresh-armed");
  if (progressFill) progressFill.style.width = "0%";
- pullArmed = false;
+ pullStage = 0;
  pullPeakDy = 0;
  };
 
@@ -2723,7 +2812,7 @@
  pullStartX = startX;
  pullStartTime = performance.now();
  pullPeakDy = 0;
- pullArmed = false;
+ pullStage = 0;
  } else {
  pullStartY = null;
  }
@@ -2744,16 +2833,25 @@
  const effectiveDy = Math.max(dy, pullPeakDy * 0.85);
 
  if (effectiveDy > PULL_MIN_SHOW) {
- const pct = Math.min(100, Math.round(((effectiveDy - PULL_MIN_SHOW) / (PULL_TRIGGER_PX - PULL_MIN_SHOW)) * 100));
+ const refreshPx = getRefreshThresholdPx();
+ const pct = Math.min(100, Math.round(((effectiveDy - PULL_MIN_SHOW) / (refreshPx - PULL_MIN_SHOW)) * 100));
  indicator?.classList.add("visible");
  if (progressFill) progressFill.style.width = `${pct}%`;
- if (effectiveDy >= PULL_TRIGGER_PX && elapsed >= PULL_MIN_MS) {
- pullArmed = true;
+
+ if (dy >= refreshPx && elapsed >= 260) {
+ if (pullStage !== 2) triggerHaptic([14, 35, 22]);
+ pullStage = 2;
+ indicator?.classList.add("armed", "is-refresh-armed");
+ if (indicatorText) indicatorText.textContent = "↻ Loslassen zum Neu-Laden";
+ } else if (effectiveDy >= PULL_TRIGGER_PX && elapsed >= PULL_MIN_MS) {
+ if (pullStage === 0) triggerHaptic(12);
+ pullStage = 1;
  indicator?.classList.add("armed");
- if (indicatorText) indicatorText.textContent = "✓ Loslassen";
+ indicator?.classList.remove("is-refresh-armed");
+ if (indicatorText) indicatorText.textContent = "✓ Loslassen für Schnellwahl";
  } else {
- pullArmed = false;
- indicator?.classList.remove("armed");
+ pullStage = 0;
+ indicator?.classList.remove("armed", "is-refresh-armed");
  if (indicatorText) indicatorText.textContent = "↓ Weiterziehen…";
  }
  }
@@ -2763,10 +2861,12 @@
  }, { passive: false });
 
  window.addEventListener("touchend", () => {
- const shouldOpen = pullArmed;
+ const stage = pullStage;
  resetPullUI();
  pullStartY = null;
- if (shouldOpen) {
+ if (stage === 2) {
+ window.location.reload();
+ } else if (stage === 1) {
  resetToDialogCategories();
  openDialogGraphOverlay();
  }

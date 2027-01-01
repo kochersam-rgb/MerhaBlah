@@ -1098,6 +1098,15 @@
  gap: 4px;
  flex-shrink: 0;
  }
+ .thread-lite-arrow {
+ display: none;
+ }
+ body.lite-mode .thread-drag-handle {
+ display: none;
+ }
+ body.lite-mode .thread-lite-arrow {
+ display: inline-flex;
+ }
  .thread-quick-add-box {
  display: flex;
  flex-direction: column;

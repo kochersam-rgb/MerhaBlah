@@ -480,14 +480,14 @@ function attachThreadDragHandle(handleEl, rowEl, itemIdx, listEl) {
       rowEl.style.transform = `translateY(${dy}px)`;
       cards.forEach((c) => c.classList.remove("drop-above", "drop-below"));
 
-      let bestIdx = itemIdx;
-      for (let i = 0; i < cards.length; i++) {
-        if (i === itemIdx) continue;
-        const r = cards[i].getBoundingClientRect();
-        const mid = r.top + r.height * 0.5;
-        if (me.clientY < mid && i < bestIdx) bestIdx = i;
-        else if (me.clientY > mid && i > bestIdx) bestIdx = i;
+      // Sanftes Rand-Auto-Scrollen bei langen Fäden (10+ Sätze)
+      const vh = window.innerHeight || 720;
+      if (me.clientY < 76) {
+        window.scrollBy(0, -10);
+      } else if (me.clientY > vh - 96) {
+        window.scrollBy(0, 10);
       }
+
       // Präzise Bestimmung des Ziel-Index anhand der Kartenmitten
       const centers = cards.map((c) => {
         const r = c.getBoundingClientRect();
@@ -582,6 +582,24 @@ function renderThreadsView() {
       ctrls.appendChild(spk);
     }
 
+    const upBtn = document.createElement("button");
+    upBtn.type = "button";
+    upBtn.className = "icon-only-btn sm thread-lite-arrow";
+    upBtn.title = "Nach oben";
+    upBtn.setAttribute("aria-label", "Nach oben verschieben");
+    upBtn.textContent = "↑";
+    upBtn.disabled = idx === 0;
+    upBtn.addEventListener("click", (e) => { e.stopPropagation(); reorderThreadItemByIndex(idx, idx - 1); });
+
+    const dnBtn = document.createElement("button");
+    dnBtn.type = "button";
+    dnBtn.className = "icon-only-btn sm thread-lite-arrow";
+    dnBtn.title = "Nach unten";
+    dnBtn.setAttribute("aria-label", "Nach unten verschieben");
+    dnBtn.textContent = "↓";
+    dnBtn.disabled = idx === th.items.length - 1;
+    dnBtn.addEventListener("click", (e) => { e.stopPropagation(); reorderThreadItemByIndex(idx, idx + 1); });
+
     const delBtn = document.createElement("button");
     delBtn.type = "button";
     delBtn.className = "icon-only-btn sm";
@@ -590,6 +608,8 @@ function renderThreadsView() {
     delBtn.textContent = "✕";
     delBtn.addEventListener("click", (e) => { e.stopPropagation(); removeThreadItem(item.id); });
 
+    ctrls.appendChild(upBtn);
+    ctrls.appendChild(dnBtn);
     ctrls.appendChild(delBtn);
 
     row.appendChild(dragHandle);
