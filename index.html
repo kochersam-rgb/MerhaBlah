@@ -8,7 +8,7 @@
  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
  <link rel="manifest" href="./site.webmanifest" />
- <title>MerhaBlah v14.48 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
+ <title>MerhaBlah v14.49 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/modules.css" />
   <link rel="stylesheet" href="./css/bubbles.css" />
@@ -562,18 +562,18 @@
 
  <!-- Sichtbarer Verbindungs-/Fehler-Hinweis (kein stummes Scheitern!) -->
  <div class="room-sync-error-bar hidden" id="roomSyncErrorBar" role="alert">
- <span id="roomSyncErrorText">Verbindung unterbrochen — Beiträge bleiben lokal gesichert.</span>
+ <span id="roomSyncErrorText" data-i18n="roomSyncErr">Verbindung unterbrochen — Beiträge bleiben lokal gesichert.</span>
  <div class="room-sync-error-actions">
- <button type="button" class="teal" id="roomSyncRetryBtn" style="padding:4px 9px;font-size:0.75rem;">Neu laden</button>
+ <button type="button" class="teal" id="roomSyncRetryBtn" data-i18n="roomRetryBtn" style="padding:4px 9px;font-size:0.75rem;">Neu laden</button>
  <button type="button" class="icon-only-btn sm" id="roomSyncDismissBtn" aria-label="Hinweis ausblenden">✕</button>
  </div>
  </div>
 
  <!-- Automatischer Absturz-/Reload-Schutz (nur sichtbar wenn letzte Sitzung lokal vorhanden) -->
  <div class="room-recovery-bar hidden" id="roomRecoveryBar" role="status">
- <span id="roomRecoveryText">Letzte Sitzung lokal gesichert.</span>
+ <span id="roomRecoveryText" data-i18n="roomRecSaved">Letzte Sitzung lokal gesichert.</span>
  <div class="row" style="gap:6px;">
- <button type="button" class="teal" id="roomRecoverBtn" style="padding:5px 10px;font-size:0.78rem;">Wiederherstellen</button>
+ <button type="button" class="teal" id="roomRecoverBtn" data-i18n="roomRecBtn" style="padding:5px 10px;font-size:0.78rem;">Wiederherstellen</button>
  <button type="button" class="icon-only-btn sm" id="roomRecoverDismissBtn" aria-label="Hinweis ausblenden">✕</button>
  </div>
  </div>
@@ -618,8 +618,8 @@
  <!-- Aufklappbares Traktanden-Blatt (gesteuert über Kopfzeilen-Knopf -> 0 Platz wenn geschlossen) -->
  <div class="room-agenda-sheet hidden" id="roomAgendaBox">
  <div class="room-agenda-header" id="roomAgendaToggleBtn" role="button" tabindex="0" aria-expanded="false">
- <span class="room-agenda-title">📌 Traktanden <span class="badge" id="roomAgendaCountBadge">0</span></span>
- <span class="small" id="roomAgendaChevron">✕ Zuklappen</span>
+ <span class="room-agenda-title"><span data-i18n="roomAgendaTitle">📌 Traktanden</span> <span class="badge" id="roomAgendaCountBadge">0</span></span>
+ <span class="small" id="roomAgendaChevron" data-i18n="roomCollapse">✕ Zuklappen</span>
  </div>
  <div id="roomAgendaBody" style="display:flex;flex-direction:column;gap:7px;">
  <div class="room-agenda-list" id="roomAgendaList"></div>
@@ -632,7 +632,7 @@
 
  <!-- Diskreter, ausblendbarer MyMemory- & Kurz-fassen-Hinweis -->
  <div class="room-wlan-hint hidden" id="roomWlanHint">
- <span>ℹ️ Bitte fass dich möglichst kurz — das hält den Chat übersichtlich, spart Papier beim Drucken und schont das kostenlose MyMemory-Limit (~5.000 Zeichen/Tag pro WLAN). Wer eigenes Mobilfunknetz (4G/5G) hat, schaltet im Meeting am besten kurz das WLAN aus.</span>
+ <span data-i18n="roomWlanHint">ℹ️ Bitte fass dich möglichst kurz — das hält den Chat übersichtlich, spart Papier beim Drucken und schont das kostenlose Übersetzungslimit pro WLAN. Wer eigenes Mobilfunknetz (4G/5G) hat, schaltet im Meeting am besten kurz das WLAN aus.</span>
  <button type="button" class="icon-only-btn sm" id="roomWlanHintCloseBtn" aria-label="Hinweis schließen" style="flex-shrink:0;">✕</button>
  </div>
 
@@ -640,7 +640,7 @@
 
  <!-- F1: ABGEDUNKELTER AUSSENBEREICH FÜR FOKUSMODUS (ANTIPPEN = ZURÜCK ZUR ÜBERSICHT) -->
  <div class="room-focus-backdrop hidden" id="roomFocusBackdrop" role="button" tabindex="-1" aria-label="Fokusmodus verlassen und zur Gruppenübersicht zurückkehren">
- <span class="room-focus-backdrop-hint">Antippen für Übersicht</span>
+ <span class="room-focus-backdrop-hint" data-i18n="roomTapOverview">Antippen für Übersicht</span>
  </div>
 
  <!-- ZONE 2 & 3 + OPTIONALES DAUERHAFT SICHTBARES QR- & LINK-DOCK FÜR DESKTOP/BEAMER -->
@@ -649,7 +649,7 @@
  <!-- Nur im Lesefokus sichtbar: ruhiger Mitlese-Modus mit schnellem Wechsel zum Schreiben -->
  <div class="room-focus-header" id="roomFocusHeader">
  <div class="room-focus-header-left">
- <button type="button" class="room-focus-exit-btn" id="roomFocusExitBtn">← Zurück</button>
+ <button type="button" class="room-focus-exit-btn" id="roomFocusExitBtn" data-i18n="onbPrev">← Zurück</button>
  <span class="room-code-pill" id="roomFocusCodeLabel"></span>
  </div>
  <div class="room-focus-header-right">
@@ -679,7 +679,7 @@
 
  <!-- Dezente Live-Vorschau (nur sichtbar, sobald Formatierungen im Entwurf stecken) -->
  <div class="room-fmt-preview hidden" id="roomComposerPreview" aria-live="polite">
- <span class="room-fmt-preview-label">Live-Vorschau</span>
+ <span class="room-fmt-preview-label" data-i18n="roomLivePreview">Live-Vorschau</span>
  <div class="room-fmt-preview-body" id="roomComposerPreviewBody"></div>
  </div>
 
@@ -689,10 +689,10 @@
  <button type="button" class="room-fmt-btn" data-fmt="h2" title="Titel 2">T2</button>
  <button type="button" class="room-fmt-btn" data-fmt="bold" title="Fett"><strong>B</strong></button>
  <button type="button" class="room-fmt-btn" data-fmt="underline" title="Unterstrichen"><u>U</u></button>
- <button type="button" class="room-fmt-btn" data-fmt="ul" title="Aufzählungszeichen">• Liste</button>
- <button type="button" class="room-fmt-btn" data-fmt="ol" title="Nummerierung">1. Liste</button>
- <button type="button" class="room-fmt-btn" data-fmt="table" title="Einfache Tabelle über Baukasten einfügen">⊞ Tabelle</button>
- <span class="small" id="roomFormatEnterHint" style="margin-inline-start:auto;font-size:0.7rem;">Enter = neue Zeile · Senden per Knopf</span>
+ <button type="button" class="room-fmt-btn" data-fmt="ul" title="Aufzählungszeichen" data-i18n="fmtBulleted">• Liste</button>
+ <button type="button" class="room-fmt-btn" data-fmt="ol" title="Nummerierung" data-i18n="fmtNumbered">1. Liste</button>
+ <button type="button" class="room-fmt-btn" data-fmt="table" title="Einfache Tabelle über Baukasten einfügen" data-i18n="fmtTable">⊞ Tabelle</button>
+ <span class="small" id="roomFormatEnterHint" data-i18n="roomEnterHint" style="margin-inline-start:auto;font-size:0.7rem;">Enter = neue Zeile · Senden per Knopf</span>
  </div>
 
  <!-- ZONE 3: GEORDNETE 2-ZEILEN-EINGABE -->
@@ -717,7 +717,7 @@
  <!-- Dauerhaft ein-/ausblendbares QR- & Link-Panel (ideal für Desktop, Laptop & Beamer) -->
  <aside class="card room-qr-dock hidden" id="roomQrDock" aria-label="Raum-Beitritt per QR-Code und Link">
  <div class="room-qr-dock-head">
- <strong style="font-size:0.86rem;">Beitreten (QR &amp; Link)</strong>
+ <strong style="font-size:0.86rem;" data-i18n="roomQrDockTitle">Beitreten (QR &amp; Link)</strong>
  <div class="row" style="gap:4px;flex-wrap:nowrap;">
  <button type="button" class="icon-only-btn sm" id="roomQrDockExpandBtn" title="Groß anzeigen (Beamer / Handy)" aria-label="QR-Code groß anzeigen">⤢</button>
  <button type="button" class="icon-only-btn sm" id="roomQrDockCloseBtn" title="Ausblenden" aria-label="QR-Panel ausblenden">✕</button>
@@ -1550,7 +1550,7 @@
  <div class="modal-backdrop hidden" id="roomEditMsgModal">
  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="roomEditMsgTitle" style="max-width:520px;">
  <div class="row between">
- <h2 id="roomEditMsgTitle" style="font-size:1.06rem;">Beitrag bearbeiten &amp; formatieren</h2>
+ <h2 id="roomEditMsgTitle" data-i18n="roomEditMsgTitle" style="font-size:1.06rem;">Beitrag bearbeiten &amp; formatieren</h2>
  <button type="button" id="closeRoomEditMsgModalBtn" aria-label="Schließen">✕</button>
  </div>
  <div class="room-fmt-bar" id="roomEditFormatBar" role="toolbar" aria-label="Text formatieren">
@@ -1558,21 +1558,21 @@
  <button type="button" class="room-fmt-btn" data-fmt="h2">T2</button>
  <button type="button" class="room-fmt-btn" data-fmt="bold"><strong>B</strong></button>
  <button type="button" class="room-fmt-btn" data-fmt="underline"><u>U</u></button>
- <button type="button" class="room-fmt-btn" data-fmt="ul">• Liste</button>
- <button type="button" class="room-fmt-btn" data-fmt="ol">1. Liste</button>
- <button type="button" class="room-fmt-btn" data-fmt="table">⊞ Tabelle</button>
+ <button type="button" class="room-fmt-btn" data-fmt="ul" data-i18n="fmtBulleted">• Liste</button>
+ <button type="button" class="room-fmt-btn" data-fmt="ol" data-i18n="fmtNumbered">1. Liste</button>
+ <button type="button" class="room-fmt-btn" data-fmt="table" data-i18n="fmtTable">⊞ Tabelle</button>
  </div>
  <textarea id="roomEditMsgTextarea" rows="5" style="width:100%;font-family:inherit;line-height:1.4;"></textarea>
  <div class="room-fmt-preview hidden" id="roomEditPreview" aria-live="polite">
- <span class="room-fmt-preview-label">Live-Vorschau</span>
+ <span class="room-fmt-preview-label" data-i18n="roomLivePreview">Live-Vorschau</span>
  <div class="room-fmt-preview-body" id="roomEditPreviewBody"></div>
  </div>
  <div class="row between">
  <select id="roomEditMsgRoleSelect" style="width:auto;font-size:0.82rem;padding:6px 10px;">
- <option value="participant">💬 Wortmeldung</option>
- <option value="interpreter">📋 Protokoll / Info</option>
+ <option value="participant" data-i18n="roomEditRoleChat">💬 Wortmeldung</option>
+ <option value="interpreter" data-i18n="roomEditRoleProto">📋 Protokoll / Info</option>
  </select>
- <button type="button" class="primary" id="roomEditMsgSaveBtn">Speichern</button>
+ <button type="button" class="primary" id="roomEditMsgSaveBtn" data-i18n="btnSave">Speichern</button>
  </div>
  </div>
  </div>
@@ -1581,18 +1581,18 @@
  <div class="modal-backdrop hidden" id="roomTableBuilderModal">
  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="roomTableBuilderTitle" style="max-width:560px;max-height:88dvh;overflow-y:auto;">
  <div class="row between">
- <h2 id="roomTableBuilderTitle" style="font-size:1.06rem;">Einfache Tabelle erstellen</h2>
+ <h2 id="roomTableBuilderTitle" data-i18n="roomTableTitle" style="font-size:1.06rem;">Einfache Tabelle erstellen</h2>
  <button type="button" id="closeRoomTableBuilderBtn" aria-label="Schließen">✕</button>
  </div>
- <p class="small" style="margin:0;">Fülle einfach die Felder aus — MerhaBlah baut daraus eine saubere, schlichte Tabelle für Chat &amp; Protokoll.</p>
+ <p class="small" data-i18n="roomTableDesc" style="margin:0;">Fülle einfach die Felder aus — MerhaBlah baut daraus eine saubere, schlichte Tabelle für Chat &amp; Protokoll.</p>
  <div class="room-tb-controls">
  <div class="room-tb-ctrl-group">
- <span>Spalten: <strong id="roomTbColCount">2</strong></span>
+ <span><span data-i18n="roomTableCols">Spalten:</span> <strong id="roomTbColCount">2</strong></span>
  <button type="button" id="roomTbDelColBtn" aria-label="Spalte entfernen">−</button>
  <button type="button" id="roomTbAddColBtn" aria-label="Spalte hinzufügen">+</button>
  </div>
  <div class="room-tb-ctrl-group">
- <span>Zeilen: <strong id="roomTbRowCount">2</strong></span>
+ <span><span data-i18n="roomTableRows">Zeilen:</span> <strong id="roomTbRowCount">2</strong></span>
  <button type="button" id="roomTbDelRowBtn" aria-label="Zeile entfernen">−</button>
  <button type="button" id="roomTbAddRowBtn" aria-label="Zeile hinzufügen">+</button>
  </div>
@@ -1601,8 +1601,8 @@
  <table class="room-tb-grid" id="roomTbGridTable"></table>
  </div>
  <div class="row" style="justify-content:flex-end;gap:8px;">
- <button type="button" id="cancelRoomTableBuilderBtn">Abbrechen</button>
- <button type="button" class="primary" id="insertRoomTableBuilderBtn">Tabelle einfügen</button>
+ <button type="button" id="cancelRoomTableBuilderBtn" data-i18n="btnCancel">Abbrechen</button>
+ <button type="button" class="primary" id="insertRoomTableBuilderBtn" data-i18n="roomTableInsert">Tabelle einfügen</button>
  </div>
  </div>
  </div>
@@ -1629,12 +1629,12 @@
  <div class="room-qr-canvas-box" id="roomQrModalSvg" aria-label="Scanbarer QR-Code"></div>
  <div class="room-qr-code-display" id="roomQrModalCode">–</div>
  <div class="room-qr-url-box" id="roomQrModalUrl">–</div>
- <p class="small" id="roomQrModalHint" style="margin:0;">Mit der Handykamera scannen oder Link/Code für Laptop-Nutzer*innen teilen. Alles wird nach 24 Std. automatisch gelöscht.</p>
+ <p class="small" id="roomQrModalHint" data-i18n="roomQrHint" style="margin:0;">Mit der Handykamera scannen oder Link/Code für Laptop-Nutzer*innen teilen. Alles wird nach 24 Std. automatisch gelöscht.</p>
  <div class="room-qr-btn-row">
  <button type="button" class="primary" id="roomQrCopyLinkBtn" data-i18n="roomCopyLink">Link kopieren</button>
  <button type="button" class="teal" id="roomQrCopyCodeBtn" data-i18n="roomCopyCode">Code kopieren</button>
- <button type="button" id="roomQrNativeShareBtn">Teilen…</button>
- <button type="button" id="roomQrPinToggleBtn">📌 Dauerhaft zeigen</button>
+ <button type="button" id="roomQrNativeShareBtn" data-i18n="roomQrShare">Teilen…</button>
+ <button type="button" id="roomQrPinToggleBtn" data-i18n="roomQrPin">📌 Dauerhaft zeigen</button>
  </div>
  </div>
  </div>
@@ -1648,50 +1648,50 @@
  </div>
 
  <div class="proto-studio-tabs" role="tablist" aria-label="Protokoll-Studio Bereiche">
- <button type="button" class="proto-studio-tab active" id="protoTabContentBtn" data-proto-tab="content" role="tab" aria-selected="true">1. Inhalt &amp; Traktanden</button>
- <button type="button" class="proto-studio-tab" id="protoTabExportBtn" data-proto-tab="export" role="tab" aria-selected="false">2. Design &amp; Export</button>
+ <button type="button" class="proto-studio-tab active" id="protoTabContentBtn" data-proto-tab="content" role="tab" aria-selected="true" data-i18n="protoTab1">1. Inhalt &amp; Traktanden</button>
+ <button type="button" class="proto-studio-tab" id="protoTabExportBtn" data-proto-tab="export" role="tab" aria-selected="false" data-i18n="protoTab2">2. Design &amp; Export</button>
  </div>
 
  <!-- REITER 1: INHALT, KOPFDATEN, WORKSPACE & SCHLUSSBLÖCKE (LOKAL PRO RAUM) -->
  <div class="proto-studio-panel" id="protoPanelContent">
  <div class="tpl-preset-row">
  <select id="roomTplPresetSelect" aria-label="Gespeicherte Vorlage wählen" style="flex:1;min-width:140px;padding:6px 8px;font-size:0.8rem;">
- <option value="">Aktuelle Sitzung</option>
+ <option value="" data-i18n="protoCurrentSession">Aktuelle Sitzung</option>
  </select>
- <button type="button" class="teal" id="roomTplSavePresetBtn" style="padding:6px 10px;font-size:0.76rem;">Als Preset speichern</button>
+ <button type="button" class="teal" id="roomTplSavePresetBtn" data-i18n="protoSavePreset" style="padding:6px 10px;font-size:0.76rem;">Als Preset speichern</button>
  <button type="button" id="roomTplDeletePresetBtn" title="Gewähltes Preset löschen" style="padding:6px 9px;font-size:0.76rem;">🗑</button>
- <button type="button" id="roomTplExportJsonBtn" title="Vorlage als Datei herunterladen" style="padding:6px 9px;font-size:0.76rem;">↓ Datei</button>
- <button type="button" id="roomTplImportJsonBtn" title="Vorlage aus Datei laden" style="padding:6px 9px;font-size:0.76rem;">↑ Laden</button>
+ <button type="button" id="roomTplExportJsonBtn" title="Vorlage als Datei herunterladen" data-i18n="protoExportJson" style="padding:6px 9px;font-size:0.76rem;">↓ Datei</button>
+ <button type="button" id="roomTplImportJsonBtn" title="Vorlage aus Datei laden" data-i18n="protoImportJson" style="padding:6px 9px;font-size:0.76rem;">↑ Laden</button>
  <input type="file" id="roomTplImportFileInput" accept=".json,application/json" class="hidden" />
  </div>
 
  <div class="proto-section-box">
- <div class="proto-section-title"><span>Sitzungs-Kopfdaten</span></div>
+ <div class="proto-section-title"><span data-i18n="protoMetaTitle">Sitzungs-Kopfdaten</span></div>
  <div class="tpl-grid-2">
  <div>
- <label for="roomTplTitleInput" style="font-size:0.78rem;font-weight:700;margin-bottom:3px;">Titel / Anlass</label>
+ <label for="roomTplTitleInput" data-i18n="protoFieldTitle" style="font-size:0.78rem;font-weight:700;margin-bottom:3px;">Titel / Anlass</label>
  <input type="text" id="roomTplTitleInput" placeholder="z. B. Bewohner*innen-Plenum &amp; Hof-Sommer" />
  </div>
  <div>
- <label for="roomTplOrgInput" style="font-size:0.78rem;font-weight:700;margin-bottom:3px;">Organisation / Gruppe</label>
+ <label for="roomTplOrgInput" data-i18n="protoFieldOrg" style="font-size:0.78rem;font-weight:700;margin-bottom:3px;">Organisation / Gruppe</label>
  <input type="text" id="roomTplOrgInput" placeholder="z. B. Quartiertreff Nord" />
  </div>
  <div>
- <label for="roomTplDatePlaceInput" style="font-size:0.78rem;font-weight:700;margin-bottom:3px;">Datum, Zeit &amp; Ort</label>
+ <label for="roomTplDatePlaceInput" data-i18n="protoFieldDate" style="font-size:0.78rem;font-weight:700;margin-bottom:3px;">Datum, Zeit &amp; Ort</label>
  <input type="text" id="roomTplDatePlaceInput" placeholder="z. B. 30.12.2026 · 19:00–20:30 · Saal" />
  </div>
  <div>
- <label for="roomTplModInput" style="font-size:0.78rem;font-weight:700;margin-bottom:3px;">Moderation</label>
+ <label for="roomTplModInput" data-i18n="protoFieldMod" style="font-size:0.78rem;font-weight:700;margin-bottom:3px;">Moderation</label>
  <input type="text" id="roomTplModInput" placeholder="optional" />
  </div>
  <div>
- <label for="roomTplWriterInput" style="font-size:0.78rem;font-weight:700;margin-bottom:3px;">Protokollführung</label>
+ <label for="roomTplWriterInput" data-i18n="protoFieldWriter" style="font-size:0.78rem;font-weight:700;margin-bottom:3px;">Protokollführung</label>
  <input type="text" id="roomTplWriterInput" placeholder="optional" />
  </div>
  <div>
  <div class="row between" style="margin-bottom:3px;">
- <label for="roomTplAttendeesInput" style="font-size:0.78rem;font-weight:700;margin:0;">Anwesende</label>
- <button type="button" id="roomTplFillAttendeesBtn" style="padding:2px 7px;font-size:0.72rem;">Aus Raum</button>
+ <label for="roomTplAttendeesInput" data-i18n="protoFieldAtt" style="font-size:0.78rem;font-weight:700;margin:0;">Anwesende</label>
+ <button type="button" id="roomTplFillAttendeesBtn" data-i18n="protoFromRoom" style="padding:2px 7px;font-size:0.72rem;">Aus Raum</button>
  </div>
  <input type="text" id="roomTplAttendeesInput" placeholder="Namen oder Anzahl (optional)" />
  </div>
@@ -1700,7 +1700,7 @@
 
  <div class="proto-section-box">
  <div class="proto-section-title">
- <span>Piktogramm-Fakten (optional für Aushang / Eltern-Info)</span>
+ <span data-i18n="protoFactsTitle">Piktogramm-Fakten (optional für Aushang / Eltern-Info)</span>
  </div>
  <div class="proto-facts-grid">
  <input type="text" id="roomTplFactWhen" placeholder="⏰ Start / Zeit (z. B. 08:15)" />
@@ -1712,27 +1712,27 @@
 
  <div class="proto-section-box">
  <div class="proto-section-title">
- <span>Beiträge ordnen &amp; Traktanden zuordnen (lokaler Entwurf)</span>
+ <span data-i18n="protoWsTitle">Beiträge ordnen &amp; Traktanden zuordnen (lokaler Entwurf)</span>
  <div class="row" style="gap:5px;">
  <select id="roomExportFilterSelect" aria-label="Raum-Beiträge schnell filtern" style="width:auto;padding:4px 8px;font-size:0.75rem;">
- <option value="all">Alle Raum-Beiträge</option>
- <option value="interpreter">Nur Protokoll</option>
- <option value="participant">Nur Chat</option>
+ <option value="all" data-i18n="protoFilterAll">Alle Raum-Beiträge</option>
+ <option value="interpreter" data-i18n="protoFilterProto">Nur Protokoll</option>
+ <option value="participant" data-i18n="protoFilterChat">Nur Chat</option>
  </select>
- <button type="button" id="protoWsSyncFromRoomBtn" title="Neue Beiträge aus dem Raum in den Entwurf nachladen" style="padding:4px 8px;font-size:0.74rem;">↻ Nachladen</button>
+ <button type="button" id="protoWsSyncFromRoomBtn" title="Neue Beiträge aus dem Raum in den Entwurf nachladen" data-i18n="protoSyncBtn" style="padding:4px 8px;font-size:0.74rem;">↻ Nachladen</button>
  </div>
  </div>
- <p class="small" style="margin:0;font-size:0.75rem;">Änderungen hier bleiben nur in deinem lokalen Protokoll-Entwurf und verändern den laufenden Chat nicht.</p>
+ <p class="small" data-i18n="protoWsHint" style="margin:0;font-size:0.75rem;">Änderungen hier bleiben nur in deinem lokalen Protokoll-Entwurf und verändern den laufenden Chat nicht.</p>
  <div class="proto-ws-list" id="protoWorkspaceList"></div>
 
  <div class="proto-add-box">
- <strong style="font-size:0.78rem;color:var(--teal);">+ Manuell ins Protokoll ergänzen</strong>
+ <strong style="font-size:0.78rem;color:var(--teal);" data-i18n="protoAddManual">+ Manuell ins Protokoll ergänzen</strong>
  <div class="tpl-grid-2">
  <select id="protoAddKindSelect" aria-label="Eintragstyp" style="padding:6px 8px;font-size:0.8rem;">
- <option value="note">📝 Beitrag / Notiz</option>
- <option value="decision">■ Beschluss</option>
- <option value="action">→ Aufgabe / Nächster Schritt</option>
- <option value="tension">⚡ Spannungsfeld / Kompromiss</option>
+ <option value="note" data-i18n="protoKindNote">📝 Beitrag / Notiz</option>
+ <option value="decision" data-i18n="protoKindDec">■ Beschluss</option>
+ <option value="action" data-i18n="protoKindAct">→ Aufgabe / Nächster Schritt</option>
+ <option value="tension" data-i18n="protoKindTens">⚡ Spannungsfeld / Kompromiss</option>
  </select>
  <select id="protoAddAgendaSelect" aria-label="Traktandum zuordnen" style="padding:6px 8px;font-size:0.8rem;"></select>
  </div>
@@ -1743,31 +1743,31 @@
  </div>
  <div class="row between" style="gap:6px;">
  <div class="row" style="gap:5px;flex:1;min-width:160px;">
- <input type="text" id="protoQuickAgendaInput" placeholder="Neues Traktandum anlegen…" style="flex:1;padding:5px 8px;font-size:0.78rem;" />
- <button type="button" id="protoQuickAgendaAddBtn" style="padding:5px 9px;font-size:0.76rem;white-space:nowrap;">+ Trakt.</button>
+ <input type="text" id="protoQuickAgendaInput" data-i18n-placeholder="roomAgendaPh" placeholder="Neues Traktandum anlegen…" style="flex:1;padding:5px 8px;font-size:0.78rem;" />
+ <button type="button" id="protoQuickAgendaAddBtn" data-i18n="protoQuickAgendaBtn" style="padding:5px 9px;font-size:0.76rem;white-space:nowrap;">+ Trakt.</button>
  </div>
- <button type="button" class="teal" id="protoAddItemBtn" style="padding:6px 12px;font-size:0.8rem;">+ Ins Protokoll</button>
+ <button type="button" class="teal" id="protoAddItemBtn" data-i18n="protoAddBtn" style="padding:6px 12px;font-size:0.8rem;">+ Ins Protokoll</button>
  </div>
  </div>
  </div>
 
  <div class="proto-section-box">
- <div class="proto-section-title"><span>Schlussblöcke (werden bei Export mitübersetzt)</span></div>
+ <div class="proto-section-title"><span data-i18n="protoClosingTitle">Schlussblöcke (werden bei Export mitübersetzt)</span></div>
  <div>
- <label for="roomTplDecisionsInput" style="font-size:0.78rem;font-weight:700;margin-bottom:3px;">Zusätzliche Beschlüsse &amp; Aufgaben (Freitext, optional)</label>
+ <label for="roomTplDecisionsInput" data-i18n="protoDecisionsLbl" style="font-size:0.78rem;font-weight:700;margin-bottom:3px;">Zusätzliche Beschlüsse &amp; Aufgaben (Freitext, optional)</label>
  <textarea id="roomTplDecisionsInput" rows="2" placeholder="Optional — z. B. - Raum reservieren (Orga-Team, bis Freitag)" style="min-height:54px;"></textarea>
  </div>
  <div>
- <label for="roomTplFooterInput" style="font-size:0.78rem;font-weight:700;margin-bottom:3px;">Schlussnotiz / Nächster Termin</label>
+ <label for="roomTplFooterInput" data-i18n="protoFooterLbl" style="font-size:0.78rem;font-weight:700;margin-bottom:3px;">Schlussnotiz / Nächster Termin</label>
  <input type="text" id="roomTplFooterInput" placeholder="Optional — z. B. Nächstes Treffen am …" />
  </div>
  </div>
 
  <div class="row between">
- <button type="button" id="roomTplResetBtn" style="font-size:0.78rem;">Zurücksetzen</button>
+ <button type="button" id="roomTplResetBtn" data-i18n="btnReset" style="font-size:0.78rem;">Zurücksetzen</button>
  <div class="row" style="gap:6px;">
- <button type="button" id="roomTplApplyBtn" style="font-size:0.82rem;">Speichern</button>
- <button type="button" class="primary" id="protoGoToExportBtn" style="font-size:0.84rem;">Weiter zu Design &amp; Export →</button>
+ <button type="button" id="roomTplApplyBtn" data-i18n="btnSave" style="font-size:0.82rem;">Speichern</button>
+ <button type="button" class="primary" id="protoGoToExportBtn" data-i18n="protoNextExport" style="font-size:0.84rem;">Weiter zu Design &amp; Export →</button>
  </div>
  </div>
  </div>
@@ -1777,52 +1777,52 @@
  <p class="small" id="roomExportTemplateSummary" style="margin:0;color:var(--muted);"></p>
 
  <div class="proto-section-box">
- <div class="proto-section-title"><span>Farbschema (barrierefreier Kontrast)</span></div>
+ <div class="proto-section-title"><span data-i18n="protoColorTitle">Farbschema (barrierefreier Kontrast)</span></div>
  <div>
- <span class="proto-color-group-lbl">5 Knallfarben</span>
+ <span class="proto-color-group-lbl" data-i18n="protoBoldColors">5 Knallfarben</span>
  <div class="proto-color-grid" id="protoColorGridBold"></div>
  </div>
  <div>
- <span class="proto-color-group-lbl">5 Pastell-Alternativen (Schwarz auf Hell · druckerfreundlich)</span>
+ <span class="proto-color-group-lbl" data-i18n="protoPastelColors">5 Pastell-Alternativen (Schwarz auf Hell · druckerfreundlich)</span>
  <div class="proto-color-grid" id="protoColorGridPastel"></div>
  </div>
  </div>
 
  <div class="proto-section-box">
- <div class="proto-section-title"><span>PDF-Layout &amp; Modul-Schalter</span></div>
+ <div class="proto-section-title"><span data-i18n="protoLayoutTitle">PDF-Layout &amp; Modul-Schalter</span></div>
  <div class="proto-mode-grid" id="protoLayoutModeGrid">
  <button type="button" class="proto-mode-card selected" data-layout-mode="A">
- <strong>Modus A · Kompakt (parallel)</strong>
- <span>1–3 Sprachen direkt untereinander pro Traktandum — ideal für Elternabende, Tandems &amp; Stand-ups.</span>
+ <strong data-i18n="protoModeATitle">Modus A · Kompakt (parallel)</strong>
+ <span data-i18n="protoModeADesc">1–3 Sprachen direkt untereinander pro Traktandum — ideal für Elternabende, Tandems &amp; Stand-ups.</span>
  </button>
  <button type="button" class="proto-mode-card" data-layout-mode="B">
- <strong>Modus B · Dossier (Sprach-Index)</strong>
- <span>Übersichts-Index oben + jede Sprache ab eigener Seite — ideal für 4+ Sprachen &amp; gezielten Ausdruck.</span>
+ <strong data-i18n="protoModeBTitle">Modus B · Dossier (Sprach-Index)</strong>
+ <span data-i18n="protoModeBDesc">Übersichts-Index oben + jede Sprache ab eigener Seite — ideal für 4+ Sprachen &amp; gezielten Ausdruck.</span>
  </button>
  </div>
 
  <div class="proto-toggle-grid">
  <label class="proto-toggle-pill">
  <input type="checkbox" id="protoModTldrToggle" checked />
- <span><strong>TL;DR-Radar</strong><br /><span class="small">Kompakte Box ganz oben mit allen Beschlüssen &amp; Aufgaben.</span></span>
+ <span><strong data-i18n="protoTldrTitle">TL;DR-Radar</strong><br /><span class="small" data-i18n="protoTldrDesc">Kompakte Box ganz oben mit allen Beschlüssen &amp; Aufgaben.</span></span>
  </label>
  <label class="proto-toggle-pill">
  <input type="checkbox" id="protoModPictoToggle" checked />
- <span><strong>Piktogramm-Leiste &amp; Spannungsfeld</strong><br /><span class="small">Fakten-Karten (Wann/Ort/Kosten) &amp; hervorgehobene Kompromisse.</span></span>
+ <span><strong data-i18n="protoPictoTitle">Piktogramm-Leiste &amp; Spannungsfeld</strong><br /><span class="small" data-i18n="protoPictoDesc">Fakten-Karten (Wann/Ort/Kosten) &amp; hervorgehobene Kompromisse.</span></span>
  </label>
  </div>
 
  <div class="tpl-check-grid">
- <label class="tpl-check-pill"><input type="checkbox" id="roomTplColTime" checked /> Zeit</label>
- <label class="tpl-check-pill"><input type="checkbox" id="roomTplColRole" checked /> Rolle</label>
- <label class="tpl-check-pill"><input type="checkbox" id="roomTplColSender" checked /> Person</label>
- <label class="tpl-check-pill"><input type="checkbox" id="roomTplColLang" checked /> Sprache</label>
- <label class="tpl-check-pill"><input type="checkbox" id="roomTplIncludeAgenda" checked /> Traktanden-Übersicht</label>
+ <label class="tpl-check-pill"><input type="checkbox" id="roomTplColTime" checked /> <span data-i18n="protoColTime">Zeit</span></label>
+ <label class="tpl-check-pill"><input type="checkbox" id="roomTplColRole" checked /> <span data-i18n="protoColRole">Rolle</span></label>
+ <label class="tpl-check-pill"><input type="checkbox" id="roomTplColSender" checked /> <span data-i18n="protoColSender">Person</span></label>
+ <label class="tpl-check-pill"><input type="checkbox" id="roomTplColLang" checked /> <span data-i18n="protoColLang">Sprache</span></label>
+ <label class="tpl-check-pill"><input type="checkbox" id="roomTplIncludeAgenda" checked /> <span data-i18n="protoColAgenda">Traktanden-Übersicht</span></label>
  </div>
  </div>
 
  <div class="proto-section-box">
- <div class="proto-section-title"><span>Zielsprachen für Export (Mehrfachwahl)</span></div>
+ <div class="proto-section-title"><span data-i18n="protoTargetLangs">Zielsprachen für Export (Mehrfachwahl)</span></div>
  <div class="export-lang-grid" id="roomExportLangGrid"></div>
  <div class="proto-estimate-box hidden" id="protoCharEstimateBox"></div>
  </div>
@@ -1838,10 +1838,10 @@
  </div>
 
  <div class="export-format-grid">
- <button type="button" class="primary" id="roomExportRunPdfBtn">Drucken / PDF</button>
- <button type="button" class="teal" id="roomExportRunTxtBtn">Text (.txt)</button>
- <button type="button" id="roomExportRunMdBtn">Markdown (.md)</button>
- <button type="button" id="roomExportRunCsvBtn">Tabelle (.csv)</button>
+ <button type="button" class="primary" id="roomExportRunPdfBtn" data-i18n="protoBtnPdf">Drucken / PDF</button>
+ <button type="button" class="teal" id="roomExportRunTxtBtn" data-i18n="protoBtnTxt">Text (.txt)</button>
+ <button type="button" id="roomExportRunMdBtn" data-i18n="protoBtnMd">Markdown (.md)</button>
+ <button type="button" id="roomExportRunCsvBtn" data-i18n="protoBtnCsv">Tabelle (.csv)</button>
  </div>
  </div>
  </div>
@@ -1851,56 +1851,52 @@
  <div class="modal-backdrop hidden" id="audioHelpModal">
  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="audioHelpTitle" style="max-width:520px;">
  <div class="row between">
- <h2 id="audioHelpTitle" style="font-size:1.1rem;">Mikrofon, Lautsprecher &amp; Hilfe</h2>
+ <h2 id="audioHelpTitle" data-i18n="audioModalTitle" style="font-size:1.1rem;">Mikrofon, Lautsprecher &amp; Hilfe</h2>
  <button type="button" id="closeAudioHelpModalBtn" aria-label="Schließen">✕</button>
  </div>
 
- <div class="audio-mobile-tip">
- <strong>Tipp für Handy &amp; Tablet:</strong> Tippe einfach ins Textfeld und nutze das <strong>Mikrofon direkt auf deiner Gerätetastatur</strong> — das läuft stabiler, braucht keine Browser-Freigaben und funktioniert oft sogar offline.
- </div>
+ <div class="audio-mobile-tip" data-i18n="audioMobileTip">Tipp für Handy &amp; Tablet: Tippe einfach ins Textfeld und nutze das Mikrofon direkt auf deiner Gerätetastatur — das läuft stabiler, braucht keine Browser-Freigaben und funktioniert oft sogar offline.</div>
 
  <div class="audio-test-box">
- <strong style="font-size:0.84rem;">Schnelltest (optional)</strong>
+ <strong style="font-size:0.84rem;" data-i18n="audioQuickTest">Schnelltest (optional)</strong>
  <div class="audio-test-actions">
- <button type="button" class="teal" id="audioTestSpeakBtn" style="padding:6px 12px;font-size:0.82rem;">🔊 Ton testen</button>
- <button type="button" class="primary" id="audioTestMicBtn" style="padding:6px 12px;font-size:0.82rem;">🎙️ Mikrofon testen (5 Sek.)</button>
+ <button type="button" class="teal" id="audioTestSpeakBtn" data-i18n="audioTestSpeak" style="padding:6px 12px;font-size:0.82rem;">🔊 Ton testen</button>
+ <button type="button" class="primary" id="audioTestMicBtn" data-i18n="audioTestMic" style="padding:6px 12px;font-size:0.82rem;">🎙️ Mikrofon testen (5 Sek.)</button>
  </div>
  <div class="audio-meter-track hidden" id="audioMicMeterTrack" aria-label="Mikrofon-Pegel">
  <div class="audio-meter-fill" id="audioMicMeterFill"></div>
  </div>
- <span class="small" id="audioTestResultText">Prüfe mit einem Klick, ob Ton und Mikrofon auf diesem Gerät ankommen.</span>
+ <span class="small" id="audioTestResultText" data-i18n="audioTestHint">Prüfe mit einem Klick, ob Ton und Mikrofon auf diesem Gerät ankommen.</span>
  </div>
 
  <div class="row between" style="gap:8px;flex-wrap:wrap;">
- <span class="small" id="audioDeviceStatusText">Tippe auf „Geräte erkennen“, um angeschlossene Mikrofone und Lautsprecher anzuzeigen.</span>
- <button type="button" class="teal" id="audioDetectDevicesBtn" style="padding:6px 12px;font-size:0.82rem;">Geräte erkennen</button>
+ <span class="small" id="audioDeviceStatusText" data-i18n="audioDetectHint">Tippe auf „Geräte erkennen“, um angeschlossene Mikrofone und Lautsprecher anzuzeigen.</span>
+ <button type="button" class="teal" id="audioDetectDevicesBtn" data-i18n="audioDetectBtn" style="padding:6px 12px;font-size:0.82rem;">Geräte erkennen</button>
  </div>
 
  <div>
- <label for="audioInputDeviceSelect" style="font-size:0.83rem;font-weight:700;display:block;margin-bottom:4px;">Erkannte Mikrofone (Eingabe)</label>
+ <label for="audioInputDeviceSelect" data-i18n="audioMicsLbl" style="font-size:0.83rem;font-weight:700;display:block;margin-bottom:4px;">Erkannte Mikrofone (Eingabe)</label>
  <select id="audioInputDeviceSelect">
- <option value="">System-Standard (noch nicht geprüft)</option>
+ <option value="" data-i18n="audioSysDefault">System-Standard (noch nicht geprüft)</option>
  </select>
  </div>
 
  <div>
- <label for="audioOutputDeviceSelect" style="font-size:0.83rem;font-weight:700;display:block;margin-bottom:4px;">Erkannte Lautsprecher / Kopfhörer (Ausgabe)</label>
+ <label for="audioOutputDeviceSelect" data-i18n="audioSpeakersLbl" style="font-size:0.83rem;font-weight:700;display:block;margin-bottom:4px;">Erkannte Lautsprecher / Kopfhörer (Ausgabe)</label>
  <select id="audioOutputDeviceSelect">
- <option value="">System-Standard (noch nicht geprüft)</option>
+ <option value="" data-i18n="audioSysDefault">System-Standard (noch nicht geprüft)</option>
  </select>
  </div>
 
- <p class="small" style="padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);">
- <strong>Gut zu wissen:</strong> Die eingebaute Browser-Spracherkennung und das Vorlesen nutzen aus Sicherheitsgründen oft das <em>Standard-Gerät</em> deines Browsers oder Systems. Falls oben dein Wunsch-Mikrofon erscheint, es aber nicht genutzt wird, wähle es kurz über das Schloss-/Mikrofon-Symbol neben der Webadresse oder in den Mac-/Handy-Toneinstellungen als Standard aus.
- </p>
+ <p class="small" data-i18n="audioGoodToKnow" style="padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);">Gut zu wissen: Die Browser-Spracherkennung nutzt oft das Standard-Gerät deines Systems. Falls dein Wunsch-Mikrofon nicht genutzt wird, wähle es kurz in den System- oder Browser-Toneinstellungen als Standard aus.</p>
 
  <div>
- <strong style="font-size:0.86rem;display:block;margin-bottom:6px;">Schnelle Hilfe bei bekannten Problemen</strong>
+ <strong style="font-size:0.86rem;display:block;margin-bottom:6px;" data-i18n="audioTroubleshoot">Schnelle Hilfe bei bekannten Problemen</strong>
  <ul class="audio-help-list">
- <li><strong>iPhone / iPad (Safari &amp; Brave):</strong> Die Browser-Spracheingabe stoppt auf iOS oft schnell. <em>Tipp:</em> Ins Textfeld tippen und das <strong>Mikrofon direkt auf deiner Handy-Tastatur</strong> nutzen — klappt stabiler und teils sogar offline.</li>
- <li><strong>Brave Browser (Computer):</strong> Brave blockiert den Sprachdienst standardmäßig. <em>Tipp:</em> Für Spracheingabe Chrome/Edge nutzen oder die Diktierfunktion deines Systems.</li>
- <li><strong>Direkt als lokale Datei geöffnet:</strong> Der Browser fragt jedes Mal neu nach der Erlaubnis. Über die Online-Adresse (HTTPS) bleibt deine Freigabe gespeichert.</li>
- <li><strong>Einzelne Sprachen (z. B. Kurmancî, Tigrinya):</strong> Manche Browser erkennen diese Sprachen noch nicht per Stimme — hier helfen die Schnellwahl oder Tippen.</li>
+ <li data-i18n="audioTipIos">iPhone / iPad (Safari &amp; Brave): Die Browser-Spracheingabe stoppt auf iOS oft schnell. Tipp: Mikrofon direkt auf der Handy-Tastatur nutzen — klappt stabiler und teils offline.</li>
+ <li data-i18n="audioTipBrave">Brave Browser (Computer): Blockiert den Sprachdienst standardmäßig. Tipp: Chrome/Edge oder die Diktierfunktion deines Systems nutzen.</li>
+ <li data-i18n="audioTipLocal">Als lokale Datei geöffnet: Der Browser fragt jedes Mal neu nach Erlaubnis. Über die Online-Adresse (HTTPS) bleibt deine Freigabe gespeichert.</li>
+ <li data-i18n="audioTipLangs">Einzelne Sprachen (z. B. Kurmancî, Tigrinya): Manche Browser erkennen diese Sprachen noch nicht per Stimme — hier helfen Schnellwahl oder Tippen.</li>
  </ul>
  </div>
  </div>
@@ -1910,25 +1906,25 @@
  <div class="modal-backdrop hidden" id="customDialogPhraseModal">
  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="customDialogPhraseTitle">
  <div class="row between">
- <h2 id="customDialogPhraseTitle" style="font-size:1.12rem;">Eigenen Satz ergänzen</h2>
+ <h2 id="customDialogPhraseTitle" data-i18n="customPhraseTitle" style="font-size:1.12rem;">Eigenen Satz ergänzen</h2>
  <button type="button" id="closeCustomDialogPhraseBtn" aria-label="Schließen">✕</button>
  </div>
- <p class="small" id="customDialogCatNote">Erscheint mit goldener Umrandung direkt in dieser Kategorie.</p>
+ <p class="small" id="customDialogCatNote" data-i18n="customPhraseNote">Erscheint mit goldener Umrandung direkt in dieser Kategorie.</p>
  <div>
- <label for="customDialogMainInput">Dein Satz (in deiner Sprache)</label>
+ <label for="customDialogMainInput" data-i18n="customPhraseLbl">Dein Satz (in deiner Sprache)</label>
  <input type="text" id="customDialogMainInput" placeholder="z. B. Wo finde ich hier den Teekocher?" />
  </div>
  <div>
- <label for="customDialogTagsInput">Optionale Such-Tags (mit Komma trennen)</label>
+ <label for="customDialogTagsInput" data-i18n="customTagsLbl">Optionale Such-Tags (mit Komma trennen)</label>
  <input type="text" id="customDialogTagsInput" placeholder="z. B. küche, tee, wasserkocher, besuch" />
  </div>
  <div>
- <label for="customDialogFollowupsInput">Optionale Folgesätze (jeweils eine neue Zeile)</label>
+ <label for="customDialogFollowupsInput" data-i18n="customFollowupsLbl">Optionale Folgesätze (jeweils eine neue Zeile)</label>
  <textarea id="customDialogFollowupsInput" rows="2" placeholder="z. B. Danke, ich habe ihn gefunden!&#10;Brauchst du auch heißes Wasser?" style="min-height:62px;"></textarea>
  </div>
  <div class="row" style="justify-content:flex-end;">
- <button type="button" id="cancelCustomDialogPhraseBtn">Abbrechen</button>
- <button type="button" class="primary" id="saveCustomDialogPhraseBtn">Hinzufügen</button>
+ <button type="button" id="cancelCustomDialogPhraseBtn" data-i18n="btnCancel">Abbrechen</button>
+ <button type="button" class="primary" id="saveCustomDialogPhraseBtn" data-i18n="btnAdd">Hinzufügen</button>
  </div>
  </div>
  </div>
@@ -1976,11 +1972,11 @@
  <div class="icebreaker-modal-actions">
  <button type="button" class="btn-ico-wrap" id="icebreakerRerollBtn">
  <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
- <span>Erneut würfeln</span>
+ <span data-i18n="iceReroll">Erneut würfeln</span>
  </button>
  <button type="button" class="btn-ico-wrap" id="icebreakerSaveLearnBtn" title="In Lernkartei speichern">
  <svg class="ui-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
- <span>In Lernkartei</span>
+ <span data-i18n="iceSaveLearn">In Lernkartei</span>
  </button>
  </div>
  </div>

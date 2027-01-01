@@ -812,7 +812,7 @@
  const text = info.url || info.code;
  try {
  await navigator.clipboard?.writeText(text);
- showAppToast(info.url ? "Direktlink kopiert ✓" : `Raum-Code kopiert: ${info.code} ✓`);
+ showAppToast(info.url ? t("toastLinkCopied") : `${t("toastCodeCopied")}: ${info.code} ✓`);
  } catch (_) {
  showAppToast(text);
  }
@@ -822,7 +822,7 @@
  if (!activeRoomCode) return;
  try {
  await navigator.clipboard?.writeText(activeRoomCode);
- showAppToast(`Raum-Code kopiert: ${activeRoomCode} ✓`);
+ showAppToast(`${t("toastCodeCopied")}: ${activeRoomCode} ✓`);
  } catch (_) {
  showAppToast(activeRoomCode);
  }
@@ -1464,11 +1464,11 @@
  if (isSupabaseConfigured()) {
  broadcastRoomPresence(false, true);
  await renderRoomFeed({ force: true, showSpinner: true });
- if (roomSyncState.status === "online") showAppToast("Aktualisiert ✓");
+ if (roomSyncState.status === "online") showAppToast(t("toastRefreshed"));
  } else {
  renderRoomFeed({ force: true, skipRemote: true });
  renderRoomAgenda();
- showAppToast("Lokal aktualisiert ✓");
+ showAppToast(t("toastLocalRefreshed"));
  }
  }
 
@@ -1799,11 +1799,11 @@
  { id: "magenta", group: "bold", name: "Cyber Magenta", hex: "#FF006E", ink: "#FFFFFF", tint: "#FFF0F6", border: "#FF006E" },
  { id: "cobalt", group: "bold", name: "Cobalt Volt", hex: "#0044FF", ink: "#FFFFFF", tint: "#EFF4FF", border: "#0044FF" },
  { id: "yellow", group: "bold", name: "Solar Yellow", hex: "#FFD600", ink: "#111111", tint: "#FFFBE6", border: "#CA8A04" },
- { id: "p_apricot", group: "pastel", name: "Pastell Aprikose", hex: "#FFCCB3", ink: "#111111", tint: "#FFF8F4", border: "#D95D24" },
- { id: "p_sage", group: "pastel", name: "Salbei-Limette", hex: "#DDF7A8", ink: "#111111", tint: "#F6FCEB", border: "#4D7C0F" },
- { id: "p_rose", group: "pastel", name: "Pastell Rosé", hex: "#FFC2DC", ink: "#111111", tint: "#FFF5F9", border: "#BE185D" },
- { id: "p_sky", group: "pastel", name: "Himmelblau", hex: "#C7DCFF", ink: "#111111", tint: "#F2F7FF", border: "#1D4ED8" },
- { id: "p_butter", group: "pastel", name: "Buttergelb", hex: "#FFF0A6", ink: "#111111", tint: "#FFFDF0", border: "#B45309" }
+ { id: "p_apricot", group: "pastel", name: "Soft Apricot", hex: "#FFCCB3", ink: "#111111", tint: "#FFF8F4", border: "#D95D24" },
+ { id: "p_sage", group: "pastel", name: "Soft Sage", hex: "#DDF7A8", ink: "#111111", tint: "#F6FCEB", border: "#4D7C0F" },
+ { id: "p_rose", group: "pastel", name: "Soft Rose", hex: "#FFC2DC", ink: "#111111", tint: "#FFF5F9", border: "#BE185D" },
+ { id: "p_sky", group: "pastel", name: "Soft Sky", hex: "#C7DCFF", ink: "#111111", tint: "#F2F7FF", border: "#1D4ED8" },
+ { id: "p_butter", group: "pastel", name: "Soft Butter", hex: "#FFF0A6", ink: "#111111", tint: "#FFFDF0", border: "#B45309" }
  ];
 
  const PROTO_PDF_I18N = {
@@ -2089,7 +2089,7 @@
  renderProtoWorkspaceList();
  const addAgSel = document.getElementById("protoAddAgendaSelect");
  if (addAgSel) addAgSel.value = newItem.id;
- showAppToast("Traktandum ergänzt ✓");
+ showAppToast(t("toastAgendaAdded"));
  }
 
  function addManualProtocolItem() {
@@ -2097,7 +2097,7 @@
  const ta = document.getElementById("protoAddTextInput");
  const txt = (ta?.value || "").trim();
  if (!txt) {
- showAppToast("Bitte zuerst einen Text eingeben.");
+ showAppToast(t("toastEnterTextFirst"));
  return;
  }
  const kind = document.getElementById("protoAddKindSelect")?.value || "note";
@@ -2246,7 +2246,7 @@
 
  function openProtocolStudio(initialTab = "export") {
  if (!activeRoomCode) {
- showAppToast("Bitte zuerst einem Raum beitreten.");
+ showAppToast(t("toastJoinRoomFirst"));
  return;
  }
  const modal = document.getElementById("roomExportModal");
@@ -2331,7 +2331,7 @@
  const agendaItems = tpl.includeAgenda ? getRoomAgendaItems(activeRoomCode) : [];
  const hasClosingOnly = Boolean(tpl.decisions.trim() || tpl.footer.trim() || agendaItems.length);
  if (!activeItems.length && !hasClosingOnly) {
- showAppToast("Keine Einträge im Protokoll-Entwurf ausgewählt.");
+ showAppToast(t("toastProtoNoItems"));
  return;
  }
 
@@ -2696,14 +2696,15 @@
  return;
  }
 
+ const L = getProtoPdfStrings(AppState.appLang || targetLangs[0] || "de");
  const metaPairs = [
- ["Titel", baseDocTitle],
- ["Raum", activeRoomCode],
- ["Datum / Ort", dateDisplay],
- ["Gruppe", tpl.org],
- ["Moderation", tpl.moderation],
- ["Protokollführung", tpl.writer],
- ["Anwesende", tpl.attendees]
+ [L.doc, baseDocTitle],
+ ["ID", activeRoomCode],
+ [L.date, dateDisplay],
+ [L.org, tpl.org],
+ [L.mod, tpl.moderation],
+ [L.writer, tpl.writer],
+ [L.att, tpl.attendees]
  ].filter(([, v]) => String(v || "").trim());
 
  if (format === "txt") {
@@ -2711,15 +2712,15 @@
  metaPairs.forEach(([k, v]) => out.push(`${k}: ${v}`));
  out.push("");
  if (tpl.modPictoTension !== false) {
- [["Wann", tpl.factWhen], ["Ort", tpl.factWhere], ["Kosten", tpl.factCost], ["Info", tpl.factNote]].forEach(([k, v]) => {
+ [[L.when, tpl.factWhen], [L.where, tpl.factWhere], [L.cost, tpl.factCost], [L.info, tpl.factNote]].forEach(([k, v]) => {
  if (String(v || "").trim()) out.push(`${k}: ${v}`);
  });
  out.push("");
  }
  if (tpl.modTldr !== false && tldrItems.length) {
- out.push("TL;DR — ENTSCHEIDUNGEN & AUFGABEN:");
+ out.push(`${L.tldr.toUpperCase()}:`);
  tldrItems.forEach((it) => {
- out.push(` [${it._code}] ${stripRoomFormattingForSpeech(it.text)}${it.owner ? " (" + it.owner + ")" : ""}${it.due ? " · Bis: " + it.due : ""}`);
+ out.push(` [${it._code}] ${stripRoomFormattingForSpeech(it.text)}${it.owner ? " (" + it.owner + ")" : ""}${it.due ? ` · ${L.due}: ` + it.due : ""}`);
  targetLangs.forEach((lc) => {
  if (lc !== it.lang && it.translations[lc]) out.push(` -> [${lc.toUpperCase()}] ${stripRoomFormattingForSpeech(it.translations[lc])}`);
  });
@@ -2727,7 +2728,7 @@
  out.push("");
  }
  groupedSections.forEach((sec) => {
- const head = sec.agenda ? `${String(sec.num).padStart(2, "0")}. ${sec.agenda.text}` : "ALLGEMEIN / WEITERE BEITRÄGE";
+ const head = sec.agenda ? `${String(sec.num).padStart(2, "0")}. ${sec.agenda.text}` : L.general.toUpperCase();
  out.push(head, "-".repeat(48));
  if (sec.agenda) {
  targetLangs.forEach((lc) => {
@@ -2735,7 +2736,7 @@
  });
  }
  sec.items.forEach((it) => {
- const tag = it.kind === "decision" ? "[BESCHLUSS]" : it.kind === "action" ? "[AUFGABE]" : it.kind === "tension" ? "[SPANNUNGSFELD]" : "";
+ const tag = it.kind === "decision" ? `[${L.decision.toUpperCase()}]` : it.kind === "action" ? `[${L.action.toUpperCase()}]` : it.kind === "tension" ? `[${L.tension.toUpperCase()}]` : "";
  const ts = it.ts ? new Date(it.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
  const hp = [tag, tpl.colTime ? `[${ts}]` : "", tpl.colSender && it.sender ? it.sender : "", tpl.colLang ? `(${(it.lang || "").toUpperCase()})` : ""].filter(Boolean);
  out.push(hp.join(" "));
@@ -2748,32 +2749,33 @@
  });
  });
  if (tpl.decisions.trim()) {
- out.push("BESCHLÜSSE & AUFGABEN:", tpl.decisions.trim());
+ out.push(`${L.extraDec.toUpperCase()}:`, tpl.decisions.trim());
  targetLangs.forEach((lc) => {
  if (lc !== srcFallback && trHeader.decisions[lc]) out.push(` -> [${lc.toUpperCase()}] ${trHeader.decisions[lc]}`);
  });
  out.push("");
  }
  if (tpl.footer.trim()) {
- out.push(`SCHLUSSNOTIZ: ${tpl.footer.trim()}`);
+ out.push(`${L.footer.toUpperCase()}: ${tpl.footer.trim()}`);
  targetLangs.forEach((lc) => {
  if (lc !== srcFallback && trHeader.footer[lc]) out.push(` -> [${lc.toUpperCase()}] ${trHeader.footer[lc]}`);
  });
  }
  downloadTextFile(`${baseName}.txt`, out.join("\n"), "text/plain;charset=utf-8");
- showAppToast("TXT-Protokoll heruntergeladen ✓");
+ showAppToast(t("toastTxtDone"));
  closeRoomExportModal();
  return;
  }
 
  if (format === "md") {
+ const L = getProtoPdfStrings(AppState.appLang || targetLangs[0] || "de");
  const out = [`# ${baseDocTitle}`, ""];
  metaPairs.forEach(([k, v]) => out.push(`- **${k}:** ${v}`));
  out.push("");
  if (tpl.modTldr !== false && tldrItems.length) {
- out.push("## TL;DR — Entscheidungen & Aufgaben", "");
+ out.push(`## ${L.tldr}`, "");
  tldrItems.forEach((it) => {
- out.push(`- **[${it._code}]** ${stripRoomFormattingForSpeech(it.text)}${it.owner ? ` _(${it.owner})_` : ""}${it.due ? ` · Bis: ${it.due}` : ""}`);
+ out.push(`- **[${it._code}]** ${stripRoomFormattingForSpeech(it.text)}${it.owner ? ` _(${it.owner})_` : ""}${it.due ? ` · ${L.due}: ${it.due}` : ""}`);
  targetLangs.forEach((lc) => {
  if (lc !== it.lang && it.translations[lc]) out.push(` > **${lc.toUpperCase()}:** ${stripRoomFormattingForSpeech(it.translations[lc])}`);
  });
@@ -2781,7 +2783,7 @@
  out.push("");
  }
  groupedSections.forEach((sec) => {
- const head = sec.agenda ? `${String(sec.num).padStart(2, "0")}. ${sec.agenda.text}` : "Allgemein / Weitere Beiträge";
+ const head = sec.agenda ? `${String(sec.num).padStart(2, "0")}. ${sec.agenda.text}` : L.general;
  out.push(`## ${head}`, "");
  if (sec.agenda) {
  targetLangs.forEach((lc) => {
@@ -2790,7 +2792,7 @@
  out.push("");
  }
  sec.items.forEach((it) => {
- const tag = it.kind === "decision" ? "**■ Beschluss**" : it.kind === "action" ? "**→ Aufgabe**" : it.kind === "tension" ? "**⚡ Spannungsfeld**" : (it.role === "interpreter" ? "**Protokoll**" : "Chat");
+ const tag = it.kind === "decision" ? `**■ ${L.decision}**` : it.kind === "action" ? `**→ ${L.action}**` : it.kind === "tension" ? `**⚡ ${L.tension}**` : (it.role === "interpreter" ? `**${L.roleProto}**` : L.roleChat);
  const ts = it.ts ? new Date(it.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
  const hp = [tag, tpl.colTime ? ts : "", tpl.colSender && it.sender ? it.sender : ""].filter(Boolean);
  out.push(`### ${hp.join(" · ")}`, it.text);
@@ -2802,41 +2804,42 @@
  });
  });
  if (tpl.decisions.trim()) {
- out.push("## Beschlüsse & Aufgaben", "", tpl.decisions.trim());
+ out.push(`## ${L.extraDec}`, "", tpl.decisions.trim());
  targetLangs.forEach((lc) => {
  if (lc !== srcFallback && trHeader.decisions[lc]) out.push(`> **${lc.toUpperCase()}:** ${trHeader.decisions[lc]}`);
  });
  out.push("");
  }
  if (tpl.footer.trim()) {
- out.push("---", "", `**Schlussnotiz:** ${tpl.footer.trim()}`);
+ out.push("---", "", `**${L.footer}:** ${tpl.footer.trim()}`);
  targetLangs.forEach((lc) => {
  if (lc !== srcFallback && trHeader.footer[lc]) out.push(`> **${lc.toUpperCase()}:** ${trHeader.footer[lc]}`);
  });
  }
  downloadTextFile(`${baseName}.md`, out.join("\n"), "text/markdown;charset=utf-8");
- showAppToast("Markdown-Protokoll heruntergeladen ✓");
+ showAppToast(t("toastMdDone"));
  closeRoomExportModal();
  return;
  }
 
  if (format === "csv") {
+ const L = getProtoPdfStrings(AppState.appLang || targetLangs[0] || "de");
  const csvEsc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
- const header = ["Traktandum", "Typ"];
- if (tpl.colTime) header.push("Zeit");
- if (tpl.colSender) header.push("Person");
- if (tpl.colLang) header.push("Sprache");
- header.push("Original", "Wer_Abstimmung", "Bis");
- targetLangs.forEach((lc) => header.push(`Uebersetzung_${lc.toUpperCase()}`));
+ const header = [L.agenda, "Type"];
+ if (tpl.colTime) header.push(L.when);
+ if (tpl.colSender) header.push(L.att);
+ if (tpl.colLang) header.push(L.lang);
+ header.push("Original", L.owner, L.due);
+ targetLangs.forEach((lc) => header.push(lc.toUpperCase()));
 
  const linesCsv = [header.map(csvEsc).join(";")];
  groupedSections.forEach((sec) => {
- const agName = sec.agenda ? `${String(sec.num).padStart(2, "0")} ${sec.agenda.text}` : "Allgemein";
+ const agName = sec.agenda ? `${String(sec.num).padStart(2, "0")} ${sec.agenda.text}` : L.general;
  sec.items.forEach((it) => {
  const ts = it.ts ? new Date(it.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
  const row = [agName, it.kind || "note"];
  if (tpl.colTime) row.push(ts);
- if (tpl.colSender) row.push(it.sender || "Anonym");
+ if (tpl.colSender) row.push(it.sender || "–");
  if (tpl.colLang) row.push((it.lang || "").toUpperCase());
  row.push(it.text, it.owner || "", it.due || "");
  targetLangs.forEach((lc) => row.push(it.translations[lc] || ""));
@@ -2844,7 +2847,7 @@
  });
  });
  if (tpl.decisions.trim()) {
- const row = ["Schlussblock", "decisions"];
+ const row = [L.extraDec, "decisions"];
  if (tpl.colTime) row.push("");
  if (tpl.colSender) row.push("");
  if (tpl.colLang) row.push(srcFallback.toUpperCase());
@@ -2853,7 +2856,7 @@
  linesCsv.push(row.map(csvEsc).join(";"));
  }
  if (tpl.footer.trim()) {
- const row = ["Schlussblock", "footer"];
+ const row = [L.footer, "footer"];
  if (tpl.colTime) row.push("");
  if (tpl.colSender) row.push("");
  if (tpl.colLang) row.push(srcFallback.toUpperCase());
@@ -2862,7 +2865,7 @@
  linesCsv.push(row.map(csvEsc).join(";"));
  }
  downloadTextFile(`${baseName}.csv`, "\uFEFF" + linesCsv.join("\n"), "text/csv;charset=utf-8");
- showAppToast("CSV-Tabelle heruntergeladen ✓");
+ showAppToast(t("toastCsvDone"));
  closeRoomExportModal();
  }
  }
@@ -3028,7 +3031,7 @@
 
  function enterRoomFocusMode() {
  if (!activeRoomCode) {
- showAppToast("Bitte zuerst einem Raum beitreten.");
+ showAppToast(t("toastJoinRoomFirst"));
  return;
  }
  if (isRoomFocusActive()) return;
@@ -3811,12 +3814,12 @@
  try {
  await supabaseUpdateRoomMessage(activeRoomCode, targetId, newText, nextRole);
  setRoomSyncStatus("online", "");
- showAppToast("Beitrag live aktualisiert ✓");
+ showAppToast(t("toastMsgUpdated"));
  } catch (err) {
  handleSupabaseSyncError(err, "Änderung lokal gespeichert — Online-Update fehlgeschlagen.");
  }
  } else {
- showAppToast("Beitrag aktualisiert ✓");
+ showAppToast(t("toastMsgUpdated"));
  }
  }
  closeRoomEditMsgModal();
@@ -3955,7 +3958,7 @@
  writeRoomTemplateToUI(def);
  saveRoomTemplateDirect(def);
  updateProtoStudioDesignUI(def);
- showAppToast("Vorlage auf Standard zurückgesetzt.");
+ showAppToast(t("toastTplReset"));
  }
 
  function fillRoomTemplateAttendees() {

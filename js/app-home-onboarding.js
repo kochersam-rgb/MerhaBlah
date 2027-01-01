@@ -767,6 +767,9 @@
  }
 
  function renderDashCompliment() {
+ // Während das Intro-Onboarding offen ist, Hintergrund-Begrüßung ruhig eingefroren lassen (keine Ablenkung beim Sprachen-Durchscrollen)
+ const onbOpen = !document.getElementById("onboardingModal")?.classList.contains("hidden");
+ if (onbOpen) return;
  const banner = document.getElementById("dashComplimentBanner");
  const kickerEl = document.getElementById("dashComplimentKicker");
  if (!banner) return;
