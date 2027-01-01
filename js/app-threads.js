@@ -836,10 +836,30 @@ function initThreadsFeature() {
     if (typeof openDialogGraphOverlay === "function") openDialogGraphOverlay();
   });
 
+  const delModal = document.getElementById("threadDeleteConfirmModal");
+  const delTextEl = document.getElementById("threadDeleteConfirmText");
+  let pendingDeleteThreadId = null;
+  const closeDelModal = () => {
+    pendingDeleteThreadId = null;
+    delModal?.classList.add("hidden");
+  };
+
   document.getElementById("threadDeleteBtn")?.addEventListener("click", () => {
     const th = getActiveThread();
     if (!th) return;
-    deleteThreadById(th.id);
+    pendingDeleteThreadId = th.id;
+    const countTxt = th.items.length === 1 ? "1 Satz" : `${th.items.length} Sätze`;
+    if (delTextEl) {
+      delTextEl.textContent = `„${th.name || "Mein Faden"}“ (${countTxt}) wird gelöscht oder geleert.`;
+    }
+    delModal?.classList.remove("hidden");
+  });
+  document.getElementById("cancelThreadDeleteBtn")?.addEventListener("click", closeDelModal);
+  delModal?.addEventListener("click", (e) => { if (e.target.id === "threadDeleteConfirmModal") closeDelModal(); });
+  document.getElementById("confirmThreadDeleteBtn")?.addEventListener("click", () => {
+    if (!pendingDeleteThreadId) return;
+    deleteThreadById(pendingDeleteThreadId);
+    closeDelModal();
     showAppToast("Faden gelöscht / geleert.");
   });
 

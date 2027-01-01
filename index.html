@@ -8,7 +8,7 @@
  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
  <link rel="manifest" href="./site.webmanifest" />
- <title>MerhaBlah v14.42 — 16-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
+ <title>MerhaBlah v14.44 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/modules.css" />
   <link rel="stylesheet" href="./css/bubbles.css" />
@@ -83,7 +83,7 @@
  </button>
  <button type="button" class="launcher-tile" id="menuFastBubblesBtn">
  <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="10" r="4"/><circle cx="16.5" cy="8.5" r="2.5"/><circle cx="14.5" cy="16.5" r="3.5"/></svg></span>
- <span>Fast Bubbles</span>
+ <span>Schnellwahl</span>
  </button>
  <button type="button" class="launcher-tile drawer-nav-btn" data-tab="threads">
  <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7c3-3 6 3 9 0s5 3 7 0"/><path d="M4 13c3-3 6 3 9 0s5 3 7 0"/><path d="M4 19c3-3 6 3 9 0s5 3 7 0"/></svg></span>
@@ -1077,7 +1077,7 @@
 
  <label class="setting-toggle-row" for="pullDownEnabledToggle">
  <div>
- <strong style="font-size:0.88rem;display:block;color:var(--text);">Fast Bubbles per Pull-Down öffnen</strong>
+ <strong style="font-size:0.88rem;display:block;color:var(--text);">Schnellwahl per Herunterziehen öffnen</strong>
  <span class="small">Wischen im sicheren Innenbereich öffnet die Gesprächshilfe (auch über das Menü erreichbar).</span>
  </div>
  <input type="checkbox" id="pullDownEnabledToggle" checked />
@@ -1085,8 +1085,8 @@
 
  <label class="setting-toggle-row" for="numpadLeftHandedToggle">
  <div>
- <strong style="font-size:0.88rem;display:block;color:var(--text);">Zahlenblock für Linkshänder (links)</strong>
- <span class="small">Platziert den 123-Zahlenblock und die Maßeinheiten in Fast Bubbles auf der linken Seite.</span>
+ <strong style="font-size:0.88rem;display:block;color:var(--text);">Zahlenblock links (mit links bedienen)</strong>
+ <span class="small">Setzt den 123-Zahlenblock und die Mengen in der Schnellwahl auf die linke Seite.</span>
  </div>
  <input type="checkbox" id="numpadLeftHandedToggle" />
  </label>
@@ -1607,6 +1607,18 @@
  </div>
  </div>
 
+ <!-- MODAL: BESTÄTIGUNG FADEN LÖSCHEN -->
+ <div class="modal-backdrop hidden" id="threadDeleteConfirmModal">
+ <div class="modal" role="dialog" aria-modal="true" aria-labelledby="threadDeleteConfirmTitle" style="max-width:380px;">
+ <h2 id="threadDeleteConfirmTitle" style="font-size:1.06rem;margin:0;">Diesen Faden wirklich löschen?</h2>
+ <p class="small" id="threadDeleteConfirmText" style="margin:6px 0 12px;line-height:1.42;">Die gesammelten Sätze darin gehen verloren.</p>
+ <div class="row" style="justify-content:flex-end;gap:8px;">
+ <button type="button" id="cancelThreadDeleteBtn">Abbrechen</button>
+ <button type="button" id="confirmThreadDeleteBtn" style="background:#ef4444;border-color:#ef4444;color:#ffffff;font-weight:800;">Löschen</button>
+ </div>
+ </div>
+ </div>
+
  <!-- MODAL: 100 % OFFLINE QR-CODE & LINK ZUM RAUM-BEITRITT (ISO/IEC 18004) -->
  <div class="modal-backdrop hidden" id="roomQrModal">
  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="roomQrModalTitle" style="max-width:440px;">
@@ -1879,7 +1891,7 @@
  </div>
 
  <p class="small" style="padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);">
- <strong>Ehrlicher Browser-Hinweis:</strong> Die eingebaute Browser-Spracherkennung und das Vorlesen nutzen aus Sicherheitsgründen oft das <em>Standard-Gerät</em> deines Browsers oder Systems. Falls oben dein Wunsch-Mikrofon erscheint, es aber nicht genutzt wird, wähle es kurz über das Schloss-/Mikrofon-Symbol neben der Webadresse oder in den Mac-/Handy-Toneinstellungen als Standard aus.
+ <strong>Gut zu wissen:</strong> Die eingebaute Browser-Spracherkennung und das Vorlesen nutzen aus Sicherheitsgründen oft das <em>Standard-Gerät</em> deines Browsers oder Systems. Falls oben dein Wunsch-Mikrofon erscheint, es aber nicht genutzt wird, wähle es kurz über das Schloss-/Mikrofon-Symbol neben der Webadresse oder in den Mac-/Handy-Toneinstellungen als Standard aus.
  </p>
 
  <div>
@@ -1887,8 +1899,8 @@
  <ul class="audio-help-list">
  <li><strong>iPhone / iPad (Safari &amp; Brave):</strong> Die Browser-Spracheingabe stoppt auf iOS oft schnell. <em>Tipp:</em> Ins Textfeld tippen und das <strong>Mikrofon direkt auf deiner Handy-Tastatur</strong> nutzen — klappt stabiler und teils sogar offline.</li>
  <li><strong>Brave Browser (Computer):</strong> Brave blockiert den Sprachdienst standardmäßig. <em>Tipp:</em> Für Spracheingabe Chrome/Edge nutzen oder die Diktierfunktion deines Systems.</li>
- <li><strong>Lokal geöffnet (file://):</strong> Der Browser fragt jedes Mal neu nach der Erlaubnis. Über die Online-Adresse (HTTPS) bleibt deine Freigabe gespeichert.</li>
- <li><strong>Einzelne Sprachen (z. B. Kurmancî, Tigrinya):</strong> Manche Browser erkennen diese Sprachen noch nicht per Stimme — hier helfen Fast Bubbles oder Tippen.</li>
+ <li><strong>Direkt als lokale Datei geöffnet:</strong> Der Browser fragt jedes Mal neu nach der Erlaubnis. Über die Online-Adresse (HTTPS) bleibt deine Freigabe gespeichert.</li>
+ <li><strong>Einzelne Sprachen (z. B. Kurmancî, Tigrinya):</strong> Manche Browser erkennen diese Sprachen noch nicht per Stimme — hier helfen die Schnellwahl oder Tippen.</li>
  </ul>
  </div>
  </div>
@@ -2030,8 +2042,10 @@
  "fr": "Bonjour, comment ça va ?",
  "en": "Hello, how are you?",
  "ku": "Silav, tu çawa yî?",
+ "ar": "مرحباً، كيف حالك؟",
  "ary": "السلام، كيداير؟ لاباس عليك؟",
  "phon_ku": "Si-law, tu tscha-wa ji?",
+ "phon_ar": "Mar-ha-ban, kay-fa ha-luk?",
  "phon_ary": "Salam, ki-dayer? La-bas a-lik?"
  },
  {
@@ -2041,8 +2055,10 @@
  "fr": "Bonjour !",
  "en": "Good morning!",
  "ku": "Roj baş!",
+ "ar": "صباح الخير!",
  "ary": "صباح الخير!",
  "phon_ku": "Rosch basch!",
+ "phon_ar": "Sa-bah al-khair!",
  "phon_ary": "Sbah el-khir!"
  },
  {
@@ -2052,8 +2068,10 @@
  "fr": "Merci beaucoup !",
  "en": "Thank you very much!",
  "ku": "Gelek spas!",
+ "ar": "شكراً جزيلاً!",
  "ary": "شكرا بزاف!",
  "phon_ku": "Ge-lek spas!",
+ "phon_ar": "Schuk-ran dscha-si-lan!",
  "phon_ary": "Schouk-ran bezzaf!"
  },
  {
@@ -2063,8 +2081,10 @@
  "fr": "Ça va bien, merci. Et toi ?",
  "en": "I'm good, thanks. And you?",
  "ku": "Ez baş im, spas. Tu çawa yî?",
+ "ar": "كل شيء بخير، شكراً. وأنت؟",
  "ary": "كلشي بخير، الحمد لله. وأنت؟",
  "phon_ku": "Es basch im, spas. Tu tscha-wa ji?",
+ "phon_ar": "Kul-lu schay-in bi-khair, schuk-ran. Wa an-ta?",
  "phon_ary": "Koul-schi bi-khir, el-ham-dou-lah. Ou nta?"
  },
  {
@@ -2074,8 +2094,10 @@
  "fr": "Pouvez-vous m'aider s'il vous plaît ?",
  "en": "Can you please help me?",
  "ku": "Tu dikarî alîkariya min bikî ji kerema xwe?",
+ "ar": "هل يمكنك مساعدتي من فضلك؟",
  "ary": "واش تقدر تعاونّي عافاك؟",
  "phon_ku": "Tu di-ka-ri a-li-ka-ri-ja min bi-ki?",
+ "phon_ar": "Hal jum-ki-nu-ka mu-sa-a-da-ti min fad-lik?",
  "phon_ary": "Wasch teq-dar t-aa-wen-ni aa-fak?"
  },
  {
@@ -2085,8 +2107,10 @@
  "fr": "J'ai besoin d'un médecin.",
  "en": "I need a doctor.",
  "ku": "Pêdiviya min bi bijîşkekî heye.",
+ "ar": "أحتاج إلى طبيب من فضلك.",
  "ary": "خاصني طبيب عافاك.",
  "phon_ku": "Pe-di-wi-ja min bi bi-schisch-ke-ki he-je.",
+ "phon_ar": "Ah-tadsch i-la ta-bib min fad-lik.",
  "phon_ary": "Khass-ni tbib aa-fak."
  },
  {
@@ -2096,8 +2120,10 @@
  "fr": "Où est la gare ?",
  "en": "Where is the train station?",
  "ku": "Îstasyona trênê li ku ye?",
+ "ar": "أين محطة القطار؟",
  "ary": "فين كاينة محطة القطار؟",
  "phon_ku": "Is-tas-jo-na tre-ne li ku je?",
+ "phon_ar": "Ay-na ma-hat-tat al-qi-tar?",
  "phon_ary": "Fin kay-na ma-hat-tat el-qi-tar?"
  },
  {
@@ -2107,8 +2133,10 @@
  "fr": "Combien ça coûte ?",
  "en": "How much does this cost?",
  "ku": "Ev bi çiqasî ye?",
+ "ar": "كم سعر هذا؟",
  "ary": "بشحال هادا؟",
  "phon_ku": "Ew bi tschi-ka-si je?",
+ "phon_ar": "Kam si-ru ha-da?",
  "phon_ary": "B-schhal ha-da?"
  },
  {
@@ -2118,14 +2146,16 @@
  "fr": "Au revoir !",
  "en": "Goodbye!",
  "ku": "Bi xatirê te!",
+ "ar": "إلى اللقاء!",
  "ary": "بسلامة!",
  "phon_ku": "Bi cha-ti-re te!",
+ "phon_ar": "I-la al-li-qa!",
  "phon_ary": "B-sla-ma!"
  }
  ]
  </script>
 
- <!-- MODULARE 16-SPRACHEN-ARCHITEKTUR (LOKAL & GITHUB PAGES) -->
+ <!-- MODULARE 17-SPRACHEN-ARCHITEKTUR (LOKAL & GITHUB PAGES) -->
  <script src="./langs/registry.js"></script>
  <script src="./langs/dialog-tree.js"></script>
  <script src="./langs/de.js"></script>
@@ -2133,6 +2163,7 @@
  <script src="./langs/fr.js"></script>
  <script src="./langs/en.js"></script>
  <script src="./langs/ku.js"></script>
+ <script src="./langs/ar.js"></script>
  <script src="./langs/ary.js"></script>
  <script src="./langs/it.js"></script>
  <script src="./langs/es.js"></script>

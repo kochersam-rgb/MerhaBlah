@@ -1025,6 +1025,28 @@
  const t = ["", "", "bîst", "sî", "çil", "pêncî", "şêst", "heftê", "heştê", "nod"];
  return simpleDict("sifir", o, t, (h) => (h === 1 ? "sed" : o[h] + " sed"), (th, u) => (th === 1 ? "hezar" : u(th) + " hezar"), " û ", " û ");
  }
+ case "ar": {
+ if (n === 0) return "sifr";
+ const o = ["", "wahid", "ithnan", "thalatha", "arbaa", "khamsa", "sitta", "saba", "thamaniya", "tisa",
+ "ashara", "ahada ashar", "ithna ashar", "thalathata ashar", "arbaata ashar", "khamsata ashar", "sittata ashar", "sabata ashar", "thamaniyata ashar", "tisata ashar"];
+ const t = ["", "", "ishrun", "thalathun", "arbaun", "khamsun", "sittun", "sabun", "thamanun", "tisun"];
+ const u100 = (x) => {
+ if (x < 20) return o[x];
+ const d = Math.floor(x / 10), u = x % 10;
+ return u ? (o[u] + " wa " + t[d]) : t[d];
+ };
+ const hNames = ["", "mia", "miatan", "thalathumia", "arbaumia", "khamsumia", "sittumia", "sabumia", "thamanumia", "tisumia"];
+ const u1000 = (x) => {
+ const p = [];
+ if (x >= 100) { p.push(hNames[Math.floor(x / 100)]); x %= 100; }
+ if (x > 0) p.push(u100(x));
+ return p.join(" wa ");
+ };
+ if (n < 1000) return u1000(n);
+ const th = Math.floor(n / 1000), r = n % 1000;
+ const thPart = th === 1 ? "alf" : th === 2 ? "alfan" : (u1000(th) + " alaf");
+ return r ? (thPart + " wa " + u1000(r)) : thPart;
+ }
  case "ary": {
  if (n === 0) return "sifr";
  const o = ["", "wahed", "jouj", "tlata", "rabaa", "khamsa", "setta", "sebaa", "tmanya", "tsoud",
@@ -1257,7 +1279,7 @@
  }
  return out;
  }
- if (lang === "ary") {
+ if (lang === "ar" || lang === "ary") {
  let out = "";
  for (const ch of text) {
  if (MB_TRANSLIT_AR[ch] !== undefined) out += MB_TRANSLIT_AR[ch];
@@ -1324,7 +1346,7 @@
  function buildFastBubblePronunciation(text, langCode) {
  if (!text || text === "…") return "";
  const hasDigits = /\d/.test(text);
- const isNonLatin = ["ary", "ru", "uk", "ta", "ti"].includes(langCode);
+ const isNonLatin = ["ar", "ary", "ru", "uk", "ta", "ti"].includes(langCode);
 
  if (isNonLatin) {
  // Erst Zahlen in gesprochene Wörter wandeln, dann fremde Schrift in lateinische Lesehilfe

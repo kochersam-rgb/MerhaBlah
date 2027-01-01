@@ -27,6 +27,7 @@
  fr: { name: "Français", label: "Französisch", dir: "ltr", mm: "fr", lt: "fr", speech: "fr-FR", geminiName: "Französisch" },
  en: { name: "English", label: "Englisch", dir: "ltr", mm: "en", lt: "en", speech: "en-US", geminiName: "Englisch" },
  ku: { name: "Kurdî (Kurmancî)", label: "Kurdisch (Kurmancî)", dir: "ltr", mm: "ku", lt: "ku", speech: "ku", geminiName: "Kurdisch (Kurmancî)" },
+ ar: { name: "العربية الفصحى (Standard)", label: "Hocharabisch (Standard)", dir: "rtl", mm: "ar", lt: "ar", speech: "ar-SA", geminiName: "Hocharabisch / Modernes Standardarabisch (MSA / Fusha)" },
  ary: { name: "العربية المغربية (Darija)", label: "Marokkanisch (Darija)", dir: "rtl", mm: "ar", lt: "ar", speech: "ar-MA", geminiName: "Marokkanisches Arabisch (Darija, authentisch wie in Marokko gesprochen)" },
  it: { name: "Italiano", label: "Italienisch", dir: "ltr", mm: "it", lt: "it", speech: "it-IT", geminiName: "Italienisch" },
  es: { name: "Español", label: "Spanisch", dir: "ltr", mm: "es", lt: "es", speech: "es-ES", geminiName: "Spanisch" },
@@ -52,7 +53,7 @@
  badgeReady: "⚡ Plug & Play · Sofort bereit",
  badgeGemini: "✨ Smart-Modus: Gemini API aktiv",
  heroTitle: "Sprachen verbinden mit <span>MerhaBlah</span>",
- heroSub: "Dein kostenloser Begleiter für 16 Sprachen – einfach öffnen, offline nutzen, im Tandem reden oder gemeinsam in der Gruppe.",
+ heroSub: "Dein kostenloser Begleiter für 17 Sprachen – einfach öffnen, offline nutzen, im Tandem reden oder gemeinsam in der Gruppe.",
  btnStartTranslate: "✨ Jetzt übersetzen",
  btnStartTandem: "🔄 180° Tandem öffnen",
  btnOptions: "⚙️ API & Optionen",
@@ -91,7 +92,7 @@
  "<strong>2. Supabase (Online-Gruppenchat · EU-Server Frankfurt, US-Anbieter):</strong> Nur bei Online-Gruppenräumen aktiv. Nachrichten &amp; Traktanden werden nach <strong>24 Stunden automatisch gelöscht</strong>. Technisch werden IP-Adressen erfasst; keine Ende-zu-Ende-Verschlüsselung.<div class=\"privacy-service-links\"><a href=\"https://supabase.com/terms\" target=\"_blank\" rel=\"noopener noreferrer\">Supabase AGB</a><a href=\"https://supabase.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Supabase Datenschutz</a></div>",
  "<strong>3. GitHub Pages (Webseiten-Hosting · Microsoft/USA):</strong> Nur beim Online-Öffnen der Webseite (technische IP-Protokolle). Lokal als Datei auf dem Gerät komplett ohne Server.<div class=\"privacy-service-links\"><a href=\"https://docs.github.com/en/site-policy/github-terms/github-terms-of-service\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub AGB</a><a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub Datenschutz</a></div>",
  "<strong>4. Google Gemini API &amp; LibreTranslate (optional):</strong> Nur aktiv, wenn du selbst einen Schlüssel bzw. eine eigene Server-URL in den Einstellungen einträgst (Gemini ab 18 Jahren).<div class=\"privacy-service-links\"><a href=\"https://ai.google.dev/gemini-api/terms\" target=\"_blank\" rel=\"noopener noreferrer\">Gemini API AGB</a><a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Google Datenschutz</a><a href=\"https://portal.libretranslate.com/privacy.html\" target=\"_blank\" rel=\"noopener noreferrer\">LibreTranslate Datenschutz</a></div>",
- "<strong>5. Mikrofon-Diktat &amp; 100 % Offline-Funktionen:</strong> Beim Diktieren verarbeitet dein Browser (Google/Apple/Microsoft) das Audio — jederzeit abschaltbar. Alle 16-Sprachen-Alltagssätze, Zahlenblock, Lernkarten, Vorlesen (Geräte-Stimmen) und Tandem-Spiel funktionieren komplett offline."
+ "<strong>5. Mikrofon-Diktat &amp; 100 % Offline-Funktionen:</strong> Beim Diktieren verarbeitet dein Browser (Google/Apple/Microsoft) das Audio — jederzeit abschaltbar. Alle 17-Sprachen-Alltagssätze, Zahlenblock, Lernkarten, Vorlesen (Geräte-Stimmen) und Tandem-Spiel funktionieren komplett offline."
  ],
  settingsTitle: "⚙️ Einstellungen",
  labelUiLang: "Muttersprache / App-Sprache",
@@ -2059,7 +2060,7 @@ const EXTRA_I18N = {
  settings.numpadLeftHanded = !!e.target.checked;
  persistSettings();
  if (typeof applyNumpadHandedness === "function") applyNumpadHandedness();
- showAppToast(settings.numpadLeftHanded ? "Zahlenblock links (Linkshänder)" : "Zahlenblock rechts (Standard)");
+ showAppToast(settings.numpadLeftHanded ? "Zahlenblock links (mit links)" : "Zahlenblock rechts (Standard)");
  });
  document.getElementById("guidelinesOpenPrivacyBtn")?.addEventListener("click", () => {
  openSettings("api");
@@ -3115,7 +3116,7 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
  const reg = window.MERHABLAH_REGISTRY?.languages || [];
  const found = reg.find((l) => l.code === langCode);
  if (found?.speech) return found.speech;
- const fallback = { de: "de-DE", tr: "tr-TR", fr: "fr-FR", en: "en-US", ku: "ku", ary: "ar-MA" };
+ const fallback = { de: "de-DE", tr: "tr-TR", fr: "fr-FR", en: "en-US", ku: "ku", ar: "ar-SA", ary: "ar-MA" };
  return fallback[langCode] || langCode || "de-DE";
  }
 
@@ -3247,7 +3248,7 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
 
  if (location.protocol === "file:" && !micLocalFileHintShown) {
  micLocalFileHintShown = true;
- showAppToast("Hinweis: Lokal (file://) fragt Chrome oft jedes Mal neu nach dem Mikrofon – über HTTPS (GitHub Pages) wird die Erlaubnis gespeichert.");
+ showAppToast("Hinweis: Wenn MerhaBlah als lokale Datei geöffnet wird, fragt Chrome oft neu nach dem Mikrofon – online (HTTPS) bleibt deine Erlaubnis gespeichert.");
  } else if (MIC_UNSUPPORTED_HINT_LANGS.has(langCode)) {
  const ln = LANG_META[langCode]?.name || langCode;
  showAppToast(`Hinweis: Browser-Spracherkennung unterstützt ${ln} oft noch nicht – alternativ Tastatur-Diktat nutzen.`);

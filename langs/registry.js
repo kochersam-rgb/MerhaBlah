@@ -1,14 +1,15 @@
-// MerhaBlah Language Registry (16 aktive Sprachen)
+// MerhaBlah Language Registry (17 aktive Sprachen)
 // Läuft sowohl auf GitHub Pages als auch lokal per Doppelklick (file://)
 window.MERHABLAH_REGISTRY = {
-  version: "14.5",
+  version: "14.44",
   languages: [
-    // --- 6 Kernsprachen ---
+    // --- 7 Kernsprachen ---
     { code: "de",  label: "Deutsch",                  native: "Deutsch",                      dir: "ltr", mm: "de", lt: "de", speech: "de-DE", status: "ready", geminiName: "Deutsch" },
     { code: "tr",  label: "Türkisch",                 native: "Türkçe",                       dir: "ltr", mm: "tr", lt: "tr", speech: "tr-TR", status: "ready", geminiName: "Türkisch" },
     { code: "fr",  label: "Französisch",              native: "Français",                     dir: "ltr", mm: "fr", lt: "fr", speech: "fr-FR", status: "ready", geminiName: "Französisch" },
     { code: "en",  label: "Englisch",                 native: "English",                      dir: "ltr", mm: "en", lt: "en", speech: "en-US", status: "ready", geminiName: "Englisch" },
     { code: "ku",  label: "Kurdisch (Kurmancî)",      native: "Kurdî (Kurmancî)",             dir: "ltr", mm: "ku", lt: "ku", speech: "ku",    status: "ready", geminiName: "Kurdisch (Kurmancî)" },
+    { code: "ar",  label: "Hocharabisch (Standard)",  native: "العربية الفصحى (Standard)",    dir: "rtl", mm: "ar", lt: "ar", speech: "ar-SA", status: "ready", geminiName: "Hocharabisch / Modernes Standardarabisch (MSA / Fusha)" },
     { code: "ary", label: "Marokkanisch (Darija)",    native: "العربية المغربية (Darija)",     dir: "rtl", mm: "ar", lt: "ar", speech: "ar-MA", status: "ready", geminiName: "Marokkanisches Arabisch (Darija, authentisch wie in Marokko gesprochen)" },
     // --- 10 Erweiterungssprachen ---
     { code: "it",  label: "Italienisch",              native: "Italiano",                     dir: "ltr", mm: "it", lt: "it", speech: "it-IT", status: "ready", geminiName: "Italienisch" },

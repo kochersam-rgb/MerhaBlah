@@ -409,7 +409,8 @@
  if (exactCustom) {
  let phon = "";
  if (tgt === "ku" && exactCustom.phon_ku) phon = `${t("pronunciation")}: ${exactCustom.phon_ku}`;
- if (tgt === "ary" && exactCustom.phon_ary) phon = `${t("pronunciation")}: ${exactCustom.phon_ary}`;
+ if (tgt === "ar" && exactCustom.phon_ar) phon = `${t("pronunciation")}: ${exactCustom.phon_ar}`;
+ else if (tgt === "ary" && exactCustom.phon_ary) phon = `${t("pronunciation")}: ${exactCustom.phon_ary}`;
  return { text: exactCustom[tgt], source: "Offline-Wörterbuch", phon, replies: [] };
  }
 

@@ -338,8 +338,8 @@
  <h2 style="font-size:1.22rem;">Fast bereit${settings.userName ? ", " + escapeHtml(settings.userName) : ""}!</h2>
  <div class="onb-feature-list">
  <div class="onb-feature-card accent">
- <strong style="font-size:0.88rem;">Fast Bubbles · Gesprächshilfe</strong>
- <span class="small">Wische auf dem Bildschirm nach unten (oder tippe im Menü auf Fast Bubbles) für 15 Offline-Alltagskategorien mit Zahlenblock und Aussprache-Hilfe.</span>
+ <strong style="font-size:0.88rem;">Schnellwahl · Gesprächshilfe</strong>
+ <span class="small">Wische auf dem Bildschirm nach unten (oder tippe im Menü auf Schnellwahl) für 15 Offline-Alltagskategorien mit Zahlenblock und Aussprache-Hilfe.</span>
  </div>
  <div class="onb-feature-card sky">
  <div class="row between" style="gap:8px;flex-wrap:wrap;">
@@ -1373,7 +1373,7 @@
  questions: [
  { id: "ev_find", label: "War alles leicht zu finden?", type: "single", options: ["Ja", "Teilweise", "Nein"] },
  { id: "ev_clear", label: "Waren die Texte und Symbole klar verständlich?", type: "single", options: ["Ja", "Teilweise", "Nein"] },
- { id: "ev_area", label: "Welchen Bereich hast du genutzt? (Mehrfachwahl)", type: "multi", options: ["Dashboard", "Fast Bubbles", "Übersetzer", "Tandem", "Gruppe", "Lernen"] }
+ { id: "ev_area", label: "Welchen Bereich hast du genutzt? (Mehrfachwahl)", type: "multi", options: ["Dashboard", "Schnellwahl", "Übersetzer", "Tandem", "Gruppe", "Lernen"] }
  ]
  },
  {
