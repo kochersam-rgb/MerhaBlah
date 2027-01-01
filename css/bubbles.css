@@ -790,8 +790,8 @@
  overflow: hidden;
  word-break: normal;
  overflow-wrap: break-word;
- hyphens: auto;
- -webkit-hyphens: auto;
+ hyphens: manual;
+ -webkit-hyphens: manual;
  text-wrap: balance;
  }
 
@@ -2485,28 +2485,76 @@ html[data-design-look][data-theme="dark"] .cloud-q-label.br { color: #7dd3fc; }
   }
 }
 
-/* Dezentes Achsenkreuz auf ALLEN Ebenen im Modus „Volle Animationen“ (mehr Tiefe!) */
+/* v15.2: Keine Überlappung der unteren Ecken-Plaketten mit Fäden/Suche/123 + Sicherheits-Halo um die 3 Buttons */
+html[data-design-look] .cloud-q-label.bl {
+  bottom: 14px;
+  left: 78px;
+}
+html[data-design-look] .cloud-q-label.br {
+  bottom: 14px;
+  right: 78px;
+}
+html[data-design-look] .dialog-cloud-arena.numpad-left-handed .cloud-q-label.bl {
+  bottom: 14px;
+  left: 78px;
+}
+html[data-design-look] .dialog-cloud-arena.numpad-left-handed .cloud-q-label.br {
+  bottom: 14px;
+  right: 78px;
+}
+@media (max-width: 440px) {
+  html[data-design-look] .cloud-q-label.bl {
+    bottom: 140px;
+    left: 12px;
+  }
+  html[data-design-look] .cloud-q-label.br {
+    bottom: 76px;
+    right: 12px;
+  }
+  html[data-design-look] .dialog-cloud-arena.numpad-left-handed .cloud-q-label.bl {
+    bottom: 76px;
+    left: 12px;
+  }
+  html[data-design-look] .dialog-cloud-arena.numpad-left-handed .cloud-q-label.br {
+    bottom: 140px;
+    right: 12px;
+  }
+}
+html[data-design-look] .cloud-numpad-mini-btn,
+html[data-design-look] .cloud-search-mini-btn,
+html[data-design-look] .cloud-thread-mini-btn {
+  outline: 5px solid var(--bg);
+}
+
+/* Dezentes 2D-Parallax-Achsenkreuz & Raster auf ALLEN Ebenen im Modus „Volle Animationen“ */
+body:not(.lite-mode) .dialog-cloud-arena {
+  background-position: var(--arena-px, 0px) var(--arena-py, 0px);
+}
 body:not(.lite-mode) .dialog-cloud-arena::before {
   content: "";
   position: absolute;
-  left: 6%;
-  right: 6%;
+  left: 4%;
+  right: 4%;
   top: 50%;
   height: 1px;
-  background: color-mix(in srgb, var(--border) 42%, transparent);
+  background: color-mix(in srgb, var(--border) 48%, transparent);
+  transform: translate3d(0, var(--arena-py, 0px), 0);
   pointer-events: none;
   z-index: 0;
+  will-change: transform;
 }
 body:not(.lite-mode) .dialog-cloud-arena::after {
   content: "";
   position: absolute;
-  top: 6%;
-  bottom: 6%;
+  top: 4%;
+  bottom: 4%;
   left: 50%;
   width: 1px;
-  background: color-mix(in srgb, var(--border) 42%, transparent);
+  background: color-mix(in srgb, var(--border) 48%, transparent);
+  transform: translate3d(var(--arena-px, 0px), 0, 0);
   pointer-events: none;
   z-index: 0;
+  will-change: transform;
 }
 html[data-design-look="pop"] .dialog-filter-bar {
   background: var(--surface);

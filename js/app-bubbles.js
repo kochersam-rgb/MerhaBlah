@@ -412,6 +412,18 @@
  lastQuadTf = qTf;
  }
  }
+ // v15.2: Sanfter 2D-Parallax für Achsenkreuz & Raster auf ALLEN Satz-Ebenen (nur volle Animationen)
+ const pArena = canvas && canvas.parentElement;
+ if (pArena) {
+ const px = (panX * 0.18).toFixed(1) + "px";
+ const py = (panY * 0.18).toFixed(1) + "px";
+ if (pArena._lastPx !== px || pArena._lastPy !== py) {
+ pArena.style.setProperty("--arena-px", px);
+ pArena.style.setProperty("--arena-py", py);
+ pArena._lastPx = px;
+ pArena._lastPy = py;
+ }
+ }
 
  // 1. Trägheit & Feder-Nachschwingen (klingt sauber auf 0 aus)
  for (let i = 0; i < cloudBubbles.length; i++) {
