@@ -62,6 +62,13 @@ function persistThreadsState() {
   } catch (_) {}
 }
 
+function getThreadDisplayName(th) {
+  const n = String(th?.name || "").trim();
+  if (!n || n === "Mein Faden") return t("threadDefaultName");
+  return n;
+}
+window.getThreadDisplayName = getThreadDisplayName;
+
 function getActiveThread() {
   const st = loadThreadsState();
   return st.threads.find((t) => t.id === st.activeId) || st.threads[0];
@@ -79,7 +86,7 @@ function setActiveThreadById(id) {
 
 function createNewThread(name) {
   const st = loadThreadsState();
-  const cleanName = String(name || "").trim().slice(0, 60) || `Faden ${st.threads.length + 1}`;
+  const cleanName = String(name || "").trim().slice(0, 60) || `${t("threadWord")} ${st.threads.length + 1}`;
   const th = createDefaultThread(cleanName);
   st.threads.push(th);
   st.activeId = th.id;
@@ -234,15 +241,16 @@ function renderCloudThreadPopout() {
     row.className = "cloud-thread-pop-item" + (th.id === st.activeId ? " is-active" : "");
 
     const firstItem = th.items[0] ? getThreadItemDisplay(th.items[0]) : null;
+    const dispName = getThreadDisplayName(th);
     const previewTxt = firstItem
       ? (firstItem.srcText || firstItem.tgtText)
-      : (th.name || "Leer – tippen zum Bearbeiten");
+      : (dispName || t("threadEmptyTap"));
 
     row.innerHTML =
       `<span class="cloud-thread-pop-num">${idx + 1}</span>` +
       `<span class="cloud-thread-pop-text">` +
       `<strong>${escapeHtml(previewTxt)}</strong>` +
-      `<span class="cloud-thread-pop-meta">${escapeHtml(th.name)} · ${th.items.length} ${th.items.length === 1 ? "Satz" : "Sätze"}</span>` +
+      `<span class="cloud-thread-pop-meta">${escapeHtml(dispName)} · ${th.items.length} ${th.items.length === 1 ? t("threadCountSg") : t("threadCountPl")}</span>` +
       `</span>`;
 
     row.addEventListener("click", (ev) => {
@@ -264,17 +272,17 @@ function renderCloudThreadPopout() {
   const newBtn = document.createElement("button");
   newBtn.type = "button";
   newBtn.className = "cloud-thread-pop-footer-btn is-create";
-  newBtn.textContent = "+ Neuer Faden";
+  newBtn.textContent = t("threadNewBtn");
   newBtn.addEventListener("click", (ev) => {
     ev.stopPropagation();
     const th = createNewThread();
-    showAppToast(`„${th.name}“ angelegt — jetzt Sätze anpinnen ✓`);
+    showAppToast(t("threadCreatedToast").replace("{name}", getThreadDisplayName(th)));
   });
 
   const editRow = document.createElement("button");
   editRow.type = "button";
   editRow.className = "cloud-thread-pop-footer-btn";
-  editRow.textContent = "✎ Verwalten";
+  editRow.textContent = t("threadManageBtn");
   editRow.addEventListener("click", (ev) => {
     ev.stopPropagation();
     toggleCloudThreadPopout(false);
@@ -461,7 +469,7 @@ function buildShowCardWheelReel() {
   }
 
   showCardWheelIndex = Math.max(0, Math.min(showCardWheelItems.length - 1, showCardWheelIndex));
-  if (titleEl) titleEl.textContent = showCardWheelTitle || "Mein Faden";
+  if (titleEl) titleEl.textContent = showCardWheelTitle || t("threadDefaultName");
   if (counterEl) counterEl.textContent = `${showCardWheelIndex + 1} / ${showCardWheelItems.length}`;
 
   reel.innerHTML = "";
@@ -507,12 +515,12 @@ function stepShowCardWheel(delta) {
 function openThreadWheelShowCard(threadObj, startIndex = 0) {
   const th = threadObj || getActiveThread();
   if (!th || !th.items.length) {
-    showAppToast("Dieser Faden enthält noch keine Sätze.");
+    showAppToast(t("threadEmptyToast"));
     return;
   }
   const el = document.getElementById("fullscreenShowCard");
   if (!el) return;
-  showCardWheelTitle = th.name || "Mein Faden";
+  showCardWheelTitle = getThreadDisplayName(th);
   showCardWheelThreadId = th.id;
   showCardWheelItems = th.items.map((it) => getThreadItemDisplay(it));
   showCardWheelIndex = Math.max(0, Math.min(showCardWheelItems.length - 1, startIndex));
@@ -562,7 +570,7 @@ function renderThreadsChipsOnly() {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "thread-select-chip" + (th.id === st.activeId ? " active" : "");
-      btn.innerHTML = `<span>${idx + 1}. ${escapeHtml(th.name)}</span><span class="thread-chip-count">${th.items.length}</span>`;
+      btn.innerHTML = `<span>${idx + 1}. ${escapeHtml(getThreadDisplayName(th))}</span><span class="thread-chip-count">${th.items.length}</span>`;
       btn.addEventListener("click", () => setActiveThreadById(th.id));
       bar.appendChild(btn);
     });
@@ -571,12 +579,12 @@ function renderThreadsChipsOnly() {
   const addChip = document.createElement("button");
   addChip.type = "button";
   addChip.className = "thread-add-chip";
-  addChip.textContent = "+ Weiterer Faden";
+  addChip.textContent = t("threadMoreBtn");
   addChip.addEventListener("click", () => {
     const th = createNewThread();
     const inp = document.getElementById("threadNameInput");
-    if (inp) { inp.value = th.name; inp.focus(); inp.select(); }
-    showAppToast("Neuer Faden angelegt ✓");
+    if (inp) { inp.value = getThreadDisplayName(th); inp.focus(); inp.select(); }
+    showAppToast(t("threadNewToast"));
   });
   bar.appendChild(addChip);
 
@@ -652,7 +660,7 @@ function renderThreadsView() {
 
   const nameInp = document.getElementById("threadNameInput");
   if (nameInp && document.activeElement !== nameInp) {
-    nameInp.value = th.name || "Mein Faden";
+    nameInp.value = getThreadDisplayName(th);
   }
 
   const listEl = document.getElementById("threadItemsList");
@@ -753,7 +761,7 @@ function renderDashboardThreadsCard() {
   listEl.innerHTML = "";
 
   if (!nonEmpty.length) {
-    listEl.innerHTML = `<span class="small" style="opacity:0.8;">Noch keine Sätze auf einem Faden. Tippe in der Schnellwahl auf <strong>📌</strong>, um Sätze für Arzt, Amt oder Einkauf zu sammeln.</span>`;
+    listEl.innerHTML = `<span class="small" style="opacity:0.8;">${escapeHtml(t("threadDashEmpty"))}</span>`;
     return;
   }
 
@@ -763,7 +771,7 @@ function renderDashboardThreadsCard() {
 
     const info = document.createElement("div");
     info.className = "dash-thread-info";
-    info.innerHTML = `<strong>${escapeHtml(th.name)}</strong><span class="small">${th.items.length} ${th.items.length === 1 ? "Satz" : "Sätze"}</span>`;
+    info.innerHTML = `<strong>${escapeHtml(getThreadDisplayName(th))}</strong><span class="small">${th.items.length} ${th.items.length === 1 ? t("threadCountSg") : t("threadCountPl")}</span>`;
     info.addEventListener("click", () => {
       setActiveThreadById(th.id);
       threadReturnContext = "home";
@@ -848,9 +856,9 @@ function initThreadsFeature() {
     const th = getActiveThread();
     if (!th) return;
     pendingDeleteThreadId = th.id;
-    const countTxt = th.items.length === 1 ? "1 Satz" : `${th.items.length} Sätze`;
+    const countTxt = th.items.length === 1 ? `1 ${t("threadCountSg")}` : `${th.items.length} ${t("threadCountPl")}`;
     if (delTextEl) {
-      delTextEl.textContent = `„${th.name || "Mein Faden"}“ (${countTxt}) wird gelöscht oder geleert.`;
+      delTextEl.textContent = t("threadDelConfirmFmt").replace("{name}", getThreadDisplayName(th)).replace("{count}", countTxt);
     }
     delModal?.classList.remove("hidden");
   });

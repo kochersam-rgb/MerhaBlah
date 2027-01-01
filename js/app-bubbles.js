@@ -909,7 +909,7 @@
  }
  if (pill && pillTxt) {
  document.getElementById("dialogCardThreadRow")?.classList.toggle("hidden", count === 0);
- pillTxt.textContent = `${th?.name || "Mein Faden"} · ${count}`;
+ pillTxt.textContent = `${window.getThreadDisplayName ? window.getThreadDisplayName(th) : (th?.name || t("threadDefaultName"))} · ${count}`;
  }
  }
 
@@ -1503,8 +1503,9 @@
  const txtWrap = document.createElement("div");
  txtWrap.className = "ml-item-text";
  const initialPron = (currentCustomText && lCode !== uiLang) ? "" : buildFastBubblePronunciation(translated, lCode);
+ const nativeLangName = window.MERHABLAH_REGISTRY?.languages?.find((l) => l.code === lCode)?.native || LANG_META[lCode]?.name || lCode;
  txtWrap.innerHTML =
- `<span class="ml-lang-tag">${escapeHtml(LANG_META[lCode]?.name || lCode)}</span>` +
+ `<span class="ml-lang-tag">${escapeHtml(nativeLangName)}</span>` +
  `<strong class="ml-target-main">${escapeHtml(translated)}</strong>` +
  `<span class="ml-pronunciation" dir="ltr">${initialPron ? escapeHtml("🗣️ " + initialPron) : ""}</span>`;
  box.appendChild(txtWrap);
@@ -1653,7 +1654,7 @@
  btn.classList.add("is-longpress-pinned");
  clearTimeout(btn._lpFlashTimer);
  btn._lpFlashTimer = setTimeout(() => btn.classList.remove("is-longpress-pinned"), 520);
- const thName = window.getActiveThread?.()?.name || "Mein Faden";
+ const thName = window.getThreadDisplayName ? window.getThreadDisplayName(window.getActiveThread?.()) : (window.getActiveThread?.()?.name || t("threadDefaultName"));
  showAppToast(res.added ? `An „${thName}“ gepinnt (${res.count}) ✓` : `Aus „${thName}“ entfernt.`);
  }, 480);
  });
@@ -1844,7 +1845,7 @@
  toCatsBtn?.classList.add("hidden");
  addCustomBtn?.classList.add("hidden");
  setDialogActiveCardVisible(false);
- if (heading) heading.textContent = "Gesprächshilfe für den Alltag";
+ if (heading) heading.textContent = t("dialogQuickHelpTitle");
 
  tree.forEach((cat) => {
  const th = getCatTheme(cat.id);
@@ -2280,7 +2281,7 @@
  const prev = document.getElementById("numpadPreviewText");
  const unitDisplay = getLocalizedUnitLabel(numpadUnit, false);
  const qtyStr = [numpadDigits, unitDisplay].filter(Boolean).join(" ").trim();
- if (prev) prev.textContent = qtyStr ? `(${qtyStr})` : "Zahlen & Mengen";
+ if (prev) prev.textContent = qtyStr ? `(${qtyStr})` : t("numpadTitle");
  document.querySelectorAll(".numpad-unit-pill").forEach((pill) => {
  pill.textContent = getLocalizedUnitLabel(pill.dataset.unit, false);
  pill.classList.toggle("selected", pill.dataset.unit === numpadUnit);

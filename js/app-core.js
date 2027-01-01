@@ -947,15 +947,15 @@ const EXTRA_I18N = {
  const stEl = document.getElementById("motionModeStatus");
  if (!stEl) return;
  if (mode === "lite") {
- stEl.textContent = "Aktiv: Leichtmodus (manuell gewählt – maximal flüssig)";
+ stEl.textContent = t("motionStatusLite");
  } else if (mode === "full") {
- stEl.textContent = "Aktiv: Volle Animationen (manuell gewählt)";
+ stEl.textContent = t("motionStatusFull");
  } else if (settings.autoLiteDetected === true) {
- stEl.textContent = "Aktiv: Leichtmodus (automatisch wegen ruckelnder Darstellung aktiviert)";
+ stEl.textContent = t("motionStatusAutoLite");
  } else if (isSystemReducedMotion()) {
- stEl.textContent = "Aktiv: Leichtmodus (von der System-Einstellung übernommen)";
+ stEl.textContent = t("motionStatusSys");
  } else {
- stEl.textContent = "Aktiv: Volle Animationen (automatische Ruckel-Erkennung an)";
+ stEl.textContent = t("motionStatusAutoFull");
  }
  stEl.style.color = lite ? "var(--teal)" : "var(--muted)";
  }
@@ -1012,13 +1012,13 @@ const EXTRA_I18N = {
  if (subBox) subBox.classList.toggle("is-disabled", isOff);
  if (pill) {
  if (isOff) {
- pill.textContent = "100 % Offline-Modus";
+ pill.textContent = t("privPillOff");
  pill.className = "badge ok";
  } else if (!isOnlineTranslateAllowed() || !isSupabaseSyncAllowed() || !isVoiceInputAllowed()) {
- pill.textContent = "Teilweise begrenzt";
+ pill.textContent = t("privPillPart");
  pill.className = "badge";
  } else {
- pill.textContent = "Online-Hilfe aktiv";
+ pill.textContent = t("privPillOn");
  pill.className = "badge ok";
  }
  }
@@ -1026,13 +1026,13 @@ const EXTRA_I18N = {
  if (sbPill) {
  const cfg = typeof getEffectiveSupabaseConfig === "function" ? getEffectiveSupabaseConfig() : null;
  if (!isSupabaseSyncAllowed()) {
- sbPill.textContent = "Deaktiviert (Offline)";
+ sbPill.textContent = t("sbPillOff");
  sbPill.className = "badge";
  } else if (cfg && cfg.url && cfg.key) {
- sbPill.textContent = cfg.isDefault ? "EU-Standard bereit" : "Eigener Server";
+ sbPill.textContent = cfg.isDefault ? t("sbPillDefault") : t("sbPillCustom");
  sbPill.className = "badge ok";
  } else {
- sbPill.textContent = "Nur lokal";
+ sbPill.textContent = t("sbPillLocal");
  sbPill.className = "badge";
  }
  }
@@ -2200,7 +2200,10 @@ const EXTRA_I18N = {
  }
 
  const guideUl = document.getElementById("guideList");
- if (guideUl) {
+ const settingsSvcList = document.getElementById("settingsPrivacyServiceList");
+ if (guideUl && settingsSvcList) {
+ guideUl.innerHTML = settingsSvcList.innerHTML;
+ } else if (guideUl) {
  guideUl.innerHTML = "";
  (UI_I18N[code].guides || UI_I18N.de.guides).forEach((htmlLine) => {
  const li = document.createElement("li");
@@ -2214,11 +2217,13 @@ const EXTRA_I18N = {
  }
 
  const rCode = document.getElementById("roomCodeInput");
- if (rCode) rCode.placeholder = "Raum-Code (z. B. MB-7K4M-9P2X)";
+ if (rCode) rCode.placeholder = t("roomCodePh");
  const rSender = document.getElementById("roomSenderInput");
- if (rSender) rSender.placeholder = "Name (optional)";
+ if (rSender) rSender.placeholder = t("roomNamePh");
+ const rPron = document.getElementById("roomPronounsInput");
+ if (rPron) rPron.placeholder = t("roomPronounsPh");
  const rMsg = document.getElementById("roomMsgInput");
- if (rMsg) rMsg.placeholder = t("roomMsgPlaceholder");
+ if (rMsg) rMsg.placeholder = t("roomComposerPh");
  const rMeetBtn = document.getElementById("roomMeetingToggleBtn");
  if (rMeetBtn) rMeetBtn.textContent = roomMeetingMode ? t("roomMeetingOn") : t("roomMeetingOff");
  if (!activeRoomCode && typeof setRoomSyncStatus === "function") {
@@ -2230,6 +2235,9 @@ const EXTRA_I18N = {
  updateEngineUI();
  updateTandemLabels();
  updateAudioControlsVisibility();
+ if (typeof syncMotionModeUI === "function") syncMotionModeUI();
+ if (typeof syncPrivacyControlUI === "function") syncPrivacyControlUI();
+ if (typeof window.renderFeedbackForm === "function") window.renderFeedbackForm();
  if (activeCloudMode) renderQuickCloud();
  if (!document.getElementById("onboardingModal")?.classList.contains("hidden") && !isOnbWheelUpdating) {
  renderOnboardingSlide();
@@ -2503,11 +2511,11 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
  const hasLabels = inputs.some((d) => !!d.label) || outputs.some((d) => !!d.label);
  if (statusEl) {
  statusEl.textContent = hasLabels
- ? `Erkannt: ${inputs.length} Mikrofon(e), ${outputs.length} Ausgabegerät(e).`
- : `Gefunden: ${inputs.length} Mikrofon(e). Tippe auf „Geräte erkennen“, um die echten Gerätenamen anzuzeigen.`;
+ ? t("audioDetectedFmt").replace("{m}", inputs.length).replace("{s}", outputs.length)
+ : t("audioFoundHintFmt").replace("{m}", inputs.length);
  }
  } catch (_) {
- if (statusEl) statusEl.textContent = "Geräte konnten nicht ausgelesen werden (System-Standard aktiv).";
+ if (statusEl) statusEl.textContent = t("audioDetectErr");
  }
  }
 

@@ -933,11 +933,11 @@
 
  sprintLocked = false;
  updateSprintProgressUI();
- if (scoreEl) scoreEl.textContent = `Runde: ${sprintStep}/${SPRINT_ROUND_LEN} · Best: ${sprintBest}`;
+ if (scoreEl) scoreEl.textContent = `${t("sprintRound")}: ${sprintStep}/${SPRINT_ROUND_LEN} · ${t("sprintBest")}: ${sprintBest}`;
 
  if (sprintStep >= SPRINT_ROUND_LEN) {
  qEl.dir = "ltr";
- qEl.textContent = `Geschafft! ${sprintCorrectCount} / ${SPRINT_ROUND_LEN} richtig.`;
+ qEl.textContent = t("sprintDoneFmt").replace("{ok}", sprintCorrectCount).replace("{tot}", SPRINT_ROUND_LEN);
  optBox.innerHTML = "";
  const againBtn = document.createElement("button");
  againBtn.type = "button";
@@ -957,7 +957,7 @@
 
  const pool = getAllPhrases().filter((p) => p[src] && p[tgt]);
  if (pool.length < 3) {
- qEl.textContent = "Zu wenig Offline-Sätze für dieses Sprachpaar.";
+ qEl.textContent = t("sprintTooFew");
  optBox.innerHTML = "";
  return;
  }
@@ -998,7 +998,7 @@
  });
  }
  updateSprintProgressUI();
- if (scoreEl) scoreEl.textContent = `Runde: ${sprintStep}/${SPRINT_ROUND_LEN} · Best: ${sprintBest}`;
+ if (scoreEl) scoreEl.textContent = `${t("sprintRound")}: ${sprintStep}/${SPRINT_ROUND_LEN} · ${t("sprintBest")}: ${sprintBest}`;
  setTimeout(() => renderSprintQuestion(), isOk ? 620 : 1050);
  });
  optBox.appendChild(btn);
@@ -1048,7 +1048,7 @@
 
  const mTxt = document.getElementById("dashMobileProgressText");
  const mFill = document.getElementById("dashMobileProgressFill");
- if (mTxt) mTxt.textContent = `${knownInLang} / ${totalInLang} sitzen`;
+ if (mTxt) mTxt.textContent = t("dashKnownShortFmt").replace("{k}", knownInLang).replace("{t}", totalInLang);
  if (mFill) mFill.style.width = `${pct}%`;
 
  const ringEl = document.getElementById("dashRingCircle");
@@ -1060,8 +1060,8 @@
  ringEl.style.strokeDashoffset = String((circ * (1 - pct / 100)).toFixed(2));
  }
  if (ringPctEl) ringPctEl.textContent = `${pct}%`;
- if (knownHead) knownHead.textContent = `${knownInLang} von ${totalInLang} Karten sitzen`;
- if (langTag) langTag.textContent = LANG_META[tgt]?.name || tgt;
+ if (knownHead) knownHead.textContent = t("dashKnownLongFmt").replace("{k}", knownInLang).replace("{t}", totalInLang);
+ if (langTag) langTag.textContent = window.MERHABLAH_REGISTRY?.languages?.find((l) => l.code === tgt)?.native || LANG_META[tgt]?.name || tgt;
 
  // 7-Tage-Aktivitätsbalken (SVG/CSS, ohne Straf-Streak)
  const sparkEl = document.getElementById("dashSparkBars");
@@ -1069,6 +1069,7 @@
  if (sparkEl) {
  const act = getDailyActivity();
  const dayNames = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+ const localeTag = (window.MERHABLAH_REGISTRY?.languages?.find((l) => l.code === ui)?.speech) || ui || "de";
  const days = [];
  let maxVal = 1;
  let sumWeek = 0;
@@ -1078,7 +1079,9 @@
  const val = Number(act[key]) || 0;
  if (val > maxVal) maxVal = val;
  sumWeek += val;
- days.push({ label: dayNames[d.getDay()], val });
+ let lbl = dayNames[d.getDay()];
+ try { lbl = new Intl.DateTimeFormat(localeTag, { weekday: "short" }).format(d).replace(/\.$/, ""); } catch (_) {}
+ days.push({ label: lbl, val });
  }
  sparkEl.innerHTML = "";
  days.forEach((day) => {
@@ -1088,7 +1091,7 @@
  col.innerHTML = `<div class="dash-spark-bar ${day.val ? "" : "empty"}" style="height:${hPct}%;" title="${day.label}: ${day.val}"></div><span class="dash-spark-lbl">${day.label}</span>`;
  sparkEl.appendChild(col);
  });
- if (weekTotalEl) weekTotalEl.textContent = `${sumWeek} Aktionen`;
+ if (weekTotalEl) weekTotalEl.textContent = t("dashActionsFmt").replace("{n}", sumWeek);
  }
 
  // Sprachen-Mix aus lokalem Verlauf
@@ -1131,7 +1134,7 @@
  if (!history.length) {
  const empty = document.createElement("p");
  empty.className = "small";
- empty.textContent = "Noch keine Einträge. Übersetze oben direkt los – deine letzten Sätze erscheinen hier.";
+ empty.textContent = t("dashHistoryEmpty");
  listEl.appendChild(empty);
  return;
  }
@@ -1449,22 +1452,69 @@
  const fbSelectedCats = new Set(["everyday"]);
  const fbAnswers = {};
 
+ const FB_OPT_KEYS = {
+ "Ja": "fbOpt_yes",
+ "Teilweise": "fbOpt_partly",
+ "Nein": "fbOpt_no",
+ "Dashboard": "fbOpt_dash",
+ "Schnellwahl": "fbOpt_quick",
+ "Übersetzer": "fbOpt_trans",
+ "Tandem": "fbOpt_tandem",
+ "Gruppe": "fbOpt_group",
+ "Lernen": "fbOpt_learn",
+ "Ja, hilfreich": "fbOpt_yesHelp",
+ "Ja, aber kompliziert": "fbOpt_yesComp",
+ "Gut": "fbOpt_good",
+ "Okay": "fbOpt_ok",
+ "Unverständlich": "fbOpt_unclear",
+ "iPhone": "fbOpt_iphone",
+ "Android-Handy": "fbOpt_android",
+ "Tablet": "fbOpt_tablet",
+ "Computer": "fbOpt_pc",
+ "App langsam": "fbOpt_slow",
+ "Absturz": "fbOpt_crash",
+ "Darstellung verschoben": "fbOpt_layout",
+ "Ton oder Mikrofon": "fbOpt_audio",
+ "Anderes": "fbOpt_other",
+ "Immer": "fbOpt_always",
+ "Manchmal": "fbOpt_sometimes",
+ "Einmalig": "fbOpt_once",
+ "Neue Funktion": "fbOpt_feat",
+ "Design-Idee": "fbOpt_design",
+ "Einsatz in Verein, Schule oder Gemeinde": "fbOpt_org",
+ "Sonstiges": "fbOpt_misc",
+ "Ja, Kontakt steht unten": "fbOpt_replyYes",
+ "Nein, nur als Impuls": "fbOpt_replyNo"
+ };
+
+ function fbOptLabel(opt) {
+ const k = FB_OPT_KEYS[opt];
+ return (k && t(k)) || opt;
+ }
+
  function updateFeedbackMetaSummary() {
  const metaEl = document.getElementById("fbMetaSummary");
  const badgeEl = document.getElementById("fbDurationBadge");
  const detailEl = document.getElementById("fbDurationDetail");
  const selectedList = FEEDBACK_CATEGORIES.filter((c) => fbSelectedCats.has(c.id));
  const qCount = selectedList.reduce((sum, c) => sum + c.questions.length, 0);
+ const commentInp = document.getElementById("fbCommentInput");
+ const counterEl = document.getElementById("fbCharCounter");
+ if (counterEl) {
+ const len = (commentInp?.value || "").length;
+ counterEl.textContent = t("fbCharsFmt").replace("{n}", len);
+ }
  if (!selectedList.length) {
- if (metaEl) metaEl.textContent = "Wähle mindestens einen Bereich aus (oder schreibe direkt einen kurzen Kommentar).";
- if (badgeEl) badgeEl.textContent = "unter 1 Min.";
- if (detailEl) detailEl.textContent = "Aktuell kein Fragen-Bereich gewählt — nur Kommentarfeld (unter 1 Minute).";
+ if (metaEl) metaEl.textContent = t("fbMetaNone");
+ if (badgeEl) badgeEl.textContent = t("fbDurUnder1");
+ if (detailEl) detailEl.textContent = t("fbDetailNone");
  return;
  }
- const mins = qCount <= 4 ? "ca. 1 Min." : (qCount <= 8 ? "ca. 1–2 Min." : "ca. 2–3 Min.");
- if (metaEl) metaEl.textContent = `${selectedList.length} ${selectedList.length === 1 ? "Bereich" : "Bereiche"} gewählt · ${qCount} kurze Fragen`;
+ const mins = qCount <= 4 ? t("fbDur1") : (qCount <= 8 ? t("fbDur12") : t("fbDur23"));
+ const areaWord = selectedList.length === 1 ? t("fbAreaSg") : t("fbAreaPl");
+ if (metaEl) metaEl.textContent = t("fbMetaSelFmt").replace("{c}", selectedList.length).replace("{w}", areaWord).replace("{q}", qCount);
  if (badgeEl) badgeEl.textContent = mins;
- if (detailEl) detailEl.textContent = `Aktuelle Auswahl: ${selectedList.length} ${selectedList.length === 1 ? "Bereich" : "Bereiche"} mit ${qCount} kurzen Fragen (${mins}).`;
+ if (detailEl) detailEl.textContent = t("fbDetailSelFmt").replace("{c}", selectedList.length).replace("{w}", areaWord).replace("{q}", qCount).replace("{m}", mins);
  }
 
  function renderFeedbackForm() {
@@ -1502,14 +1552,14 @@
  item.className = "fb-q-item";
  const lbl = document.createElement("label");
  lbl.className = "fb-q-label";
- lbl.textContent = q.label;
+ lbl.textContent = t(`fbQ_${q.id}`) || q.label;
  item.appendChild(lbl);
 
  if (q.type === "text") {
  const inp = document.createElement("input");
  inp.type = "text";
  inp.maxLength = 80;
- inp.placeholder = q.placeholder || "";
+ inp.placeholder = t(`fbQ_${q.id}_ph`) || q.placeholder || "";
  inp.value = typeof fbAnswers[q.id] === "string" ? fbAnswers[q.id] : "";
  inp.addEventListener("input", (e) => {
  fbAnswers[q.id] = e.target.value.trim().slice(0, 80);
@@ -1527,7 +1577,7 @@
  : (curVal === opt);
  b.className = "fb-opt-btn" + (isAct ? " selected" : "");
  b.setAttribute("aria-pressed", isAct ? "true" : "false");
- b.textContent = opt;
+ b.textContent = fbOptLabel(opt);
  b.addEventListener("click", () => {
  if (q.type === "multi") {
  const arr = Array.isArray(fbAnswers[q.id]) ? [...fbAnswers[q.id]] : [];
@@ -1552,6 +1602,7 @@
 
  updateFeedbackMetaSummary();
  }
+ window.renderFeedbackForm = renderFeedbackForm;
 
  function buildStructuredFeedbackPayload() {
  const selectedCats = FEEDBACK_CATEGORIES.filter((c) => fbSelectedCats.has(c.id));
@@ -1562,7 +1613,7 @@
 
  const lines = [
  "=== MERHABLAH FEEDBACK ===",
- "Version: v14.31",
+ "Version: v14.52",
  `Datum: ${dateIso}`,
  `App-Sprache: ${AppState.appLang || "de"}`,
  `Bereiche: ${catLabels.length ? catLabels.join(", ") : "Allgemein"}`,
@@ -1604,11 +1655,7 @@
  const body = document.getElementById("fbThanksBody");
  if (!box || !body) return;
  const sigName = String.fromCharCode(83, 97, 109);
- body.textContent =
- "Danke für deine Nachricht und dein Interesse an MerhaBlah!\n\n" +
- "MerhaBlah ist aktuell ein 1-Personen-Projekt aus freiwilligem Engagement und wird immer dann weiterentwickelt, wenn Zeit dafür da ist. " +
- "Deshalb kann eine persönliche Antwort manchmal etwas dauern — dein Feedback geht aber nicht verloren, sondern fließt in die nächsten Verbesserungen ein und hilft allen, die die App nutzen.\n\n" +
- `Herzlich,\n${sigName} [they/them]`;
+ body.textContent = t("fbThanksText").replace("{name}", sigName);
  box.classList.remove("hidden");
  try { box.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
  }
@@ -1618,13 +1665,13 @@
  const counterEl = document.getElementById("fbCharCounter");
  commentInp?.addEventListener("input", () => {
  const len = (commentInp.value || "").length;
- if (counterEl) counterEl.textContent = `${len} / 256 Zeichen`;
+ if (counterEl) counterEl.textContent = t("fbCharsFmt").replace("{n}", len);
  });
 
  document.getElementById("fbSendMailBtn")?.addEventListener("click", () => {
  const payload = buildStructuredFeedbackPayload();
  if (!payload.hasContent) {
- showAppToast("Bitte beantworte mindestens eine Frage oder schreibe einen kurzen Kommentar.");
+ showAppToast(t("fbToastNeedOne"));
  return;
  }
  const addr = getProtectedContactEmail();
@@ -1636,15 +1683,15 @@
  document.getElementById("fbCopyTextBtn")?.addEventListener("click", async () => {
  const payload = buildStructuredFeedbackPayload();
  if (!payload.hasContent) {
- showAppToast("Bitte beantworte mindestens eine Frage oder schreibe einen kurzen Kommentar.");
+ showAppToast(t("fbToastNeedOne"));
  return;
  }
  const fullText = `${payload.subject}\n\n${payload.body}`;
  try {
  await navigator.clipboard?.writeText(fullText);
- showAppToast("Feedback-Text kopiert ✓");
+ showAppToast(t("fbToastCopied"));
  } catch (_) {
- showAppToast("Kopieren nicht möglich — bitte über Mail-App öffnen.");
+ showAppToast(t("fbToastCopyErr"));
  }
  showFeedbackThanksBox();
  });
@@ -1653,7 +1700,7 @@
  const addr = getProtectedContactEmail();
  try {
  await navigator.clipboard?.writeText(addr);
- showAppToast("Projekt-Adresse kopiert ✓");
+ showAppToast(t("fbToastAddrCopied"));
  } catch (_) {
  showAppToast(addr);
  }
@@ -1664,12 +1711,12 @@
  fbSelectedCats.add("everyday");
  Object.keys(fbAnswers).forEach((k) => delete fbAnswers[k]);
  if (commentInp) commentInp.value = "";
- if (counterEl) counterEl.textContent = "0 / 256 Zeichen";
+ if (counterEl) counterEl.textContent = t("fbCharsFmt").replace("{n}", 0);
  const cInp = document.getElementById("fbContactInput");
  if (cInp) cInp.value = "";
  document.getElementById("fbThanksBox")?.classList.add("hidden");
  renderFeedbackForm();
- showAppToast("Formular geleert.");
+ showAppToast(t("fbToastCleared"));
  });
 
  renderFeedbackForm();

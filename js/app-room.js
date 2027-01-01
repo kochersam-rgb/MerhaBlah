@@ -1014,7 +1014,7 @@
  if (btn) {
  const isProto = roomComposerRole === "interpreter";
  btn.classList.toggle("is-protocol", isProto);
- btn.textContent = isProto ? "📋 Protokoll" : "💬 Chat";
+ btn.textContent = isProto ? `📋 ${t("roomFilterProto")}` : "💬 Chat";
  const fmtBar = document.getElementById("roomFormatBar");
  const fmtBtn = document.getElementById("roomFormatToggleBtn");
  if (isProto && fmtBar) {
@@ -1295,7 +1295,7 @@
  const pronTag = p.pronouns ? ` <span class="room-pron-tag">(${escapeHtml(p.pronouns)})</span>` : "";
  const langTag = p.lang ? ` · ${escapeHtml(p.lang.toUpperCase())}` : "";
  const typingHtml = p.typing ? `<span class="room-typing-dots" aria-label="schreibt"><i></i><i></i><i></i></span>` : "";
- chip.innerHTML = `<span class="room-p-avatar">${escapeHtml(initials)}</span><span>${escapeHtml(p.name)}${pronTag}${p.isMe ? " (Du)" : ""}${langTag}</span>${typingHtml}`;
+ chip.innerHTML = `<span class="room-p-avatar">${escapeHtml(initials)}</span><span>${escapeHtml(p.name)}${pronTag}${p.isMe ? ` (${escapeHtml(t("roomYouTag"))})` : ""}${langTag}</span>${typingHtml}`;
  strip.appendChild(chip);
  });
  }
@@ -1501,7 +1501,7 @@
  const countHint = document.getElementById("roomMsgCountHint");
  if (!feed) return;
  if (!activeRoomCode) {
- feed.innerHTML = `<div class="room-empty-state">Tritt oben mit einem <strong>Raum-Code</strong> bei oder erstelle einen <strong>neuen Raum</strong> — ohne Konto und optional ganz ohne Namen.</div>`;
+ feed.innerHTML = `<div class="room-empty-state">${escapeHtml(t("roomEmptyState"))}</div>`;
  if (countHint) countHint.textContent = "";
  renderRoomParticipantsStrip([]);
  return;
@@ -1899,7 +1899,7 @@
  function renderProtoAgendaSelectOptions(selEl, selectedVal = "") {
  if (!selEl) return;
  const agendaItems = getRoomAgendaItems(activeRoomCode);
- selEl.innerHTML = `<option value="">Allgemein / Ohne Traktandum</option>`;
+ selEl.innerHTML = `<option value="">${escapeHtml(t("protoGeneralAgenda"))}</option>`;
  agendaItems.forEach((ag, idx) => {
  const agId = ag.id || ("ag_" + idx);
  const opt = document.createElement("option");
@@ -1918,7 +1918,7 @@
  const draft = getRoomProtoDraft(activeRoomCode);
  box.innerHTML = "";
  if (!draft.items.length) {
- box.innerHTML = `<div class="small" style="padding:10px;text-align:center;color:var(--muted);">Noch keine Einträge im Entwurf. Schreibe im Gruppenraum oder ergänze unten manuell einen Punkt.</div>`;
+ box.innerHTML = `<div class="small" style="padding:10px;text-align:center;color:var(--muted);">${escapeHtml(t("protoWsEmpty"))}</div>`;
  return;
  }
 
@@ -1943,10 +1943,10 @@
  const kindSel = document.createElement("select");
  kindSel.className = "proto-ws-mini-sel";
  kindSel.innerHTML =
- `<option value="note">📝 Beitrag</option>` +
- `<option value="decision">■ Beschluss</option>` +
- `<option value="action">→ Aufgabe</option>` +
- `<option value="tension">⚡ Spannungsfeld</option>`;
+ `<option value="note">${escapeHtml(t("protoKindNote"))}</option>` +
+ `<option value="decision">${escapeHtml(t("protoKindDec"))}</option>` +
+ `<option value="action">${escapeHtml(t("protoKindAct"))}</option>` +
+ `<option value="tension">${escapeHtml(t("protoKindTens"))}</option>`;
  kindSel.value = it.kind || "note";
  kindSel.addEventListener("change", () => {
  it.kind = kindSel.value;
@@ -2016,7 +2016,7 @@
  const metaInfo = document.createElement("div");
  metaInfo.className = "small";
  metaInfo.style.fontSize = "0.72rem";
- const who = it.manual ? "Manuell ergänzt" : `${it.role === "interpreter" ? "📋 Protokoll" : "💬 Chat"}${it.sender ? " · " + it.sender : ""} · ${(it.lang || "de").toUpperCase()}`;
+ const who = it.manual ? t("protoManualTag") : `${it.role === "interpreter" ? `📋 ${t("roomFilterProto")}` : "💬 Chat"}${it.sender ? " · " + it.sender : ""} · ${(it.lang || "de").toUpperCase()}`;
  const tStr = it.ts ? new Date(it.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
  metaInfo.textContent = tStr ? `${who} · ${tStr}` : who;
 
@@ -2168,8 +2168,8 @@
  const colObj = getProtoColorPreset(tpl.colorPreset);
  const draft = getRoomProtoDraft(activeRoomCode);
  const activeCnt = draft.items.filter((x) => x.included !== false && String(x.text || "").trim()).length;
- const titlePart = tpl.title ? `„${tpl.title}“` : `Raum ${activeRoomCode}`;
- sumEl.textContent = `${titlePart} · ${activeCnt} Einträge · ${colObj.name} · Modus ${mode}`;
+ const titlePart = tpl.title ? `„${tpl.title}“` : `${t("protoSummaryRoom")} ${activeRoomCode}`;
+ sumEl.textContent = `${titlePart} · ${activeCnt} ${t("protoSummaryItems")} · ${colObj.name} · ${t("protoSummaryMode")} ${mode}`;
  }
  updateProtoCharEstimate();
  }
@@ -2266,12 +2266,14 @@
  }
 
  grid.innerHTML = "";
- const langs = window.MERHABLAH_REGISTRY?.languages || [];
+ const langs = [...(window.MERHABLAH_REGISTRY?.languages || [])].sort((a, b) =>
+ String(a.native || a.label || a.code).localeCompare(String(b.native || b.label || b.code), undefined, { sensitivity: "base" })
+ );
  langs.forEach((lg) => {
  const chip = document.createElement("button");
  chip.type = "button";
  chip.className = "export-lang-chip" + (roomExportSelectedLangs.has(lg.code) ? " selected" : "");
- chip.textContent = lg.label || lg.native || lg.code;
+ chip.textContent = lg.native || lg.label || lg.code;
  chip.addEventListener("click", () => {
  if (roomExportSelectedLangs.has(lg.code)) roomExportSelectedLangs.delete(lg.code);
  else roomExportSelectedLangs.add(lg.code);
@@ -2600,7 +2602,7 @@
  ${renderAgendaOverview([lc], ui)}
  ${renderSectionsForLangs([lc], ui)}
  ${renderClosingBlocks([lc], ui)}
- <div class="doc-footline"><span>MERHABLAH · 16-SPRACHEN PROTOKOLL</span><span>${escapeHtml(col.name.toUpperCase())} · ${escapeHtml(lc.toUpperCase())} [${idx + 1}/${targetLangs.length}]</span></div>
+ <div class="doc-footline"><span>MERHABLAH · ${escapeHtml(L.doc.toUpperCase())}</span><span>${escapeHtml(col.name.toUpperCase())} · ${escapeHtml(lc.toUpperCase())} [${idx + 1}/${targetLangs.length}]</span></div>
  </article>`;
  }).join("");
  } else {
@@ -2614,7 +2616,7 @@
  ${renderAgendaOverview(targetLangs, ui)}
  ${renderSectionsForLangs(targetLangs, ui)}
  ${renderClosingBlocks(targetLangs, ui)}
- <div class="doc-footline"><span>MERHABLAH · 16-SPRACHEN PROTOKOLL</span><span>${escapeHtml(col.name.toUpperCase())} · MODUS ${mode}</span></div>
+ <div class="doc-footline"><span>MERHABLAH · ${escapeHtml(L.doc.toUpperCase())}</span><span>${escapeHtml(col.name.toUpperCase())} · ${mode}</span></div>
  </article>`;
  }
 
@@ -2688,7 +2690,7 @@
  .doc-page { border: 1.5px solid #111111; margin: 0; max-width: none; }
  }`;
 
- win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(baseDocTitle)}</title><style>${pdfCss}</style></head><body><div class="no-print-bar"><span><strong>MerhaBlah Protokoll-Druckansicht</strong> · Tipp: Im Druckdialog „Hintergrundgrafiken“ aktivieren, damit alle Farben mitgedruckt werden.</span><button type="button" onclick="window.print()">Als PDF sichern / Drucken</button></div>${pagesHtml}</body></html>`);
+ win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(baseDocTitle)}</title><style>${pdfCss}</style></head><body><div class="no-print-bar"><span><strong>${escapeHtml(t("roomStudioTitle"))}</strong> · ${escapeHtml(t("protoPrintTip"))}</span><button type="button" onclick="window.print()">${escapeHtml(t("protoBtnPdf"))}</button></div>${pagesHtml}</body></html>`);
  win.document.close();
  win.focus();
  setTimeout(() => { try { win.print(); } catch (_) {} }, 250);
@@ -3123,7 +3125,7 @@
  }
  listEl.innerHTML = "";
  if (!items.length) {
- listEl.innerHTML = `<span class="small" style="padding:2px 4px;">Noch keine Traktanden — alle im Raum können hier Punkte ergänzen.</span>`;
+ listEl.innerHTML = `<span class="small" style="padding:2px 4px;">${escapeHtml(t("roomAgendaEmpty"))}</span>`;
  return;
  }
  items.forEach((item, idx) => {
@@ -3935,7 +3937,7 @@
  const sel = document.getElementById("roomTplPresetSelect");
  if (!sel) return;
  const presets = getRoomTemplatePresets();
- sel.innerHTML = `<option value="">Aktuelle Sitzung</option>`;
+ sel.innerHTML = `<option value="">${escapeHtml(t("protoCurrentSession"))}</option>`;
  Object.keys(presets).sort().forEach((name) => {
  const opt = document.createElement("option");
  opt.value = name;

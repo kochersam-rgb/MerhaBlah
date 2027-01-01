@@ -147,7 +147,7 @@
  }
 
  function getLearnDeckLabel(deckId) {
- if (deckId === "core") return "Eigene & Basis";
+ if (deckId === "core") return t("learnDeckCore");
  const ui = AppState.appLang;
  return window.MERHABLAH_LANGS?.[ui]?.phrases?.[deckId]
  || window.MERHABLAH_LANGS?.de?.phrases?.[deckId]
@@ -158,14 +158,15 @@
  const el = document.getElementById("learnDeckSummaryLabel");
  if (!el) return;
  const sel = getSelectedLearnDecks();
+ const prefix = t("learnDeckPrefix");
  if (sel.length === 1) {
- el.textContent = `Lernstapel: ${getLearnDeckLabel(sel[0])}`;
+ el.textContent = `${prefix} ${getLearnDeckLabel(sel[0])}`;
  } else {
  const catCount = sel.filter((id) => id !== "core").length;
  const hasCore = sel.includes("core");
  el.textContent = hasCore
- ? `Lernstapel: Basis + ${catCount} Kategorien`
- : `Lernstapel: ${catCount} Kategorien`;
+ ? `${prefix} ${t("learnDeckCore")} + ${catCount} ${t("learnDeckCats")}`
+ : `${prefix} ${catCount} ${t("learnDeckCats")}`;
  }
  }
 
@@ -177,7 +178,7 @@
  const ui = AppState.appLang;
  const coreCount = getAllPhrases().filter((p) => p[tgt] && p[ui]).length;
 
- const items = [{ id: "core", label: "Eigene & Basis", count: coreCount }];
+ const items = [{ id: "core", label: t("learnDeckCore"), count: coreCount }];
  (window.MERHABLAH_DIALOG_TREE || []).forEach((cat) => {
  const cnt = getDialogCategoryPhraseIds(cat).filter((pid) =>
  window.MERHABLAH_LANGS?.[tgt]?.phrases?.[pid] && window.MERHABLAH_LANGS?.[ui]?.phrases?.[pid]

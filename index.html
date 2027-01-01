@@ -8,7 +8,7 @@
  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
  <link rel="manifest" href="./site.webmanifest" />
- <title>MerhaBlah v14.50 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
+ <title>MerhaBlah v14.52 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/modules.css" />
   <link rel="stylesheet" href="./css/bubbles.css" />
@@ -839,19 +839,19 @@
  <div>
  <label for="gameCatSelect" data-i18n="gameLabelCat">Oberthema</label>
  <select id="gameCatSelect">
- <option value="all">Alle 6 Themen</option>
- <option value="meet">1. Begegnung &amp; Gegenwart</option>
- <option value="daily">2. Orientierung &amp; Alltag</option>
- <option value="work">3. Behörden &amp; Arbeit</option>
- <option value="health">4. Gesundheit &amp; Wohlbefinden</option>
- <option value="joy">5. Freude &amp; Genuss</option>
- <option value="culture">6. Miteinander &amp; Kultur-Codes</option>
+ <option value="all" data-i18n="gameCatAll">Alle 6 Themen</option>
+ <option value="meet" data-i18n="gameCatMeet">1. Begegnung &amp; Gegenwart</option>
+ <option value="daily" data-i18n="gameCatDaily">2. Orientierung &amp; Alltag</option>
+ <option value="work" data-i18n="gameCatWork">3. Behörden &amp; Arbeit</option>
+ <option value="health" data-i18n="gameCatHealth">4. Gesundheit &amp; Wohlbefinden</option>
+ <option value="joy" data-i18n="gameCatJoy">5. Freude &amp; Genuss</option>
+ <option value="culture" data-i18n="gameCatCulture">6. Miteinander &amp; Kultur-Codes</option>
  </select>
  </div>
  <div>
  <label for="gameLevelSelect" data-i18n="gameLabelLevel">Niveau</label>
  <select id="gameLevelSelect">
- <option value="all">Alle (A1–B2+)</option>
+ <option value="all" data-i18n="gameLevelAll">Alle (A1–B2+)</option>
  <option value="A1">A1</option>
  <option value="A2">A2</option>
  <option value="B1">B1</option>
@@ -962,13 +962,13 @@
  <h2 data-i18n="guideTitle" style="margin:0;">Schnittstellen &amp; Datenschutz</h2>
  <button type="button" class="teal" id="guidelinesOpenPrivacyBtn" data-i18n="infoOpenPrivacyBtn" style="padding:6px 12px;font-size:0.8rem;">Datenschutz-Schalter öffnen</button>
  </div>
- <div class="privacy-local-banner" style="margin-bottom:10px;">
- <strong>MerhaBlah sammelt keine Daten.</strong> Kein Konto, keine Werbung, kein Tracking. Alles bleibt lokal auf deinem Gerät. Einzige Ausnahme: Der Online-Gruppenchat speichert Nachrichten maximal <strong>24 Stunden</strong> und löscht sie danach automatisch. Du kannst jeden Online-Dienst oder alle zusammen jederzeit in den Einstellungen ausschalten.
+ <div class="privacy-local-banner" style="margin-bottom:10px;" data-i18n="privLocalBanner">
+ MerhaBlah sammelt keine Daten. Kein Konto, keine Werbung, kein Tracking. Alles bleibt lokal auf deinem Gerät. Einzige Ausnahme: Der Online-Gruppenchat speichert Nachrichten maximal 24 Stunden und löscht sie danach automatisch. Du kannst jeden Online-Dienst oder alle zusammen jederzeit in den Einstellungen ausschalten.
  </div>
  <ul id="guideList" class="privacy-service-list"></ul>
  <div class="contact-shield-box" style="margin-top:12px;">
- <strong>Kontakt &amp; deine Datenschutz-Rechte (Schweiz revDSG / EU-DSGVO)</strong>
- <span>MerhaBlah ist ein privates, nicht-kommerzielles Projekt. Du hast jederzeit das Recht auf Auskunft und Löschung. Alle lokalen Daten kannst du direkt in den Einstellungen unter <em>„Werkseinstellungen“</em> selbst löschen. Für Fragen, Feedback oder Datenschutz-Anliegen nutze den geschützten Projekt-Kontakt (Spam-Bot-Schutz per Klick):</span>
+ <strong data-i18n="contactRightsTitle">Kontakt &amp; deine Datenschutz-Rechte (Schweiz revDSG / EU-DSGVO)</strong>
+ <span data-i18n="contactRightsText">MerhaBlah ist ein privates, nicht-kommerzielles Projekt. Du hast jederzeit das Recht auf Auskunft und Löschung. Alle lokalen Daten kannst du direkt in den Einstellungen unter „Werkseinstellungen“ selbst löschen. Für Fragen, Feedback oder Datenschutz-Anliegen nutze den geschützten Projekt-Kontakt (Spam-Bot-Schutz per Klick):</span>
  <div class="contact-shield-reveal-row" data-contact-slot="guidelines">
  <button type="button" class="primary" id="guidelinesOpenFeedbackBtn" data-i18n="infoOpenFeedbackBtn" style="padding:6px 12px;font-size:0.8rem;">Feedback-Formular öffnen</button>
  <button type="button" class="teal contact-reveal-btn" id="guidelinesRevealEmailBtn" data-i18n="infoShowEmailBtn" aria-expanded="false" style="padding:6px 12px;font-size:0.8rem;">Kontakt-E-Mail anzeigen</button>
@@ -1014,7 +1014,7 @@
 
  <div class="settings-unsaved-banner hidden" id="settingsUnsavedBanner" role="alert">
  <strong data-i18n="settingsUnsaved" style="font-size:0.88rem;">Ungespeicherte Änderungen</strong>
- <p class="small">Du hast Einstellungen geändert, aber noch nicht gespeichert. Möchtest du sie jetzt speichern oder verwerfen?</p>
+ <p class="small" data-i18n="settingsUnsavedDesc">Du hast Einstellungen geändert, aber noch nicht gespeichert. Möchtest du sie jetzt speichern oder verwerfen?</p>
  <div class="row" style="justify-content:flex-end;">
  <button type="button" id="discardSettingsBannerBtn" data-i18n="btnDiscard">Verwerfen</button>
  <button type="button" class="primary" id="saveSettingsBannerBtn" data-i18n="btnSave">Speichern</button>
@@ -1140,18 +1140,18 @@
 
  <div class="usecase-box" style="display:flex;flex-direction:column;gap:8px;">
  <div class="row between">
- <strong style="font-size:0.9rem;">Supabase Live-Sync (Gruppengespräch)</strong>
+ <strong style="font-size:0.9rem;" data-i18n="sbTitle">Supabase Live-Sync (Gruppengespräch)</strong>
  <span class="badge ok" id="supabaseStatusPill">EU-Standard bereit</span>
  </div>
- <p class="small" id="sbServerHintText">Der kostenlose MerhaBlah-EU-Server (Frankfurt, 24h-Auto-Löschung) ist sofort startklar. Optional kannst du unten einen eigenen Server eintragen (nur öffentlichen Publishable/Anon-Key, niemals den Secret-Key) oder nur lokal arbeiten.</p>
+ <p class="small" id="sbServerHintText" data-i18n="sbHint">Der kostenlose MerhaBlah-EU-Server (Frankfurt, 24h-Auto-Löschung) ist sofort startklar. Optional kannst du unten einen eigenen Server eintragen (nur öffentlichen Publishable/Anon-Key, niemals den Secret-Key) oder nur lokal arbeiten.</p>
  <div class="row" style="gap:6px;">
- <button type="button" class="teal" id="sbUseDefaultBtn" style="padding:5px 10px;font-size:0.78rem;">EU-Standard nutzen</button>
- <button type="button" id="sbClearBtn" style="padding:5px 10px;font-size:0.78rem;">Nur lokal (leeren)</button>
+ <button type="button" class="teal" id="sbUseDefaultBtn" data-i18n="sbUseDefaultBtn" style="padding:5px 10px;font-size:0.78rem;">EU-Standard nutzen</button>
+ <button type="button" id="sbClearBtn" data-i18n="sbClearBtn" style="padding:5px 10px;font-size:0.78rem;">Nur lokal (leeren)</button>
  </div>
- <label for="sbUrlInput">Eigene Supabase Project URL (optional)</label>
- <input type="url" id="sbUrlInput" placeholder="Leer lassen für MerhaBlah EU-Standard" />
- <label for="sbAnonInput">Eigener Publishable / Anon Key (optional)</label>
- <input type="password" id="sbAnonInput" placeholder="sb_publishable_… (leer = EU-Standard)" />
+ <label for="sbUrlInput" data-i18n="sbUrlLbl">Eigene Supabase Project URL (optional)</label>
+ <input type="url" id="sbUrlInput" data-i18n-placeholder="sbUrlPh" placeholder="Leer lassen für MerhaBlah EU-Standard" />
+ <label for="sbAnonInput" data-i18n="sbAnonLbl">Eigener Publishable / Anon Key (optional)</label>
+ <input type="password" id="sbAnonInput" data-i18n-placeholder="sbAnonPh" placeholder="sb_publishable_… (leer = EU-Standard)" />
  </div>
 
  <div class="row between">
@@ -1183,48 +1183,42 @@
  <span data-i18n="aboutCostText">Nicht-kommerzielle Privatinitiative, 100 % kostenlos und ohne versteckte Gebühren. Kostenfreie Übersetzungs-APIs haben tägliche Limits (z. B. MyMemory: ca. 5.000 Zeichen/Tag ohne E-Mail bzw. ca. 50.000 mit E-Mail — im gemeinsamen WLAN teilen sich alle Geräte ein Limit, eigenes Mobilfunknetz zählt separat). Bei Eingabe eines eigenen Google Gemini API-Keys können je nach persönlichem Google-Kontingent nutzerseitige API-Kosten entstehen.</span>
  </li>
  <li>
- <strong>Datenschutz &amp; Offline-Schutz:</strong>
- <span>MerhaBlah sammelt keine Daten. Alles bleibt lokal auf deinem Gerät (Online-Gruppenchat max. 24 Std.). Alle externen Dienste, AGB-Links und Offline-Schalter findest du oben im Tab <strong>„Schnittstellen &amp; Datenschutz“</strong>.</span>
+ <strong data-i18n="aboutPrivTitle">Datenschutz &amp; Offline-Schutz:</strong>
+ <span data-i18n="aboutPrivText">MerhaBlah sammelt keine Daten. Alles bleibt lokal auf deinem Gerät (Online-Gruppenchat max. 24 Std.). Alle externen Dienste, AGB-Links und Offline-Schalter findest du oben im Tab „Schnittstellen &amp; Datenschutz“.</span>
  </li>
  </ul>
  </section>
 
  <!-- GEFAHRENZONE: KLARE TRENNUNG ZWISCHEN TEIL-LÖSCHUNG & WERKSEINSTELLUNGEN -->
  <section class="danger-zone-box" aria-labelledby="dangerZoneHeading">
- <strong id="dangerZoneHeading" style="font-size:0.94rem;color:var(--danger);">Daten löschen &amp; Zurücksetzen</strong>
+ <strong id="dangerZoneHeading" data-i18n="dangerTitle" style="font-size:0.94rem;color:var(--danger);">Daten löschen &amp; Zurücksetzen</strong>
 
  <div class="danger-item">
- <strong style="font-size:0.86rem;">1. Eigene Sätze &amp; Favoriten leeren</strong>
- <p class="small">
- Löscht <strong>nur</strong> deine selbst gespeicherten Lernkarten (Doom-Learning) und eigene Schnellwahl-Favoriten. Spracheinstellungen, API-Keys, Gruppenräume und alle eingebauten 16-Sprachen-Vorlagen bleiben erhalten.
- </p>
+ <strong style="font-size:0.86rem;" data-i18n="danger1Title">1. Eigene Sätze &amp; Favoriten leeren</strong>
+ <p class="small" data-i18n="danger1Desc">Löscht nur deine selbst gespeicherten Lernkarten (Doom-Learning) und eigene Schnellwahl-Favoriten. Spracheinstellungen, API-Keys, Gruppenräume und alle eingebauten 17-Sprachen-Vorlagen bleiben erhalten.</p>
  <div class="row" style="justify-content:flex-end;">
- <button type="button" class="danger-btn" id="resetPhrasesBtn">Eigene Sätze &amp; Favoriten löschen</button>
+ <button type="button" class="danger-btn" id="resetPhrasesBtn" data-i18n="danger1Btn">Eigene Sätze &amp; Favoriten löschen</button>
  </div>
  </div>
 
  <div class="danger-item">
- <strong style="font-size:0.86rem;">2. Auf Werkseinstellungen zurücksetzen</strong>
- <p class="small">
- Löscht <strong>alle</strong> lokalen MerhaBlah-Daten in diesem Browser unwiderruflich: Einstellungen, gewählte Sprachen, API-Keys (Gemini, LibreTranslate, Supabase), eigene Lernkarten, Lernstatus, Favoriten, Nutzungsstatistik und lokale Gruppenräume. Danach startet die App wie beim ersten Öffnen.
- </p>
- <label for="factoryResetInput" style="margin-bottom:0;">Zur Bestätigung <code>DELETE</code> eintippen:</label>
+ <strong style="font-size:0.86rem;" data-i18n="danger2Title">2. Auf Werkseinstellungen zurücksetzen</strong>
+ <p class="small" data-i18n="danger2Desc">Löscht alle lokalen MerhaBlah-Daten in diesem Browser unwiderruflich: Einstellungen, gewählte Sprachen, API-Keys (Gemini, LibreTranslate, Supabase), eigene Lernkarten, Lernstatus, Favoriten, Nutzungsstatistik und lokale Gruppenräume. Danach startet die App wie beim ersten Öffnen.</p>
+ <label for="factoryResetInput" data-i18n="danger2Confirm" style="margin-bottom:0;">Zur Bestätigung DELETE eintippen:</label>
  <div class="row">
  <input type="text" id="factoryResetInput" autocomplete="off" spellcheck="false" placeholder="DELETE" style="flex:1;min-width:120px;font-family:monospace;letter-spacing:1px;" />
- <button type="button" class="danger-btn-solid" id="factoryResetBtn" disabled>Werkseinstellungen</button>
+ <button type="button" class="danger-btn-solid" id="factoryResetBtn" data-i18n="danger2Btn" disabled>Werkseinstellungen</button>
  </div>
  </div>
  </section>
 
  </div>
  <div id="spanel-api" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
- <div class="privacy-local-banner">
- <strong>MerhaBlah sammelt selbst keine Daten.</strong> Kein Konto, kein Tracking, keine Werbung. Alles bleibt lokal auf deinem Gerät — einzige Ausnahme ist der Online-Gruppenchat (wird nach <strong>24 Stunden</strong> automatisch gelöscht).
- </div>
+ <div class="privacy-local-banner" data-i18n="privLocalBannerShort">MerhaBlah sammelt selbst keine Daten. Kein Konto, kein Tracking, keine Werbung. Alles bleibt lokal auf deinem Gerät — einzige Ausnahme ist der Online-Gruppenchat (wird nach 24 Stunden automatisch gelöscht).</div>
 
  <div class="privacy-controls-box">
  <div class="row between" style="gap:8px;flex-wrap:wrap;">
- <strong style="font-size:0.9rem;">Externe Dienste steuern</strong>
+ <strong style="font-size:0.9rem;" data-i18n="privCtrlTitle">Externe Dienste steuern</strong>
  <span class="badge ok" id="privacyModeStatusPill">Online-Hilfe aktiv</span>
  </div>
 
@@ -1263,60 +1257,58 @@
  </div>
  </div>
 
- <div class="privacy-warn-banner">
- <strong>Wichtige Regel für deine Sicherheit:</strong> Gib bei Online-Diensten <strong>keine sensiblen persönlichen Daten</strong> ein (keine Namen, Adressen, Ausweisnummern, Passwörter, Asyl- oder Gesundheitsdaten).
- </div>
+ <div class="privacy-warn-banner" data-i18n="privWarnBanner">Wichtige Regel für deine Sicherheit: Gib bei Online-Diensten keine sensiblen persönlichen Daten ein (keine Namen, Adressen, Ausweisnummern, Passwörter, Asyl- oder Gesundheitsdaten).</div>
 
- <strong style="font-size:0.88rem;margin-top:2px;">Genutzte Dienste, Risiken &amp; offizielle Bedingungen (AGB)</strong>
- <ul class="privacy-service-list">
+ <strong style="font-size:0.88rem;margin-top:2px;" data-i18n="privSvcHeading">Genutzte Dienste, Risiken &amp; offizielle Bedingungen (AGB)</strong>
+ <ul class="privacy-service-list" id="settingsPrivacyServiceList">
  <li>
- <strong>1. MyMemory (Standard-Übersetzer · Translated S.r.l., Italien)</strong><br />
- Sendet deinen Text und deine Internet-Adresse (IP) nach Italien. <strong>Achtung:</strong> Laut AGB speichert MyMemory übersetzte Texte langfristig im Archiv. Limit: ca. 5.000 Zeichen/Tag pro Internetanschluss (im selben WLAN geteilt; Mobilfunk zählt separat; mit E-Mail ca. 50.000).
+ <strong data-i18n="privSvc1Title">1. MyMemory (Standard-Übersetzer · Translated S.r.l., Italien)</strong><br />
+ <span data-i18n="privSvc1Body">Sendet deinen Text und deine Internet-Adresse (IP) nach Italien. Achtung: Laut AGB speichert MyMemory übersetzte Texte langfristig im Archiv. Limit: ca. 5.000 Zeichen/Tag pro Internetanschluss (im selben WLAN geteilt; Mobilfunk zählt separat; mit E-Mail ca. 50.000).</span>
  <div class="privacy-service-links">
- <a href="https://mymemory.translated.net/terms-and-conditions" target="_blank" rel="noopener noreferrer">AGB &amp; Datenschutz (MyMemory)</a>
- <a href="https://translated.com/confidentiality" target="_blank" rel="noopener noreferrer">Datenschutz (Translated)</a>
+ <a href="https://mymemory.translated.net/terms-and-conditions" target="_blank" rel="noopener noreferrer" data-i18n="privLinkTerms">AGB &amp; Bedingungen</a>
+ <a href="https://translated.com/confidentiality" target="_blank" rel="noopener noreferrer" data-i18n="privLinkPrivacy">Datenschutz</a>
  </div>
  </li>
  <li>
- <strong>2. Supabase (Online-Gruppenchat · Server EU-Frankfurt, US-Anbieter)</strong><br />
- Wird nur genutzt, wenn du einem Online-Gruppenraum beitrittst. Raum-Nachrichten und Traktanden werden maximal <strong>24 Stunden</strong> gespeichert und automatisch gelöscht. Technisch erfasst der Server IP-Adressen; keine Ende-zu-Ende-Verschlüsselung.
+ <strong data-i18n="privSvc2Title">2. Supabase (Online-Gruppenchat · Server EU-Frankfurt, US-Anbieter)</strong><br />
+ <span data-i18n="privSvc2Body">Wird nur genutzt, wenn du einem Online-Gruppenraum beitrittst. Raum-Nachrichten und Traktanden werden maximal 24 Stunden gespeichert und automatisch gelöscht. Technisch erfasst der Server IP-Adressen; keine Ende-zu-Ende-Verschlüsselung.</span>
  <div class="privacy-service-links">
- <a href="https://supabase.com/terms" target="_blank" rel="noopener noreferrer">AGB (Supabase)</a>
- <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutz (Supabase)</a>
+ <a href="https://supabase.com/terms" target="_blank" rel="noopener noreferrer" data-i18n="privLinkTerms">AGB &amp; Bedingungen</a>
+ <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer" data-i18n="privLinkPrivacy">Datenschutz</a>
  </div>
  </li>
  <li>
- <strong>3. GitHub Pages (Webseiten-Speicherort · GitHub / Microsoft, USA)</strong><br />
- Nur beim Öffnen über das Internet (<code>github.io</code>) verarbeitet GitHub technisch deine IP-Adresse, um die Seite zu laden. Wenn du MerhaBlah als lokale Datei öffnest, wird GitHub nicht kontaktiert.
+ <strong data-i18n="privSvc3Title">3. GitHub Pages (Webseiten-Speicherort · GitHub / Microsoft, USA)</strong><br />
+ <span data-i18n="privSvc3Body">Nur beim Öffnen über das Internet (github.io) verarbeitet GitHub technisch deine IP-Adresse, um die Seite zu laden. Wenn du MerhaBlah als lokale Datei öffnest, wird GitHub nicht kontaktiert.</span>
  <div class="privacy-service-links">
- <a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service" target="_blank" rel="noopener noreferrer">AGB (GitHub)</a>
- <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutz (GitHub)</a>
+ <a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service" target="_blank" rel="noopener noreferrer" data-i18n="privLinkTerms">AGB &amp; Bedingungen</a>
+ <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener noreferrer" data-i18n="privLinkPrivacy">Datenschutz</a>
  </div>
  </li>
  <li>
- <strong>4. Google Gemini API (optional · nur mit eigenem Schlüssel, ab 18 J.)</strong><br />
- Wird nur aktiv, wenn du selbst einen Google-Schlüssel einträgst. Sendet übersetzte Texte und IP an Google (USA/EU).
+ <strong data-i18n="privSvc4Title">4. Google Gemini API (optional · nur mit eigenem Schlüssel, ab 18 J.)</strong><br />
+ <span data-i18n="privSvc4Body">Wird nur aktiv, wenn du selbst einen Google-Schlüssel einträgst. Sendet übersetzte Texte und IP an Google (USA/EU).</span>
  <div class="privacy-service-links">
- <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Gemini API AGB</a>
- <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Datenschutz</a>
+ <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer" data-i18n="privLinkTerms">AGB &amp; Bedingungen</a>
+ <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" data-i18n="privLinkPrivacy">Datenschutz</a>
  </div>
  </li>
  <li>
- <strong>5. LibreTranslate (optional · nur mit eigener Server-URL)</strong><br />
- Wird nur aktiv, wenn du selbst eine Server-Adresse einträgst. Es gelten die Datenschutz-Regeln des von dir gewählten Servers.
+ <strong data-i18n="privSvc5Title">5. LibreTranslate (optional · nur mit eigener Server-URL)</strong><br />
+ <span data-i18n="privSvc5Body">Wird nur aktiv, wenn du selbst eine Server-Adresse einträgst. Es gelten die Datenschutz-Regeln des von dir gewählten Servers.</span>
  <div class="privacy-service-links">
- <a href="https://portal.libretranslate.com/privacy.html" target="_blank" rel="noopener noreferrer">Datenschutz (offizielles Portal)</a>
+ <a href="https://portal.libretranslate.com/privacy.html" target="_blank" rel="noopener noreferrer" data-i18n="privLinkPrivacy">Datenschutz</a>
  </div>
  </li>
  <li>
- <strong>6. Mikrofon &amp; Vorlesen (Browser-Funktionen)</strong><br />
- Beim Diktieren über das Mikrofon-Symbol sendet dein Browser (z.&nbsp;B. Chrome, Safari oder Edge) die Sprachaufnahme je nach Gerät an Google, Apple oder Microsoft. Das <strong>Vorlesen</strong> nutzt meist lokale Stimmen direkt auf deinem Gerät.
+ <strong data-i18n="privSvc6Title">6. Mikrofon &amp; Vorlesen (Browser-Funktionen)</strong><br />
+ <span data-i18n="privSvc6Body">Beim Diktieren über das Mikrofon-Symbol sendet dein Browser (z. B. Chrome, Safari oder Edge) die Sprachaufnahme je nach Gerät an Google, Apple oder Microsoft. Das Vorlesen nutzt meist lokale Stimmen direkt auf deinem Gerät.</span>
  </li>
  </ul>
 
  <div class="contact-shield-box">
- <strong>Kontakt &amp; deine Datenschutz-Rechte (Schweiz revDSG / EU-DSGVO)</strong>
- <span>MerhaBlah ist ein privates, nicht-kommerzielles Projekt. Du hast jederzeit das Recht auf Auskunft und Löschung. Deine lokalen Daten löschst du direkt im Tab <em>„Allgemein“</em> unter <em>„Werkseinstellungen“</em>. Bei Fragen, Feedback oder Datenschutz-Anliegen erreichst du uns per Klick (Schutz vor Spam-Bots):</span>
+ <strong data-i18n="contactRightsTitle">Kontakt &amp; deine Datenschutz-Rechte (Schweiz revDSG / EU-DSGVO)</strong>
+ <span data-i18n="contactRightsText">MerhaBlah ist ein privates, nicht-kommerzielles Projekt. Du hast jederzeit das Recht auf Auskunft und Löschung. Alle lokalen Daten kannst du direkt in den Einstellungen unter „Werkseinstellungen“ selbst löschen. Für Fragen, Feedback oder Datenschutz-Anliegen nutze den geschützten Projekt-Kontakt (Spam-Bot-Schutz per Klick):</span>
  <div class="contact-shield-reveal-row" data-contact-slot="settings">
  <button type="button" class="teal contact-reveal-btn" id="settingsRevealEmailBtn" data-i18n="infoShowEmailBtn" aria-expanded="false" style="padding:6px 12px;font-size:0.8rem;">Kontakt-E-Mail anzeigen</button>
  </div>
@@ -1327,7 +1319,7 @@
  <div class="fb-summary-bar">
  <div>
  <strong data-i18n="fbTitle" style="display:block;font-size:0.88rem;color:var(--text);">Feedback zu MerhaBlah</strong>
- <span class="small" id="fbMetaSummary">Wähle einen oder mehrere Bereiche aus — es erscheinen nur die passenden Fragen.</span>
+ <span class="small" id="fbMetaSummary" data-i18n="fbMetaHint">Wähle einen oder mehrere Bereiche aus — es erscheinen nur die passenden Fragen.</span>
  </div>
  <span class="badge ok" id="fbDurationBadge">ca. 1 Min.</span>
  </div>
@@ -1343,8 +1335,8 @@
  <label for="fbCommentInput" data-i18n="fbCommentLabel" style="font-size:0.82rem;font-weight:700;color:var(--text);margin:0;">Freier Kommentar (optional)</label>
  <textarea id="fbCommentInput" rows="4" maxlength="256" data-i18n-placeholder="fbCommentPh" placeholder="Was lief gut, was hat gestört oder was wünschst du dir? (Enter = neue Zeile)" style="min-height:86px;resize:vertical;"></textarea>
  <div class="fb-char-row">
- <span>Enter = neue Zeile · Absenden nur per Knopf</span>
- <span id="fbCharCounter">0 / 256 Zeichen</span>
+ <span data-i18n="fbEnterHint">Enter = neue Zeile · Absenden nur per Knopf</span>
+ <span id="fbCharCounter">0 / 256</span>
  </div>
  </div>
 
@@ -1354,12 +1346,12 @@
  </div>
 
  <div class="fb-disclaimer">
- <div><strong>Hinweis:</strong> Bitte gib <strong>keine sensiblen persönlichen Daten</strong> ein (keine Adresse, Ausweisnummer oder Gesundheitsdaten). Beim Versand über dein Mailprogramm ist deine Absender-Adresse sichtbar.</div>
+ <div data-i18n="fbDisclaimer">Hinweis: Bitte gib keine sensiblen persönlichen Daten ein (keine Adresse, Ausweisnummer oder Gesundheitsdaten). Beim Versand über dein Mailprogramm ist deine Absender-Adresse sichtbar.</div>
  <details class="fb-details" id="fbDisclaimerDetails">
- <summary>Mehr zu Dauer, Datenschutz &amp; Auswertung</summary>
+ <summary data-i18n="fbDetailsSummary">Mehr zu Dauer, Datenschutz &amp; Auswertung</summary>
  <div class="fb-details-body">
  <div id="fbDurationDetail" style="margin-bottom:5px;">Dauer: je nach Auswahl ca. 1–2 Minuten (nur die von dir gewählten Bereiche).</div>
- <div>Alle Angaben sind freiwillig. Deine Rückmeldungen werden <strong>anonymisiert ausgewertet</strong>, <strong>ausschließlich für die Weiterentwicklung von MerhaBlah</strong> genutzt und <strong>auf keinen Fall an Dritte weitergegeben</strong>.</div>
+ <div data-i18n="fbDetailsBody">Alle Angaben sind freiwillig. Deine Rückmeldungen werden anonymisiert ausgewertet, ausschließlich für die Weiterentwicklung von MerhaBlah genutzt und auf keinen Fall an Dritte weitergegeben.</div>
  </div>
  </details>
  </div>
@@ -1369,14 +1361,14 @@
  <button type="button" class="teal" id="fbCopyTextBtn" data-i18n="fbCopyTextBtn">Text kopieren</button>
  </div>
  <div class="row between" style="gap:8px;">
- <span class="small" style="font-size:0.75rem;">Kein Mailprogramm eingerichtet? Nutze „Text kopieren“ und füge den Text in dein Webmail ein.</span>
+ <span class="small" data-i18n="fbNoMailHint" style="font-size:0.75rem;">Kein Mailprogramm eingerichtet? Nutze „Text kopieren“ und füge den Text in dein Webmail ein.</span>
  <button type="button" id="fbResetBtn" data-i18n="btnClear" style="padding:5px 10px;font-size:0.76rem;flex-shrink:0;">Leeren</button>
  </div>
 
  <div class="fb-thanks-box hidden" id="fbThanksBox" role="status" aria-live="polite">
  <div id="fbThanksBody" style="white-space:pre-line;"></div>
  <div class="row" style="gap:7px;">
- <button type="button" class="teal" id="fbCopyAddrBtn" style="padding:5px 10px;font-size:0.76rem;">Projekt-Adresse kopieren</button>
+ <button type="button" class="teal" id="fbCopyAddrBtn" data-i18n="fbCopyAddrBtn" style="padding:5px 10px;font-size:0.76rem;">Projekt-Adresse kopieren</button>
  </div>
  </div>
  </div>
