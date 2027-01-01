@@ -2293,5 +2293,104 @@
  background: #ff4f00;
  transition: width 0.16s ease;
  }
+
+/* =========================================================================
+   v14.56: PORTION 2 — GRUPPENRAUM & PROTOKOLL-STUDIO IM NEO-POP- & DIREKT-STIL
+   ========================================================================= */
+html[data-design-look] .room-icon-btn.active,
+html[data-design-look] .room-filter-pill.active,
+html[data-design-look] .room-new-msgs-btn,
+html[data-design-look] .room-role-switch.is-protocol,
+html[data-design-look] .room-agenda-top-btn.active,
+html[data-design-look] .room-agenda-top-count,
+html[data-design-look] .room-msg.is-protocol .room-role-tag,
+html[data-design-look] .export-lang-chip.selected,
+html[data-design-look] .proto-studio-tab.active,
+html[data-design-look] .room-focus-write-btn {
+  background: var(--mb-ac);
+  border-color: var(--mb-line-strong);
+  color: var(--mb-ac-ink);
+  font-weight: 800;
+}
+html[data-design-look="pop"] .room-new-msgs-btn,
+html[data-design-look="pop"] .room-focus-write-btn,
+html[data-design-look="pop"] .proto-studio-tab.active {
+  border: 2px solid var(--mb-line-strong);
+  box-shadow: 2px 2px 0 var(--mb-pop-shadow, var(--mb-line-strong));
+}
+html[data-design-look="direct"] .room-new-msgs-btn,
+html[data-design-look="direct"] .room-focus-write-btn,
+html[data-design-look="direct"] .proto-studio-tab,
+html[data-design-look="direct"] .export-lang-chip,
+html[data-design-look="direct"] .room-filter-pill {
+  border-radius: 6px;
+  box-shadow: none;
+}
+html[data-design-look] .room-agenda-top-btn.active .room-agenda-top-count {
+  background: color-mix(in srgb, var(--mb-ac-ink) 16%, transparent);
+  border-color: color-mix(in srgb, var(--mb-ac-ink) 32%, transparent);
+  color: var(--mb-ac-ink);
+}
+html[data-design-look] .room-setup-lang-wrap:focus-within {
+  border-color: var(--mb-line-strong);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mb-ac) 40%, transparent);
+}
+html[data-design-look="pop"] .room-msg,
+html[data-design-look="pop"] .room-p-bubble,
+html[data-design-look="pop"] .proto-section-box {
+  border-width: 2px;
+  border-radius: 16px;
+}
+html[data-design-look="direct"] .room-msg,
+html[data-design-look="direct"] .room-p-bubble,
+html[data-design-look="direct"] .proto-section-box {
+  border-width: 1.5px;
+  border-radius: 8px;
+}
+html[data-design-look] .room-msg.is-protocol {
+  background: color-mix(in srgb, var(--mb-ac) 14%, var(--surface));
+  border-color: var(--mb-line-strong);
+  border-inline-start: 4px solid var(--mb-ac);
+  box-shadow: none;
+}
+html[data-design-look] .room-react-pill.is-voted {
+  background: var(--mb-ac);
+  border-color: var(--mb-line-strong);
+  color: var(--mb-ac-ink);
+}
+html[data-design-look="pop"] body.room-focus-active #roomFeedCard {
+  border: 2px solid var(--mb-line-strong);
+  box-shadow: 5px 5px 0 var(--mb-pop-shadow, var(--mb-line-strong));
+}
+html[data-design-look="direct"] body.room-focus-active #roomFeedCard {
+  border: 1.5px solid var(--mb-line-strong);
+  border-radius: 10px;
+  box-shadow: none;
+}
+html[data-design-look] .proto-color-swatch.selected {
+  border-color: var(--mb-line-strong);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--mb-line-strong);
+}
+html[data-design-look] .proto-progress-wrap {
+  border-color: var(--mb-line-strong);
+}
+html[data-design-look] .proto-progress-head {
+  color: var(--mb-ac-text);
+}
+html[data-design-look] .proto-progress-fill {
+  background: var(--mb-ac);
+}
+html[data-design-look] .room-qr-canvas-box {
+  border: 2px solid var(--mb-line-strong);
+}
+
+/* Leichtmodus-Schutz für room.css */
+body.lite-mode .room-new-msgs-btn,
+body.lite-mode .room-focus-write-btn,
+body.lite-mode .proto-studio-tab.active,
+body.lite-mode.room-focus-active #roomFeedCard {
+  box-shadow: none !important;
+  transform: none !important;
+}
  
 

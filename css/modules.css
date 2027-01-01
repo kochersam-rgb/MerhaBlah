@@ -1202,4 +1202,230 @@
  white-space: nowrap;
  }
 
+/* =========================================================================
+   v14.56: PORTION 2 — TANDEM, LERNKARTEN, ROLLENSPIEL, FEEDBACK & FÄDEN
+   IM NEO-POP- & DIREKT-DESIGN (0 % MILCHGLAS, LEICHTMODUS-SICHER)
+   ========================================================================= */
+/* Tandem-Übersetzer */
+html[data-design-look="pop"] .tandem-half,
+html[data-design-look="pop"] .tandem-half.partner,
+html[data-design-look="pop"] .tandem-half.me {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 4px 4px 0 var(--mb-pop-shadow, rgba(0, 0, 0, 0.35));
+}
+html[data-design-look="direct"] .tandem-half,
+html[data-design-look="direct"] .tandem-half.partner,
+html[data-design-look="direct"] .tandem-half.me {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  box-shadow: none;
+}
+html[data-design-look] #view-tandem .tandem-half.me.turn-active,
+html[data-design-look] #view-tandem .tandem-half.partner-card.turn-active {
+  border-color: var(--mb-line-strong);
+  border-top: 5px solid var(--mb-ac);
+}
+html[data-design-look="pop"] #view-tandem .tandem-half.me.turn-active,
+html[data-design-look="pop"] #view-tandem .tandem-half.partner-card.turn-active {
+  box-shadow: 4px 4px 0 var(--mb-ac);
+}
+html[data-design-look="direct"] #view-tandem .tandem-half.me.turn-active,
+html[data-design-look="direct"] #view-tandem .tandem-half.partner-card.turn-active {
+  box-shadow: none;
+}
+html[data-design-look="pop"] .tandem-toolbar-bar {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 3px 3px 0 var(--mb-pop-shadow, rgba(0, 0, 0, 0.3));
+}
+html[data-design-look="direct"] .tandem-toolbar-bar {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  box-shadow: none;
+}
+html[data-design-look] .tandem-toolbar-btn.ice-grad {
+  background: var(--mb-ac);
+  color: var(--mb-ac-ink);
+  border: 2px solid var(--mb-line-strong);
+  font-weight: 800;
+}
+html[data-design-look="direct"] .tandem-toolbar-btn.ice-grad {
+  border-width: 1.5px;
+  border-radius: 6px;
+}
+html[data-design-look] .reply-chip {
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+}
+html[data-design-look] .reply-chip:hover {
+  background: var(--mb-ac);
+  border-color: var(--mb-line-strong);
+  color: var(--mb-ac-ink);
+}
+
+/* Lernkarten */
+html[data-design-look="pop"] .flashcard {
+  background: var(--surface);
+  border: 2px solid var(--mb-line-strong);
+  border-radius: 22px;
+  box-shadow: 5px 5px 0 var(--mb-pop-shadow, var(--mb-line-strong));
+}
+html[data-design-look="direct"] .flashcard {
+  background: var(--surface);
+  border: 1.5px solid var(--mb-line-strong);
+  border-radius: 10px;
+  box-shadow: none;
+}
+html[data-design-look] .flashcard.showing-back,
+html[data-design-look] .card-face.back {
+  background: color-mix(in srgb, var(--mb-ac) 16%, var(--surface));
+  border-color: var(--mb-line-strong);
+}
+html[data-design-look] .learn-deck-chip.selected {
+  background: var(--mb-ac);
+  border-color: var(--mb-line-strong);
+  color: var(--mb-ac-ink);
+}
+html[data-design-look="pop"] .learn-deck-chip.selected {
+  border-width: 2px;
+  box-shadow: 2px 2px 0 var(--mb-pop-shadow, var(--mb-line-strong));
+}
+html[data-design-look="direct"] .learn-deck-chip {
+  border-radius: 6px;
+}
+html[data-design-look] .learn-deck-chip.selected .chip-cnt {
+  background: color-mix(in srgb, var(--mb-ac-ink) 16%, transparent);
+  color: var(--mb-ac-ink);
+}
+
+/* Tandem-Rollenspiel */
+html[data-design-look="pop"] .game-shell {
+  background: var(--surface);
+  border: 2px solid var(--mb-line-strong);
+  border-top: 5px solid var(--mb-ac);
+  border-radius: 22px;
+  box-shadow: 4px 4px 0 var(--mb-pop-shadow, var(--mb-line-strong));
+}
+html[data-design-look="direct"] .game-shell {
+  background: var(--surface);
+  border: 1.5px solid var(--mb-line-strong);
+  border-top: 4px solid var(--mb-ac);
+  border-radius: 10px;
+  box-shadow: none;
+}
+html[data-design-look] .game-stage {
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+}
+html[data-design-look="direct"] .game-stage {
+  border-width: 1.5px;
+  border-radius: 8px;
+}
+html[data-design-look] .game-partner-half,
+html[data-design-look] .game-half-me {
+  background: var(--surface);
+  border: 2px solid var(--border);
+}
+html[data-design-look] .game-half-me {
+  border-color: var(--mb-line-strong);
+}
+html[data-design-look="direct"] .game-partner-half,
+html[data-design-look="direct"] .game-half-me {
+  border-width: 1.5px;
+  border-radius: 8px;
+}
+html[data-design-look] .game-role-pill {
+  background: var(--mb-ac);
+  color: var(--mb-ac-ink);
+  border: 1.5px solid var(--mb-line-strong);
+  font-weight: 800;
+}
+html[data-design-look] .game-answer-box {
+  background: var(--surface-2);
+  border: 2px dashed var(--border);
+}
+html[data-design-look] button.game-next {
+  background: var(--mb-ac);
+  color: var(--mb-ac-ink);
+  border: 2px solid var(--mb-line-strong);
+  font-weight: 850;
+}
+html[data-design-look="pop"] button.game-next {
+  box-shadow: 3px 3px 0 var(--mb-pop-shadow, var(--mb-line-strong));
+}
+html[data-design-look="direct"] button.game-next {
+  border-width: 1.5px;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+/* Feedback-Formular Chips */
+html[data-design-look] .fb-cat-btn.selected,
+html[data-design-look] .fb-opt-btn.selected {
+  background: var(--mb-ac);
+  border-color: var(--mb-line-strong);
+  color: var(--mb-ac-ink);
+  font-weight: 800;
+}
+html[data-design-look="pop"] .fb-cat-btn.selected,
+html[data-design-look="pop"] .fb-opt-btn.selected {
+  box-shadow: 2px 2px 0 var(--mb-pop-shadow, var(--mb-line-strong));
+}
+html[data-design-look="direct"] .fb-cat-btn,
+html[data-design-look="direct"] .fb-opt-btn {
+  border-radius: 6px;
+}
+
+/* Dialog-Fäden */
+html[data-design-look] .thread-select-chip.active {
+  background: var(--mb-ac);
+  border-color: var(--mb-line-strong);
+  color: var(--mb-ac-ink);
+  font-weight: 850;
+}
+html[data-design-look="pop"] .thread-select-chip.active {
+  box-shadow: 2px 2px 0 var(--mb-pop-shadow, var(--mb-line-strong));
+}
+html[data-design-look="direct"] .thread-select-chip {
+  border-radius: 6px;
+}
+html[data-design-look="pop"] .thread-item-card,
+html[data-design-look="pop"] .dash-thread-row {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+}
+html[data-design-look="direct"] .thread-item-card,
+html[data-design-look="direct"] .dash-thread-row {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+}
+html[data-design-look] .thread-item-num {
+  background: var(--mb-ac);
+  color: var(--mb-ac-ink);
+  border: 1.5px solid var(--mb-line-strong);
+  font-weight: 850;
+}
+
+/* Leichtmodus-Schutz für modules.css */
+body.lite-mode .tandem-half,
+body.lite-mode .tandem-toolbar-bar,
+body.lite-mode .flashcard,
+body.lite-mode .learn-deck-chip.selected,
+body.lite-mode .game-shell,
+body.lite-mode button.game-next,
+body.lite-mode .fb-cat-btn.selected,
+body.lite-mode .fb-opt-btn.selected,
+body.lite-mode .thread-select-chip.active {
+  box-shadow: none !important;
+  transform: none !important;
+}
+
 

@@ -3520,6 +3520,177 @@ html[data-theme="light"] input[type="radio"] {
 }
 
 /* LEICHTMODUS: alle Neo-Pop-Schatten & Klick-Versatz sauber flachlegen */
+/* =========================================================================
+   v14.56: PORTION 2 — MODALS (INKL. AUDIO-HILFE), EINSTELLUNGEN, INFO,
+   DATENSCHUTZ, KONTAKT, SPRACH-LEISTEN & KONTRAS-FIXES (NEO-POP & DIREKT)
+   ========================================================================= */
+/* Kontrast-Fix: aktives Launcher-Icon nutzt --mb-ac-ink (nicht mehr festes Weiß auf Gelb/Lime!) */
+html[data-design-look] .launcher-tile.active .tile-ico,
+html[data-design-look] .launcher-tile.active .tile-ico svg {
+  color: var(--mb-ac-ink);
+  stroke: var(--mb-ac-ink);
+}
+html[data-design-look] .launcher-tile .tile-ico {
+  color: var(--mb-ac-text);
+}
+
+/* Allgemeine Modals (inkl. #audioHelpModal „Kurz testen“, #settingsModal, #cardEditModal, #icebreakerModal, #threadDeleteConfirmModal, #customDialogPhraseModal) */
+html[data-design-look="pop"] .modal {
+  background: var(--surface);
+  border: 2px solid var(--mb-line-strong);
+  border-radius: 22px;
+  box-shadow: 5px 5px 0 var(--mb-pop-shadow, rgba(0, 0, 0, 0.45));
+}
+html[data-design-look="direct"] .modal {
+  background: var(--surface);
+  border: 1.5px solid var(--mb-line-strong);
+  border-radius: 10px;
+  box-shadow: none;
+}
+html[data-design-look="pop"] .modal .card,
+html[data-design-look="pop"] #audioHelpModal .card {
+  border-radius: 16px;
+  box-shadow: 3px 3px 0 var(--mb-pop-shadow, rgba(0, 0, 0, 0.3));
+}
+html[data-design-look="direct"] .modal .card,
+html[data-design-look="direct"] #audioHelpModal .card {
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+/* Sprach-Leiste, Hinweis-Boxen, Chips & Banner */
+html[data-design-look="pop"] .native-bar,
+html[data-design-look="pop"] .hint-box,
+html[data-design-look="pop"] .native-first-banner,
+html[data-design-look="pop"] .about-app-box {
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  box-shadow: none;
+}
+html[data-design-look="direct"] .native-bar,
+html[data-design-look="direct"] .hint-box,
+html[data-design-look="direct"] .native-first-banner,
+html[data-design-look="direct"] .about-app-box {
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  box-shadow: none;
+}
+html[data-design-look] .native-pill.selected,
+html[data-design-look] .quick-lang-chip.selected {
+  background: var(--mb-ac);
+  color: var(--mb-ac-ink);
+  border-color: var(--mb-line-strong);
+  box-shadow: none;
+}
+html[data-design-look="pop"] .native-pill.selected,
+html[data-design-look="pop"] .quick-lang-chip.selected {
+  border-width: 2px;
+  box-shadow: 2px 2px 0 var(--mb-pop-shadow, var(--mb-line-strong));
+}
+html[data-design-look="direct"] .native-pill,
+html[data-design-look="direct"] .quick-lang-chip {
+  border-radius: 6px;
+}
+
+/* Onboarding Karte 7 Datenschutz-Buttons & Feature-Karten */
+html[data-design-look] .onb-privacy-btn.offline-opt {
+  background: var(--surface-2);
+  border: 2px solid var(--mb-line-strong);
+  color: var(--text);
+}
+html[data-design-look="pop"] .onb-privacy-btn.offline-opt {
+  box-shadow: 3px 3px 0 var(--mb-pop-shadow, var(--mb-line-strong));
+}
+html[data-design-look="direct"] .onb-privacy-btn,
+html[data-design-look="direct"] .onb-privacy-btn.offline-opt {
+  border-radius: 6px;
+  border-width: 1.5px;
+  box-shadow: none;
+}
+
+/* Einstellungen: Tabs, Schalter-Zeilen, Ungespeichert-Banner, Datenschutz, Kontakt & Gefahrenzone */
+html[data-design-look="pop"] .settings-tabs button,
+html[data-design-look="pop"] .settings-tab-btn {
+  border: 2px solid var(--border);
+  border-radius: 12px;
+}
+html[data-design-look="direct"] .settings-tabs button,
+html[data-design-look="direct"] .settings-tab-btn {
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+}
+html[data-design-look] .settings-unsaved-banner {
+  background: color-mix(in srgb, var(--mb-ac) 24%, var(--surface));
+  border: 2px solid var(--mb-line-strong);
+  color: var(--text);
+  box-shadow: none;
+}
+html[data-design-look="pop"] .settings-unsaved-banner {
+  box-shadow: 3px 3px 0 var(--mb-pop-shadow, var(--mb-line-strong));
+}
+html[data-design-look="direct"] .settings-unsaved-banner {
+  border-width: 1.5px;
+  border-radius: 8px;
+}
+html[data-design-look="pop"] .settings-sticky-footer {
+  border-top: 2px solid var(--border);
+}
+html[data-design-look="direct"] .settings-sticky-footer {
+  border-top: 1.5px solid var(--border);
+}
+html[data-design-look="pop"] .setting-toggle-row,
+html[data-design-look="pop"] .privacy-controls-box,
+html[data-design-look="pop"] .privacy-service-list li,
+html[data-design-look="pop"] .privacy-local-banner,
+html[data-design-look="pop"] .privacy-warn-banner,
+html[data-design-look="pop"] .contact-shield-box,
+html[data-design-look="pop"] .danger-zone-box,
+html[data-design-look="pop"] .danger-item {
+  border-width: 2px;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+html[data-design-look="direct"] .setting-toggle-row,
+html[data-design-look="direct"] .privacy-controls-box,
+html[data-design-look="direct"] .privacy-service-list li,
+html[data-design-look="direct"] .privacy-local-banner,
+html[data-design-look="direct"] .privacy-warn-banner,
+html[data-design-look="direct"] .contact-shield-box,
+html[data-design-look="direct"] .danger-zone-box,
+html[data-design-look="direct"] .danger-item {
+  border-width: 1.5px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+html[data-design-look] .privacy-local-banner,
+html[data-design-look] .contact-shield-box {
+  border-color: var(--border);
+  border-inline-start: 4px solid var(--mb-ac);
+}
+html[data-design-look] .contact-email-pill {
+  background: var(--surface);
+  border: 2px solid var(--mb-line-strong);
+  color: var(--text);
+}
+html[data-design-look="direct"] .contact-email-pill {
+  border-width: 1.5px;
+  border-radius: 6px;
+}
+html[data-design-look] .privacy-service-links a {
+  color: var(--mb-ac-text);
+}
+html[data-design-look] .danger-zone-box {
+  border-color: #ef4444;
+  border-top: 4px solid #ef4444;
+}
+html[data-design-look] .home-phrase-chip:hover,
+html[data-design-look] .chip:hover {
+  border-color: var(--mb-line-strong);
+  background: color-mix(in srgb, var(--mb-ac) 24%, var(--surface));
+}
+
 body.lite-mode .card,
 body.lite-mode .modal,
 body.lite-mode .dash-soft-surface,
@@ -3534,6 +3705,10 @@ body.lite-mode #onboardingCard,
 body.lite-mode .onb-choice-pill.selected,
 body.lite-mode .onb-theme-card.selected,
 body.lite-mode .onb-usecase-btn.selected,
+body.lite-mode .onb-privacy-btn.offline-opt,
+body.lite-mode .native-pill.selected,
+body.lite-mode .quick-lang-chip.selected,
+body.lite-mode .settings-unsaved-banner,
 body.lite-mode .dash-quick-translator,
 body.lite-mode .dash-qs-card,
 body.lite-mode .dash-stat-tile,

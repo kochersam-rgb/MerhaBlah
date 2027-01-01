@@ -2407,4 +2407,380 @@
  transition: none;
  }
 
+/* =========================================================================
+   v14.57: PORTION 3 — SCHNELLWAHL, BUBBLES, ZAHLEN/MENGEN-PAD (TE & NEO-POP)
+   & SUB-MENÜS IM NEUEN DESIGN-SYSTEM (LIGHT & DARK, 0 % MILCHGLAS)
+   ========================================================================= */
+
+/* 1. SCHNELLWAHL-ARENA, ACHSEN, ECKEN-LABELS & FILTER-LEISTE */
+html[data-design-look="pop"][data-theme="light"] .dialog-cloud-arena {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 17, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.045) 1px, transparent 1px);
+  background-size: 26px 26px;
+  border: 2px solid var(--mb-line-strong);
+  border-radius: 22px;
+  box-shadow: 4px 4px 0 var(--mb-pop-shadow, #111111);
+}
+html[data-design-look="pop"][data-theme="dark"] .dialog-cloud-arena {
+  background-color: #101319;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 26px 26px;
+  border: 2px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
+}
+html[data-design-look="direct"][data-theme="light"] .dialog-cloud-arena {
+  background: #f7f8fa;
+  border: 1.5px solid var(--mb-line-strong);
+  border-radius: 10px;
+  box-shadow: none;
+}
+html[data-design-look="direct"][data-theme="dark"] .dialog-cloud-arena {
+  background: #0f1114;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  box-shadow: none;
+}
+html[data-design-look][data-theme="light"] .cloud-axis-h,
+html[data-design-look][data-theme="light"] .cloud-axis-v {
+  background: rgba(17, 17, 17, 0.14);
+}
+html[data-design-look][data-theme="dark"] .cloud-axis-h,
+html[data-design-look][data-theme="dark"] .cloud-axis-v {
+  background: rgba(248, 250, 252, 0.14);
+}
+html[data-design-look][data-theme="light"] .cloud-q-label {
+  opacity: 0.92;
+  font-weight: 850;
+}
+html[data-design-look="pop"] .dialog-filter-bar {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+}
+html[data-design-look="pop"] .dialog-filter-bar:focus-within {
+  border-color: var(--mb-line-strong);
+  box-shadow: 3px 3px 0 var(--mb-ac);
+}
+html[data-design-look="direct"] .dialog-filter-bar {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+}
+html[data-design-look="direct"] .dialog-filter-bar:focus-within {
+  border-color: var(--mb-line-strong);
+  box-shadow: none;
+}
+html[data-design-look] .dialog-swipe-pill {
+  background: var(--mb-line-strong);
+  opacity: 0.35;
+}
+html[data-design-look] .dialog-swipe-handle-wrap:hover .dialog-swipe-pill {
+  background: var(--mb-ac);
+  opacity: 1;
+}
+
+/* 2. BUBBLES (THEMENFARBEN BLEIBEN ERHALTEN, FORM & SCHATTEN IM NEUEN STIL) */
+html[data-design-look="pop"] .bubble-chip.cat-bubble {
+  border: 2px solid var(--mb-line-strong);
+  box-shadow: 3px 3px 0 var(--mb-pop-shadow, rgba(0, 0, 0, 0.45));
+}
+html[data-design-look="direct"] .bubble-chip.cat-bubble {
+  border: 1.5px solid var(--mb-line-strong);
+  box-shadow: none;
+}
+html[data-design-look="pop"] .bubble-chip.phrase-bubble,
+html[data-design-look="pop"] .bubble-chip.custom-user-bubble,
+html[data-design-look="pop"] .bubble-chip.followup-bubble,
+html[data-design-look="pop"] .bubble-chip.tandem-jump-bubble {
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--mb-line-strong);
+  box-shadow: 3px 3px 0 var(--mb-pop-shadow, rgba(0, 0, 0, 0.38));
+}
+html[data-design-look="direct"] .bubble-chip.phrase-bubble,
+html[data-design-look="direct"] .bubble-chip.custom-user-bubble,
+html[data-design-look="direct"] .bubble-chip.followup-bubble,
+html[data-design-look="direct"] .bubble-chip.tandem-jump-bubble {
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  box-shadow: none;
+}
+html[data-design-look] .bubble-chip.phrase-bubble:hover,
+html[data-design-look] .bubble-chip.custom-user-bubble:hover,
+html[data-design-look] .bubble-chip.followup-bubble:hover {
+  border-color: var(--mb-line-strong);
+  background: color-mix(in srgb, var(--mb-ac) 24%, var(--surface));
+}
+html[data-design-look] .bubble-chip.custom-user-bubble {
+  border-inline-start: 5px solid var(--mb-ac);
+}
+html[data-design-look] .bubble-chip.tandem-jump-bubble {
+  background: var(--mb-ac);
+  color: var(--mb-ac-ink);
+  border-color: var(--mb-line-strong);
+  font-weight: 850;
+}
+
+/* 3. ÜBERSETZER-KASTEN OBEN IN DER SCHNELLWAHL */
+html[data-design-look="pop"] .dialog-cloud-arena > .dialog-active-card,
+html[data-design-look="pop"] .dialog-active-card {
+  background: var(--surface);
+  border: 2px solid var(--mb-line-strong);
+  border-radius: 20px;
+  box-shadow: 4px 4px 0 var(--mb-pop-shadow, rgba(0, 0, 0, 0.42));
+}
+html[data-design-look="direct"] .dialog-cloud-arena > .dialog-active-card,
+html[data-design-look="direct"] .dialog-active-card {
+  background: var(--surface);
+  border: 1.5px solid var(--mb-line-strong);
+  border-radius: 10px;
+  box-shadow: none;
+}
+html[data-design-look] .dialog-cloud-arena > .dialog-active-card.is-pinned-in-thread {
+  border-color: var(--mb-line-strong);
+  border-top: 5px solid var(--mb-ac);
+}
+html[data-design-look="pop"] .dialog-cloud-arena > .dialog-active-card.is-pinned-in-thread {
+  box-shadow: 4px 4px 0 var(--mb-ac);
+}
+html[data-design-look] .dialog-source-edit-wrap:focus-within {
+  border-color: var(--mb-line-strong);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--mb-ac) 42%, transparent);
+}
+
+/* 4. ZAHLEN & MENGEN-MENÜ: TE-INSPIRIERT (DIREKT) & NEO-POP (LIGHT & DARK!) */
+/* --- Look B: Neo-Pop Numpad --- */
+html[data-design-look="pop"] .numpad-circle-core {
+  background: var(--surface);
+  border: 2.5px solid var(--mb-line-strong);
+  box-shadow: 5px 5px 0 var(--mb-pop-shadow, rgba(0, 0, 0, 0.48));
+}
+html[data-design-look="pop"] .numpad-circle-core .calc-key-btn {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 2px solid var(--mb-line-strong);
+  font-weight: 850;
+  box-shadow: 2px 2px 0 var(--mb-pop-shadow, var(--mb-line-strong));
+}
+html[data-design-look="pop"] .numpad-circle-core .calc-key-btn:active {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: none;
+}
+html[data-design-look="pop"] .numpad-circle-core .calc-key-btn.fn-key {
+  background: var(--mb-ac);
+  color: var(--mb-ac-ink);
+  border-color: var(--mb-line-strong);
+}
+html[data-design-look="pop"] .numpad-unit-pill {
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--mb-line-strong);
+  font-weight: 800;
+  box-shadow: 2px 2px 0 var(--mb-pop-shadow, var(--mb-line-strong));
+}
+html[data-design-look="pop"] .numpad-unit-pill.selected {
+  background: var(--mb-ac);
+  color: var(--mb-ac-ink);
+  border-color: var(--mb-line-strong);
+}
+html[data-design-look="pop"] .numpad-floating-status {
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--mb-line-strong);
+  box-shadow: 3px 3px 0 var(--mb-pop-shadow, var(--mb-line-strong));
+}
+html[data-design-look="pop"] .numpad-done-btn {
+  background: var(--mb-ac);
+  color: var(--mb-ac-ink);
+  border: 2px solid var(--mb-line-strong);
+  font-weight: 850;
+  box-shadow: 2px 2px 0 var(--mb-pop-shadow, var(--mb-line-strong));
+}
+
+/* --- Look A: Direkt & Präzise (Teenage-Engineering Hardware-Keypad!) --- */
+html[data-design-look="direct"][data-theme="light"] .numpad-circle-core {
+  background: #eceff3;
+  border: 1.5px solid #111316;
+  box-shadow: 0 3px 0 #111316;
+}
+html[data-design-look="direct"][data-theme="dark"] .numpad-circle-core {
+  background: #14171c;
+  border: 1.5px solid #3f4756;
+  box-shadow: 0 3px 0 #000000;
+}
+html[data-design-look="direct"][data-theme="light"] .numpad-circle-core .calc-key-btn {
+  background: #ffffff;
+  color: #111316;
+  border: 1.5px solid #111316;
+  border-radius: 7px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 800;
+  box-shadow: 0 2px 0 #111316;
+}
+html[data-design-look="direct"][data-theme="dark"] .numpad-circle-core .calc-key-btn {
+  background: #1e232c;
+  color: #f5f7fa;
+  border: 1.5px solid #485264;
+  border-radius: 7px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 800;
+  box-shadow: 0 2px 0 #07090c;
+}
+html[data-design-look="direct"] .numpad-circle-core .calc-key-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+html[data-design-look="direct"][data-theme="light"] .numpad-circle-core .calc-key-btn.fn-key {
+  background: #22262e;
+  color: #ffffff;
+  border-color: #111316;
+}
+html[data-design-look="direct"][data-theme="dark"] .numpad-circle-core .calc-key-btn.fn-key {
+  background: #2c3340;
+  color: #f5f7fa;
+  border-color: #5a657a;
+}
+html[data-design-look="direct"] .numpad-unit-pill {
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--mb-line-strong);
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+  box-shadow: none;
+}
+html[data-design-look="direct"] .numpad-unit-pill.selected {
+  background: var(--mb-ac);
+  color: var(--mb-ac-ink);
+  border-color: var(--mb-line-strong);
+}
+html[data-design-look="direct"] .numpad-floating-status {
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--mb-line-strong);
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  box-shadow: none;
+}
+html[data-design-look="direct"] .numpad-done-btn {
+  background: var(--mb-ac);
+  color: var(--mb-ac-ink);
+  border: 1.5px solid var(--mb-line-strong);
+  border-radius: 6px;
+  font-weight: 850;
+  box-shadow: none;
+}
+
+/* 5. UNTERE FUNKTIONS-BUTTONS (123, LUPE, FÄDEN) & FÄDEN-POPOUT */
+html[data-design-look="pop"] .cloud-numpad-mini-btn,
+html[data-design-look="pop"] .cloud-search-mini-btn,
+html[data-design-look="pop"] .cloud-thread-mini-btn,
+html[data-design-look="pop"] .float-pill-btn {
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--mb-line-strong);
+  box-shadow: 3px 3px 0 var(--mb-pop-shadow, var(--mb-line-strong));
+}
+html[data-design-look="direct"] .cloud-numpad-mini-btn,
+html[data-design-look="direct"] .cloud-search-mini-btn,
+html[data-design-look="direct"] .cloud-thread-mini-btn,
+html[data-design-look="direct"] .float-pill-btn {
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--mb-line-strong);
+  box-shadow: none;
+}
+html[data-design-look="direct"] .float-pill-btn {
+  border-radius: 6px;
+}
+html[data-design-look] .cloud-numpad-mini-btn.active,
+html[data-design-look] .cloud-search-mini-btn.active,
+html[data-design-look] .cloud-thread-mini-btn.active,
+html[data-design-look] .float-pill-btn.active {
+  background: var(--mb-ac);
+  color: var(--mb-ac-ink);
+  border-color: var(--mb-line-strong);
+}
+html[data-design-look] .thread-mini-badge {
+  background: var(--mb-ac);
+  color: var(--mb-ac-ink);
+  border: 1.5px solid var(--mb-line-strong);
+  font-weight: 850;
+}
+
+/* Fäden-Ausklappmenü (.cloud-thread-popout) */
+html[data-design-look="pop"] .cloud-thread-popout {
+  background: var(--surface);
+  border: 2px solid var(--mb-line-strong);
+  border-radius: 18px;
+  box-shadow: 4px 4px 0 var(--mb-pop-shadow, var(--mb-line-strong));
+}
+html[data-design-look="direct"] .cloud-thread-popout {
+  background: var(--surface);
+  border: 1.5px solid var(--mb-line-strong);
+  border-radius: 10px;
+  box-shadow: none;
+}
+html[data-design-look] .cloud-thread-pop-item {
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+}
+html[data-design-look] .cloud-thread-pop-item:hover,
+html[data-design-look] .cloud-thread-pop-item.active {
+  background: color-mix(in srgb, var(--mb-ac) 24%, var(--surface));
+  border-color: var(--mb-line-strong);
+}
+html[data-design-look] .cloud-thread-pop-num {
+  background: var(--mb-ac);
+  color: var(--mb-ac-ink);
+  border: 1.5px solid var(--mb-line-strong);
+}
+html[data-design-look] .cloud-thread-pop-footer-btn {
+  background: var(--surface-2);
+  border: 1.5px solid var(--mb-line-strong);
+  color: var(--text);
+  font-weight: 800;
+}
+html[data-design-look] .cloud-thread-pop-footer-btn:hover {
+  background: var(--mb-ac);
+  color: var(--mb-ac-ink);
+}
+
+/* Groß-Anzeigen / Rollrad (.showcard-*) */
+html[data-design-look] .showcard-wheel-lens {
+  border-color: var(--mb-ac);
+  background: color-mix(in srgb, var(--mb-ac) 12%, transparent);
+}
+html[data-design-look] .showcard-wheel-title-btn {
+  border-color: var(--mb-ac);
+  color: var(--mb-ac-text);
+}
+
+/* 6. LEICHTMODUS-SCHUTZ FÜR ALLE SCHNELLWAHL-ELEMENTE */
+body.lite-mode .dialog-cloud-arena,
+body.lite-mode .bubble-chip,
+body.lite-mode .bubble-chip.cat-bubble,
+body.lite-mode .dialog-active-card,
+body.lite-mode .numpad-circle-core,
+body.lite-mode .numpad-circle-core .calc-key-btn,
+body.lite-mode .numpad-unit-pill,
+body.lite-mode .numpad-floating-status,
+body.lite-mode .numpad-done-btn,
+body.lite-mode .cloud-numpad-mini-btn,
+body.lite-mode .cloud-search-mini-btn,
+body.lite-mode .cloud-thread-mini-btn,
+body.lite-mode .cloud-thread-popout,
+body.lite-mode .float-pill-btn {
+  box-shadow: none !important;
+  transform: none !important;
+}
+
 
