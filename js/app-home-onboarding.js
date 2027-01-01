@@ -211,178 +211,184 @@
  const sub = document.getElementById("onbNativeSub");
  if (sub) sub.textContent = t("nativePrompt");
  const nxt = document.getElementById("onbNextBtn");
- if (nxt) nxt.textContent = t("gameNext");
+ if (nxt) nxt.textContent = t("onbNext");
+ const prv = document.getElementById("onbPrevBtn");
+ if (prv) prv.textContent = t("onbPrev");
+ const skp = document.getElementById("skipOnboardingBtn");
+ if (skp) skp.textContent = t("onbSkip");
  });
  bodyEl.appendChild(wheel);
  startHelloCycle();
  return;
  }
 
- // SCHRITT 2: Name (optional)
- if (onbSlideIdx === 1) {
- bodyEl.innerHTML = `
- <h2 style="font-size:1.25rem;">Wie heißt du?</h2>
- <p class="small">Optional – für eine persönliche Begrüßung auf deinem Dashboard und als Vorschlag für deinen Namen im Gruppengespräch.</p>
- <input type="text" id="onbNameInput" placeholder="Dein Vorname oder Spitzname (optional)" autocomplete="given-name" />
- `;
- const inp = document.getElementById("onbNameInput");
- if (inp) {
- inp.value = settings.userName || "";
- inp.addEventListener("input", (e) => {
- settings.userName = e.target.value.trim().slice(0, 40);
- persistSettings();
- });
- setTimeout(() => inp.focus(), 40);
- }
- return;
- }
+  // SCHRITT 2: Name (optional)
+  if (onbSlideIdx === 1) {
+  bodyEl.innerHTML = `
+  <h2 style="font-size:1.25rem;">${escapeHtml(t("onbNameTitle"))}</h2>
+  <p class="small">${escapeHtml(t("onbNameDesc"))}</p>
+  <input type="text" id="onbNameInput" placeholder="${escapeHtml(t("onbNamePh"))}" autocomplete="given-name" />
+  `;
+  const inp = document.getElementById("onbNameInput");
+  if (inp) {
+  inp.value = settings.userName || "";
+  inp.addEventListener("input", (e) => {
+  settings.userName = e.target.value.trim().slice(0, 40);
+  persistSettings();
+  });
+  setTimeout(() => inp.focus(), 40);
+  }
+  return;
+  }
 
- // SCHRITT 3: Bevorzugte Zielsprache (Roll-Auswahl über alle 15 weiteren Sprachen)
- if (onbSlideIdx === 2) {
- const h = document.createElement("h2");
- h.style.fontSize = "1.22rem";
- h.textContent = t("labelDefaultTargetLang");
- bodyEl.appendChild(h);
+  // SCHRITT 3: Bevorzugte Zielsprache (Roll-Auswahl über alle weiteren Sprachen)
+  if (onbSlideIdx === 2) {
+  const h = document.createElement("h2");
+  h.style.fontSize = "1.22rem";
+  h.textContent = t("labelDefaultTargetLang");
+  bodyEl.appendChild(h);
 
- const p = document.createElement("p");
- p.className = "small";
- p.textContent = "Wähle deine bevorzugte Übersetzungs- oder Übungssprache – jederzeit umstellbar.";
- bodyEl.appendChild(p);
+  const p = document.createElement("p");
+  p.className = "small";
+  p.textContent = t("onbTargetDesc");
+  bodyEl.appendChild(p);
 
- const targetLangs = langs.filter((l) => l.code !== AppState.appLang);
- const wheel = createLanguageWheel(targetLangs, AppState.defaultTargetLang, (code) => {
- isOnbWheelUpdating = true;
- AppState.set({ defaultTargetLang: code }, { origin: "onboardingTarget", force: true });
- isOnbWheelUpdating = false;
- });
- bodyEl.appendChild(wheel);
- return;
- }
+  const targetLangs = langs.filter((l) => l.code !== AppState.appLang);
+  const wheel = createLanguageWheel(targetLangs, AppState.defaultTargetLang, (code) => {
+  isOnbWheelUpdating = true;
+  AppState.set({ defaultTargetLang: code }, { origin: "onboardingTarget", force: true });
+  isOnbWheelUpdating = false;
+  });
+  bodyEl.appendChild(wheel);
+  return;
+  }
 
- // SCHRITT 4: Darstellung (Dark / Light Mode)
- if (onbSlideIdx === 3) {
- bodyEl.innerHTML = `
- <h2 style="font-size:1.22rem;">Darstellung wählen</h2>
- <p class="small">Wähle deinen bevorzugten Look – direkt live sichtbar.</p>
- <div class="onb-theme-grid">
- <button type="button" class="onb-theme-card ${settings.theme !== "light" ? "selected" : ""}" id="onbThemeDarkBtn">
- <span class="onb-theme-swatch" style="background:linear-gradient(135deg,#0c1017,#1e2838);"></span>
- <span>Dark Mode</span>
- </button>
- <button type="button" class="onb-theme-card ${settings.theme === "light" ? "selected" : ""}" id="onbThemeLightBtn">
- <span class="onb-theme-swatch" style="background:linear-gradient(135deg,#f6f3ee,#ffffff);"></span>
- <span>Light Mode</span>
- </button>
- </div>
- `;
- document.getElementById("onbThemeDarkBtn")?.addEventListener("click", () => {
- settings.theme = "dark";
- applyTheme("dark");
- persistSettings();
- renderOnboardingSlide();
- });
- document.getElementById("onbThemeLightBtn")?.addEventListener("click", () => {
- settings.theme = "light";
- applyTheme("light");
- persistSettings();
- renderOnboardingSlide();
- });
- return;
- }
+  // SCHRITT 4: Darstellung (Dark / Light Mode)
+  if (onbSlideIdx === 3) {
+  bodyEl.innerHTML = `
+  <h2 style="font-size:1.22rem;">${escapeHtml(t("onbThemeTitle"))}</h2>
+  <p class="small">${escapeHtml(t("onbThemeDesc"))}</p>
+  <div class="onb-theme-grid">
+  <button type="button" class="onb-theme-card ${settings.theme !== "light" ? "selected" : ""}" id="onbThemeDarkBtn">
+  <span class="onb-theme-swatch" style="background:linear-gradient(135deg,#0c1017,#1e2838);"></span>
+  <span>${escapeHtml(t("onbThemeDark"))}</span>
+  </button>
+  <button type="button" class="onb-theme-card ${settings.theme === "light" ? "selected" : ""}" id="onbThemeLightBtn">
+  <span class="onb-theme-swatch" style="background:linear-gradient(135deg,#f6f3ee,#ffffff);"></span>
+  <span>${escapeHtml(t("onbThemeLight"))}</span>
+  </button>
+  </div>
+  `;
+  document.getElementById("onbThemeDarkBtn")?.addEventListener("click", () => {
+  settings.theme = "dark";
+  applyTheme("dark");
+  persistSettings();
+  renderOnboardingSlide();
+  });
+  document.getElementById("onbThemeLightBtn")?.addEventListener("click", () => {
+  settings.theme = "light";
+  applyTheme("light");
+  persistSettings();
+  renderOnboardingSlide();
+  });
+  return;
+  }
 
- // SCHRITT 5: Haupt-Nutzungszwecke (alle Optionen frei wählbar)
- if (onbSlideIdx === 4) {
- const chosen = Array.isArray(settings.useCases) ? settings.useCases : [];
- const head = document.createElement("div");
- head.className = "row between";
- head.innerHTML = `<h2 style="font-size:1.2rem;">Wozu nutzt du MerhaBlah?</h2><span class="badge">${chosen.length} / ${ONB_USE_CASES.length}</span>`;
- bodyEl.appendChild(head);
+  // SCHRITT 5: Haupt-Nutzungszwecke (alle Optionen frei wählbar)
+  if (onbSlideIdx === 4) {
+  const chosen = Array.isArray(settings.useCases) ? settings.useCases : [];
+  const head = document.createElement("div");
+  head.className = "row between";
+  head.innerHTML = `<h2 style="font-size:1.2rem;">${escapeHtml(t("onbUseTitle"))}</h2><span class="badge">${chosen.length} / ${ONB_USE_CASES.length}</span>`;
+  bodyEl.appendChild(head);
 
- const sub = document.createElement("p");
- sub.className = "small";
- sub.textContent = "Wähle alle Bereiche, die du brauchst – wir legen dir passende Schnellstart-Karten aufs Dashboard.";
- bodyEl.appendChild(sub);
+  const sub = document.createElement("p");
+  sub.className = "small";
+  sub.textContent = t("onbUseDesc");
+  bodyEl.appendChild(sub);
 
- const list = document.createElement("div");
- list.className = "onb-usecase-list";
- ONB_USE_CASES.forEach((uc) => {
- const isSel = chosen.includes(uc.id);
- const btn = document.createElement("button");
- btn.type = "button";
- btn.className = "onb-usecase-btn" + (isSel ? " selected" : "");
- btn.innerHTML = `<span class="onb-usecase-text"><strong>${escapeHtml(uc.title)}</strong><span>${escapeHtml(uc.desc)}</span></span><span class="onb-check-mark">${isSel ? "✓" : ""}</span>`;
- btn.addEventListener("click", () => {
- const cur = Array.isArray(settings.useCases) ? [...settings.useCases] : [];
- const idx = cur.indexOf(uc.id);
- if (idx >= 0) {
- cur.splice(idx, 1);
- } else {
- cur.push(uc.id);
- }
- settings.useCases = cur;
- persistSettings();
- renderOnboardingSlide();
- });
- list.appendChild(btn);
- });
- bodyEl.appendChild(list);
- return;
- }
+  const list = document.createElement("div");
+  list.className = "onb-usecase-list";
+  ONB_USE_CASES.forEach((uc) => {
+  const isSel = chosen.includes(uc.id);
+  const ucTitle = t(`uc_${uc.id}_title`) || uc.title;
+  const ucDesc = t(`uc_${uc.id}_desc`) || uc.desc;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "onb-usecase-btn" + (isSel ? " selected" : "");
+  btn.innerHTML = `<span class="onb-usecase-text"><strong>${escapeHtml(ucTitle)}</strong><span>${escapeHtml(ucDesc)}</span></span><span class="onb-check-mark">${isSel ? "✓" : ""}</span>`;
+  btn.addEventListener("click", () => {
+  const cur = Array.isArray(settings.useCases) ? [...settings.useCases] : [];
+  const idx = cur.indexOf(uc.id);
+  if (idx >= 0) {
+  cur.splice(idx, 1);
+  } else {
+  cur.push(uc.id);
+  }
+  settings.useCases = cur;
+  persistSettings();
+  renderOnboardingSlide();
+  });
+  list.appendChild(btn);
+  });
+  bodyEl.appendChild(list);
+  return;
+  }
 
- // SCHRITT 6: Kurze Start-Tipps & Audio-Test (v14.23: Datenschutz sauber nach Karte 7 ausgelagert)
- if (onbSlideIdx === 5) {
- bodyEl.innerHTML = `
- <h2 style="font-size:1.22rem;">Fast bereit${settings.userName ? ", " + escapeHtml(settings.userName) : ""}!</h2>
- <div class="onb-feature-list">
- <div class="onb-feature-card accent">
- <strong style="font-size:0.88rem;">Schnellwahl · Gesprächshilfe</strong>
- <span class="small">Wische auf dem Bildschirm nach unten (oder tippe im Menü auf Schnellwahl) für 15 Offline-Alltagskategorien mit Zahlenblock und Aussprache-Hilfe.</span>
- </div>
- <div class="onb-feature-card sky">
- <div class="row between" style="gap:8px;flex-wrap:wrap;">
- <strong style="font-size:0.88rem;">Mikrofon &amp; Vorlesen</strong>
- <button type="button" class="teal" id="onbTestAudioBtn" style="padding:4px 10px;font-size:0.76rem;">Kurz testen</button>
- </div>
- <span class="small">Optional direkt ausprobieren, ob Ton und Mikrofon auf diesem Gerät ankommen (jederzeit auch über „?“ oder Einstellungen erreichbar).</span>
- </div>
- <div class="onb-feature-card teal">
- <strong style="font-size:0.88rem;">Einstellungen &amp; Infos</strong>
- <span class="small">Über den <strong>Menü-Kreis in der Mitte unten</strong> verwaltest du jederzeit Sprachen, Datenschutz-Schalter, Backup, Audio-Geräte und Zurücksetzen.</span>
- </div>
- </div>
- `;
- document.getElementById("onbTestAudioBtn")?.addEventListener("click", openAudioHelpModal);
- return;
- }
+  // SCHRITT 6: Kurze Start-Tipps & Audio-Test
+  if (onbSlideIdx === 5) {
+  bodyEl.innerHTML = `
+  <h2 style="font-size:1.22rem;">${escapeHtml(t("onbReadyTitle"))}${settings.userName ? ", " + escapeHtml(settings.userName) : ""}!</h2>
+  <div class="onb-feature-list">
+  <div class="onb-feature-card accent">
+  <strong style="font-size:0.88rem;">${escapeHtml(t("onbTip1Title"))}</strong>
+  <span class="small">${escapeHtml(t("onbTip1Desc"))}</span>
+  </div>
+  <div class="onb-feature-card sky">
+  <div class="row between" style="gap:8px;flex-wrap:wrap;">
+  <strong style="font-size:0.88rem;">${escapeHtml(t("onbTip2Title"))}</strong>
+  <button type="button" class="teal" id="onbTestAudioBtn" style="padding:4px 10px;font-size:0.76rem;">${escapeHtml(t("onbTestAudioBtn"))}</button>
+  </div>
+  <span class="small">${escapeHtml(t("onbTip2Desc"))}</span>
+  </div>
+  <div class="onb-feature-card teal">
+  <strong style="font-size:0.88rem;">${escapeHtml(t("onbTip3Title"))}</strong>
+  <span class="small">${escapeHtml(t("onbTip3Desc"))}</span>
+  </div>
+  </div>
+  `;
+  document.getElementById("onbTestAudioBtn")?.addEventListener("click", openAudioHelpModal);
+  return;
+  }
 
- // SCHRITT 7: Datenschutz & externe Dienste in Einfacher Sprache + direkte Wahl (v14.23)
- bodyEl.innerHTML = `
- <h2 style="font-size:1.2rem;">Deine Daten gehören dir</h2>
- <div class="onb-feature-list">
- <div class="onb-feature-card teal">
- <strong style="font-size:0.87rem;">MerhaBlah sammelt keine Daten</strong>
- <span class="small">Kein Konto, keine Werbung, kein Tracking. Alles bleibt <strong>lokal auf deinem Gerät</strong>. Einzige Ausnahme: Der Online-Gruppenchat löscht Nachrichten automatisch nach <strong>24 Stunden</strong>.</span>
- </div>
- <div class="onb-feature-card privacy-warn">
- <strong style="font-size:0.87rem;">Wenn du Online-Hilfe nutzt</strong>
- <span class="small">Für freie Übersetzungen (<strong>MyMemory</strong>, Italien) und Online-Gruppenräume (<strong>Supabase</strong>) werden Text und IP-Adresse an externe Server gesendet (MyMemory speichert Texte langfristig). Optional gilt das auch für Mikrofon-Diktat, Gemini oder eigene Server. <strong>Gib dort keine sensiblen Daten ein</strong> (z.&nbsp;B. Adressen, Ausweisnummern, Passwörter oder Gesundheitsdaten).</span>
- </div>
- <div class="onb-feature-card accent">
- <strong style="font-size:0.87rem;">Du hast die volle Kontrolle</strong>
- <span class="small">Alle 16-Sprachen-Alltagssätze, Zahlenblock, Lernkarten &amp; Tandem-Spiel laufen <strong>100 % offline</strong>. In den Einstellungen kannst du jeden Dienst einzeln oder alle zusammen ausschalten und alle AGB nachlesen.</span>
- </div>
- </div>
- <div class="onb-privacy-actions">
- <button type="button" class="primary onb-privacy-btn" id="onbAcceptOnlineBtn">
- <span>Verstanden &amp; los geht's</span>
- <span class="sub">Bedingungen akzeptieren · Online-Hilfe aktiv (jederzeit änderbar)</span>
- </button>
- <button type="button" class="onb-privacy-btn offline-opt" id="onbStartOfflineBtn">
- <span>Nur offline nutzen (ohne externe Dienste)</span>
- <span class="sub">Keine Daten nach außen · alle Offline-Funktionen sofort bereit</span>
- </button>
- </div>
- `;
+  // SCHRITT 7: Datenschutz & externe Dienste in Einfacher Sprache + direkte Wahl
+  bodyEl.innerHTML = `
+  <h2 style="font-size:1.2rem;">${escapeHtml(t("onbPrivTitle"))}</h2>
+  <div class="onb-feature-list">
+  <div class="onb-feature-card teal">
+  <strong style="font-size:0.87rem;">${escapeHtml(t("onbPriv1Title"))}</strong>
+  <span class="small">${escapeHtml(t("onbPriv1Desc"))}</span>
+  </div>
+  <div class="onb-feature-card privacy-warn">
+  <strong style="font-size:0.87rem;">${escapeHtml(t("onbPriv2Title"))}</strong>
+  <span class="small">${escapeHtml(t("onbPriv2Desc"))}</span>
+  </div>
+  <div class="onb-feature-card accent">
+  <strong style="font-size:0.87rem;">${escapeHtml(t("onbPriv3Title"))}</strong>
+  <span class="small">${escapeHtml(t("onbPriv3Desc"))}</span>
+  </div>
+  </div>
+  <div class="onb-privacy-actions">
+  <button type="button" class="primary onb-privacy-btn" id="onbAcceptOnlineBtn">
+  <span>${escapeHtml(t("onbStartOnlineBtn"))}</span>
+  <span class="sub">${escapeHtml(t("onbStartOnlineSub"))}</span>
+  </button>
+  <button type="button" class="onb-privacy-btn offline-opt" id="onbStartOfflineBtn">
+  <span>${escapeHtml(t("onbStartOfflineBtn"))}</span>
+  <span class="sub">${escapeHtml(t("onbStartOfflineSub"))}</span>
+  </button>
+  </div>
+  `;
  document.getElementById("onbAcceptOnlineBtn")?.addEventListener("click", () => {
  settings.offlineOnlyMode = false;
  settings.privacyAcknowledged = true;
@@ -1005,7 +1011,7 @@
  btn.type = "button";
  btn.className = "dash-qs-card";
  btn.style.setProperty("--qs-c", uc.color || "#2dd4bf");
- btn.innerHTML = `<strong>${escapeHtml(uc.title)}</strong><span class="qs-sub">${escapeHtml(uc.shortDesc || uc.desc)}</span><span class="dash-qs-bg-ico" aria-hidden="true" style="animation-delay:${-idx * 1.6}s;"><svg viewBox="0 0 24 24">${uc.svg || ""}</svg></span>`;
+ btn.innerHTML = `<strong>${escapeHtml(t(`uc_${uc.id}_title`) || uc.title)}</strong><span class="qs-sub">${escapeHtml(t(`uc_${uc.id}_short`) || uc.shortDesc || uc.desc)}</span><span class="dash-qs-bg-ico" aria-hidden="true" style="animation-delay:${-idx * 1.6}s;"><svg viewBox="0 0 24 24">${uc.svg || ""}</svg></span>`;
  btn.addEventListener("click", () => {
  if (uc.action === "quick") {
  resetToDialogCategories();
@@ -1460,7 +1466,7 @@
  const isSel = fbSelectedCats.has(cat.id);
  btn.className = "fb-cat-btn" + (isSel ? " selected" : "");
  btn.setAttribute("aria-pressed", isSel ? "true" : "false");
- btn.textContent = (isSel ? "✓ " : "") + cat.label;
+ btn.textContent = (isSel ? "✓ " : "") + (t(`fbCat_${cat.id}`) || cat.label);
  btn.addEventListener("click", () => {
  if (fbSelectedCats.has(cat.id)) fbSelectedCats.delete(cat.id);
  else fbSelectedCats.add(cat.id);
@@ -1475,7 +1481,7 @@
  grp.className = "fb-q-group";
  const title = document.createElement("div");
  title.className = "fb-q-group-title";
- title.textContent = cat.label;
+ title.textContent = t(`fbCat_${cat.id}`) || cat.label;
  grp.appendChild(title);
 
  cat.questions.forEach((q) => {

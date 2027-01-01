@@ -8,7 +8,7 @@
  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
  <link rel="manifest" href="./site.webmanifest" />
- <title>MerhaBlah v14.47 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
+ <title>MerhaBlah v14.48 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/modules.css" />
   <link rel="stylesheet" href="./css/bubbles.css" />
@@ -1066,7 +1066,7 @@
 
  <div class="usecase-box" style="display:flex;flex-direction:column;gap:7px;">
  <label style="margin:0;" data-i18n="labelMotionMode">Animationen &amp; Leistung (Leichtmodus)</label>
- <p class="small" style="margin:0;">Für ältere Handys &amp; Einsteiger-Tablets: Im Leichtmodus bleiben alle Bubbles gleich groß und laufende Effekte aus – bei 100 % Funktionsumfang.</p>
+ <p class="small" data-i18n="descMotionMode" style="margin:0;">Für ältere Handys &amp; Einsteiger-Tablets: Im Leichtmodus bleiben alle Bubbles gleich groß und laufende Effekte aus – bei 100 % Funktionsumfang.</p>
  <div class="font-scale-segmented motion-mode-segmented" id="motionModeSegmented" dir="ltr" role="group" aria-label="Animationen und Leistung">
  <button type="button" class="font-scale-btn motion-mode-btn active" data-motion="auto" data-i18n="motionAuto">Auto</button>
  <button type="button" class="font-scale-btn motion-mode-btn" data-motion="lite" data-i18n="motionLite">Leicht</button>
@@ -1078,7 +1078,7 @@
  <label class="setting-toggle-row" for="pullDownEnabledToggle">
  <div>
  <strong data-i18n="labelPullDown" style="font-size:0.88rem;display:block;color:var(--text);">Schnellwahl per Herunterziehen öffnen</strong>
- <span class="small">Wischen im sicheren Innenbereich öffnet die Gesprächshilfe (auch über das Menü erreichbar).</span>
+ <span class="small" data-i18n="descPullDown">Wischen im sicheren Innenbereich öffnet die Gesprächshilfe (auch über das Menü erreichbar).</span>
  </div>
  <input type="checkbox" id="pullDownEnabledToggle" checked />
  </label>
@@ -1086,7 +1086,7 @@
  <label class="setting-toggle-row" for="numpadLeftHandedToggle">
  <div>
  <strong data-i18n="labelLeftHanded" style="font-size:0.88rem;display:block;color:var(--text);">Zahlenblock links (mit links bedienen)</strong>
- <span class="small">Setzt den 123-Zahlenblock und die Mengen in der Schnellwahl auf die linke Seite.</span>
+ <span class="small" data-i18n="descLeftHanded">Setzt den 123-Zahlenblock und die Mengen in der Schnellwahl auf die linke Seite.</span>
  </div>
  <input type="checkbox" id="numpadLeftHandedToggle" />
  </label>
@@ -1094,7 +1094,7 @@
  <div class="setting-toggle-row" style="cursor:default;">
  <div>
  <strong data-i18n="labelAudioHelp" style="font-size:0.88rem;display:block;color:var(--text);">Mikrofon, Lautsprecher &amp; Audio-Hilfe</strong>
- <span class="small">Angeschlossene Geräte prüfen und Tipps bei Mikrofon-Problemen.</span>
+ <span class="small" data-i18n="descAudioHelp">Angeschlossene Geräte prüfen und Tipps bei Mikrofon-Problemen.</span>
  </div>
  <button type="button" id="settingsOpenAudioHelpBtn" data-i18n="btnCheck" style="padding:6px 11px;font-size:0.8rem;flex-shrink:0;">Prüfen</button>
  </div>
@@ -1231,7 +1231,7 @@
  <label class="setting-toggle-row" for="privacyOfflineOnlyToggle" style="border-color:var(--teal);">
  <div>
  <strong data-i18n="labelOfflineOnly" style="font-size:0.87rem;display:block;color:var(--text);">Nur offline nutzen (alle externen Dienste aus)</strong>
- <span class="small">Stoppt alle Online-Verbindungen. Alle 17-Sprachen-Alltagssätze, Zahlenblock, Lernkarten &amp; Tandem-Spiel laufen weiter offline.</span>
+ <span class="small" data-i18n="descOfflineOnly">Stoppt alle Online-Verbindungen. Alle 17-Sprachen-Alltagssätze, Zahlenblock, Lernkarten &amp; Tandem-Spiel laufen weiter offline.</span>
  </div>
  <input type="checkbox" id="privacyOfflineOnlyToggle" />
  </label>
@@ -1240,7 +1240,7 @@
  <label class="setting-toggle-row" for="privacyAllowTranslateToggle">
  <div>
  <strong data-i18n="labelOnlineTranslate" style="font-size:0.84rem;display:block;color:var(--text);">Online-Übersetzung (MyMemory / Gemini / LibreTranslate)</strong>
- <span class="small">Wenn aus: Nur eingebaute Offline-Alltagssätze werden genutzt.</span>
+ <span class="small" data-i18n="descOnlineTranslate">Wenn aus: Nur eingebaute Offline-Alltagssätze werden genutzt.</span>
  </div>
  <input type="checkbox" id="privacyAllowTranslateToggle" checked />
  </label>
@@ -1248,7 +1248,7 @@
  <label class="setting-toggle-row" for="privacyAllowSupabaseToggle">
  <div>
  <strong data-i18n="labelOnlineRoom" style="font-size:0.84rem;display:block;color:var(--text);">Online-Gruppenchat (Supabase, 24h)</strong>
- <span class="small">Wenn aus: Gruppenchat bleibt rein lokal auf deinem Gerät.</span>
+ <span class="small" data-i18n="descOnlineRoom">Wenn aus: Gruppenchat bleibt rein lokal auf deinem Gerät.</span>
  </div>
  <input type="checkbox" id="privacyAllowSupabaseToggle" checked />
  </label>
@@ -1256,7 +1256,7 @@
  <label class="setting-toggle-row" for="privacyAllowVoiceToggle">
  <div>
  <strong data-i18n="labelVoiceInput" style="font-size:0.84rem;display:block;color:var(--text);">Mikrofon-Spracheingabe (Browser-Diktat)</strong>
- <span class="small">Wenn aus: Diktier-Knöpfe sind ausgeblendet. Vorlesen bleibt lokal aktiv.</span>
+ <span class="small" data-i18n="descVoiceInput">Wenn aus: Diktier-Knöpfe sind ausgeblendet. Vorlesen bleibt lokal aktiv.</span>
  </div>
  <input type="checkbox" id="privacyAllowVoiceToggle" checked />
  </label>
@@ -1333,7 +1333,7 @@
  </div>
 
  <div class="fb-field-box">
- <strong style="font-size:0.82rem;color:var(--text);">1. Worum geht es? (Mehrfachwahl möglich)</strong>
+ <strong data-i18n="fbStep1Title" style="font-size:0.82rem;color:var(--text);">1. Worum geht es? (Mehrfachwahl möglich)</strong>
  <div class="fb-cat-grid" id="fbCatGrid" role="group" aria-label="Feedback-Bereiche"></div>
  </div>
 
@@ -1349,8 +1349,8 @@
  </div>
 
  <div class="fb-field-box">
- <label for="fbContactInput" style="font-size:0.82rem;font-weight:700;color:var(--text);margin:0;">Kontakt für Rückmeldung oder Partnerschaft (optional)</label>
- <input type="text" id="fbContactInput" maxlength="120" placeholder="Optional: Name, Organisation oder Kontaktweg (leer lassen für anonymes Feedback)" autocomplete="off" />
+ <label for="fbContactInput" data-i18n="fbContactLabel" style="font-size:0.82rem;font-weight:700;color:var(--text);margin:0;">Kontakt für Rückmeldung oder Partnerschaft (optional)</label>
+ <input type="text" id="fbContactInput" maxlength="120" data-i18n-placeholder="fbContactPh" placeholder="Optional: Name, Organisation oder Kontaktweg (leer lassen für anonymes Feedback)" autocomplete="off" />
  </div>
 
  <div class="fb-disclaimer">
