@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <clipPath id="badgeClip"><rect x="30" y="26" width="440" height="440" rx="92" ry="92"/></clipPath>
+  </defs>
+  <!-- Neo-Brutalist hard offset shadow -->
+  <rect x="44" y="40" width="440" height="440" rx="92" ry="92" fill="#000000"/>
+  <!-- Badge fill -->
+  <rect x="30" y="26" width="440" height="440" rx="92" ry="92" fill="#101319"/>
+  <!-- Clipped artwork scaled neatly inside badge -->
+  <g clip-path="url(#badgeClip)">
+    <g transform="translate(30, 26) scale(0.859375)">
+      
+    
+        <g opacity="0.28">
+          <path d="M -20 532 C -18 446 0 384 32 340 C 4 324 -12 294 -16 264 C 14 276 36 282 56 288 C 32 250 14 216 12 180 C 46 204 72 232 90 256 C 82 218 82 182 96 154 C 120 192 134 226 142 256 C 152 232 168 212 186 198 C 190 228 184 256 178 274 C 214 294 244 334 254 388 C 264 440 258 494 244 532 Z" fill="none" stroke="#f8fafc" stroke-width="24" stroke-linejoin="round"/>
+          <path d="M 264 532 C 252 482 254 416 274 364 C 292 314 334 280 380 276 C 388 252 410 230 438 220 C 432 244 428 260 428 272 C 448 256 468 250 488 250 C 478 270 468 286 458 296 C 496 326 520 380 528 448 C 532 482 532 510 532 532 Z" fill="none" stroke="#f8fafc" stroke-width="24" stroke-linejoin="round"/>
+          <path d="M 76 58 L 142 72 L 172 26 L 224 60 L 272 16 L 316 58 L 374 24 L 394 72 L 462 60 L 438 112 L 492 138 L 442 172 L 468 214 L 406 216 L 382 246 L 328 220 L 286 236 L 258 282 L 240 230 L 190 240 L 156 216 L 90 230 L 108 184 L 48 160 L 90 124 L 54 90 Z" fill="none" stroke="#f8fafc" stroke-width="24" stroke-linejoin="round"/>
+        </g>
+        
+    <g id="bird-left">
+      <path d="M -20 532 C -18 446 0 384 32 340 C 4 324 -12 294 -16 264 C 14 276 36 282 56 288 C 32 250 14 216 12 180 C 46 204 72 232 90 256 C 82 218 82 182 96 154 C 120 192 134 226 142 256 C 152 232 168 212 186 198 C 190 228 184 256 178 274 C 214 294 244 334 254 388 C 264 440 258 494 244 532 Z" fill="#ff5c38" stroke="#111111" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M 8 526 C 10 455 24 400 54 358 C 36 410 38 470 50 526 Z" fill="#c93818" opacity="0.45"/>
+      <path d="M 40 468 Q 54 484 68 470" fill="none" stroke="#111111" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 78 494 Q 94 508 110 492" fill="none" stroke="#111111" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="96" cy="336" rx="34" ry="38" transform="rotate(-8 96 336)" fill="#ffffff" stroke="#111111" stroke-width="11"/>
+      <ellipse cx="176" cy="326" rx="30" ry="35" transform="rotate(6 176 326)" fill="#ffffff" stroke="#111111" stroke-width="11"/>
+      <circle cx="108" cy="334" r="14.5" fill="#111111"/>
+      <circle cx="113" cy="327" r="5.2" fill="#ffffff"/>
+      <circle cx="102" cy="341" r="2.5" fill="#ffffff"/>
+      <circle cx="186" cy="324" r="13.5" fill="#111111"/>
+      <circle cx="191" cy="317" r="4.8" fill="#ffffff"/>
+      <circle cx="181" cy="331" r="2.3" fill="#ffffff"/>
+      <path d="M 60 286 Q 94 266 126 286" fill="none" stroke="#111111" stroke-width="11" stroke-linecap="round"/>
+      <path d="M 154 282 Q 180 272 206 288" fill="none" stroke="#111111" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 122 390 C 154 368 202 374 226 402 C 216 452 184 486 148 486 C 120 484 110 438 122 390 Z" fill="#111111" stroke="#111111" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M 134 452 C 150 432 180 432 194 454 C 178 474 148 476 134 452 Z" fill="#ff4fa3" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M 118 414 C 122 464 142 492 166 492 C 194 490 218 456 226 414 C 204 450 184 472 162 472 C 142 472 128 448 118 414 Z" fill="#ffe135" stroke="#111111" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M 108 394 C 124 352 166 340 206 356 C 224 364 238 380 246 400 C 218 392 194 388 164 396 C 142 402 122 408 108 394 Z" fill="#ffe135" stroke="#111111" stroke-width="11" stroke-linejoin="round"/>
+      <circle cx="152" cy="368" r="4.5" fill="#111111"/>
+    </g>
+    <g id="bird-right">
+      <path d="M 264 532 C 252 482 254 416 274 364 C 292 314 334 280 380 276 C 388 252 410 230 438 220 C 432 244 428 260 428 272 C 448 256 468 250 488 250 C 478 270 468 286 458 296 C 496 326 520 380 528 448 C 532 482 532 510 532 532 Z" fill="#6e93ff" stroke="#111111" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M 488 526 C 492 448 480 374 446 322 C 470 384 470 456 454 526 Z" fill="#4168db" opacity="0.42"/>
+      <path d="M 416 480 Q 432 494 448 478" fill="none" stroke="#111111" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 458 450 Q 472 464 486 448" fill="none" stroke="#111111" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="334" cy="332" rx="30" ry="35" transform="rotate(-6 334 332)" fill="#ffffff" stroke="#111111" stroke-width="11"/>
+      <ellipse cx="420" cy="342" rx="34" ry="38" transform="rotate(8 420 342)" fill="#ffffff" stroke="#111111" stroke-width="11"/>
+      <circle cx="324" cy="331" r="13.5" fill="#111111"/>
+      <circle cx="328" cy="324" r="4.8" fill="#ffffff"/>
+      <circle cx="319" cy="338" r="2.3" fill="#ffffff"/>
+      <circle cx="408" cy="340" r="14.5" fill="#111111"/>
+      <circle cx="413" cy="333" r="5.2" fill="#ffffff"/>
+      <circle cx="402" cy="347" r="2.5" fill="#ffffff"/>
+      <path d="M 306 288 Q 332 276 358 290" fill="none" stroke="#111111" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 394 294 Q 426 284 454 304" fill="none" stroke="#111111" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 290 402 C 314 374 362 372 392 394 C 402 440 386 486 356 490 C 320 490 292 454 290 402 Z" fill="#111111" stroke="#111111" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M 316 456 C 330 434 362 434 376 456 C 362 476 332 478 316 456 Z" fill="#ff4fa3" stroke="#111111" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M 290 416 C 296 460 320 492 350 494 C 376 494 396 466 398 418 C 386 454 370 474 350 474 C 326 474 306 452 290 416 Z" fill="#2ef2a5" stroke="#111111" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M 268 400 C 278 378 294 362 314 356 C 354 344 392 358 406 398 C 390 410 370 404 348 396 C 320 388 294 392 268 400 Z" fill="#2ef2a5" stroke="#111111" stroke-width="11" stroke-linejoin="round"/>
+      <circle cx="362" cy="370" r="4.5" fill="#111111"/>
+    </g>
+    <g id="speech-bubble">
+      <path d="M 76 58 L 142 72 L 172 26 L 224 60 L 272 16 L 316 58 L 374 24 L 394 72 L 462 60 L 438 112 L 492 138 L 442 172 L 468 214 L 406 216 L 382 246 L 328 220 L 286 236 L 258 282 L 240 230 L 190 240 L 156 216 L 90 230 L 108 184 L 48 160 L 90 124 L 54 90 Z" fill="#000000" transform="translate(8, 9)" stroke="#000000" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M 76 58 L 142 72 L 172 26 L 224 60 L 272 16 L 316 58 L 374 24 L 394 72 L 462 60 L 438 112 L 492 138 L 442 172 L 468 214 L 406 216 L 382 246 L 328 220 L 286 236 L 258 282 L 240 230 L 190 240 L 156 216 L 90 230 L 108 184 L 48 160 L 90 124 L 54 90 Z" fill="#ff5c38" stroke="#111111" stroke-width="14" stroke-linejoin="round"/>
+      <g transform="translate(262, 140) rotate(-3.5) scale(0.73) translate(-314, -142)">
+                   
+  <g transform="translate(0, 2) rotate(-2 145 145)">
+    <path d="M 104 94 L 154 92 C 174 92 186 102 185 118 C 184 129 177 137 166 140 C 180 144 189 154 188 169 C 187 187 172 197 149 198 L 100 200 Z
+             M 132 114 L 132 133 L 149 132 C 156 132 159 128 159 122 C 159 117 155 114 149 114 Z
+             M 132 151 L 132 175 L 152 174 C 159 174 163 169 163 162 C 163 155 159 151 151 151 Z"
+          fill="#ffffff" fill-rule="evenodd"/>
+  </g>
+  <g transform="translate(6, -2) rotate(2 225 145)">
+    <path d="M 196 92 L 227 91 L 225 166 L 260 164 L 259 193 L 194 195 Z"
+          fill="#ffffff"/>
+  </g>
+  <g transform="translate(14, 1) rotate(-2 308 145)">
+    <path d="M 288 89 L 321 88 L 348 193 L 317 194 L 312 172 L 288 173 L 283 195 L 254 196 Z
+             M 301 119 L 293 151 L 308 150 Z"
+          fill="#ffffff" fill-rule="evenodd"/>
+  </g>
+  <g transform="translate(22, -1) rotate(1.5 405 145)">
+    <path d="M 358 88 L 388 87 L 387 127 L 414 126 L 415 86 L 445 85 L 442 192 L 412 193 L 413 152 L 386 153 L 385 194 L 355 195 Z"
+          fill="#ffffff"/>
+  </g>
+  <g transform="translate(26, -2) rotate(4 480 140)">
+    <path d="M 464 82 L 500 80 L 490 155 L 466 156 Z" fill="#ffffff"/>
+    <circle cx="477" cy="180" r="15" fill="#ffffff"/>
+  </g>
+
+                 </g>
+    </g>
+    
+    </g>
+  </g>
+  <!-- Crisp Neo-Pop outer frame -->
+  <rect x="30" y="26" width="440" height="440" rx="92" ry="92" fill="none" stroke="#ff5c38" stroke-width="14"/>
+</svg>

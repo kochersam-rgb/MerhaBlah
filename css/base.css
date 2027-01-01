@@ -4052,6 +4052,93 @@ body.lite-mode .mb-acc {
   box-shadow: none !important;
 }
 
+/* =========================================================================
+   v15.7: DYNAMISCHES LIVE-SVG-LOGO & LEICHTE DASHBOARD-AKZENT-ANIMATIONEN
+   ========================================================================= */
+.brand-logo-svg {
+  width: 38px;
+  height: 38px;
+  display: block;
+  flex-shrink: 0;
+  transition: transform 160ms ease;
+}
+.brand-logo-svg.sm {
+  width: 34px;
+  height: 34px;
+}
+.brand-wrap:hover .brand-logo-svg {
+  transform: rotate(-4deg) scale(1.06);
+}
+body.lite-mode .brand-wrap:hover .brand-logo-svg {
+  transform: none;
+}
+
+/* Dezente, federleichte Dashboard-Geometrie-Akzente (ersetzt die alte Sprechblase) */
+.dash-ambient-shapes {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  width: 110px;
+  height: 68px;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+.dash-shape {
+  position: absolute;
+  display: block;
+  will-change: transform, opacity;
+}
+.dash-shape-ring {
+  top: 6px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2.5px solid var(--mb-ac, #d2f84a);
+  opacity: 0.45;
+  animation: dashShapeFloat 6.5s ease-in-out infinite;
+}
+.dash-shape-plus {
+  top: 30px;
+  right: 48px;
+  font-size: 1.05rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--mb-ac2-text, #a78bfa);
+  opacity: 0.48;
+  animation: dashShapeSpin 14s linear infinite;
+}
+.dash-shape-dot {
+  top: 44px;
+  right: 16px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mb-ac, #d2f84a);
+  border: 1.5px solid var(--mb-line-strong, #111111);
+  opacity: 0.65;
+  animation: dashShapePulse 4.2s ease-in-out infinite;
+}
+@keyframes dashShapeFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-4px, -6px, 0); }
+}
+@keyframes dashShapeSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes dashShapePulse {
+  0%, 100% { transform: scale(1); opacity: 0.65; }
+  50% { transform: scale(1.32); opacity: 0.25; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dash-shape { animation: none !important; }
+}
+body.lite-mode .dash-ambient-shapes {
+  display: none;
+}
+
 body.lite-mode .toast-banner,
 body.lite-mode .card,
 body.lite-mode .modal,

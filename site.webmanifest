@@ -10,10 +10,16 @@
     {
       "src": "./android-chrome-512x512.png",
       "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./android-chrome-512x512-dark.png",
+      "sizes": "512x512",
       "type": "image/png"
     }
   ],
-  "theme_color": "#0c1017",
-  "background_color": "#0c1017",
+  "theme_color": "#ff5c38",
+  "background_color": "#101319",
   "display": "standalone"
 }
