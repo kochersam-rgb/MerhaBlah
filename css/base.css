@@ -4204,25 +4204,41 @@ body.lite-mode .dash-ambient-shapes {
   white-space: nowrap;
 }
 
-/* Begrüßung: 4/5–5/6 Breite auf Mobil/Tablet & 0 abgeschnittene Unterlängen (g, p, q, y, j) */
+/* Begrüßung (v15.10): Typo-Sweetspot (knackiger Zeilenabstand 1.06–1.08, 0 abgeschnittene Unterlängen, viel Platz fürs Dashboard inkl. Querformat) */
+.dash-compliment-banner {
+  padding: 10px 2px 6px;
+  margin-bottom: 2px;
+}
 .dash-compliment-text {
   width: 100%;
-  max-width: min(86%, 780px);
-  gap: 10px;
-}
-@media (max-width: 640px) {
-  .dash-compliment-text {
-    max-width: 84%;
-  }
-  .dash-compliment-hello {
-    font-size: clamp(1.36rem, 6.2vw, 1.95rem);
-    line-height: 1.36;
-  }
+  max-width: 92%;
+  gap: 6px;
 }
 .dash-compliment-hello {
-  line-height: 1.38;
-  padding-bottom: 0.16em;
+  font-size: clamp(2.55rem, 10.6vw, 3.6rem);
+  line-height: 1.08;
+  padding-bottom: 0.14em;
   overflow: visible;
+}
+@media (min-width: 641px) {
+  .dash-compliment-text {
+    max-width: 90%;
+  }
+  .dash-compliment-hello {
+    font-size: clamp(2.8rem, 6.8vw, 4.8rem);
+    line-height: 1.06;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .dash-compliment-banner {
+    padding: 4px 2px 2px;
+    margin-bottom: 0;
+  }
+  .dash-compliment-hello {
+    font-size: clamp(1.85rem, 5vw, 2.65rem);
+    line-height: 1.08;
+    padding-bottom: 0.12em;
+  }
 }
 .dash-compliment-meta-strip {
   margin-top: 2px;
