@@ -112,9 +112,7 @@
   let cwTimerExpired = false;
   let cwTimerInterval = null;
 
-  // Crew & intro animation state
-  let cwCheerCycle = 0;
-  let cwCheerTimeout = null;
+  // Intro animation state
   let cwIntroRunning = false;
 
   function getActiveLangs() {
@@ -198,7 +196,6 @@
     cwTimerExpired = false;
     cwTimerTotal = CW_STEPS[cwTimerStepIdx] || 0;
     cwTimerLeft = cwTimerTotal;
-    setCrewMood("idle");
     renderTimerUI();
     if (autoStart && cwTimerTotal > 0 && cwActiveMode === "crossword" && getRemainingWords().length > 0) {
       cwTimerInterval = setInterval(() => {
@@ -212,7 +209,6 @@
           stopTimer();
           cwTimerExpired = true;
           try { if (navigator.vibrate) navigator.vibrate([45, 70, 45]); } catch (_) {}
-          setCrewMood("sad");
           renderTimerUI();
         }
       }, 1000);
@@ -242,26 +238,6 @@
       const frac = total > 0 ? (cwTimerLeft / total) : 1;
       arcEl.style.strokeDasharray = String(circ);
       arcEl.style.strokeDashoffset = String((circ * (1 - frac)).toFixed(2));
-    }
-  }
-
-  function setCrewMood(mood) {
-    const crew = document.getElementById("cwBubbleCrew");
-    if (!crew) return;
-    if (cwCheerTimeout) { clearTimeout(cwCheerTimeout); cwCheerTimeout = null; }
-    crew.classList.remove("is-cheer-jump", "is-cheer-clap", "is-cheer-wow", "is-sad-waddle");
-    if (mood === "sad") {
-      crew.classList.add("is-sad-waddle");
-      return;
-    }
-    if (mood === "cheer") {
-      const anims = ["is-cheer-jump", "is-cheer-clap", "is-cheer-wow"];
-      const cls = anims[cwCheerCycle % anims.length];
-      cwCheerCycle++;
-      crew.classList.add(cls);
-      cwCheerTimeout = setTimeout(() => {
-        crew.classList.remove("is-cheer-jump", "is-cheer-clap", "is-cheer-wow");
-      }, 1700);
     }
   }
 
@@ -540,7 +516,6 @@
         cwLastSolved = cur;
         saveCwState();
         try { if (navigator.vibrate) navigator.vibrate(18); } catch (_) {}
-        setCrewMood("cheer");
         if (cwTimerScope === "word" && cwTimerTotal > 0 && getRemainingWords().length > 0) {
           resetTimer(true);
         }
