@@ -505,7 +505,20 @@ window.MERHABLAH_LANGS.tr = {
     "apiGmGuideBody": "Aynı Wi-Fi’deki gruplar ve toplantılar için ideal: 1. Ücretsiz Google hesabıyla aistudio.google.com → “Get API key” (kredi kartı veya Pro abonelik gerekmez). 2. Anahtarı yukarı yapıştır. Not (18+): Ücretsiz planda Google metinleri iyileştirme için kullanabilir — hassas veri girme.",
     "apiLtGuideTitle": "LibreTranslate nasıl kurulur (~15–30 dk, dernek/BT)",
     "apiLtGuideBody": "Google’sız açık kaynak: Kendi sunucusu olan dernekler ve okullar için ideal. 1. Kendi LibreTranslate sunucunu başlat (örn. Docker) veya ekipten adresi al. 2. URL’yi yukarı yaz (MerhaBlah “/translate” ekler) ve bağlantıyı test et.",
-    "accQuickControls": "Hızlı Seçim, Kontroller & Ses"
+    "accQuickControls": "Hızlı Seçim, Kontroller & Ses",
+    "cwTabTitle": "Bulmaca",
+    "cwSubHint": "Yabancı dildeki doğru harflere dokun.",
+    "cwTheme1": "Günlük & Selam",
+    "cwTheme2": "Yemek & Pazar",
+    "cwTheme3": "Yolda",
+    "cwNextCard": "Dokun → sonraki kelime",
+    "cwHintBtn": "💡 İpucu",
+    "cwClearSel": "✕ Temizle",
+    "cwFoundFmt": "{f} / {t} bulundu",
+    "cwDoneTitle": "Harika! Tüm kelimeler bulundu!",
+    "cwNewRound": "Sonraki bulmaca →",
+    "learnHubCards": "Kartlar",
+    "learnHubCrossword": "Bulmaca"
   },
   "phrases": {
     "cat1": "Hızlı Cevaplar, Tepkiler & Miktarlar",

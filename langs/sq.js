@@ -611,7 +611,20 @@ window.MERHABLAH_LANGS.sq = {
     "apiGmGuideBody": "Shumë praktik për grupe dhe takime në të njëjtin Wi-Fi: 1. Llogari falas Google → aistudio.google.com → “Get API key” (pa kartë krediti). 2. Ngjit çelësin më lart. Shënim (18+): në planin falas Google mund t’i përdorë tekstet për përmirësim — mos shkruaj të dhëna të ndjeshme.",
     "apiLtGuideTitle": "Si të konfigurosh LibreTranslate (~15–30 min, shoqata/IT)",
     "apiLtGuideBody": "Open-source pa Google: ideal për shoqata ose shkolla me serverin e tyre. 1. Nis serverin LibreTranslate ose pyet ekipin për URL-në. 2. Shkruaj URL-në më lart dhe testo lidhjen.",
-    "accQuickControls": "Zgjedhja e shpejtë, kontrollet & audio"
+    "accQuickControls": "Zgjedhja e shpejtë, kontrollet & audio",
+    "cwTabTitle": "Fjalëkryq",
+    "cwSubHint": "Prek shkronjat përkatëse në gjuhën e huaj.",
+    "cwTheme1": "Përditshmëri",
+    "cwTheme2": "Ushqim & Treg",
+    "cwTheme3": "Në rrugë",
+    "cwNextCard": "Prek → fjala tjetër",
+    "cwHintBtn": "💡 Ndihmë",
+    "cwClearSel": "✕ Pastro",
+    "cwFoundFmt": "{f} / {t} të gjetura",
+    "cwDoneTitle": "Bravo! Të gjitha fjalët u gjetën!",
+    "cwNewRound": "Fjalëkryqi tjetër →",
+    "learnHubCards": "Kartela",
+    "learnHubCrossword": "Fjalëkryq"
   },
   "phrases": {
     "cat1": "Përgjigje direkte, reagime & sasi",

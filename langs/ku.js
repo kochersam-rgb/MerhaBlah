@@ -505,7 +505,20 @@ window.MERHABLAH_LANGS.ku = {
     "apiGmGuideBody": "Ji bo kom û civînan li ser heman Wi-Fi pir baş e: 1. Bi hesabê Google ê belaş here aistudio.google.com → “Get API key” (karta krediyê ne hewce ye). 2. Mifteyê li jor binivîse. Têbînî (18+): Di asta belaş de Google dikare nivîsan ji bo baştirkirinê bi kar bîne — agahiyên hesas nenivîse.",
     "apiLtGuideTitle": "Meriv çawa LibreTranslate saz dike (~15–30 deqe, komel/IT)",
     "apiLtGuideBody": "Çavkaniya vekirî bê Google: Ji bo komel û dibistanan bi servera xwe. 1. Servera LibreTranslate bide xebitandin an navnîşanê ji tîmê bixwaze. 2. URL li jor binivîse û girêdanê biceribîne.",
-    "accQuickControls": "Hilbijartina Bilez, Kontrol & Deng"
+    "accQuickControls": "Hilbijartina Bilez, Kontrol & Deng",
+    "cwTabTitle": "Xaçepirs",
+    "cwSubHint": "Li tîpên guncaw ên bi zimanê biyanî bixe.",
+    "cwTheme1": "Rojane & Silav",
+    "cwTheme2": "Xwarin & Bazar",
+    "cwTheme3": "Li rê",
+    "cwNextCard": "Bixe → peyva din",
+    "cwHintBtn": "💡 Alîkarî",
+    "cwClearSel": "✕ Paqij bike",
+    "cwFoundFmt": "{f} / {t} hatin dîtin",
+    "cwDoneTitle": "Aferîn! Hemû peyv hatin dîtin!",
+    "cwNewRound": "Xaçepirsa din →",
+    "learnHubCards": "Kartên fêrbûnê",
+    "learnHubCrossword": "Xaçepirs"
   },
   "phrases": {
     "cat1": "Bersivên rasterast, bertek & hejmar",

@@ -611,7 +611,20 @@ window.MERHABLAH_LANGS.pl = {
     "apiGmGuideBody": "Świetne dla grup i spotkań w tej samej sieci Wi-Fi: 1. Darmowe konto Google → aistudio.google.com → „Get API key” (bez karty i płatnego planu). 2. Wklej klucz powyżej. Uwaga (18+): w planie darmowym Google może używać tekstów do ulepszania modeli — nie wpisuj wrażliwych danych.",
     "apiLtGuideTitle": "Jak skonfigurować LibreTranslate (~15–30 min, dla organizacji/IT)",
     "apiLtGuideBody": "Open-source bez Google: idealne dla stowarzyszeń i szkół z własnym serwerem. 1. Uruchom serwer LibreTranslate (np. Docker) lub zapytaj zespół o adres. 2. Wpisz URL powyżej i przetestuj połączenie.",
-    "accQuickControls": "Szybki wybór, obsługa i dźwięk"
+    "accQuickControls": "Szybki wybór, obsługa i dźwięk",
+    "cwTabTitle": "Krzyżówka",
+    "cwSubHint": "Stuknij pasujące litery w języku obcym.",
+    "cwTheme1": "Codzienność",
+    "cwTheme2": "Jedzenie i targ",
+    "cwTheme3": "W drodze",
+    "cwNextCard": "Stuknij → kolejne słowo",
+    "cwHintBtn": "💡 Podpowiedź",
+    "cwClearSel": "✕ Wyczyść",
+    "cwFoundFmt": "Znaleziono {f} / {t}",
+    "cwDoneTitle": "Świetnie! Wszystkie słowa znalezione!",
+    "cwNewRound": "Następna krzyżówka →",
+    "learnHubCards": "Fiszki",
+    "learnHubCrossword": "Krzyżówka"
   },
   "phrases": {
     "cat1": "Szybkie odpowiedzi, reakcje i ilości",

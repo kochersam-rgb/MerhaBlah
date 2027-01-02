@@ -10,7 +10,7 @@
  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
  <link rel="manifest" href="./site.webmanifest" />
- <title>MerhaBlah v15.10 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
+ <title>MerhaBlah v15.11 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/modules.css" />
   <link rel="stylesheet" href="./css/bubbles.css" />
@@ -837,6 +837,7 @@
  </div>
  </div>
 
+ <div id="learnCardsWrap">
  <div class="card-stage" id="cardStage">
  <div class="flashcard" id="flashcard" role="button" tabindex="0">
  <div class="row between">
@@ -859,6 +860,54 @@
  <button type="button" id="btnSwipeLeft" data-i18n="btnDeckAgain">↩ Wieder lernen</button>
  <button type="button" id="btnFlipCard" data-i18n="btnFlipCard">↻ Umdrehen</button>
  <button type="button" class="teal" id="btnSwipeRight" data-i18n="btnDeckKnown">✓ Sitzt / kann ich</button>
+ </div>
+ </div>
+
+ <!-- v15.11: MEHRSPRACHIGES UMGEKEHRTES KREUZWORTRÄTSEL (17 SPRACHEN OFFLINE) -->
+ <div id="learnCrosswordWrap" class="cw-panel hidden">
+ <div class="card cw-shell">
+ <div class="row between" style="gap:8px;flex-wrap:wrap;">
+ <div>
+ <strong style="font-size:1.05rem;" data-i18n="cwTabTitle">Kreuzworträtsel</strong>
+ <p class="small" style="margin:2px 0 0;" data-i18n="cwSubHint">Tippe die passenden Buchstaben in der Fremdsprache an.</p>
+ </div>
+ <span class="badge ok" id="cwProgressBadge">0 / 6</span>
+ </div>
+
+ <div class="cw-theme-row" role="group" aria-label="Rätsel-Thema">
+ <button type="button" class="cw-theme-btn active" data-cw-theme="0" data-i18n="cwTheme1">Alltag &amp; Hallo</button>
+ <button type="button" class="cw-theme-btn" data-cw-theme="1" data-i18n="cwTheme2">Essen &amp; Markt</button>
+ <button type="button" class="cw-theme-btn" data-cw-theme="2" data-i18n="cwTheme3">Unterwegs</button>
+ </div>
+
+ <div class="cw-board-layout">
+ <div class="cw-grid" id="cwGrid" role="grid" aria-label="Kreuzworträtsel"></div>
+
+ <div class="cw-side-col">
+ <button type="button" class="cw-card-stack" id="cwCardStackBtn">
+ <span class="cw-card-meta" id="cwCardMeta">1 / 6</span>
+ <strong class="cw-card-word" id="cwCardWord">–</strong>
+ <span class="cw-card-tap-hint" data-i18n="cwNextCard">Tippen → nächstes Wort</span>
+ </button>
+
+ <div class="cw-done-banner hidden" id="cwDoneBanner">
+ <strong data-i18n="cwDoneTitle">Stark! Alle Wörter gefunden!</strong>
+ <button type="button" class="primary" id="cwNewRoundBtn" data-i18n="cwNewRound">Nächstes Rätsel →</button>
+ </div>
+
+ <div class="row" style="gap:8px;flex-wrap:wrap;">
+ <button type="button" id="cwHintBtn" data-i18n="cwHintBtn" style="flex:1;">💡 Hinweis</button>
+ <button type="button" id="cwClearSelBtn" data-i18n="cwClearSel" style="flex:1;">✕ Auswahl</button>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- v15.11: GUT SICHTBARER MINI-SPIELE-UMSCHALTER UNTERHALB DER LERNKARTEI -->
+ <div class="learn-hub-switch-row" id="learnModeSwitchRow" role="tablist" aria-label="Lern- &amp; Spiel-Modus">
+ <button type="button" class="learn-hub-btn active" id="learnHubCardsBtn" role="tab" data-i18n="learnHubCards">Lernkarten</button>
+ <button type="button" class="learn-hub-btn" id="learnHubCrosswordBtn" role="tab" data-i18n="learnHubCrossword">Kreuzworträtsel</button>
  </div>
  </section>
 
@@ -2292,6 +2341,7 @@
   <script src="./js/app-room.js"></script>
   <script src="./js/app-bubbles.js"></script>
   <script src="./js/app-threads.js"></script>
+  <script src="./js/app-crossword.js"></script>
   <script src="./js/app-home-onboarding.js"></script>
 </body>
 </html>

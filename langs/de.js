@@ -505,7 +505,20 @@ window.MERHABLAH_LANGS.de = {
     "apiGmGuideBody": "Praktisch für Gruppen & Sitzungen im selben WLAN: 1. Kostenloses Google-Konto öffnen → aistudio.google.com → „Get API key“ (keine Kreditkarte, kein Pro-Abo nötig). 2. Schlüssel kopieren und oben einfügen. Hinweis (ab 18 J.): In der Gratis-Stufe kann Google Eingaben zur Verbesserung nutzen — keine sensiblen Daten eintippen.",
     "apiLtGuideTitle": "So richtest du LibreTranslate ein (ca. 15–30 Min., für Vereine/IT)",
     "apiLtGuideBody": "Open-Source ohne Google: Ideal für Vereine, Schulen oder Gemeinden mit eigenem Server. 1. Eigenen LibreTranslate-Server starten (z. B. per Docker) oder Server-Adresse vom Team erfragen. 2. URL oben eintragen (MerhaBlah ergänzt „/translate“ automatisch) und auf „Verbindung testen“ tippen.",
-    "accQuickControls": "Schnellwahl, Bedienung & Audio"
+    "accQuickControls": "Schnellwahl, Bedienung & Audio",
+    "cwTabTitle": "Kreuzworträtsel",
+    "cwSubHint": "Tippe die passenden Buchstaben in der Fremdsprache an.",
+    "cwTheme1": "Alltag & Hallo",
+    "cwTheme2": "Essen & Markt",
+    "cwTheme3": "Unterwegs",
+    "cwNextCard": "Tippen → nächstes Wort",
+    "cwHintBtn": "💡 Hinweis",
+    "cwClearSel": "✕ Auswahl",
+    "cwFoundFmt": "{f} / {t} gefunden",
+    "cwDoneTitle": "Stark! Alle Wörter gefunden!",
+    "cwNewRound": "Nächstes Rätsel →",
+    "learnHubCards": "Lernkarten",
+    "learnHubCrossword": "Kreuzworträtsel"
   },
   "phrases": {
     "cat1": "Direktantworten, Reaktionen & Mengen",

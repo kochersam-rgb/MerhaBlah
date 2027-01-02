@@ -505,7 +505,20 @@ window.MERHABLAH_LANGS.en = {
     "apiGmGuideBody": "Great for groups & meetings on shared Wi-Fi: 1. Open a free Google account → aistudio.google.com → “Get API key” (no credit card or Pro plan needed). 2. Copy and paste the key above. Note (18+): On the free tier Google may use inputs to improve models — do not enter sensitive personal data.",
     "apiLtGuideTitle": "How to set up LibreTranslate (~15–30 min, for teams/IT)",
     "apiLtGuideBody": "Open-source without Google: Ideal for associations, schools or municipalities with their own server. 1. Start your own LibreTranslate server (e.g. via Docker) or ask your team for the URL. 2. Paste the URL above (MerhaBlah adds “/translate” automatically) and tap “Test connection”.",
-    "accQuickControls": "Quick-Pick, Controls & Audio"
+    "accQuickControls": "Quick-Pick, Controls & Audio",
+    "cwTabTitle": "Crossword",
+    "cwSubHint": "Tap the matching letters in the target language.",
+    "cwTheme1": "Daily & Hello",
+    "cwTheme2": "Food & Market",
+    "cwTheme3": "On the Go",
+    "cwNextCard": "Tap → next word",
+    "cwHintBtn": "💡 Hint",
+    "cwClearSel": "✕ Clear",
+    "cwFoundFmt": "{f} / {t} found",
+    "cwDoneTitle": "Awesome! All words found!",
+    "cwNewRound": "Next puzzle →",
+    "learnHubCards": "Flashcards",
+    "learnHubCrossword": "Crossword"
   },
   "phrases": {
     "cat1": "Quick Replies, Reactions & Quantities",

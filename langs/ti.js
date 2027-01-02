@@ -611,7 +611,20 @@ window.MERHABLAH_LANGS.ti = {
     "apiGmGuideBody": "ንጉጅለታትን ኣኼባታትን ኣብ ሓደ Wi-Fi ኣዝዩ ጠቓሚ እዩ፡ 1. ብነጻ ናይ Google ኣካውንት → aistudio.google.com → “Get API key” (ካርድ ኣየድልን)። 2. መፍትሕ ኣብ ላዕሊ ኣእቱ። መዘኻኸሪ (18+)፡ ኣብ ነጻ ደረጃ Google ንምምሕያሽ ክጥቀመሉ ይኽእል — ምስጢራዊ ሓበሬታ ኣይተእቱ።",
     "apiLtGuideTitle": "LibreTranslate ከመይ ትሰርዖ (~15–30 ደቒቕ፣ ንማሕበራት/IT)",
     "apiLtGuideBody": "ብዘይ Google ክፉት ምንጪ፡ ናይ ገዛእ ርእሶም ሰርቨር ንዘለዎም ማሕበራትን ኣብያተ ትምህርትን ምቹእ እዩ። 1. ሰርቨር LibreTranslate ጀምር ወይ URL ካብ ጉጅለ ሕተት። 2. URL ኣብ ላዕሊ ኣእቲኻ ርክብ ፈትን።",
-    "accQuickControls": "ቅልጡፍ ምርጫ፣ ምቁጽጻርን ድምጽን"
+    "accQuickControls": "ቅልጡፍ ምርጫ፣ ምቁጽጻርን ድምጽን",
+    "cwTabTitle": "መስቀላዊ ቃላት",
+    "cwSubHint": "ብናይ ወጻኢ ቋንቋ ዝሰማማዕ ፊደላት ጠውቕ።",
+    "cwTheme1": "መዓልታዊ",
+    "cwTheme2": "መግብን ዕዳጋን",
+    "cwTheme3": "ኣብ ጉዕዞ",
+    "cwNextCard": "ጠውቕ → ቀጻሊ ቃል",
+    "cwHintBtn": "💡 ሓገዝ",
+    "cwClearSel": "✕ ኣጽሪ",
+    "cwFoundFmt": "{f} / {t} ተረኺቡ",
+    "cwDoneTitle": "ብሉጽ! ኩሉ ቃላት ተረኺቡ!",
+    "cwNewRound": "ቀጻሊ ሕንቅልሕንቅሊተይ →",
+    "learnHubCards": "ካርድታት",
+    "learnHubCrossword": "መስቀላዊ ቃላት"
   },
   "phrases": {
     "cat1": "ቀጥታዊ መልስታት፣ ግብረ-መልስታትን መጠንን",

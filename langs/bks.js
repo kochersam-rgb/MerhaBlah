@@ -611,7 +611,20 @@ window.MERHABLAH_LANGS.bks = {
     "apiGmGuideBody": "Praktično za grupe i sastanke na istom Wi-Fi-ju: 1. Besplatni Google nalog → aistudio.google.com → “Get API key” (bez kartice ili Pro pretplate). 2. Zalijepi ključ iznad. Napomena (18+): na besplatnom planu Google može koristiti tekstove za poboljšanje — ne unosi osjetljive podatke.",
     "apiLtGuideTitle": "Kako podesiti LibreTranslate (~15–30 min, za udruženja/IT)",
     "apiLtGuideBody": "Open-source bez Googlea: idealno za udruženja ili škole s vlastitim serverom. 1. Pokreni LibreTranslate server (npr. Docker) ili traži adresu od tima. 2. Unesi URL iznad i testiraj vezu.",
-    "accQuickControls": "Brzi izbor, kontrole i zvuk"
+    "accQuickControls": "Brzi izbor, kontrole i zvuk",
+    "cwTabTitle": "Ukrštenica",
+    "cwSubHint": "Dodirni odgovarajuća slova na stranom jeziku.",
+    "cwTheme1": "Svakodnevno",
+    "cwTheme2": "Hrana i pijaca",
+    "cwTheme3": "U pokretu",
+    "cwNextCard": "Dodirni → sljedeća riječ",
+    "cwHintBtn": "💡 Pomoć",
+    "cwClearSel": "✕ Očisti",
+    "cwFoundFmt": "{f} / {t} pronađeno",
+    "cwDoneTitle": "Sjajno! Sve riječi pronađene!",
+    "cwNewRound": "Sljedeća zagonetka →",
+    "learnHubCards": "Kartice",
+    "learnHubCrossword": "Ukrštenica"
   },
   "phrases": {
     "cat1": "Direktni odgovori, reakcije & količine",
