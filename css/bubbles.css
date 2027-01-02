@@ -639,7 +639,7 @@
  stroke-linejoin: round;
  }
  #customDialogPhraseModal {
- z-index: 105;
+ z-index: 112;
  }
  .dialog-plus-btn {
  width: 36px;
@@ -667,41 +667,6 @@
  background: var(--gold);
  color: #0c1017;
  border-color: var(--gold);
- }
- .dialog-fav-icon-btn {
- width: 36px;
- height: 36px;
- padding: 0;
- border-radius: 999px;
- display: inline-flex;
- align-items: center;
- justify-content: center;
- line-height: 0;
- border: 1.5px solid var(--border);
- color: var(--muted);
- background: var(--surface-2);
- }
- .dialog-fav-icon-btn svg {
- width: 17px;
- height: 17px;
- stroke: currentColor;
- fill: none;
- stroke-width: 2;
- stroke-linecap: round;
- stroke-linejoin: round;
- display: block;
- }
- .dialog-fav-icon-btn:hover {
- color: var(--gold);
- border-color: var(--gold);
- }
- .dialog-fav-icon-btn.active {
- background: var(--gold);
- color: #0c1017;
- border-color: var(--gold);
- }
- .dialog-fav-icon-btn.active svg {
- fill: currentColor;
  }
 
  .bubble-chip {
@@ -2691,8 +2656,7 @@ html[data-design-look] .dialog-card-icon-btn.active {
   color: var(--mb-ac-ink);
   border-color: var(--mb-line-strong);
 }
-html[data-design-look] .dialog-plus-btn:hover,
-html[data-design-look] .dialog-fav-icon-btn.active {
+html[data-design-look] .dialog-plus-btn:hover {
   background: var(--mb-ac2);
   color: var(--mb-ac2-ink);
   border-color: var(--mb-line-strong);

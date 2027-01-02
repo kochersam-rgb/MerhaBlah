@@ -300,8 +300,12 @@ function toggleCloudThreadPopout(forceOpen) {
   if (!pop) return;
   const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : pop.classList.contains("hidden");
   if (shouldOpen) {
-    if (typeof toggleNumpadPopout === "function" && window.isNumpadPopoutOpen) toggleNumpadPopout(false);
-    if (typeof window.setDialogSearchOpen === "function") window.setDialogSearchOpen(false);
+    if (typeof window.closeAllCloudPopouts === "function") {
+      window.closeAllCloudPopouts("threads");
+    } else {
+      if (typeof window.toggleNumpadPopout === "function" && window.isNumpadPopoutOpen) window.toggleNumpadPopout(false);
+      if (typeof window.setDialogSearchOpen === "function") window.setDialogSearchOpen(false);
+    }
     renderCloudThreadPopout();
   }
   pop.classList.toggle("hidden", !shouldOpen);
@@ -829,7 +833,7 @@ function initThreadsFeature() {
     const inp = document.getElementById("threadNameInput");
     if (inp) renameActiveThread(inp.value);
     persistThreadsState();
-    showAppToast("Dialog-Faden gespeichert ✓");
+    showAppToast(t("toastThreadSaved"));
     if (threadReturnContext === "fast-bubbles") {
       switchTab("home");
       if (typeof openDialogGraphOverlay === "function") openDialogGraphOverlay();
@@ -868,7 +872,7 @@ function initThreadsFeature() {
     if (!pendingDeleteThreadId) return;
     deleteThreadById(pendingDeleteThreadId);
     closeDelModal();
-    showAppToast("Faden gelöscht / geleert.");
+    showAppToast(t("toastThreadDeleted"));
   });
 
   // Gelber Faden-Schnellzugriff über der Lupe
@@ -908,7 +912,7 @@ function initThreadsFeature() {
       pronText
     });
     if (quickInp) quickInp.value = "";
-    showAppToast("Zum Faden hinzugefügt ✓");
+    showAppToast(t("toastThreadAdded"));
   };
   document.getElementById("threadQuickAddBtn")?.addEventListener("click", doQuickAdd);
   quickInp?.addEventListener("keydown", (e) => {

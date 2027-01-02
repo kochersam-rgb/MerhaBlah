@@ -218,6 +218,7 @@
   function renderTimerUI() {
     const timeEl = document.getElementById("cwTimerDisplay");
     const arcEl = document.getElementById("cwEggArc");
+    const shadowArcEl = document.getElementById("cwEggShadowArc");
     const scopeBtn = document.getElementById("cwTimerScopeBtn");
     const timeoutEl = document.getElementById("cwTimeoutBanner");
     const boxEl = document.getElementById("cwTimerBox");
@@ -229,15 +230,20 @@
     if (timeoutEl) timeoutEl.classList.toggle("hidden", !cwTimerExpired);
     if (scopeBtn) {
       scopeBtn.textContent = cwTimerScope === "puzzle"
-        ? (typeof t === "function" ? t("cwScopePuzzle") : "/ Rätsel")
-        : (typeof t === "function" ? t("cwScopeWord") : "/ Wort");
+        ? (typeof t === "function" ? t("cwScopePuzzle") : "Zeit / Rätsel")
+        : (typeof t === "function" ? t("cwScopeWord") : "Zeit / Wort");
       scopeBtn.classList.toggle("hidden", total === 0);
     }
+    const circ = 113.1; // 2 * pi * 18
+    const frac = total > 0 ? (cwTimerLeft / total) : 1;
+    const offStr = String((circ * (1 - frac)).toFixed(2));
     if (arcEl) {
-      const circ = 113.1; // 2 * pi * 18
-      const frac = total > 0 ? (cwTimerLeft / total) : 1;
       arcEl.style.strokeDasharray = String(circ);
-      arcEl.style.strokeDashoffset = String((circ * (1 - frac)).toFixed(2));
+      arcEl.style.strokeDashoffset = offStr;
+    }
+    if (shadowArcEl) {
+      shadowArcEl.style.strokeDasharray = String(circ);
+      shadowArcEl.style.strokeDashoffset = offStr;
     }
   }
 

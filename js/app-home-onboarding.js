@@ -402,7 +402,7 @@
  persistSettings();
  applyPrivacyModeEffects();
  finishOnboarding();
- showAppToast("Offline-Modus aktiv – keine externen Dienste");
+ showAppToast(t("toastOfflineActive"));
  });
  }
 
@@ -1052,11 +1052,6 @@
  const totalInLang = allDeck.length;
  const pct = totalInLang ? Math.round((knownInLang / totalInLang) * 100) : 0;
 
- const mTxt = document.getElementById("dashMobileProgressText");
- const mFill = document.getElementById("dashMobileProgressFill");
- if (mTxt) mTxt.textContent = t("dashKnownShortFmt").replace("{k}", knownInLang).replace("{t}", totalInLang);
- if (mFill) mFill.style.width = `${pct}%`;
-
  const ringEl = document.getElementById("dashRingCircle");
  const ringPctEl = document.getElementById("dashRingPct");
  const knownHead = document.getElementById("dashKnownHeadline");
@@ -1109,7 +1104,13 @@
  const cnMap = JSON.parse(localStorage.getItem("merhablah_v14_custom_dialog_nodes") || "{}");
  Object.values(cnMap).forEach((arr) => { if (Array.isArray(arr)) customNodeCnt += arr.length; });
  } catch (_) {}
- const ownCnt = customNodeCnt + (typeof getCustomPhrases === "function" ? getCustomPhrases().length : 0);
+ let customCardsCnt = 0;
+ try {
+ const ccArr = JSON.parse(localStorage.getItem(CUSTOM_PHRASES_KEY) || "[]");
+ if (Array.isArray(ccArr)) customCardsCnt = ccArr.length;
+ } catch (_) {}
+ const quickOwnCnt = typeof getQuickOwnPhrases === "function" ? getQuickOwnPhrases().length : 0;
+ const ownCnt = customNodeCnt + customCardsCnt + quickOwnCnt;
  let threadCnt = 0;
  try {
  const thRaw = JSON.parse(localStorage.getItem("merhablah_threads_v1") || "null");
@@ -1339,6 +1340,7 @@
  list.unshift({ id: "q_" + Date.now(), [src]: srcText, [tgt]: tgtText });
  localStorage.setItem(QUICK_OWN_KEY, JSON.stringify(list.slice(0, 60)));
  showAppToast(t("statusAddedQuick"));
+ renderDashboard();
  } catch (_) {}
  });
  document.getElementById("dashQuickLearnBtn")?.addEventListener("click", () => {
@@ -1360,7 +1362,7 @@
  document.getElementById("dashClearHistoryBtn")?.addEventListener("click", () => {
  localStorage.removeItem(HISTORY_KEY);
  renderDashboard();
- showAppToast("Verlauf geleert.");
+ showAppToast(t("toastHistoryCleared"));
  });
 
  // Satz des Tages Aktionen (inkl. Randomize)
@@ -1388,33 +1390,8 @@
  document.getElementById("dashSprintActive")?.classList.remove("hidden");
  renderSprintQuestion();
  };
- const setMobileSprintOpen = (open) => {
- const blk = document.getElementById("dashSprintBlock");
- const toggleBtn = document.getElementById("dashMobileSprintToggle");
- if (!blk) return;
- blk.classList.toggle("is-mobile-open", open);
- if (toggleBtn) {
- toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
- toggleBtn.textContent = open ? "Wort-Sprint ✕" : "Wort-Sprint";
- }
- if (open) {
- startSprint();
- const isLite = typeof window.isLiteModeActive === "function" && window.isLiteModeActive();
- requestAnimationFrame(() => {
- try { blk.scrollIntoView({ behavior: isLite ? "auto" : "smooth", block: "center" }); } catch (_) {}
- });
- }
- };
  document.getElementById("dashSprintStartBtn")?.addEventListener("click", startSprint);
  document.getElementById("dashSprintToLearnBtn")?.addEventListener("click", () => switchTab("learn"));
- document.getElementById("dashMobileSprintToggle")?.addEventListener("click", () => {
- const blk = document.getElementById("dashSprintBlock");
- if (!blk) return;
- setMobileSprintOpen(!blk.classList.contains("is-mobile-open"));
- });
- document.getElementById("dashSprintMobileCloseBtn")?.addEventListener("click", () => {
- setMobileSprintOpen(false);
- });
 
  renderDashboard();
  }

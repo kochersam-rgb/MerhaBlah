@@ -21,7 +21,6 @@
  let currentCustomFollowups = [];
  let dialogHistoryStack = [];
  let dialogForwardStack = [];
- let showOnlyPinnedInOverlay = false;
  let dialogFilterQuery = "";
  let dialogCloseTimer = null;
 
@@ -618,8 +617,6 @@
  ov.style.transform = "";
  ov.style.opacity = "";
  ov.classList.remove("hidden");
- showOnlyPinnedInOverlay = false;
- document.getElementById("dialogManageFavBtn")?.classList.remove("active");
  if (cloudLevel === 0) {
  activeCategoryObj = null;
  activeRootNode = null;
@@ -659,7 +656,7 @@
  }
 
  function closeDialogGraphOverlay() {
- if (typeof toggleNumpadPopout === "function") toggleNumpadPopout(false);
+ closeAllCloudPopouts(null);
  const ov = document.getElementById("dialogGraphOverlay");
  if (!ov || ov.classList.contains("hidden")) return;
  clearDialogOverlayAnimWatchers(ov);
@@ -700,8 +697,7 @@
  currentPhraseId,
  currentTemplateVal,
  currentCustomText,
- currentCustomFollowups: [...currentCustomFollowups],
- showOnlyPinnedInOverlay
+ currentCustomFollowups: [...currentCustomFollowups]
  };
  }
 
@@ -715,12 +711,10 @@
  currentTemplateVal = snap.currentTemplateVal;
  currentCustomText = snap.currentCustomText;
  currentCustomFollowups = Array.isArray(snap.currentCustomFollowups) ? [...snap.currentCustomFollowups] : [];
- showOnlyPinnedInOverlay = !!snap.showOnlyPinnedInOverlay;
- document.getElementById("dialogManageFavBtn")?.classList.toggle("active", showOnlyPinnedInOverlay);
  }
 
  function canDialogNavigateBack() {
- const atRoot = cloudLevel === 0 && !showOnlyPinnedInOverlay && !dialogFilterQuery.trim();
+ const atRoot = cloudLevel === 0 && !dialogFilterQuery.trim();
  return !(atRoot && dialogHistoryStack.length === 0);
  }
 
@@ -732,7 +726,7 @@
  const backBtn = document.getElementById("semiNavBackBtn");
  const catsBtn = document.getElementById("semiNavCatsBtn");
  const fwdBtn = document.getElementById("semiNavFwdBtn");
- const atRoot = cloudLevel === 0 && !showOnlyPinnedInOverlay && !dialogFilterQuery.trim();
+ const atRoot = cloudLevel === 0 && !dialogFilterQuery.trim();
  const canBack = canDialogNavigateBack();
  const canFwd = canDialogNavigateForward();
  if (backBtn) backBtn.disabled = !canBack;
@@ -788,13 +782,6 @@
  renderDialogOverlayView();
  return;
  }
- if (showOnlyPinnedInOverlay) {
- dialogForwardStack.push(captureDialogSnapshot());
- showOnlyPinnedInOverlay = false;
- document.getElementById("dialogManageFavBtn")?.classList.remove("active");
- renderDialogOverlayView();
- return;
- }
  if (dialogHistoryStack.length) {
  dialogForwardStack.push(captureDialogSnapshot());
  restoreDialogSnapshot(dialogHistoryStack.pop());
@@ -831,7 +818,7 @@
  }
 
  function resetToDialogCategories(saveForForward = false) {
- if (saveForForward && (cloudLevel > 0 || showOnlyPinnedInOverlay)) {
+ if (saveForForward && cloudLevel > 0) {
  dialogForwardStack.push(captureDialogSnapshot());
  } else if (!saveForForward) {
  dialogForwardStack = [];
@@ -845,12 +832,10 @@
  currentCustomText = null;
  currentCustomFollowups = [];
  dialogHistoryStack = [];
- showOnlyPinnedInOverlay = false;
  dialogFilterQuery = "";
  const fInp = document.getElementById("dialogFilterInput");
  if (fInp) fInp.value = "";
  setDialogSearchOpen(false);
- document.getElementById("dialogManageFavBtn")?.classList.remove("active");
  setDialogActiveCardVisible(false);
  renderDialogOverlayView();
  }
@@ -1454,17 +1439,33 @@
  let primaryCardSpeakLang = null;
  let primaryCardSpeakTextGetter = null;
 
+ // v15.14: Zentrale Popout-Steuerung — 123, Fäden & Suche schließen sich immer garantiert gegenseitig
+ function closeAllCloudPopouts(except) {
+ if (except !== "numpad" && window.isNumpadPopoutOpen && typeof toggleNumpadPopout === "function") {
+ toggleNumpadPopout(false);
+ }
+ if (except !== "threads" && typeof window.toggleCloudThreadPopout === "function") {
+ const tPop = document.getElementById("cloudThreadPopout");
+ if (tPop && !tPop.classList.contains("hidden")) window.toggleCloudThreadPopout(false);
+ }
+ if (except !== "search") {
+ const sBar = document.getElementById("dialogFilterBar");
+ if (sBar && !sBar.classList.contains("hidden")) setDialogSearchOpen(false);
+ }
+ }
+ window.closeAllCloudPopouts = closeAllCloudPopouts;
+
  function setDialogSearchOpen(open) {
  const bar = document.getElementById("dialogFilterBar");
  const btn = document.getElementById("cloudSearchToggleBtn");
  const inp = document.getElementById("dialogFilterInput");
  if (!bar) return;
  const shouldOpen = typeof open === "boolean" ? open : bar.classList.contains("hidden");
+ if (shouldOpen) closeAllCloudPopouts("search");
  bar.classList.toggle("hidden", !shouldOpen);
  btn?.classList.toggle("active", shouldOpen);
  btn?.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
  if (shouldOpen) {
- if (typeof toggleNumpadPopout === "function" && window.isNumpadPopoutOpen) toggleNumpadPopout(false);
  setTimeout(() => inp?.focus(), 40);
  } else if (inp && dialogFilterQuery) {
  inp.value = "";
@@ -1494,7 +1495,6 @@
  srcTextEl.value = heroTxt;
  }
  updateDialogPinButtonState();
- document.getElementById("dialogCardFavBtn")?.classList.toggle("active", showOnlyPinnedInOverlay);
 
  const displayLangs = getQuickCardLangs();
  // v14.34/v14.35: Zielsprache zuerst & prominent (eigene Muttersprache steht ruhig ganz unten)
@@ -1802,55 +1802,7 @@
  return;
  }
 
- // FAVORITEN-ANSICHT (MIT DIREKTEM LÖSCHEN / ENTPINNEN)
- if (showOnlyPinnedInOverlay) {
- applyArenaTheme("cat1");
- toCatsBtn?.classList.remove("hidden");
- addCustomBtn?.classList.add("hidden");
- if (heading) heading.textContent = t("dialogFavBtn");
- renderActiveDialogCard();
- const pinned = getQuickOwnPhrases();
- pinned.forEach((p) => {
- const txt = p.phraseId
- ? getDialogText(p.phraseId, uiLang)
- : (p[uiLang] || p.de || Object.values(p).find((v) => typeof v === "string" && !v.startsWith("q_")) || "");
- if (!txt) return;
- const btn = document.createElement("button");
- btn.type = "button";
- btn.className = "bubble-chip phrase-bubble quick-bubble";
- btn.style.paddingInlineEnd = "34px";
- styleBubble(btn, "cat1");
- btn.dir = LANG_META[uiLang]?.dir || "ltr";
- btn.innerHTML = `<span>${escapeHtml(txt)}</span><span class="bubble-del-badge" title="Entfernen" aria-label="Entfernen">✕</span>`;
-
- btn.querySelector(".bubble-del-badge")?.addEventListener("click", (ev) => {
- ev.stopPropagation();
- const remaining = getQuickOwnPhrases().filter((x) => x.id !== p.id);
- try { localStorage.setItem(QUICK_OWN_KEY, JSON.stringify(remaining)); } catch (_) {}
- showAppToast("Favorit entfernt.");
- updateDialogPinButtonState();
- if (!remaining.length) {
- showOnlyPinnedInOverlay = false;
- document.getElementById("dialogManageFavBtn")?.classList.remove("active");
- }
- renderDialogOverlayView();
- });
-
- attachSafeBubbleClick(btn, () => {
- selectPhraseStep({
- phraseId: p.phraseId || null,
- customText: p.phraseId ? null : txt,
- rootNode: null,
- stageIdx: -1
- });
- });
- canvas.appendChild(btn);
- });
- startCloudAnimation(false);
- return;
- }
-
- // STUFE 0: 14 KATEGORIEN IM 4-QUADRANTEN 2D-FISHEYE-FELD
+ // STUFE 0: 15 KATEGORIEN IM 4-QUADRANTEN 2D-FISHEYE-FELD
  if (cloudLevel === 0 || !activeCategoryObj) {
  applyArenaTheme(null);
  quadBg?.classList.remove("hidden");
@@ -1909,7 +1861,7 @@
  const map = getCustomDialogNodes();
  map[activeCategoryObj.id] = (map[activeCategoryObj.id] || []).filter((x) => x.id !== cn.id);
  saveCustomDialogNodes(map);
- showAppToast("Eigener Satz gelöscht.");
+ showAppToast(t("toastCustomDeleted"));
  renderDialogOverlayView();
  });
 
@@ -2172,7 +2124,7 @@
  saveCustomDialogNodes(map);
  closeCustomModal();
  cloudLevel = 1;
- showAppToast("Eigener Satz hinzugefügt ✓");
+ showAppToast(t("toastCustomAdded"));
  renderDialogOverlayView();
  });
 
@@ -2202,8 +2154,6 @@
  closeDialogGraphOverlay();
  }
  });
-
- document.getElementById("dialogBackBtn")?.addEventListener("click", navigateDialogStepBack);
 
  // Inline-Ergänzung / Präzisierung direkt im Satzfeld oben (z. B. "Bin ich hier richtig für …?")
  let activeEditTimer = null;
@@ -2287,7 +2237,8 @@
  numpadBaseText = "";
  if (closePopout) toggleNumpadPopout(false);
  updateNumpadPreviewUI();
- };
+ }
+ window.toggleNumpadPopout = toggleNumpadPopout;;
 
  function updateNumpadPreviewUI() {
  const prev = document.getElementById("numpadPreviewText");
@@ -2510,8 +2461,7 @@
  if (!pop) return;
  const open = typeof forceOpen === "boolean" ? forceOpen : !pop.classList.contains("is-open");
  if (open) {
- if (typeof window.toggleCloudThreadPopout === "function") window.toggleCloudThreadPopout(false);
- if (typeof window.setDialogSearchOpen === "function") window.setDialogSearchOpen(false);
+ closeAllCloudPopouts("numpad");
  layoutNumpadRadial();
  }
  window.isNumpadPopoutOpen = open;
@@ -2529,6 +2479,7 @@
  }
  updateNumpadPreviewUI();
  }
+ window.toggleNumpadPopout = toggleNumpadPopout;
 
  (() => {
  // 1. Ziffern-Bubbles im ergonomischen Kern mit Stagger-Pop-Out
@@ -2607,7 +2558,6 @@
  });
  document.getElementById("cloudSearchToggleBtn")?.addEventListener("click", (ev) => {
  ev.stopPropagation();
- if (typeof window.toggleCloudThreadPopout === "function") window.toggleCloudThreadPopout(false);
  setDialogSearchOpen();
  });
  document.getElementById("dialogFilterClearBtn")?.addEventListener("click", (ev) => {
@@ -2678,8 +2628,10 @@
  if (!cand.tgtText && !cand.srcText) return;
  if (typeof window.toggleItemInActiveThread === "function") {
  const res = window.toggleItemInActiveThread(cand);
- const thName = window.getActiveThread?.()?.name || "Faden";
- showAppToast(res.added ? `An „${thName}“ gepinnt (${res.count}) ✓` : `Aus „${thName}“ entfernt.`);
+ const thName = window.getActiveThread?.()?.name || t("navThreads");
+ showAppToast(res.added
+ ? t("toastPinnedToThread").replace("{name}", thName).replace("{n}", res.count)
+ : t("toastUnpinnedFromThread").replace("{name}", thName));
  }
  });
  document.getElementById("dialogThreadPillBtn")?.addEventListener("click", (ev) => {
@@ -2701,24 +2653,6 @@
  document.getElementById("dialogCardAddBtn")?.addEventListener("click", (ev) => {
  ev.stopPropagation();
  openCustomModal();
- });
- document.getElementById("dialogCardFavBtn")?.addEventListener("click", (ev) => {
- ev.stopPropagation();
- showOnlyPinnedInOverlay = !showOnlyPinnedInOverlay;
- document.getElementById("dialogManageFavBtn")?.classList.toggle("active", showOnlyPinnedInOverlay);
- document.getElementById("dialogCardFavBtn")?.classList.toggle("active", showOnlyPinnedInOverlay);
- if (showOnlyPinnedInOverlay) setDialogActiveCardVisible(false);
- renderDialogOverlayView();
- });
- document.getElementById("dialogManageFavBtn")?.addEventListener("click", () => {
- const pinned = getQuickOwnPhrases();
- if (!pinned.length && !showOnlyPinnedInOverlay) {
- showAppToast("Noch keine Favoriten angepinnt.");
- return;
- }
- showOnlyPinnedInOverlay = !showOnlyPinnedInOverlay;
- document.getElementById("dialogManageFavBtn").classList.toggle("active", showOnlyPinnedInOverlay);
- renderDialogOverlayView();
  });
 
  // Bottom-Nav Klicks verbinden

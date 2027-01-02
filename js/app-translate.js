@@ -211,7 +211,7 @@
  const cur = new Set(getSelectedLearnDecks());
  if (cur.has(it.id)) {
  if (cur.size <= 1) {
- showAppToast("Mindestens ein Lernstapel muss aktiv sein.");
+ showAppToast(t("toastMinOneDeck"));
  return;
  }
  cur.delete(it.id);
@@ -796,7 +796,7 @@ ${clean}`;
  function starTandemTurn(who) {
  const pair = lastActiveTandemPair || (who === "me" ? lastMePair : lastPartnerPair);
  if (!pair) {
- showAppToast("Noch kein übersetzter Satz zum Merken vorhanden.");
+ showAppToast(t("toastNoTranslationToSave"));
  return;
  }
  addPairToDoomLearning(pair);

@@ -982,7 +982,7 @@ const EXTRA_I18N = {
  persistSettings();
  applyMotionMode("auto");
  if (shouldToast && typeof showAppToast === "function") {
- showAppToast("Leichtmodus aktiviert (damit die App auf diesem Gerät flüssiger läuft). Jederzeit in den Einstellungen änderbar.");
+ showAppToast(t("toastAutoLiteOn"));
  }
  return true;
  }
@@ -1502,8 +1502,6 @@ const EXTRA_I18N = {
  document.querySelectorAll("#roomFilterPills .room-filter-pill").forEach((pill) => {
  pill.addEventListener("click", () => {
  roomActiveFilter = pill.dataset.roomFilter || "all";
- const sel = document.getElementById("roomFilterLangSelect");
- if (sel) sel.value = roomActiveFilter;
  document.querySelectorAll("#roomFilterPills .room-filter-pill").forEach((p) => {
  p.classList.toggle("active", p.dataset.roomFilter === roomActiveFilter);
  });
@@ -1545,7 +1543,7 @@ const EXTRA_I18N = {
  syncProtocolDraftWithRoomMessages(true);
  renderProtoWorkspaceList();
  updateProtoCharEstimate();
- showAppToast("Beiträge aus dem Raum aktualisiert ✓");
+ showAppToast(t("toastRoomRefreshed"));
  });
  document.getElementById("roomExportFilterSelect")?.addEventListener("change", () => {
  applyProtoFilterQuickSelect();
@@ -1571,7 +1569,7 @@ const EXTRA_I18N = {
  });
  document.getElementById("roomTplApplyBtn")?.addEventListener("click", () => {
  saveRoomTemplateFromUI();
- showAppToast("Protokoll-Entwurf gespeichert ✓");
+ showAppToast(t("toastProtoDraftSaved"));
  });
  document.getElementById("roomTplResetBtn")?.addEventListener("click", resetRoomTemplateToDefault);
  document.getElementById("roomTplFillAttendeesBtn")?.addEventListener("click", fillRoomTemplateAttendees);
@@ -1671,12 +1669,12 @@ const EXTRA_I18N = {
  document.getElementById("audioInputDeviceSelect")?.addEventListener("change", (e) => {
  settings.preferredMicId = e.target.value || "";
  persistSettings();
- showAppToast("Bevorzugtes Mikrofon gespeichert.");
+ showAppToast(t("toastMicSaved"));
  });
  document.getElementById("audioOutputDeviceSelect")?.addEventListener("change", (e) => {
  settings.preferredSpeakerId = e.target.value || "";
  persistSettings();
- showAppToast("Bevorzugter Lautsprecher gespeichert.");
+ showAppToast(t("toastSpeakerSaved"));
  });
  document.getElementById("closeRoomExportModalBtn")?.addEventListener("click", closeRoomExportModal);
  document.getElementById("roomExportModal")?.addEventListener("click", (e) => {
@@ -1707,19 +1705,6 @@ const EXTRA_I18N = {
  initTandemSideDragSwap();
  setTandemMode("flip");
 
- document.getElementById("roomMeetingToggleBtn")?.addEventListener("click", () => {
- roomMeetingMode = !roomMeetingMode;
- const btn = document.getElementById("roomMeetingToggleBtn");
- btn.classList.toggle("active", roomMeetingMode);
- btn.textContent = roomMeetingMode ? t("roomMeetingOn") : t("roomMeetingOff");
- setRoomComposerRole(roomMeetingMode ? "interpreter" : "participant");
- saveLastRoomSessionMeta();
- renderRoomFeed({ force: true });
- });
- document.getElementById("roomFilterLangSelect")?.addEventListener("change", (e) => {
- roomActiveFilter = e.target.value || "all";
- renderRoomFeed({ force: true });
- });
  document.getElementById("roomExportPdfBtn")?.addEventListener("click", openRoomExportModal);
 
  let roomTypingStopTimer = null;
@@ -1732,7 +1717,7 @@ const EXTRA_I18N = {
 
  const sendRoomMessage = async () => {
  if (!activeRoomCode) {
- showAppToast("Bitte zuerst einem Raum beitreten oder einen neuen Raum erstellen.");
+ showAppToast(t("toastJoinRoomFirst"));
  toggleRoomSetupPanel(true);
  return;
  }
@@ -1744,7 +1729,7 @@ const EXTRA_I18N = {
  const waitMs = getRoomChatCooldownRemainingMs();
  if (waitMs > 0) {
  updateRoomSendCooldownUI();
- showAppToast(`Kurz durchatmen: max. 3 Chat-Nachrichten pro Minute (noch ${Math.ceil(waitMs / 1000)} Sek.) — so bleibt der Feed ruhig.`);
+ showAppToast(t("toastChatRateLimit").replace("{s}", Math.ceil(waitMs / 1000)));
  return;
  }
  recordRoomChatSendTimestamp();
@@ -1773,7 +1758,7 @@ const EXTRA_I18N = {
  localStorage.setItem(key, JSON.stringify(msgs.slice(-ROOM_MAX_MESSAGES)));
  saveLastRoomSessionMeta();
  } catch (_) {
- showAppToast("Hinweis: Lokaler Speicher voll — bitte Protokoll bald exportieren.");
+ showAppToast(t("toastStorageFull"));
  }
  renderRoomFeed({ force: true, scrollToBottom: true, skipRemote: true });
  if (isSupabaseConfigured()) {
@@ -1912,6 +1897,34 @@ const EXTRA_I18N = {
  return;
  }
  if (e.key === "Escape") {
+ if (!document.getElementById("audioHelpModal")?.classList.contains("hidden")) {
+ if (typeof closeAudioHelpModal === "function") closeAudioHelpModal();
+ else document.getElementById("audioHelpModal")?.classList.add("hidden");
+ return;
+ }
+ if (!document.getElementById("roomTableBuilderModal")?.classList.contains("hidden")) {
+ if (typeof closeRoomTableBuilder === "function") closeRoomTableBuilder();
+ else document.getElementById("roomTableBuilderModal")?.classList.add("hidden");
+ return;
+ }
+ if (!document.getElementById("roomQrModal")?.classList.contains("hidden")) {
+ closeRoomQrModal();
+ return;
+ }
+ if (!document.getElementById("roomEditMsgModal")?.classList.contains("hidden")) {
+ if (typeof closeRoomEditMsgModal === "function") closeRoomEditMsgModal();
+ else document.getElementById("roomEditMsgModal")?.classList.add("hidden");
+ return;
+ }
+ if (!document.getElementById("roomExportModal")?.classList.contains("hidden")) {
+ if (typeof closeRoomExportModal === "function") closeRoomExportModal();
+ else document.getElementById("roomExportModal")?.classList.add("hidden");
+ return;
+ }
+ if (!document.getElementById("threadDeleteConfirmModal")?.classList.contains("hidden")) {
+ document.getElementById("threadDeleteConfirmModal")?.classList.add("hidden");
+ return;
+ }
  if (!document.getElementById("icebreakerModal")?.classList.contains("hidden")) {
  closeIcebreakerModal();
  return;
@@ -1925,11 +1938,15 @@ const EXTRA_I18N = {
  return;
  }
  if (document.getElementById("cloudNumpadPopout")?.classList.contains("is-open")) {
- if (typeof toggleNumpadPopout === "function") toggleNumpadPopout(false);
+ if (typeof window.toggleNumpadPopout === "function") window.toggleNumpadPopout(false);
  return;
  }
- if (!document.getElementById("roomQrModal")?.classList.contains("hidden")) {
- closeRoomQrModal();
+ if (!document.getElementById("cloudThreadPopout")?.classList.contains("hidden")) {
+ if (typeof window.toggleCloudThreadPopout === "function") window.toggleCloudThreadPopout(false);
+ return;
+ }
+ if (!document.getElementById("dialogFilterBar")?.classList.contains("hidden")) {
+ if (typeof window.setDialogSearchOpen === "function") window.setDialogSearchOpen(false);
  return;
  }
  closeDialogGraphOverlay();
@@ -2070,7 +2087,7 @@ const EXTRA_I18N = {
  settings.uiScale = sc;
  applyUiScale(sc);
  persistSettings();
- showAppToast(`Schriftgröße: ${btn.textContent}`);
+ showAppToast(t("toastFontScale").replace("{val}", btn.textContent));
  });
  });
  applyMotionMode(settings.motionMode || "auto");
@@ -2175,7 +2192,6 @@ const EXTRA_I18N = {
  function setNativeLanguage(langCode) {
  if (!AppState.isValidLang(langCode)) return;
  try { localStorage.setItem(SEEN_NATIVE_KEY, "1"); } catch (_) {}
- document.getElementById("firstVisitNativeBanner")?.classList.add("hidden");
  AppState.set({ appLang: langCode }, { origin: "nativePicker", syncSourceWithApp: true, force: true });
  }
 
@@ -2199,8 +2215,6 @@ const EXTRA_I18N = {
  if (key) el.placeholder = t(key);
  });
 
- const heroEl = document.getElementById("heroTitleHtml");
- if (heroEl) heroEl.innerHTML = t("heroTitle");
  const aboutSloganEl = document.getElementById("aboutAppSlogan");
  if (aboutSloganEl) aboutSloganEl.innerHTML = t("heroTitle");
 
@@ -2275,8 +2289,6 @@ const EXTRA_I18N = {
  if (rPron) rPron.placeholder = t("roomPronounsPh");
  const rMsg = document.getElementById("roomMsgInput");
  if (rMsg) rMsg.placeholder = t("roomComposerPh");
- const rMeetBtn = document.getElementById("roomMeetingToggleBtn");
- if (rMeetBtn) rMeetBtn.textContent = roomMeetingMode ? t("roomMeetingOn") : t("roomMeetingOff");
  if (!activeRoomCode && typeof setRoomSyncStatus === "function") {
  setRoomSyncStatus("idle", "");
  }
@@ -2604,24 +2616,7 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
  }
 
  function updateEngineUI() {
- const dashBadge = document.getElementById("dashEngineBadge");
- if (!dashBadge) return;
- if (!isOnlineTranslateAllowed()) {
- dashBadge.textContent = settings.offlineOnlyMode ? "100 % Offline-Modus" : "Nur Offline-Sätze";
- dashBadge.className = "badge ok";
- return;
- }
- const hasGemini = settings.provider === "gemini" && !!settings.gmKey;
- if (hasGemini) {
- dashBadge.textContent = t("badgeGemini");
- dashBadge.className = "badge ai";
- } else if (settings.provider === "libretranslate") {
- dashBadge.textContent = "Engine: LibreTranslate";
- dashBadge.className = "badge";
- } else {
- dashBadge.textContent = t("badgeReady");
- dashBadge.className = "badge ok";
- }
+ // Status wird direkt über Einstellungen & Datenschutz-Schalter geführt
  }
 
  function getAllPhrases() {
@@ -2868,11 +2863,13 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
  }
 
  function resetCustomPhrases() {
- if (!confirm("Möchtest du deine selbst gespeicherten Lernkarten und eigenen Schnellwahl-Favoriten wirklich löschen?")) return;
+ if (!confirm(t("confirmResetCustom"))) return;
  localStorage.removeItem(CUSTOM_PHRASES_KEY);
  localStorage.removeItem(QUICK_OWN_KEY);
+ localStorage.removeItem("merhablah_v14_custom_dialog_nodes");
  if (activeCloudMode) renderQuickCloud();
  if (document.getElementById("view-learn")?.classList.contains("active")) renderFlashcard();
+ if (typeof renderDashboard === "function") renderDashboard();
  showAppToast(t("alertCleared"));
  }
 
@@ -3045,6 +3042,10 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
  customDialogNodes: getCustomDialogNodes(),
  threads: JSON.parse(localStorage.getItem("merhablah_threads_v1") || "null"),
  sprintBest: Number(localStorage.getItem("merhablah_v14_sprint_best") || 0),
+ learnDecks: JSON.parse(localStorage.getItem("merhablah_learn_decks_v1") || "null"),
+ protocolPresets: JSON.parse(localStorage.getItem("merhablah_protocol_presets_v1") || "null"),
+ crosswordState: JSON.parse(localStorage.getItem("merhablah_cw_state_v1") || "null"),
+ phraseFreq: JSON.parse(localStorage.getItem("merhablah_v13_phrase_freq") || "null"),
  rooms
  }
  };
@@ -3062,7 +3063,7 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
  a.remove();
  URL.revokeObjectURL(url);
  const st = document.getElementById("backupStatusText");
- if (st) st.textContent = "✅ Backup-Datei heruntergeladen.";
+ if (st) st.textContent = t("toastBackupDone");
  }
 
  function importBackupJson(file) {
@@ -3073,7 +3074,7 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
  try {
  const parsed = JSON.parse(String(reader.result || "{}"));
  if (parsed.app !== "MerhaBlah" || !parsed.data || typeof parsed.data !== "object") {
- throw new Error("Ungültiges MerhaBlah-Backup-Format.");
+ throw new Error(t("toastBackupInvalid"));
  }
  const d = parsed.data;
  if (d.settings && typeof d.settings === "object") {
@@ -3104,6 +3105,18 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
  if (typeof d.sprintBest === "number" && d.sprintBest > 0) {
  localStorage.setItem("merhablah_v14_sprint_best", String(Math.floor(d.sprintBest)));
  }
+ if (Array.isArray(d.learnDecks)) {
+ localStorage.setItem("merhablah_learn_decks_v1", JSON.stringify(d.learnDecks));
+ }
+ if (d.protocolPresets && typeof d.protocolPresets === "object") {
+ localStorage.setItem("merhablah_protocol_presets_v1", JSON.stringify(d.protocolPresets));
+ }
+ if (d.crosswordState && typeof d.crosswordState === "object") {
+ localStorage.setItem("merhablah_cw_state_v1", JSON.stringify(d.crosswordState));
+ }
+ if (d.phraseFreq && typeof d.phraseFreq === "object") {
+ localStorage.setItem("merhablah_v13_phrase_freq", JSON.stringify(d.phraseFreq));
+ }
  if (d.rooms && typeof d.rooms === "object") {
  Object.entries(d.rooms).forEach(([k, val]) => {
  if (k.startsWith("merhablah_room_") && Array.isArray(val)) {
@@ -3123,9 +3136,9 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
  document.querySelectorAll(".accent-swatch-btn").forEach((b) => b.classList.toggle("active", b.dataset.accent === (settings.accentColor || "lime")));
  applyUILanguage(AppState.appLang, false);
  openSettings();
- if (st) st.textContent = `✅ Backup erfolgreich wiederhergestellt (${parsed.exportedAt ? parsed.exportedAt.slice(0, 10) : "OK"}).`;
+ if (st) st.textContent = t("toastBackupRestored").replace("{date}", parsed.exportedAt ? parsed.exportedAt.slice(0, 10) : "OK");
  } catch (err) {
- if (st) st.textContent = `⚠️ Import fehlgeschlagen: ${err.message}`;
+ if (st) st.textContent = t("toastBackupFailed").replace("{msg}", err.message);
  }
  };
  reader.readAsText(file);
@@ -3311,11 +3324,11 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
 
  function startVoiceInput(btnEl, targetInputEl, langCode, onResultCallback) {
  if (!isVoiceInputAllowed()) {
- showAppToast("Mikrofon-Spracheingabe ist in den Datenschutz-Einstellungen ausgeschaltet.");
+ showAppToast(t("toastVoiceDisabled"));
  return;
  }
  if (!SpeechRecCtor || !targetInputEl) {
- showAppToast("Browser-Spracheingabe nicht verfügbar – Tipp: Nutze die Diktierfunktion deiner Tastatur oder Chrome/Edge über HTTPS.");
+ showAppToast(t("toastVoiceUnavailable"));
  return;
  }
  if (activeMicBtn === btnEl) {
@@ -3326,10 +3339,10 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
 
  if (location.protocol === "file:" && !micLocalFileHintShown) {
  micLocalFileHintShown = true;
- showAppToast("Hinweis: Wenn MerhaBlah als lokale Datei geöffnet wird, fragt Chrome oft neu nach dem Mikrofon – online (HTTPS) bleibt deine Erlaubnis gespeichert.");
+ showAppToast(t("toastVoiceLocalTip"));
  } else if (MIC_UNSUPPORTED_HINT_LANGS.has(langCode)) {
  const ln = LANG_META[langCode]?.name || langCode;
- showAppToast(`Hinweis: Browser-Spracherkennung unterstützt ${ln} oft noch nicht – alternativ Tastatur-Diktat nutzen.`);
+ showAppToast(t("toastVoiceLangUnsupported").replace("{lang}", ln));
  }
 
  try {
@@ -3377,16 +3390,16 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
  stopVoiceInput();
  if (err === "not-allowed" || err === "service-not-allowed") {
  showAppToast(ios
- ? "Mikrofon blockiert – Tipp: Auf iOS einfach das Mikrofon deiner Tastatur nutzen oder Mikrofon in Safari erlauben."
- : "Mikrofon-Zugriff abgelehnt – bitte im Browser erlauben (dauerhaft gespeichert über HTTPS).");
+ ? t("toastVoiceBlocked")
+ : t("toastVoiceBlocked"));
  } else if (err === "language-not-supported") {
- showAppToast("Diese Sprache wird von der Browser-Spracherkennung nicht unterstützt – nutze ggf. die Tastatur-Diktierfunktion.");
+ showAppToast(t("toastVoiceLangUnsupported").replace("{lang}", LANG_META[langCode]?.name || langCode));
  } else if (err === "network") {
- showAppToast("Keine Verbindung zur Browser-Spracherkennung – bitte Internet prüfen oder tippen.");
+ showAppToast(t("toastVoiceNoNet"));
  } else if (err === "no-speech") {
- showAppToast("Keine Sprache erkannt – einfach erneut tippen oder Tastatur-Diktat nutzen.");
+ showAppToast(t("toastVoiceNoSpeech"));
  } else if (err && err !== "aborted") {
- showAppToast("Spracheingabe beendet – Tipp: Am stabilsten in Chrome/Edge über HTTPS oder per Tastatur-Diktat.");
+ showAppToast(t("toastVoiceStopped"));
  }
  };
 
@@ -3402,7 +3415,7 @@ function toggleProtectedContactEmail(slotEl, triggerBtn) {
  resetSilenceStop();
  } catch (_) {
  stopVoiceInput();
- showAppToast("Spracheingabe konnte nicht gestartet werden – Tipp: Nutze das Tastatur-Mikrofon oder Chrome/Edge über HTTPS.");
+ showAppToast(t("toastVoiceStartError"));
  }
  }
 

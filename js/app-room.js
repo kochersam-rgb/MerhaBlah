@@ -1009,8 +1009,6 @@
  function setRoomComposerRole(role) {
  roomComposerRole = role === "interpreter" ? "interpreter" : "participant";
  const btn = document.getElementById("roomRoleQuickBtn");
- const sel = document.getElementById("roomMeetingRoleSelect");
- if (sel) sel.value = roomComposerRole;
  if (btn) {
  const isProto = roomComposerRole === "interpreter";
  btn.classList.toggle("is-protocol", isProto);
@@ -1085,14 +1083,9 @@
  const meta = JSON.parse(localStorage.getItem(ROOM_LAST_SESSION_KEY) || "null");
  if (!meta?.code) return;
  roomMeetingMode = !!meta.meetingMode;
- const mBtn = document.getElementById("roomMeetingToggleBtn");
- if (mBtn) {
- mBtn.classList.toggle("active", roomMeetingMode);
- mBtn.textContent = roomMeetingMode ? t("roomMeetingOn") : t("roomMeetingOff");
- }
  setRoomComposerRole(meta.role || "participant");
  joinRoom(meta.code);
- showAppToast(`Sitzung ${meta.code} wiederhergestellt ✓`);
+ showAppToast(t("toastRoomRestored").replace("{code}", meta.code));
  } catch (_) {}
  }
 
@@ -1125,7 +1118,7 @@
  if (urlRoom) {
  switchTab("room");
  joinRoom(urlRoom);
- showAppToast(`Raum ${urlRoom.toUpperCase()} per Link geöffnet ✓`);
+ showAppToast(t("toastRoomOpenedLink").replace("{code}", urlRoom.toUpperCase()));
  } else {
  checkRoomRecoveryOffer();
  }
@@ -1352,7 +1345,7 @@
  toggleRoomSetupPanel(true);
  renderRoomFeed({ force: true, skipRemote: true });
  checkRoomRecoveryOffer();
- showAppToast(`Raum ${oldCode} verlassen (Verlauf bleibt lokal gesichert).`);
+ showAppToast(t("toastRoomLeft").replace("{code}", oldCode));
  }
 
  window.addEventListener("pagehide", () => {
@@ -1676,7 +1669,7 @@
  async function joinRoom(code, opts = {}) {
  const clean = String(code || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 32);
  if (clean.length < 4) {
- showAppToast("Raum-Code muss mindestens 4 Zeichen lang sein (oder „Neuer Raum“ wählen).");
+ showAppToast(t("toastRoomCodeShort"));
  return;
  }
  if (activeRoomCode && activeRoomCode !== clean && isSupabaseConfigured()) {
@@ -2129,7 +2122,7 @@
  if (du) du.value = "";
  renderProtoWorkspaceList();
  updateProtoCharEstimate();
- showAppToast("Manueller Eintrag ins Protokoll übernommen ✓");
+ showAppToast(t("toastProtoManualAdded"));
  }
 
  function renderProtoColorPickers(selectedId) {
@@ -2441,7 +2434,7 @@
 
  if (format === "pdf") {
  const win = window.open("", "_blank");
- if (!win) { showAppToast("Pop-up blockiert — bitte für Druckansicht erlauben."); return; }
+ if (!win) { showAppToast(t("toastPopupBlocked")); return; }
 
  const col = getProtoColorPreset(tpl.colorPreset);
  const mode = tpl.layoutMode === "B" ? "B" : "A";
@@ -3107,7 +3100,7 @@
  roomChannel?.postMessage({ type: "sync", sessionId: roomSessionId });
  toggleRoomAgendaPanel(false);
  renderRoomFeed({ force: true, scrollToBottom: true });
- showAppToast(`Traktandum ${idx + 1} als Thema in den Chat gesetzt ✓`);
+ showAppToast(t("toastAgendaInChat").replace("{n}", idx + 1));
  }
 
  function renderRoomAgenda() {
@@ -3771,7 +3764,7 @@
  const target = msgs.find((m) => m.id === msgId);
  if (!target) return;
  if (!canEditRoomMessage(target)) {
- showAppToast("Fremde Wortmeldungen können nicht bearbeitet werden.");
+ showAppToast(t("toastCannotEditForeign"));
  return;
  }
  editingRoomMsgId = msgId;
@@ -3992,7 +3985,7 @@
  presets[clean] = tpl;
  try { localStorage.setItem(ROOM_TPL_PRESETS_KEY, JSON.stringify(presets)); } catch (_) {}
  renderRoomTemplatePresetSelect(clean);
- showAppToast(`Preset „${clean}“ gespeichert ✓`);
+ showAppToast(t("toastPresetSaved").replace("{name}", clean));
  }
 
  function loadRoomTemplatePresetByName(name) {
@@ -4008,26 +4001,26 @@
  writeRoomTemplateToUI(merged);
  saveRoomTemplateDirect(merged);
  updateProtoStudioDesignUI(merged);
- showAppToast(`Preset „${name}“ geladen.`);
+ showAppToast(t("toastPresetLoaded").replace("{name}", name));
  }
  }
 
  function deleteSelectedRoomTemplatePreset() {
  const sel = document.getElementById("roomTplPresetSelect");
  const name = sel?.value || "";
- if (!name) { showAppToast("Bitte zuerst ein gespeichertes Preset auswählen."); return; }
+ if (!name) { showAppToast(t("toastPresetPickFirst")); return; }
  const presets = getRoomTemplatePresets();
  delete presets[name];
  try { localStorage.setItem(ROOM_TPL_PRESETS_KEY, JSON.stringify(presets)); } catch (_) {}
  renderRoomTemplatePresetSelect("");
- showAppToast(`Preset „${name}“ gelöscht.`);
+ showAppToast(t("toastPresetDeleted").replace("{name}", name));
  }
 
  function exportRoomTemplateJson() {
  const tpl = saveRoomTemplateFromUI();
  const safeTitle = (tpl.title || "Vorlage").replace(/[^A-Za-z0-9_-]+/g, "_").slice(0, 32);
  downloadTextFile(`MerhaBlah_Vorlage_${safeTitle}.json`, JSON.stringify({ merhablahProtocolTemplate: 2, template: tpl }, null, 2), "application/json;charset=utf-8");
- showAppToast("Vorlage heruntergeladen ✓");
+ showAppToast(t("toastTemplateDownloaded"));
  }
 
  function importRoomTemplateJson(ev) {
@@ -4043,9 +4036,9 @@
  writeRoomTemplateToUI(merged);
  saveRoomTemplateDirect(merged);
  updateProtoStudioDesignUI(merged);
- showAppToast("Vorlage geladen ✓");
+ showAppToast(t("toastTemplateLoaded"));
  } catch (_) {
- showAppToast("Datei konnte nicht als Protokollvorlage gelesen werden.");
+ showAppToast(t("toastTemplateInvalid"));
  }
  ev.target.value = "";
  };
