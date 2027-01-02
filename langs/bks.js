@@ -679,7 +679,13 @@ window.MERHABLAH_LANGS.bks = {
     "toastThreadDeleted": "Nit obrisana / ispražnjena.",
     "toastThreadAdded": "Dodano u nit ✓",
     "toastMinOneDeck": "Najmanje jedan špil kartica mora ostati aktivan.",
-    "toastNoTranslationToSave": "Još nema prevedene rečenice za spremanje."
+    "toastNoTranslationToSave": "Još nema prevedene rečenice za spremanje.",
+    "coreWordsTitle": "Ključne riječi",
+    "coreHintLongPress": "Dodir = prikaži · Drži = zakači",
+    "threadPresetsTitle": "✨ Svakodnevni predlošci (8)",
+    "threadPresetsBtn": "✨ Predlošci",
+    "threadPresetLoadedToast": "Predložak „{name}“ dodan kao nit ✓",
+    "threadPresetStepsFmt": "{n} koraka"
   },
   "phrases": {
     "cat1": "Direktni odgovori, reakcije & količine",

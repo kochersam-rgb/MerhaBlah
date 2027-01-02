@@ -573,7 +573,13 @@ window.MERHABLAH_LANGS.en = {
     "toastThreadDeleted": "Thread deleted / cleared.",
     "toastThreadAdded": "Added to thread ✓",
     "toastMinOneDeck": "At least one flashcard deck must stay active.",
-    "toastNoTranslationToSave": "No translated phrase to save yet."
+    "toastNoTranslationToSave": "No translated phrase to save yet.",
+    "coreWordsTitle": "Core words",
+    "coreHintLongPress": "Tap = show · Hold = pin",
+    "threadPresetsTitle": "✨ Everyday templates (8)",
+    "threadPresetsBtn": "✨ Templates",
+    "threadPresetLoadedToast": "Template “{name}” added as thread ✓",
+    "threadPresetStepsFmt": "{n} steps"
   },
   "phrases": {
     "cat1": "Quick Replies, Reactions & Quantities",

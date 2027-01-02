@@ -679,7 +679,13 @@ window.MERHABLAH_LANGS.ar = {
     "toastThreadDeleted": "تم حذف أو تفريغ الخيط.",
     "toastThreadAdded": "تمت الإضافة إلى الخيط ✓",
     "toastMinOneDeck": "يجب أن تبقى مجموعة بطاقات واحدة نشطة على الأقل.",
-    "toastNoTranslationToSave": "لا توجد جملة مترجمة للحفظ بعد."
+    "toastNoTranslationToSave": "لا توجد جملة مترجمة للحفظ بعد.",
+    "coreWordsTitle": "كلمات أساسية",
+    "coreHintLongPress": "نقر = عرض · مطوّل = تثبيت",
+    "threadPresetsTitle": "✨ قوالب يومية (8)",
+    "threadPresetsBtn": "✨ قوالب",
+    "threadPresetLoadedToast": "تم إنشاء خيط من قالب «{name}» ✓",
+    "threadPresetStepsFmt": "{n} خطوات"
   },
   "phrases": {
     "cat1": "ردود مباشرة، تفاعلات وكميات",

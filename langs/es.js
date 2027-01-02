@@ -679,7 +679,13 @@ window.MERHABLAH_LANGS.es = {
     "toastThreadDeleted": "Guía eliminada / vaciada.",
     "toastThreadAdded": "Añadido a la guía ✓",
     "toastMinOneDeck": "Al menos un mazo de tarjetas debe quedar activo.",
-    "toastNoTranslationToSave": "Todavía no hay ninguna frase traducida para guardar."
+    "toastNoTranslationToSave": "Todavía no hay ninguna frase traducida para guardar.",
+    "coreWordsTitle": "Palabras clave",
+    "coreHintLongPress": "Tocar = ver · Mantener = fijar",
+    "threadPresetsTitle": "✨ Plantillas diarias (8)",
+    "threadPresetsBtn": "✨ Plantillas",
+    "threadPresetLoadedToast": "Plantilla «{name}» creada como guía ✓",
+    "threadPresetStepsFmt": "{n} pasos"
   },
   "phrases": {
     "cat1": "Respuestas rápidas, reacciones y cantidades",

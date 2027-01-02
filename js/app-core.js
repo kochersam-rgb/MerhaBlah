@@ -1945,6 +1945,10 @@ const EXTRA_I18N = {
  if (typeof window.toggleCloudThreadPopout === "function") window.toggleCloudThreadPopout(false);
  return;
  }
+ if (!document.getElementById("cloudCorePopout")?.classList.contains("hidden")) {
+ if (typeof window.toggleCoreWordsPopout === "function") window.toggleCoreWordsPopout(false);
+ return;
+ }
  if (!document.getElementById("dialogFilterBar")?.classList.contains("hidden")) {
  if (typeof window.setDialogSearchOpen === "function") window.setDialogSearchOpen(false);
  return;

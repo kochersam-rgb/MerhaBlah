@@ -573,7 +573,13 @@ window.MERHABLAH_LANGS.ary = {
     "toastThreadDeleted": "تمسح أو تخوى الخيط.",
     "toastThreadAdded": "تزاد للخيط ✓",
     "toastMinOneDeck": "خاص تبقى مجموعة بطاقات وحدة شاعلة على الأقل.",
-    "toastNoTranslationToSave": "مازال ما كاينة حتى جملة مترجمة للحفظ."
+    "toastNoTranslationToSave": "مازال ما كاينة حتى جملة مترجمة للحفظ.",
+    "coreWordsTitle": "كلمات أساسية",
+    "coreHintLongPress": "بركة = بان · طويلة = تثبيت",
+    "threadPresetsTitle": "✨ نماذج يومية (8)",
+    "threadPresetsBtn": "✨ نماذج",
+    "threadPresetLoadedToast": "تزاد النموذج «{name}» كخيط ✓",
+    "threadPresetStepsFmt": "{n} خطوات"
   },
   "phrases": {
     "cat1": "أجوبة سريعة، ردود فعل وكميات",

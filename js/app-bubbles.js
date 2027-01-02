@@ -19,6 +19,8 @@
  let currentTemplateVal = undefined;
  let currentCustomText = null;
  let currentCustomFollowups = [];
+ let currentAacItem = null; // v15.15: { wordMap, basePhraseId?, baseTemplateVal? } für 100 % Offline-17-Sprachen-Kernwörter & Blumensträuße
+ let activeBouquetId = null; // v15.15: aktiver 1-Wort-Kontext-Blumenstrauß
  let dialogHistoryStack = [];
  let dialogForwardStack = [];
  let dialogFilterQuery = "";
@@ -697,7 +699,9 @@
  currentPhraseId,
  currentTemplateVal,
  currentCustomText,
- currentCustomFollowups: [...currentCustomFollowups]
+ currentCustomFollowups: [...currentCustomFollowups],
+ currentAacItem: currentAacItem ? { ...currentAacItem } : null,
+ activeBouquetId
  };
  }
 
@@ -711,10 +715,12 @@
  currentTemplateVal = snap.currentTemplateVal;
  currentCustomText = snap.currentCustomText;
  currentCustomFollowups = Array.isArray(snap.currentCustomFollowups) ? [...snap.currentCustomFollowups] : [];
+ currentAacItem = snap.currentAacItem || null;
+ activeBouquetId = snap.activeBouquetId || null;
  }
 
  function canDialogNavigateBack() {
- const atRoot = cloudLevel === 0 && !dialogFilterQuery.trim();
+ const atRoot = cloudLevel === 0 && !activeBouquetId && !dialogFilterQuery.trim();
  return !(atRoot && dialogHistoryStack.length === 0);
  }
 
@@ -726,7 +732,7 @@
  const backBtn = document.getElementById("semiNavBackBtn");
  const catsBtn = document.getElementById("semiNavCatsBtn");
  const fwdBtn = document.getElementById("semiNavFwdBtn");
- const atRoot = cloudLevel === 0 && !dialogFilterQuery.trim();
+ const atRoot = cloudLevel === 0 && !activeBouquetId && !dialogFilterQuery.trim();
  const canBack = canDialogNavigateBack();
  const canFwd = canDialogNavigateForward();
  if (backBtn) backBtn.disabled = !canBack;
@@ -782,6 +788,12 @@
  renderDialogOverlayView();
  return;
  }
+ if (activeBouquetId) {
+ dialogForwardStack.push(captureDialogSnapshot());
+ activeBouquetId = null;
+ renderDialogOverlayView();
+ return;
+ }
  if (dialogHistoryStack.length) {
  dialogForwardStack.push(captureDialogSnapshot());
  restoreDialogSnapshot(dialogHistoryStack.pop());
@@ -831,6 +843,8 @@
  currentTemplateVal = undefined;
  currentCustomText = null;
  currentCustomFollowups = [];
+ currentAacItem = null;
+ activeBouquetId = null;
  dialogHistoryStack = [];
  dialogFilterQuery = "";
  const fInp = document.getElementById("dialogFilterInput");
@@ -840,8 +854,41 @@
  renderDialogOverlayView();
  }
 
+ // v15.15: Kombiniert aktiven Satz + 1-Wort-Blumenstrauß 100 % offline in allen 17 Sprachen
+ function combinePhraseWithWord(baseTxt, wordTxt) {
+ const b = String(baseTxt || "").trim();
+ const w = String(wordTxt || "").trim();
+ if (!b) return w;
+ if (!w) return b;
+ if (/…|\.\.\./.test(b)) return b.replace(/…|\.\.\./, w);
+ return `${b.replace(/[?.!؟]+$/, "")}: ${w}`;
+ }
+
+ function buildAacI18nMap(aacItem) {
+ if (!aacItem || !aacItem.wordMap) return null;
+ const out = {};
+ Object.keys(aacItem.wordMap).forEach((lc) => {
+ const w = aacItem.wordMap[lc];
+ if (aacItem.basePhraseId) {
+ const base = getDialogText(aacItem.basePhraseId, lc, aacItem.baseTemplateVal);
+ out[lc] = combinePhraseWithWord(base, w);
+ } else {
+ out[lc] = w;
+ }
+ });
+ return out;
+ }
+
  function getCurrentActiveText(langCode) {
  if (currentCustomText) return currentCustomText;
+ if (currentAacItem && currentAacItem.wordMap) {
+ const w = currentAacItem.wordMap[langCode] || currentAacItem.wordMap.de || currentAacItem.wordMap.en || "";
+ if (currentAacItem.basePhraseId) {
+ const base = getDialogText(currentAacItem.basePhraseId, langCode, currentAacItem.baseTemplateVal);
+ return combinePhraseWithWord(base, w);
+ }
+ return w;
+ }
  if (!currentPhraseId) return "";
  return getDialogText(currentPhraseId, langCode, currentTemplateVal);
  }
@@ -856,8 +903,9 @@
  : getCurrentActiveText(tgtLang);
  const pronText = buildFastBubblePronunciation(tgtText, tgtLang);
  return {
- phraseId: currentPhraseId || null,
- templateVal: currentTemplateVal || null,
+ phraseId: currentAacItem ? null : (currentPhraseId || null),
+ templateVal: currentAacItem ? null : (currentTemplateVal || null),
+ i18n: currentAacItem ? buildAacI18nMap(currentAacItem) : null,
  srcLang: uiLang,
  tgtLang,
  srcText,
@@ -1439,7 +1487,7 @@
  let primaryCardSpeakLang = null;
  let primaryCardSpeakTextGetter = null;
 
- // v15.14: Zentrale Popout-Steuerung — 123, Fäden & Suche schließen sich immer garantiert gegenseitig
+ // v15.14/v15.15: Zentrale Popout-Steuerung — 123, Kernwörter, Fäden & Suche schließen sich immer garantiert gegenseitig
  function closeAllCloudPopouts(except) {
  if (except !== "numpad" && window.isNumpadPopoutOpen && typeof toggleNumpadPopout === "function") {
  toggleNumpadPopout(false);
@@ -1448,12 +1496,73 @@
  const tPop = document.getElementById("cloudThreadPopout");
  if (tPop && !tPop.classList.contains("hidden")) window.toggleCloudThreadPopout(false);
  }
+ if (except !== "core") {
+ const cPop = document.getElementById("cloudCorePopout");
+ if (cPop && !cPop.classList.contains("hidden")) toggleCoreWordsPopout(false);
+ }
  if (except !== "search") {
  const sBar = document.getElementById("dialogFilterBar");
  if (sBar && !sBar.classList.contains("hidden")) setDialogSearchOpen(false);
  }
  }
  window.closeAllCloudPopouts = closeAllCloudPopouts;
+
+ // v15.15: Festes Kernwörter-Popout (24 universelle Bausteine auf festen Motor-Planning-Plätzen)
+ function renderCoreWordsPopout() {
+ const grid = document.getElementById("cloudCoreGrid");
+ const words = window.MERHABLAH_CORE_WORDS;
+ if (!grid || !Array.isArray(words)) return;
+ const uiLang = AppState.appLang || "de";
+ const dir = LANG_META[uiLang]?.dir || "ltr";
+ grid.innerHTML = "";
+ words.forEach((cw) => {
+ const btn = document.createElement("button");
+ btn.type = "button";
+ btn.className = `cloud-core-cell grp-${cw.group || "resp"}`;
+ btn.dir = dir;
+ btn.textContent = cw.t?.[uiLang] || cw.t?.de || cw.id;
+ btn.addEventListener("click", (ev) => {
+ ev.stopPropagation();
+ if (btn._longPressFiredAt && Date.now() - btn._longPressFiredAt < 650) return;
+ currentAacItem = { wordMap: cw.t };
+ currentCustomText = null;
+ renderActiveDialogCard();
+ triggerCardToolbarWave();
+ toggleCoreWordsPopout(false);
+ });
+ attachBubbleLongPressPin(btn, () => {
+ const tgtLang = AppState.defaultTargetLang || "en";
+ const srcText = cw.t?.[uiLang] || cw.t?.de || "";
+ const tgtText = cw.t?.[tgtLang] || cw.t?.en || srcText;
+ return {
+ phraseId: null,
+ templateVal: null,
+ i18n: { ...cw.t },
+ srcLang: uiLang,
+ tgtLang,
+ srcText,
+ tgtText,
+ pronText: buildFastBubblePronunciation(tgtText, tgtLang)
+ };
+ });
+ grid.appendChild(btn);
+ });
+ }
+
+ function toggleCoreWordsPopout(forceOpen) {
+ const pop = document.getElementById("cloudCorePopout");
+ const btn = document.getElementById("cloudCoreMiniBtn");
+ if (!pop) return;
+ const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : pop.classList.contains("hidden");
+ if (shouldOpen) {
+ closeAllCloudPopouts("core");
+ renderCoreWordsPopout();
+ }
+ pop.classList.toggle("hidden", !shouldOpen);
+ btn?.classList.toggle("active", shouldOpen);
+ btn?.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+ }
+ window.toggleCoreWordsPopout = toggleCoreWordsPopout;
 
  function setDialogSearchOpen(open) {
  const bar = document.getElementById("dialogFilterBar");
@@ -1482,7 +1591,7 @@
  const topSpeakBtn = document.getElementById("dialogCardSpeakBtn");
  if (!card || !srcTextEl || !gridEl) return;
 
- if (!currentPhraseId && !currentCustomText) {
+ if (!currentPhraseId && !currentCustomText && !currentAacItem) {
  setDialogActiveCardVisible(false);
  return;
  }
@@ -1611,6 +1720,8 @@
  currentPhraseId = phraseId || null;
  currentTemplateVal = templateVal;
  currentCustomText = customText || null;
+ currentAacItem = null;
+ activeBouquetId = null;
  currentCustomFollowups = Array.isArray(customFollowups) ? customFollowups : [];
  if (typeof resetDialogNumpadState === "function") resetDialogNumpadState(false);
 
@@ -1667,7 +1778,9 @@
  clearTimeout(btn._lpFlashTimer);
  btn._lpFlashTimer = setTimeout(() => btn.classList.remove("is-longpress-pinned"), 520);
  const thName = window.getThreadDisplayName ? window.getThreadDisplayName(window.getActiveThread?.()) : (window.getActiveThread?.()?.name || t("threadDefaultName"));
- showAppToast(res.added ? `An „${thName}“ gepinnt (${res.count}) ✓` : `Aus „${thName}“ entfernt.`);
+ showAppToast(res.added
+ ? t("toastPinnedToThread").replace("{name}", thName).replace("{n}", res.count)
+ : t("toastUnpinnedFromThread").replace("{name}", thName));
  }, 480);
  });
 
@@ -1842,6 +1955,101 @@
  addCustomBtn?.classList.remove("hidden");
  if (heading) heading.textContent = getDialogText(activeCategoryObj.id, uiLang);
 
+ // v15.15: Hilfsfunktionen für Kontext-Blumensträuße & PODD-Querverweise
+ function appendBouquetWordBubble(canvas, wordObj, catId, uiLang, combineWithActive) {
+ const btn = document.createElement("button");
+ btn.type = "button";
+ btn.className = "bubble-chip bouquet-word-bubble";
+ styleBubble(btn, catId);
+ btn.dir = LANG_META[uiLang]?.dir || "ltr";
+ btn.textContent = wordObj.t?.[uiLang] || wordObj.t?.de || wordObj.id;
+ attachSafeBubbleClick(btn, () => {
+ currentAacItem = {
+ wordMap: wordObj.t,
+ basePhraseId: combineWithActive && currentPhraseId ? currentPhraseId : null,
+ baseTemplateVal: combineWithActive && currentPhraseId ? currentTemplateVal : null
+ };
+ currentCustomText = null;
+ renderActiveDialogCard();
+ triggerCardToolbarWave();
+ });
+ attachBubbleLongPressPin(btn, () => {
+ const tgtLang = AppState.defaultTargetLang || "en";
+ const item = {
+ wordMap: wordObj.t,
+ basePhraseId: combineWithActive && currentPhraseId ? currentPhraseId : null,
+ baseTemplateVal: combineWithActive && currentPhraseId ? currentTemplateVal : null
+ };
+ const map = buildAacI18nMap(item);
+ const srcText = map?.[uiLang] || wordObj.t?.[uiLang] || "";
+ const tgtText = map?.[tgtLang] || wordObj.t?.[tgtLang] || srcText;
+ return {
+ phraseId: null,
+ templateVal: null,
+ i18n: map,
+ srcLang: uiLang,
+ tgtLang,
+ srcText,
+ tgtText,
+ pronText: buildFastBubblePronunciation(tgtText, tgtLang)
+ };
+ });
+ canvas.appendChild(btn);
+ }
+
+ function appendPoddLinkBubbles(canvas, catId, uiLang) {
+ const aacCfg = window.MERHABLAH_CATEGORY_AAC?.[catId];
+ if (!aacCfg || !Array.isArray(aacCfg.links)) return;
+ aacCfg.links.forEach((lk) => {
+ const btn = document.createElement("button");
+ btn.type = "button";
+ btn.className = "bubble-chip podd-link-bubble";
+ styleBubble(btn, lk.type === "cat" && lk.target ? lk.target : catId);
+ btn.dir = LANG_META[uiLang]?.dir || "ltr";
+ btn.textContent = lk.label?.[uiLang] || lk.label?.de || "↪";
+ attachSafeBubbleClick(btn, () => {
+ if (lk.type === "cat" && lk.target) {
+ const targetObj = (window.MERHABLAH_DIALOG_TREE || []).find((c) => c.id === lk.target);
+ if (targetObj) {
+ dialogHistoryStack.push(captureDialogSnapshot());
+ dialogForwardStack = [];
+ activeCategoryObj = targetObj;
+ activeBouquetId = null;
+ cloudLevel = 1;
+ activeRootNode = null;
+ currentStageIdx = -1;
+ currentPhraseId = null;
+ currentCustomText = null;
+ currentAacItem = null;
+ setDialogActiveCardVisible(false);
+ renderDialogOverlayView();
+ }
+ } else if (lk.type === "numpad") {
+ toggleNumpadPopout(true);
+ } else if (lk.type === "tandem") {
+ jumpToTandemWithCurrentPhrase();
+ }
+ });
+ canvas.appendChild(btn);
+ });
+ }
+
+ // STUFE 1B (v15.15): GEÖFFNETER 1-WORT-BLUMENSTRAUSS (z. B. Zutaten & Lebensmittel)
+ if (activeBouquetId && window.MERHABLAH_BOUQUETS?.[activeBouquetId]) {
+ const bq = window.MERHABLAH_BOUQUETS[activeBouquetId];
+ const bCatId = activeCategoryObj?.id || "cat5";
+ applyArenaTheme(bCatId);
+ quadBg?.classList.add("hidden");
+ toCatsBtn?.classList.remove("hidden");
+ addCustomBtn?.classList.add("hidden");
+ if (heading) heading.textContent = `${bq.icon || ""} ${bq.label?.[uiLang] || bq.label?.de || activeBouquetId}`.trim();
+ renderActiveDialogCard();
+ (bq.words || []).forEach((w) => appendBouquetWordBubble(canvas, w, bCatId, uiLang, !!currentPhraseId));
+ appendPoddLinkBubbles(canvas, bCatId, uiLang);
+ startCloudAnimation(false);
+ return;
+ }
+
  // STUFE 1: EINSTIEGSSÄTZE DER KATEGORIE + EIGENE SÄTZE (GOLDENE UMRANDUNG)
  if (cloudLevel === 1) {
  setDialogActiveCardVisible(false);
@@ -1944,6 +2152,30 @@
  attachBubbleLongPressPin(btn, () => buildBubbleThreadCandidate({ phraseId: node.id }));
  canvas.appendChild(btn);
  });
+
+ // v15.15: Für AAC-Test-Kategorien (cat5 Einkaufen, cat8 Wohnung/Küche) Blumenstrauß-Hubs & PODD-Querverweise anfügen
+ const aacCfg1 = window.MERHABLAH_CATEGORY_AAC?.[activeCategoryObj.id];
+ if (aacCfg1) {
+ (aacCfg1.bouquets || []).forEach((bId) => {
+ const bq = window.MERHABLAH_BOUQUETS?.[bId];
+ if (!bq) return;
+ const hub = document.createElement("button");
+ hub.type = "button";
+ hub.className = "bubble-chip bouquet-hub-bubble";
+ styleBubble(hub, activeCategoryObj.id);
+ hub.dir = LANG_META[uiLang]?.dir || "ltr";
+ hub.textContent = `${bq.icon || "🌸"} ${bq.label?.[uiLang] || bq.label?.de || bId} (${(bq.words || []).length})`;
+ attachSafeBubbleClick(hub, () => {
+ dialogHistoryStack.push(captureDialogSnapshot());
+ dialogForwardStack = [];
+ activeBouquetId = bId;
+ renderDialogOverlayView();
+ });
+ canvas.appendChild(hub);
+ });
+ appendPoddLinkBubbles(canvas, activeCategoryObj.id, uiLang);
+ }
+
  startCloudAnimation(false);
  return;
  }
@@ -2014,6 +2246,17 @@
  }
  canvas.appendChild(btn);
  });
+ }
+
+ // v15.15: Trichter-Ebene — in AAC-Kategorien blüht direkt der 1-Wort-Kontext-Blumenstrauß + PODD-Querverweise auf!
+ const aacCfg2 = window.MERHABLAH_CATEGORY_AAC?.[activeCatId];
+ if (aacCfg2) {
+ (aacCfg2.bouquets || []).forEach((bId) => {
+ const bq = window.MERHABLAH_BOUQUETS?.[bId];
+ if (!bq || !Array.isArray(bq.words)) return;
+ bq.words.slice(0, 8).forEach((w) => appendBouquetWordBubble(canvas, w, activeCatId, uiLang, true));
+ });
+ appendPoddLinkBubbles(canvas, activeCatId, uiLang);
  }
 
  startCloudAnimation(false);
@@ -2551,10 +2794,24 @@
  ev.stopPropagation();
  toggleNumpadPopout(false);
  });
- ["cloudNumpadPopout", "cloudNumpadMiniBtn", "numpadFloatingStatus", "cloudSearchToggleBtn", "cloudThreadMiniBtn", "cloudThreadPopout", "dialogFilterBar"].forEach((id) => {
+ ["cloudNumpadPopout", "cloudNumpadMiniBtn", "numpadFloatingStatus", "cloudSearchToggleBtn", "cloudThreadMiniBtn", "cloudThreadPopout", "cloudCoreMiniBtn", "cloudCorePopout", "dialogFilterBar"].forEach((id) => {
  document.getElementById(id)?.addEventListener("pointerdown", (ev) => {
  ev.stopPropagation();
  });
+ });
+ document.getElementById("cloudCoreMiniBtn")?.addEventListener("click", (ev) => {
+ ev.stopPropagation();
+ toggleCoreWordsPopout();
+ });
+ document.getElementById("cloudCoreCloseBtn")?.addEventListener("click", (ev) => {
+ ev.stopPropagation();
+ toggleCoreWordsPopout(false);
+ });
+ document.addEventListener("click", (ev) => {
+ const cPop = document.getElementById("cloudCorePopout");
+ if (!cPop || cPop.classList.contains("hidden")) return;
+ if (ev.target.closest("#cloudCorePopout, #cloudCoreMiniBtn")) return;
+ toggleCoreWordsPopout(false);
  });
  document.getElementById("cloudSearchToggleBtn")?.addEventListener("click", (ev) => {
  ev.stopPropagation();

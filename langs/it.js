@@ -679,7 +679,13 @@ window.MERHABLAH_LANGS.it = {
     "toastThreadDeleted": "Filo eliminato / svuotato.",
     "toastThreadAdded": "Aggiunto al filo ✓",
     "toastMinOneDeck": "Almeno un mazzo di schede deve restare attivo.",
-    "toastNoTranslationToSave": "Nessuna frase tradotta da salvare al momento."
+    "toastNoTranslationToSave": "Nessuna frase tradotta da salvare al momento.",
+    "coreWordsTitle": "Parole chiave",
+    "coreHintLongPress": "Tocca = mostra · Tieni = fissa",
+    "threadPresetsTitle": "✨ Modelli quotidiani (8)",
+    "threadPresetsBtn": "✨ Modelli",
+    "threadPresetLoadedToast": "Modello «{name}» aggiunto come filo ✓",
+    "threadPresetStepsFmt": "{n} passi"
   },
   "phrases": {
     "cat1": "Risposte rapide, reazioni & quantità",

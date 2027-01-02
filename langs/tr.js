@@ -573,7 +573,13 @@ window.MERHABLAH_LANGS.tr = {
     "toastThreadDeleted": "Dizi silindi / temizlendi.",
     "toastThreadAdded": "Diziye eklendi ✓",
     "toastMinOneDeck": "En az bir kart destesi aktif kalmalı.",
-    "toastNoTranslationToSave": "Henüz kaydedilecek çevrilmiş cümle yok."
+    "toastNoTranslationToSave": "Henüz kaydedilecek çevrilmiş cümle yok.",
+    "coreWordsTitle": "Temel sözler",
+    "coreHintLongPress": "Dokun = göster · Basılı = sabitle",
+    "threadPresetsTitle": "✨ Günlük şablonlar (8)",
+    "threadPresetsBtn": "✨ Şablonlar",
+    "threadPresetLoadedToast": "“{name}” şablonu dizi olarak eklendi ✓",
+    "threadPresetStepsFmt": "{n} adım"
   },
   "phrases": {
     "cat1": "Hızlı Cevaplar, Tepkiler & Miktarlar",

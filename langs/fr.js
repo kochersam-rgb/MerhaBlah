@@ -573,7 +573,13 @@ window.MERHABLAH_LANGS.fr = {
     "toastThreadDeleted": "Fil supprimé / vidé.",
     "toastThreadAdded": "Ajouté au fil ✓",
     "toastMinOneDeck": "Au moins un paquet de cartes doit rester actif.",
-    "toastNoTranslationToSave": "Aucune phrase traduite à enregistrer pour l’instant."
+    "toastNoTranslationToSave": "Aucune phrase traduite à enregistrer pour l’instant.",
+    "coreWordsTitle": "Mots clés",
+    "coreHintLongPress": "Appui = montrer · Long = épingler",
+    "threadPresetsTitle": "✨ Modèles du quotidien (8)",
+    "threadPresetsBtn": "✨ Modèles",
+    "threadPresetLoadedToast": "Modèle « {name} » créé en fil ✓",
+    "threadPresetStepsFmt": "{n} étapes"
   },
   "phrases": {
     "cat1": "Réponses directes, réactions & quantités",

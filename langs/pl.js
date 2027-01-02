@@ -679,7 +679,13 @@ window.MERHABLAH_LANGS.pl = {
     "toastThreadDeleted": "Wątek usunięty / wyczyszczony.",
     "toastThreadAdded": "Dodano do wątku ✓",
     "toastMinOneDeck": "Co najmniej jedna talia fiszek musi pozostać aktywna.",
-    "toastNoTranslationToSave": "Brak przetłumaczonego zdania do zapisania."
+    "toastNoTranslationToSave": "Brak przetłumaczonego zdania do zapisania.",
+    "coreWordsTitle": "Słowa bazowe",
+    "coreHintLongPress": "Stuknij = pokaż · Przytrzymaj = przypnij",
+    "threadPresetsTitle": "✨ Codzienne szablony (8)",
+    "threadPresetsBtn": "✨ Szablony",
+    "threadPresetLoadedToast": "Szablon „{name}” dodany jako wątek ✓",
+    "threadPresetStepsFmt": "{n} kroków"
   },
   "phrases": {
     "cat1": "Szybkie odpowiedzi, reakcje i ilości",

@@ -573,7 +573,13 @@ window.MERHABLAH_LANGS.de = {
     "toastThreadDeleted": "Faden gelöscht / geleert.",
     "toastThreadAdded": "Zum Faden hinzugefügt ✓",
     "toastMinOneDeck": "Mindestens ein Lernstapel muss aktiv sein.",
-    "toastNoTranslationToSave": "Noch kein übersetzter Satz zum Merken vorhanden."
+    "toastNoTranslationToSave": "Noch kein übersetzter Satz zum Merken vorhanden.",
+    "coreWordsTitle": "Kernwörter",
+    "coreHintLongPress": "Tipp = zeigen · Halten = pinnen",
+    "threadPresetsTitle": "✨ Alltags-Vorlagen (8)",
+    "threadPresetsBtn": "✨ Vorlagen",
+    "threadPresetLoadedToast": "Vorlage „{name}“ als Faden angelegt ✓",
+    "threadPresetStepsFmt": "{n} Schritte"
   },
   "phrases": {
     "cat1": "Direktantworten, Reaktionen & Mengen",

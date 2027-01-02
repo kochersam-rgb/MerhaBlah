@@ -679,7 +679,13 @@ window.MERHABLAH_LANGS.pt = {
     "toastThreadDeleted": "Roteiro apagado / esvaziado.",
     "toastThreadAdded": "Adicionado ao roteiro ✓",
     "toastMinOneDeck": "Pelo menos um baralho de cartões tem de ficar ativo.",
-    "toastNoTranslationToSave": "Ainda não há nenhuma frase traduzida para guardar."
+    "toastNoTranslationToSave": "Ainda não há nenhuma frase traduzida para guardar.",
+    "coreWordsTitle": "Palavras-chave",
+    "coreHintLongPress": "Tocar = ver · Manter = fixar",
+    "threadPresetsTitle": "✨ Modelos do dia a dia (8)",
+    "threadPresetsBtn": "✨ Modelos",
+    "threadPresetLoadedToast": "Modelo “{name}” criado como roteiro ✓",
+    "threadPresetStepsFmt": "{n} passos"
   },
   "phrases": {
     "cat1": "Respostas rápidas, reações e quantidades",

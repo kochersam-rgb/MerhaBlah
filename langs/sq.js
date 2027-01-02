@@ -679,7 +679,13 @@ window.MERHABLAH_LANGS.sq = {
     "toastThreadDeleted": "Fija u fshi / u zbraz.",
     "toastThreadAdded": "U shtua te fija ✓",
     "toastMinOneDeck": "Të paktën një grup kartash duhet të mbetet aktiv.",
-    "toastNoTranslationToSave": "Ende nuk ka asnjë fjali të përkthyer për të ruajtur."
+    "toastNoTranslationToSave": "Ende nuk ka asnjë fjali të përkthyer për të ruajtur.",
+    "coreWordsTitle": "Fjalë kyçe",
+    "coreHintLongPress": "Prek = shfaq · Mbaj = fikso",
+    "threadPresetsTitle": "✨ Modele ditore (8)",
+    "threadPresetsBtn": "✨ Modele",
+    "threadPresetLoadedToast": "Modeli «{name}» u shtua si fije ✓",
+    "threadPresetStepsFmt": "{n} hapa"
   },
   "phrases": {
     "cat1": "Përgjigje direkte, reagime & sasi",

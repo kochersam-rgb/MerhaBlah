@@ -679,7 +679,13 @@ window.MERHABLAH_LANGS.ti = {
     "toastThreadDeleted": "መስመር ተደምሲሱ / ባዶ ኮይኑ።",
     "toastThreadAdded": "ናብ መስመር ተወሲኹ ✓",
     "toastMinOneDeck": "ብውሑዱ ሓደ ጉጅለ ካርድታት ንጡፍ ክኸውን ኣለዎ።",
-    "toastNoTranslationToSave": "ንምዕቃብ ዝተተርጎመ ሓሳብ ገና የለን።"
+    "toastNoTranslationToSave": "ንምዕቃብ ዝተተርጎመ ሓሳብ ገና የለን።",
+    "coreWordsTitle": "መሰረታዊ ቃላት",
+    "coreHintLongPress": "ጠውቕ = ኣርኢ · ሓዝ = ኣተሓሕዝ",
+    "threadPresetsTitle": "✨ መዓልታዊ ቅጥዕታት (8)",
+    "threadPresetsBtn": "✨ ቅጥዕታት",
+    "threadPresetLoadedToast": "ቅጥዒ «{name}» ከም መስመር ተወሲኹ ✓",
+    "threadPresetStepsFmt": "{n} ስጉምትታት"
   },
   "phrases": {
     "cat1": "ቀጥታዊ መልስታት፣ ግብረ-መልስታትን መጠንን",

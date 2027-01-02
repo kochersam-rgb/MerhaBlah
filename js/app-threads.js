@@ -154,6 +154,7 @@ function toggleItemInActiveThread(candidate) {
     id: "ti_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
     phraseId: candidate.phraseId || null,
     templateVal: candidate.templateVal || null,
+    i18n: candidate.i18n || null,
     srcLang: candidate.srcLang || AppState.appLang || "de",
     tgtLang: candidate.tgtLang || AppState.defaultTargetLang || "en",
     srcText: String(candidate.srcText || "").trim(),
@@ -200,7 +201,13 @@ function getThreadItemDisplay(item) {
   let srcText = item.srcText || "";
   let langCode = item.tgtLang || curTgt;
 
-  if (item.phraseId && typeof getDialogText === "function") {
+  if (item.i18n && typeof item.i18n === "object") {
+    if (item.i18n[curTgt]) {
+      tgtText = item.i18n[curTgt];
+      langCode = curTgt;
+    }
+    if (item.i18n[curSrc]) srcText = item.i18n[curSrc];
+  } else if (item.phraseId && typeof getDialogText === "function") {
     const liveTgt = getDialogText(item.phraseId, curTgt, item.templateVal);
     const liveSrc = getDialogText(item.phraseId, curSrc, item.templateVal);
     if (liveTgt) {
@@ -279,6 +286,21 @@ function renderCloudThreadPopout() {
     showAppToast(t("threadCreatedToast").replace("{name}", getThreadDisplayName(th)));
   });
 
+  const presetsBtn = document.createElement("button");
+  presetsBtn.type = "button";
+  presetsBtn.className = "cloud-thread-pop-footer-btn";
+  presetsBtn.textContent = t("threadPresetsBtn");
+  presetsBtn.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    toggleCloudThreadPopout(false);
+    openThreadEditorFromOverlay(getActiveThread()?.id);
+    const acc = document.getElementById("threadPresetsAcc");
+    if (acc) {
+      acc.open = true;
+      setTimeout(() => acc.scrollIntoView({ behavior: "smooth", block: "nearest" }), 120);
+    }
+  });
+
   const editRow = document.createElement("button");
   editRow.type = "button";
   editRow.className = "cloud-thread-pop-footer-btn";
@@ -290,8 +312,71 @@ function renderCloudThreadPopout() {
   });
 
   footerRow.appendChild(newBtn);
+  footerRow.appendChild(presetsBtn);
   footerRow.appendChild(editRow);
   listEl.appendChild(footerRow);
+}
+
+// v15.15: Aus einer der 8 Alltags-Vorlagen sofort einen bearbeitbaren 17-Sprachen-Faden anlegen
+function createThreadFromPreset(preset) {
+  if (!preset || !Array.isArray(preset.steps)) return null;
+  const uiLang = AppState.appLang || "de";
+  const tgtLang = AppState.defaultTargetLang || "en";
+  const title = `${preset.icon || ""} ${preset.title?.[uiLang] || preset.title?.de || "Faden"}`.trim();
+  const st = loadThreadsState();
+  const th = createDefaultThread(title);
+  th.items = preset.steps.map((stepMap, idx) => {
+    const srcText = stepMap[uiLang] || stepMap.de || "";
+    const tgtText = stepMap[tgtLang] || stepMap.en || srcText;
+    const pronText = typeof buildFastBubblePronunciation === "function"
+      ? (buildFastBubblePronunciation(tgtText, tgtLang) || "")
+      : "";
+    return {
+      id: "ti_" + Date.now() + "_" + idx + "_" + Math.random().toString(36).slice(2, 5),
+      phraseId: null,
+      templateVal: null,
+      i18n: { ...stepMap },
+      srcLang: uiLang,
+      tgtLang,
+      srcText,
+      tgtText,
+      pronText
+    };
+  });
+  st.threads.push(th);
+  st.activeId = th.id;
+  persistThreadsState();
+  refreshAllThreadUI();
+  const acc = document.getElementById("threadPresetsAcc");
+  if (acc) acc.open = false;
+  showAppToast(t("threadPresetLoadedToast").replace("{name}", title));
+  return th;
+}
+window.createThreadFromPreset = createThreadFromPreset;
+
+function renderThreadPresetsGrid() {
+  const grid = document.getElementById("threadPresetsGrid");
+  const presets = window.MERHABLAH_THREAD_PRESETS;
+  if (!grid || !Array.isArray(presets)) return;
+  const uiLang = AppState.appLang || "de";
+  grid.innerHTML = "";
+  presets.forEach((pr) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "thread-preset-card";
+    const title = pr.title?.[uiLang] || pr.title?.de || pr.id;
+    const cnt = Array.isArray(pr.steps) ? pr.steps.length : 0;
+    card.innerHTML =
+      `<span class="thread-preset-ico" aria-hidden="true">${escapeHtml(pr.icon || "✨")}</span>` +
+      `<span class="thread-preset-meta">` +
+      `<strong>${escapeHtml(title)}</strong>` +
+      `<span>${escapeHtml(t("threadPresetStepsFmt").replace("{n}", cnt))}</span>` +
+      `</span>`;
+    card.addEventListener("click", () => {
+      createThreadFromPreset(pr);
+    });
+    grid.appendChild(card);
+  });
 }
 
 function toggleCloudThreadPopout(forceOpen) {
@@ -661,6 +746,7 @@ function attachThreadDragHandle(handleEl, rowEl, itemIdx, listEl) {
 function renderThreadsView() {
   const th = getActiveThread();
   renderThreadsChipsOnly();
+  renderThreadPresetsGrid();
 
   const nameInp = document.getElementById("threadNameInput");
   if (nameInp && document.activeElement !== nameInp) {

@@ -679,7 +679,13 @@ window.MERHABLAH_LANGS.ru = {
     "toastThreadDeleted": "Нить удалена / очищена.",
     "toastThreadAdded": "Добавлено в нить ✓",
     "toastMinOneDeck": "Хотя бы одна колода карточек должна оставаться активной.",
-    "toastNoTranslationToSave": "Пока нет переведённой фразы для сохранения."
+    "toastNoTranslationToSave": "Пока нет переведённой фразы для сохранения.",
+    "coreWordsTitle": "Базовые слова",
+    "coreHintLongPress": "Нажать = показать · Держать = закрепить",
+    "threadPresetsTitle": "✨ Повседневные шаблоны (8)",
+    "threadPresetsBtn": "✨ Шаблоны",
+    "threadPresetLoadedToast": "Шаблон «{name}» создан как нить ✓",
+    "threadPresetStepsFmt": "{n} шагов"
   },
   "phrases": {
     "cat1": "Быстрые ответы, реакции и количество",

@@ -679,7 +679,13 @@ window.MERHABLAH_LANGS.ta = {
     "toastThreadDeleted": "தொடர் நீக்கப்பட்டது / காலியாக்கப்பட்டது.",
     "toastThreadAdded": "தொடரில் சேர்க்கப்பட்டது ✓",
     "toastMinOneDeck": "குறைந்தது ஒரு கற்றல் அட்டைத் தொகுப்பாவது இயக்கத்தில் இருக்க வேண்டும்.",
-    "toastNoTranslationToSave": "சேமிக்க மொழிபெயர்க்கப்பட்ட வாக்கியம் இன்னும் இல்லை."
+    "toastNoTranslationToSave": "சேமிக்க மொழிபெயர்க்கப்பட்ட வாக்கியம் இன்னும் இல்லை.",
+    "coreWordsTitle": "அடிப்படைச் சொற்கள்",
+    "coreHintLongPress": "தட்டு = காட்டு · அழுத்து = இணை",
+    "threadPresetsTitle": "✨ அன்றாட வார்ப்புருக்கள் (8)",
+    "threadPresetsBtn": "✨ வார்ப்புரு",
+    "threadPresetLoadedToast": "“{name}” வார்ப்புரு தொடராகச் சேர்க்கப்பட்டது ✓",
+    "threadPresetStepsFmt": "{n} படிகள்"
   },
   "phrases": {
     "cat1": "நேரடிப் பதில்கள், எதிர்வினைகள் & அளவுகள்",

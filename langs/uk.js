@@ -679,7 +679,13 @@ window.MERHABLAH_LANGS.uk = {
     "toastThreadDeleted": "Нитку видалено / очищено.",
     "toastThreadAdded": "Додано до нитки ✓",
     "toastMinOneDeck": "Щонайменше одна колода карток має бути активною.",
-    "toastNoTranslationToSave": "Ще немає перекладеної фрази для збереження."
+    "toastNoTranslationToSave": "Ще немає перекладеної фрази для збереження.",
+    "coreWordsTitle": "Базові слова",
+    "coreHintLongPress": "Торк = показати · Утримати = закріпити",
+    "threadPresetsTitle": "✨ Повсякденні шаблони (8)",
+    "threadPresetsBtn": "✨ Шаблони",
+    "threadPresetLoadedToast": "Шаблон «{name}» створено як нитку ✓",
+    "threadPresetStepsFmt": "{n} кроків"
   },
   "phrases": {
     "cat1": "Швидкі відповіді, реакції та кількість",

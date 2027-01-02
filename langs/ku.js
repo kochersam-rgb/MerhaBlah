@@ -573,7 +573,13 @@ window.MERHABLAH_LANGS.ku = {
     "toastThreadDeleted": "Rêzik hat jêbirin / valakirin.",
     "toastThreadAdded": "Li rêzikê hat zêdekirin ✓",
     "toastMinOneDeck": "Divê herî kêm destek kart çalak bimîne.",
-    "toastNoTranslationToSave": "Hêj tu hevoka wergerandî ji bo tomarkirinê tune ye."
+    "toastNoTranslationToSave": "Hêj tu hevoka wergerandî ji bo tomarkirinê tune ye.",
+    "coreWordsTitle": "Peyvên bingehîn",
+    "coreHintLongPress": "Bitikîne = nîşan bide · Bigire = pêve bike",
+    "threadPresetsTitle": "✨ Şablonên rojane (8)",
+    "threadPresetsBtn": "✨ Şablon",
+    "threadPresetLoadedToast": "Şablona “{name}” wek rêzik hat çêkirin ✓",
+    "threadPresetStepsFmt": "{n} gav"
   },
   "phrases": {
     "cat1": "Bersivên rasterast, bertek & hejmar",
