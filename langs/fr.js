@@ -518,7 +518,14 @@ window.MERHABLAH_LANGS.fr = {
     "cwDoneTitle": "Bravo ! Tous les mots trouvés !",
     "cwNewRound": "Grille suivante →",
     "learnHubCards": "Cartes",
-    "learnHubCrossword": "Mots croisés"
+    "learnHubCrossword": "Mots croisés",
+    "cwScopeWord": "/ mot",
+    "cwScopePuzzle": "/ grille",
+    "cwTimeUpTitle": "Temps écoulé !",
+    "cwTimerRestart": "Relancer le chrono",
+    "cwTimerNoStress": "Sans chrono (∞)",
+    "cwSaveAllBtn": "⭐ Tout enregistrer",
+    "cwSavedCardsToast": "Enregistré dans les cartes (« Mots croisés ») !"
   },
   "phrases": {
     "cat1": "Réponses directes, réactions & quantités",

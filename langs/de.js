@@ -518,7 +518,14 @@ window.MERHABLAH_LANGS.de = {
     "cwDoneTitle": "Stark! Alle Wörter gefunden!",
     "cwNewRound": "Nächstes Rätsel →",
     "learnHubCards": "Lernkarten",
-    "learnHubCrossword": "Kreuzworträtsel"
+    "learnHubCrossword": "Kreuzworträtsel",
+    "cwScopeWord": "/ Wort",
+    "cwScopePuzzle": "/ Rätsel",
+    "cwTimeUpTitle": "Zeit abgelaufen!",
+    "cwTimerRestart": "Timer neu starten",
+    "cwTimerNoStress": "Ohne Zeitdruck (∞)",
+    "cwSaveAllBtn": "⭐ Alle als Lernkarten",
+    "cwSavedCardsToast": "In Lernkartei („Kreuzworträtsel“) gespeichert!"
   },
   "phrases": {
     "cat1": "Direktantworten, Reaktionen & Mengen",

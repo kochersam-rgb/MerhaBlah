@@ -10,7 +10,7 @@
  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
  <link rel="manifest" href="./site.webmanifest" />
- <title>MerhaBlah v15.11 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
+ <title>MerhaBlah v15.12 — 17-Sprachen Übersetzer, Schnellwahl, Dialog-Faden &amp; Gruppenraum</title>
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/modules.css" />
   <link rel="stylesheet" href="./css/bubbles.css" />
@@ -863,7 +863,7 @@
  </div>
  </div>
 
- <!-- v15.11: MEHRSPRACHIGES UMGEKEHRTES KREUZWORTRÄTSEL (17 SPRACHEN OFFLINE) -->
+ <!-- v15.12: MEHRSPRACHIGES UMGEKEHRTES KREUZWORTRÄTSEL (EIERUHR, INTRO-SWEEP, LAUTSCHRIFT, LERNKARTEN & BUBBLE-CREW) -->
  <div id="learnCrosswordWrap" class="cw-panel hidden">
  <div class="card cw-shell">
  <div class="row between" style="gap:8px;flex-wrap:wrap;">
@@ -871,7 +871,10 @@
  <strong style="font-size:1.05rem;" data-i18n="cwTabTitle">Kreuzworträtsel</strong>
  <p class="small" style="margin:2px 0 0;" data-i18n="cwSubHint">Tippe die passenden Buchstaben in der Fremdsprache an.</p>
  </div>
+ <div class="row" style="gap:6px;align-items:center;">
+ <button type="button" class="icon-only-btn sm" id="cwIntroReplayBtn" aria-label="Suchrichtung zeigen" title="Suchrichtung zeigen">ⓘ</button>
  <span class="badge ok" id="cwProgressBadge">0 / 6</span>
+ </div>
  </div>
 
  <div class="cw-theme-row" role="group" aria-label="Rätsel-Thema">
@@ -881,7 +884,10 @@
  </div>
 
  <div class="cw-board-layout">
+ <div class="cw-grid-wrap">
+ <span class="cw-intro-badge hidden" id="cwIntroBadge" aria-hidden="true">→ ✓</span>
  <div class="cw-grid" id="cwGrid" role="grid" aria-label="Kreuzworträtsel"></div>
+ </div>
 
  <div class="cw-side-col">
  <button type="button" class="cw-card-stack" id="cwCardStackBtn">
@@ -890,14 +896,106 @@
  <span class="cw-card-tap-hint" data-i18n="cwNextCard">Tippen → nächstes Wort</span>
  </button>
 
- <div class="cw-done-banner hidden" id="cwDoneBanner">
- <strong data-i18n="cwDoneTitle">Stark! Alle Wörter gefunden!</strong>
- <button type="button" class="primary" id="cwNewRoundBtn" data-i18n="cwNewRound">Nächstes Rätsel →</button>
+ <div class="cw-solved-box hidden" id="cwLastSolvedBox">
+ <div class="cw-solved-texts">
+ <strong id="cwLastSolvedMain"></strong>
+ <span class="cw-solved-phon hidden" id="cwLastSolvedPhon"></span>
+ </div>
+ <button type="button" class="icon-only-btn sm" id="cwSaveOneCardBtn" title="Als Lernkarte speichern" aria-label="Als Lernkarte speichern">⭐</button>
  </div>
 
- <div class="row" style="gap:8px;flex-wrap:wrap;">
- <button type="button" id="cwHintBtn" data-i18n="cwHintBtn" style="flex:1;">💡 Hinweis</button>
- <button type="button" id="cwClearSelBtn" data-i18n="cwClearSel" style="flex:1;">✕ Auswahl</button>
+ <div class="cw-timeout-banner hidden" id="cwTimeoutBanner" role="status">
+ <strong data-i18n="cwTimeUpTitle">Zeit abgelaufen!</strong>
+ <div class="row" style="gap:6px;flex-wrap:wrap;justify-content:center;">
+ <button type="button" class="primary" id="cwTimerRestartBtn" data-i18n="cwTimerRestart" style="padding:6px 11px;font-size:0.8rem;">Timer neu starten</button>
+ <button type="button" id="cwTimerInfinityBtn" data-i18n="cwTimerNoStress" style="padding:6px 11px;font-size:0.8rem;">Ohne Zeitdruck (∞)</button>
+ </div>
+ </div>
+
+ <div class="cw-done-banner hidden" id="cwDoneBanner">
+ <strong data-i18n="cwDoneTitle">Stark! Alle Wörter gefunden!</strong>
+ <div class="row" style="gap:7px;flex-wrap:wrap;justify-content:center;">
+ <button type="button" id="cwSaveAllCardsBtn" data-i18n="cwSaveAllBtn" style="padding:7px 12px;font-size:0.82rem;">⭐ Alle als Lernkarten</button>
+ <button type="button" class="primary" id="cwNewRoundBtn" data-i18n="cwNewRound">Nächstes Rätsel →</button>
+ </div>
+ </div>
+
+ <!-- SYMMETRISCHE ZEILE: HINWEIS (~38 %) + VISUELLE EIERUHR (~62 %) IN GLEICHER HÖHE -->
+ <div class="cw-tools-grid">
+ <button type="button" class="cw-hint-tall-btn" id="cwHintBtn">
+ <span class="cw-hint-ico" aria-hidden="true">💡</span>
+ <span data-i18n="cwHintBtn">Hinweis</span>
+ </button>
+
+ <div class="cw-timer-box" id="cwTimerBox">
+ <div class="cw-egg-visual" aria-hidden="true">
+ <svg viewBox="0 0 44 44" class="cw-egg-svg">
+ <circle cx="22" cy="22" r="18" class="cw-egg-track"/>
+ <circle cx="22" cy="22" r="18" class="cw-egg-arc" id="cwEggArc"/>
+ </svg>
+ <span class="cw-timer-readout" id="cwTimerDisplay">∞</span>
+ </div>
+ <div class="cw-timer-controls">
+ <div class="cw-timer-step-row">
+ <button type="button" class="cw-step-btn" id="cwTimerMinusBtn" aria-label="Weniger Zeit">−</button>
+ <button type="button" class="cw-step-btn" id="cwTimerInfQuickBtn" aria-label="Kein Zeitlimit" title="Kein Zeitlimit">∞</button>
+ <button type="button" class="cw-step-btn" id="cwTimerPlusBtn" aria-label="Mehr Zeit">+</button>
+ </div>
+ <button type="button" class="cw-scope-btn hidden" id="cwTimerScopeBtn" data-i18n="cwScopeWord">/ Wort</button>
+ </div>
+ </div>
+ </div>
+
+ <!-- ANIMIERTE 3ER-BUBBLE-CREW UNTEN RECHTS (3 JUBEL-VARIANTEN + TRAURIGES WATSCHELN) -->
+ <div class="cw-crew-stage" aria-hidden="true">
+ <svg class="cw-bubble-crew" id="cwBubbleCrew" viewBox="0 0 180 68">
+ <!-- Sternchen für Freudensprünge -->
+ <g class="crew-sparkles">
+ <path d="M26 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="var(--mb-ac, #d2f84a)"/>
+ <path d="M90 5l2.5 5.5 5.5 2.5-5.5 2.5-2.5 5.5-2.5-5.5-5.5-2.5 5.5-2.5z" fill="var(--mb-ac2, #6d4aff)"/>
+ <path d="M154 11l2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2z" fill="var(--mb-ac, #d2f84a)"/>
+ </g>
+ <!-- Figur 1 (links, klein & rund, Hauptfarbe) -->
+ <g class="crew-b crew-b1">
+ <line x1="31" y1="49" x2="29" y2="62" stroke="var(--mb-line-strong,#111)" stroke-width="3" stroke-linecap="round"/>
+ <line x1="41" y1="49" x2="43" y2="62" stroke="var(--mb-line-strong,#111)" stroke-width="3" stroke-linecap="round"/>
+ <line class="crew-arm-l" x1="21" y1="38" x2="12" y2="33" stroke="var(--mb-line-strong,#111)" stroke-width="3" stroke-linecap="round"/>
+ <line class="crew-arm-r" x1="51" y1="38" x2="60" y2="33" stroke="var(--mb-line-strong,#111)" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="36" cy="36" r="15" fill="var(--mb-ac,#d2f84a)" stroke="var(--mb-line-strong,#111)" stroke-width="2.6"/>
+ <circle cx="31" cy="33" r="2.2" fill="var(--mb-ac-ink,#111)"/>
+ <circle cx="41" cy="33" r="2.2" fill="var(--mb-ac-ink,#111)"/>
+ <path class="mouth-normal" d="M32 40q4 3.5 8 0" fill="none" stroke="var(--mb-ac-ink,#111)" stroke-width="2.2" stroke-linecap="round"/>
+ <circle class="mouth-wow" cx="36" cy="41" r="3.6" fill="var(--mb-ac-ink,#111)"/>
+ <path class="mouth-sad" d="M32 43q4-3.5 8 0" fill="none" stroke="var(--mb-ac-ink,#111)" stroke-width="2.2" stroke-linecap="round"/>
+ </g>
+ <!-- Figur 2 (Mitte, fröhliche Haupt-Bubble, Partnerfarbe) -->
+ <g class="crew-b crew-b2">
+ <line x1="83" y1="50" x2="81" y2="63" stroke="var(--mb-line-strong,#111)" stroke-width="3.2" stroke-linecap="round"/>
+ <line x1="97" y1="50" x2="99" y2="63" stroke="var(--mb-line-strong,#111)" stroke-width="3.2" stroke-linecap="round"/>
+ <line class="crew-arm-l" x1="72" y1="36" x2="62" y2="29" stroke="var(--mb-line-strong,#111)" stroke-width="3.2" stroke-linecap="round"/>
+ <line class="crew-arm-r" x1="108" y1="36" x2="118" y2="29" stroke="var(--mb-line-strong,#111)" stroke-width="3.2" stroke-linecap="round"/>
+ <circle cx="90" cy="34" r="18" fill="var(--mb-ac2,#6d4aff)" stroke="var(--mb-line-strong,#111)" stroke-width="2.8"/>
+ <circle cx="84" cy="30" r="2.5" fill="var(--mb-ac2-ink,#fff)"/>
+ <circle cx="96" cy="30" r="2.5" fill="var(--mb-ac2-ink,#fff)"/>
+ <path class="mouth-normal" d="M84 38q6 5 12 0" fill="none" stroke="var(--mb-ac2-ink,#fff)" stroke-width="2.4" stroke-linecap="round"/>
+ <circle class="mouth-wow" cx="90" cy="39" r="4.5" fill="var(--mb-ac2-ink,#fff)"/>
+ <path class="mouth-sad" d="M85 42q5-4 10 0" fill="none" stroke="var(--mb-ac2-ink,#fff)" stroke-width="2.4" stroke-linecap="round"/>
+ </g>
+ <!-- Figur 3 (rechts, kleiner Strubel-Kopf, Hauptfarbe) -->
+ <g class="crew-b crew-b3">
+ <path d="M139 20l4-6 3 5 5-4-2 6" fill="none" stroke="var(--mb-line-strong,#111)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+ <line x1="138" y1="49" x2="136" y2="62" stroke="var(--mb-line-strong,#111)" stroke-width="3" stroke-linecap="round"/>
+ <line x1="148" y1="49" x2="150" y2="62" stroke="var(--mb-line-strong,#111)" stroke-width="3" stroke-linecap="round"/>
+ <line class="crew-arm-l" x1="128" y1="38" x2="120" y2="33" stroke="var(--mb-line-strong,#111)" stroke-width="3" stroke-linecap="round"/>
+ <line class="crew-arm-r" x1="158" y1="38" x2="167" y2="33" stroke="var(--mb-line-strong,#111)" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="143" cy="36" r="15" fill="var(--mb-ac,#d2f84a)" stroke="var(--mb-line-strong,#111)" stroke-width="2.6"/>
+ <circle cx="138" cy="33" r="2.2" fill="var(--mb-ac-ink,#111)"/>
+ <circle cx="148" cy="33" r="2.2" fill="var(--mb-ac-ink,#111)"/>
+ <path class="mouth-normal" d="M139 40q4 3.5 8 0" fill="none" stroke="var(--mb-ac-ink,#111)" stroke-width="2.2" stroke-linecap="round"/>
+ <circle class="mouth-wow" cx="143" cy="41" r="3.6" fill="var(--mb-ac-ink,#111)"/>
+ <path class="mouth-sad" d="M139 43q4-3.5 8 0" fill="none" stroke="var(--mb-ac-ink,#111)" stroke-width="2.2" stroke-linecap="round"/>
+ </g>
+ </svg>
  </div>
  </div>
  </div>

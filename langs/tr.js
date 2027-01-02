@@ -518,7 +518,14 @@ window.MERHABLAH_LANGS.tr = {
     "cwDoneTitle": "Harika! Tüm kelimeler bulundu!",
     "cwNewRound": "Sonraki bulmaca →",
     "learnHubCards": "Kartlar",
-    "learnHubCrossword": "Bulmaca"
+    "learnHubCrossword": "Bulmaca",
+    "cwScopeWord": "/ kelime",
+    "cwScopePuzzle": "/ bulmaca",
+    "cwTimeUpTitle": "Süre doldu!",
+    "cwTimerRestart": "Süreyi yeniden başlat",
+    "cwTimerNoStress": "Süresiz devam (∞)",
+    "cwSaveAllBtn": "⭐ Hepsini kartlara ekle",
+    "cwSavedCardsToast": "Öğrenme kartlarına (“Bulmaca”) kaydedildi!"
   },
   "phrases": {
     "cat1": "Hızlı Cevaplar, Tepkiler & Miktarlar",

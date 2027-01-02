@@ -624,7 +624,14 @@ window.MERHABLAH_LANGS.ru = {
     "cwDoneTitle": "Отлично! Все слова найдены!",
     "cwNewRound": "Следующий кроссворд →",
     "learnHubCards": "Карточки",
-    "learnHubCrossword": "Кроссворд"
+    "learnHubCrossword": "Кроссворд",
+    "cwScopeWord": "/ слово",
+    "cwScopePuzzle": "/ кроссворд",
+    "cwTimeUpTitle": "Время вышло!",
+    "cwTimerRestart": "Перезапустить таймер",
+    "cwTimerNoStress": "Без лимита (∞)",
+    "cwSaveAllBtn": "⭐ Сохранить всё в карточки",
+    "cwSavedCardsToast": "Сохранено в карточках («Кроссворд»)!"
   },
   "phrases": {
     "cat1": "Быстрые ответы, реакции и количество",

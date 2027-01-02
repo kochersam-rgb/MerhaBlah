@@ -518,7 +518,14 @@ window.MERHABLAH_LANGS.en = {
     "cwDoneTitle": "Awesome! All words found!",
     "cwNewRound": "Next puzzle →",
     "learnHubCards": "Flashcards",
-    "learnHubCrossword": "Crossword"
+    "learnHubCrossword": "Crossword",
+    "cwScopeWord": "/ word",
+    "cwScopePuzzle": "/ puzzle",
+    "cwTimeUpTitle": "Time’s up!",
+    "cwTimerRestart": "Restart timer",
+    "cwTimerNoStress": "No time limit (∞)",
+    "cwSaveAllBtn": "⭐ Save all to flashcards",
+    "cwSavedCardsToast": "Saved to Flashcards (“Crossword”)!"
   },
   "phrases": {
     "cat1": "Quick Replies, Reactions & Quantities",

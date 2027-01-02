@@ -624,7 +624,14 @@ window.MERHABLAH_LANGS.bks = {
     "cwDoneTitle": "Sjajno! Sve riječi pronađene!",
     "cwNewRound": "Sljedeća zagonetka →",
     "learnHubCards": "Kartice",
-    "learnHubCrossword": "Ukrštenica"
+    "learnHubCrossword": "Ukrštenica",
+    "cwScopeWord": "/ riječ",
+    "cwScopePuzzle": "/ ukrštenica",
+    "cwTimeUpTitle": "Vrijeme je isteklo!",
+    "cwTimerRestart": "Ponovo pokreni tajmer",
+    "cwTimerNoStress": "Bez ograničenja (∞)",
+    "cwSaveAllBtn": "⭐ Sačuvaj sve u kartice",
+    "cwSavedCardsToast": "Sačuvano u karticama (“Ukrštenica”)!"
   },
   "phrases": {
     "cat1": "Direktni odgovori, reakcije & količine",

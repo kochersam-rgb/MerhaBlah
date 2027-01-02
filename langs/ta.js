@@ -624,7 +624,14 @@ window.MERHABLAH_LANGS.ta = {
     "cwDoneTitle": "அருமை! அனைத்து சொற்களும் கிடைத்தன!",
     "cwNewRound": "அடுத்த புதிர் →",
     "learnHubCards": "கற்றல் அட்டைகள்",
-    "learnHubCrossword": "குறுக்கெழுத்து"
+    "learnHubCrossword": "குறுக்கெழுத்து",
+    "cwScopeWord": "/ சொல்",
+    "cwScopePuzzle": "/ புதிர்",
+    "cwTimeUpTitle": "நேரம் முடிந்தது!",
+    "cwTimerRestart": "மீண்டும் தொடங்கு",
+    "cwTimerNoStress": "நேர வரம்பின்றி (∞)",
+    "cwSaveAllBtn": "⭐ அனைத்தையும் அட்டைகளில் சேமி",
+    "cwSavedCardsToast": "கற்றல் அட்டைகளில் (“குறுக்கெழுத்து”) சேமிக்கப்பட்டது!"
   },
   "phrases": {
     "cat1": "நேரடிப் பதில்கள், எதிர்வினைகள் & அளவுகள்",

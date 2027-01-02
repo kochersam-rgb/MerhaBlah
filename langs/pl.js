@@ -624,7 +624,14 @@ window.MERHABLAH_LANGS.pl = {
     "cwDoneTitle": "Świetnie! Wszystkie słowa znalezione!",
     "cwNewRound": "Następna krzyżówka →",
     "learnHubCards": "Fiszki",
-    "learnHubCrossword": "Krzyżówka"
+    "learnHubCrossword": "Krzyżówka",
+    "cwScopeWord": "/ słowo",
+    "cwScopePuzzle": "/ krzyżówka",
+    "cwTimeUpTitle": "Czas minął!",
+    "cwTimerRestart": "Uruchom ponownie",
+    "cwTimerNoStress": "Bez presji czasu (∞)",
+    "cwSaveAllBtn": "⭐ Zapisz wszystko jako fiszki",
+    "cwSavedCardsToast": "Zapisano w fiszkach („Krzyżówka”)!"
   },
   "phrases": {
     "cat1": "Szybkie odpowiedzi, reakcje i ilości",

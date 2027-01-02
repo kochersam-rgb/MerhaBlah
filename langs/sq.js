@@ -624,7 +624,14 @@ window.MERHABLAH_LANGS.sq = {
     "cwDoneTitle": "Bravo! Të gjitha fjalët u gjetën!",
     "cwNewRound": "Fjalëkryqi tjetër →",
     "learnHubCards": "Kartela",
-    "learnHubCrossword": "Fjalëkryq"
+    "learnHubCrossword": "Fjalëkryq",
+    "cwScopeWord": "/ fjalë",
+    "cwScopePuzzle": "/ fjalëkryq",
+    "cwTimeUpTitle": "Koha mbaroi!",
+    "cwTimerRestart": "Rinis kohëmatësin",
+    "cwTimerNoStress": "Pa kufi kohor (∞)",
+    "cwSaveAllBtn": "⭐ Ruaj të gjitha si kartela",
+    "cwSavedCardsToast": "U ruajt te kartelat (“Fjalëkryq”)!"
   },
   "phrases": {
     "cat1": "Përgjigje direkte, reagime & sasi",

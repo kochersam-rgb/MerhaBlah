@@ -156,6 +156,7 @@
 
  function getLearnDeckLabel(deckId) {
  if (deckId === "core") return t("learnDeckCore");
+ if (deckId === "crossword") return t("cwTabTitle");
  const ui = AppState.appLang;
  return window.MERHABLAH_LANGS?.[ui]?.phrases?.[deckId]
  || window.MERHABLAH_LANGS?.de?.phrases?.[deckId]
@@ -187,6 +188,12 @@
  const coreCount = getAllPhrases().filter((p) => p[tgt] && p[ui]).length;
 
  const items = [{ id: "core", label: t("learnDeckCore"), count: coreCount }];
+ let customForCw = [];
+ try { customForCw = JSON.parse(localStorage.getItem(CUSTOM_PHRASES_KEY) || "[]"); } catch (_) {}
+ const cwSavedCnt = customForCw.filter((p) => p._catId === "crossword" && p[tgt] && p[ui]).length;
+ if (cwSavedCnt > 0) {
+ items.push({ id: "crossword", label: t("cwTabTitle"), count: cwSavedCnt });
+ }
  (window.MERHABLAH_DIALOG_TREE || []).forEach((cat) => {
  const cnt = getDialogCategoryPhraseIds(cat).filter((pid) =>
  window.MERHABLAH_LANGS?.[tgt]?.phrases?.[pid] && window.MERHABLAH_LANGS?.[ui]?.phrases?.[pid]
@@ -236,6 +243,12 @@
  }
  sel.forEach((id) => {
  if (id === "core") return;
+ if (id === "crossword") {
+ custom.filter((c) => c._catId === "crossword").forEach((card) => {
+ if (!map.has(card.id)) map.set(card.id, card);
+ });
+ return;
+ }
  buildDialogCategoryCards(id).forEach((card) => {
  const override = customById.get(card.id);
  if (!map.has(card.id)) {

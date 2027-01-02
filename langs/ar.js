@@ -624,7 +624,14 @@ window.MERHABLAH_LANGS.ar = {
     "cwDoneTitle": "رائع! وجدت كل الكلمات!",
     "cwNewRound": "اللغز التالي ←",
     "learnHubCards": "بطاقات التعلم",
-    "learnHubCrossword": "كلمات متقاطعة"
+    "learnHubCrossword": "كلمات متقاطعة",
+    "cwScopeWord": "/ كلمة",
+    "cwScopePuzzle": "/ لغز",
+    "cwTimeUpTitle": "انتهى الوقت!",
+    "cwTimerRestart": "إعادة المؤقت",
+    "cwTimerNoStress": "بلا وقت (∞)",
+    "cwSaveAllBtn": "⭐ حفظ الكل كبطاقات",
+    "cwSavedCardsToast": "تم الحفظ في بطاقات التعلم («كلمات متقاطعة»)!"
   },
   "phrases": {
     "cat1": "ردود مباشرة، تفاعلات وكميات",

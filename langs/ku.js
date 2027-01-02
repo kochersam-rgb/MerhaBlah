@@ -518,7 +518,14 @@ window.MERHABLAH_LANGS.ku = {
     "cwDoneTitle": "Aferîn! Hemû peyv hatin dîtin!",
     "cwNewRound": "Xaçepirsa din →",
     "learnHubCards": "Kartên fêrbûnê",
-    "learnHubCrossword": "Xaçepirs"
+    "learnHubCrossword": "Xaçepirs",
+    "cwScopeWord": "/ peyv",
+    "cwScopePuzzle": "/ xaçepirs",
+    "cwTimeUpTitle": "Dem qediya!",
+    "cwTimerRestart": "Demjimêrê ji nû ve bide destpêkirin",
+    "cwTimerNoStress": "Bê sînorê demê (∞)",
+    "cwSaveAllBtn": "⭐ Hemûyan li kartan tomar bike",
+    "cwSavedCardsToast": "Li kartên fêrbûnê (“Xaçepirs”) hat tomarkirin!"
   },
   "phrases": {
     "cat1": "Bersivên rasterast, bertek & hejmar",

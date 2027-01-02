@@ -624,7 +624,14 @@ window.MERHABLAH_LANGS.ti = {
     "cwDoneTitle": "ብሉጽ! ኩሉ ቃላት ተረኺቡ!",
     "cwNewRound": "ቀጻሊ ሕንቅልሕንቅሊተይ →",
     "learnHubCards": "ካርድታት",
-    "learnHubCrossword": "መስቀላዊ ቃላት"
+    "learnHubCrossword": "መስቀላዊ ቃላት",
+    "cwScopeWord": "/ ቃል",
+    "cwScopePuzzle": "/ ሕንቅልሕንቅሊተይ",
+    "cwTimeUpTitle": "ግዜ ተወዲኡ!",
+    "cwTimerRestart": "ሰዓት ዳግም ጀምር",
+    "cwTimerNoStress": "ብዘይ ደረት ግዜ (∞)",
+    "cwSaveAllBtn": "⭐ ኩሉ ኣብ ካርድታት ዓቅብ",
+    "cwSavedCardsToast": "ኣብ ካርድታት (“መስቀላዊ ቃላት”) ተዓቂቡ!"
   },
   "phrases": {
     "cat1": "ቀጥታዊ መልስታት፣ ግብረ-መልስታትን መጠንን",

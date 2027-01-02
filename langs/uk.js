@@ -624,7 +624,14 @@ window.MERHABLAH_LANGS.uk = {
     "cwDoneTitle": "Чудово! Усі слова знайдено!",
     "cwNewRound": "Наступний кросворд →",
     "learnHubCards": "Картки",
-    "learnHubCrossword": "Кросворд"
+    "learnHubCrossword": "Кросворд",
+    "cwScopeWord": "/ слово",
+    "cwScopePuzzle": "/ кросворд",
+    "cwTimeUpTitle": "Час вийшов!",
+    "cwTimerRestart": "Запустити таймер знову",
+    "cwTimerNoStress": "Без обмеження (∞)",
+    "cwSaveAllBtn": "⭐ Зберегти всі як картки",
+    "cwSavedCardsToast": "Збережено у картках («Кросворд»)!"
   },
   "phrases": {
     "cat1": "Швидкі відповіді, реакції та кількість",

@@ -624,7 +624,14 @@ window.MERHABLAH_LANGS.es = {
     "cwDoneTitle": "¡Genial! ¡Todas las palabras encontradas!",
     "cwNewRound": "Siguiente reto →",
     "learnHubCards": "Tarjetas",
-    "learnHubCrossword": "Crucigrama"
+    "learnHubCrossword": "Crucigrama",
+    "cwScopeWord": "/ palabra",
+    "cwScopePuzzle": "/ reto",
+    "cwTimeUpTitle": "¡Tiempo agotado!",
+    "cwTimerRestart": "Reiniciar reloj",
+    "cwTimerNoStress": "Sin presión (∞)",
+    "cwSaveAllBtn": "⭐ Guardar todo en tarjetas",
+    "cwSavedCardsToast": "¡Guardado en tarjetas (“Crucigrama”)!"
   },
   "phrases": {
     "cat1": "Respuestas rápidas, reacciones y cantidades",

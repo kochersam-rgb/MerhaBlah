@@ -624,7 +624,14 @@ window.MERHABLAH_LANGS.it = {
     "cwDoneTitle": "Ottimo! Tutte le parole trovate!",
     "cwNewRound": "Prossimo schema →",
     "learnHubCards": "Flashcard",
-    "learnHubCrossword": "Cruciverba"
+    "learnHubCrossword": "Cruciverba",
+    "cwScopeWord": "/ parola",
+    "cwScopePuzzle": "/ schema",
+    "cwTimeUpTitle": "Tempo scaduto!",
+    "cwTimerRestart": "Riavvia timer",
+    "cwTimerNoStress": "Senza limiti (∞)",
+    "cwSaveAllBtn": "⭐ Salva tutto nelle carte",
+    "cwSavedCardsToast": "Salvato nelle flashcard (“Cruciverba”)!"
   },
   "phrases": {
     "cat1": "Risposte rapide, reazioni & quantità",

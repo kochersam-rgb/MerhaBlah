@@ -518,7 +518,14 @@ window.MERHABLAH_LANGS.ary = {
     "cwDoneTitle": "برافو! لقيتي كل الكلمات!",
     "cwNewRound": "اللغز الجاي ←",
     "learnHubCards": "بطاقات التعلم",
-    "learnHubCrossword": "كلمات متقاطعة"
+    "learnHubCrossword": "كلمات متقاطعة",
+    "cwScopeWord": "/ كلمة",
+    "cwScopePuzzle": "/ لغز",
+    "cwTimeUpTitle": "الوقت سالا!",
+    "cwTimerRestart": "عاود الوقت",
+    "cwTimerNoStress": "بلا ضغط الوقت (∞)",
+    "cwSaveAllBtn": "⭐ حفظ كلشي فلبطاقات",
+    "cwSavedCardsToast": "تحفظ فبطاقات التعلم («كلمات متقاطعة»)!"
   },
   "phrases": {
     "cat1": "أجوبة سريعة، ردود فعل وكميات",

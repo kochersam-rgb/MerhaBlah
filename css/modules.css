@@ -1644,9 +1644,294 @@ html[data-design-look="direct"] .cw-card-stack {
 }
 body.lite-mode .learn-hub-switch-row,
 body.lite-mode .cw-card-stack,
-body.lite-mode .cw-cell {
+body.lite-mode .cw-cell,
+body.lite-mode .cw-hint-tall-btn,
+body.lite-mode .cw-timer-box {
   box-shadow: none !important;
   transform: none !important;
+}
+
+/* =========================================================================
+   v15.12: EIERUHR-TIMER, INTRO-SWEEP, LAUTSCHRIFT-BOX & 3ER-BUBBLE-CREW
+   ========================================================================= */
+.cw-grid-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.cw-intro-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 6;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #10b981;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 900;
+  border: 2px solid var(--mb-line-strong, #111);
+  pointer-events: none;
+}
+.cw-intro-badge.is-no {
+  background: #ef4444;
+}
+.cw-cell.is-intro-ok {
+  background: #10b981 !important;
+  color: #ffffff !important;
+  border-color: #065f46 !important;
+}
+.cw-cell.is-intro-no {
+  background: #ef4444 !important;
+  color: #ffffff !important;
+  border-color: #991b1b !important;
+}
+
+/* Auflösungs-Kärtchen mit Lautschrift & Lernkarten-Stern */
+.cw-solved-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--mb-ac2);
+}
+html[data-design-look="direct"] .cw-solved-box {
+  border-radius: 6px;
+}
+.cw-solved-texts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.cw-solved-texts strong {
+  font-size: 0.88rem;
+  color: var(--text);
+}
+.cw-solved-phon {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--mb-ac2-text);
+}
+
+/* Zeit-abgelaufen-Banner */
+.cw-timeout-banner {
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  border: 2px solid var(--mb-ac2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+html[data-design-look="direct"] .cw-timeout-banner {
+  border-radius: 8px;
+}
+
+/* Symmetrische Zeile: Hinweis (~38 %) + Visuelle Eieruhr (~62 %) */
+.cw-tools-grid {
+  display: grid;
+  grid-template-columns: 0.62fr 1fr;
+  gap: 9px;
+  align-items: stretch;
+}
+.cw-hint-tall-btn {
+  min-height: 82px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 16px;
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+html[data-design-look="direct"] .cw-hint-tall-btn {
+  border-radius: 8px;
+  border-width: 1.5px;
+}
+.cw-hint-ico {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+.cw-timer-box {
+  min-height: 82px;
+  padding: 8px 10px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  border: 2px solid var(--mb-line-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+html[data-design-look="pop"] .cw-timer-box {
+  box-shadow: 3px 3px 0 var(--mb-pop-shadow, var(--mb-line-strong));
+}
+html[data-design-look="direct"] .cw-timer-box {
+  border-radius: 8px;
+  border-width: 1.5px;
+  box-shadow: none;
+}
+.cw-timer-box.is-expired {
+  border-color: var(--mb-ac2);
+}
+.cw-egg-visual {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.cw-egg-svg {
+  width: 52px;
+  height: 52px;
+  transform: rotate(-90deg);
+}
+.cw-egg-track {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 5;
+  opacity: 0.35;
+}
+.cw-egg-arc {
+  fill: none;
+  stroke: var(--mb-ac);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.35s linear, stroke 0.25s ease;
+}
+.cw-timer-box.is-expired .cw-egg-arc {
+  stroke: var(--mb-ac2);
+}
+.cw-timer-readout {
+  position: absolute;
+  font-size: 0.78rem;
+  font-weight: 900;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--text);
+}
+.cw-timer-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+.cw-timer-step-row {
+  display: flex;
+  gap: 4px;
+}
+.cw-step-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+}
+.cw-scope-btn {
+  padding: 3px 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  border-radius: 999px;
+}
+
+/* Animierte 3er-Bubble-Crew unten rechts */
+.cw-crew-stage {
+  display: flex;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding-top: 2px;
+  min-height: 66px;
+}
+.cw-bubble-crew {
+  width: 164px;
+  height: 62px;
+  display: block;
+  overflow: visible;
+  transition: transform 0.6s ease;
+}
+.cw-bubble-crew .crew-sparkles,
+.cw-bubble-crew .mouth-wow,
+.cw-bubble-crew .mouth-sad {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.cw-bubble-crew .crew-b {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: cwCrewBreathe 3.6s ease-in-out infinite;
+}
+.cw-bubble-crew .crew-b2 { animation-delay: 0.4s; }
+.cw-bubble-crew .crew-b3 { animation-delay: 0.8s; }
+
+@keyframes cwCrewBreathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+/* 1) Freudensprünge */
+@keyframes cwCrewJump {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-14px) scale(1.06); }
+  60% { transform: translateY(0) scale(0.95); }
+  80% { transform: translateY(-9px) scale(1.03); }
+}
+.cw-bubble-crew.is-cheer-jump .crew-sparkles { opacity: 1; }
+.cw-bubble-crew.is-cheer-jump .crew-b1 { animation: cwCrewJump 0.75s ease 2; }
+.cw-bubble-crew.is-cheer-jump .crew-b2 { animation: cwCrewJump 0.75s ease 0.12s 2; }
+.cw-bubble-crew.is-cheer-jump .crew-b3 { animation: cwCrewJump 0.75s ease 0.24s 2; }
+
+/* 2) Klatschen & Jubeln */
+@keyframes cwCrewClap {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(-10deg) translateY(-5px); }
+  50% { transform: rotate(10deg) translateY(-7px); }
+  75% { transform: rotate(-8deg) translateY(-4px); }
+}
+.cw-bubble-crew.is-cheer-clap .crew-b { animation: cwCrewClap 0.45s ease-in-out 3; }
+.cw-bubble-crew.is-cheer-clap .crew-arm-l { transform: translateY(-7px); }
+.cw-bubble-crew.is-cheer-clap .crew-arm-r { transform: translateY(-7px); }
+
+/* 3) Großes kollektives Staunen */
+@keyframes cwCrewWow {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  35%, 75% { transform: scale(1.12) rotate(-5deg) translateY(-3px); }
+}
+.cw-bubble-crew.is-cheer-wow .mouth-normal { opacity: 0; }
+.cw-bubble-crew.is-cheer-wow .mouth-wow { opacity: 1; }
+.cw-bubble-crew.is-cheer-wow .crew-b { animation: cwCrewWow 1.3s ease 1; }
+
+/* 4) Niedergeschlagenes Rauswatscheln bei Zeitablauf */
+@keyframes cwCrewWaddleStep {
+  0%, 100% { transform: rotate(-6deg) translateY(1px); }
+  50% { transform: rotate(6deg) translateY(3px); }
+}
+.cw-bubble-crew.is-sad-waddle {
+  transform: translateX(185px);
+  transition: transform 2.4s ease-in;
+}
+.cw-bubble-crew.is-sad-waddle .mouth-normal { opacity: 0; }
+.cw-bubble-crew.is-sad-waddle .mouth-sad { opacity: 1; }
+.cw-bubble-crew.is-sad-waddle .crew-b { animation: cwCrewWaddleStep 0.36s ease-in-out infinite; }
+
+body.lite-mode .cw-bubble-crew .crew-b {
+  animation: none !important;
 }
 
 
